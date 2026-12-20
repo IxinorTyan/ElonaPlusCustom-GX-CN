@@ -1,8 +1,8 @@
 # Elona+ Custom-GX 2.33R.1.1 简中自用版
 
-上游：BitingChicken/ElonaPlusCustom-GX，标签 2.33R.1.1，提交 a8d2d5b4e21004f59fe5c3d966c417499edaa28b。保留上游历史；脚本在副本中修改日文分支并编译，原始 HSP 保持不变。使用 Git 正常检出（依赖 .gitattributes 的 CP932 转码，不能用 GitHub 源码 ZIP 代替）。
+上游：BitingChicken/ElonaPlusCustom-GX，标签 2.33R.1.1，提交 a8d2d5b4e21004f59fe5c3d966c417499edaa28b。保留上游历史；脚本在副本中增加简体中文并编译，原始 HSP 保持不变。使用 Git 正常检出（依赖 .gitattributes 的 CP932 转码，不能用 GitHub 源码 ZIP 代替）。
 
-启动新目录中的 elonapluscgx.exe。初次说明为英文；配置 language=0 对应简中，font1=ElonaGXSC。字体由游戏进程临时加载，不写系统字体。进入游戏后 Esc → 玩法调整 → 玩法设置 → 自由存读档。启用会关闭自动保存并影响稀有掉落。F1 保存，F2 读档。
+启动 elonapluscgx.exe，默认简中。主菜单 → 设置 → 语言（Language），切换后重启游戏。config.txt 的 language 值：0 日文、1 英文、2 简体中文、-1 启动时选择。简中自动使用 ElonaGXSC 和 data/cn/，日文使用 font1。日文与简中的画布文本按 CP932 解码后通过 Unicode 绘制，适用于系统代码页为 UTF-8 的 Windows。字体由游戏进程临时加载，不写系统字体。进入游戏后 Esc → 玩法调整 → 玩法设置 → 自由存读档。启用会关闭自动保存并影响稀有掉落。F1 保存，F2 读档。
 
 ## 本地输入
 
@@ -23,7 +23,7 @@ python GX-CN/zh/build.py matched.zip
 python GX-CN/zh/install.py E:/Somethings/ElonaPlus-GX-2.33R-CN matched.zip
 ```
 
-install.py 仅创建新目录。game-cn/ 是本次覆盖层，translated/ 是中间源码与编译日志。重新构建前备份存档。不要直接改输出的 CP932 文件；修改 additions.json、tweaks.json 或 align.py 后重新构建。新增版本需要重新检查 scene1 的行号、角色 ID、变量、文本长度以及 glyphs.json 与已有存档的兼容性。暂未覆盖全部 GX 英文设置和系统对话框。
+install.py 仅创建新目录。game-i18n/ 是本次覆盖层，translated/ 是中间源码与编译日志。重新构建前备份存档。不要直接改输出的 CP932 文件；修改 additions.json、tweaks.json 或 align.py 后重新构建。新增版本需要重新检查 scene1 的行号、角色 ID、变量、文本长度以及字形映射。保留 zh/glyphs.json 的旧槽位，新增字符后把 translated/glyphs.json 中的新映射同步回来。暂未覆盖全部 GX 英文设置和系统对话框。
 
 ## 后续维护
 

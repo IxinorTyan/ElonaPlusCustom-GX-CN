@@ -4,12 +4,13 @@ from zipfile import ZipFile
 import json, re, shutil, sys, subprocess, collections
 from fontTools.ttLib import TTFont
 from fontTools import subset
+from languages import NOTICE, localize
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / '2.05-custom-gx'
 WORK = Path.cwd()
 SRC = WORK / 'translated'
-GAME = WORK / 'game-cn'
+GAME = WORK / 'game-i18n'
 DATA = next((WORK/'cn').glob('*/data'))
 DRAFT = Path(sys.argv[1]).resolve()
 FAMILY = 'ElonaGXSC'
@@ -28,7 +29,7 @@ def make_table():
             if values.get(row['id']):
                 tr[row['jp']] = values[row['id']]
     tr.update(load(HERE/'additions.json'))
-    tr.update({'微調整':'玩法调整', 'する':'要', 'しない':'不要',
+    tr.update({'ｶｰｿﾙ [選択]  ':'方向键 [选择]  ', '微調整':'玩法调整', 'する':'要', 'しない':'不要',
                'MP消費し周囲の敵のゲージ-50％':'消耗最大MP的50%，周围敌人的能量槽减少50点',
                '自分で見つけろ。俺が教えたら意味がない。':'自己去找吧。我要是说了，还有什么意思？',
                'ありがとうねぇ、アリだけに。':'多谢蚁兄，真是够蚁气！',
@@ -52,11 +53,16 @@ def translate_line(line, name):
         return re.sub(r'lang\("(?:[^"\\]|\\.)*",\s*("(?:(?:[ -!#-\[\]-~])|\\.)*")\)',r'\1',line)
     if line.lstrip().startswith(('//',';','#include','#pack','font "')):
         return line
+    def pair(m, value):
+        if value==m[1]:
+            return m[0]
+        return f'gxLoc({m[0]}, "{value}")'
+
     def sub(m):
         key = m[1]
         if name=='custom_tweaks' and key in tweaks:
             stats['tweaks'] += 1
-            return '"'+tweaks[key]+'"'
+            return pair(m, tweaks[key])
         if key not in tr or key in keep or re.fullmatch(r'(?:[頭首体背手指腕腰足]\|)+',key):
             return m[0]
         prefix = line[:m.start()].rstrip()
@@ -68,7 +74,7 @@ def translate_line(line, name):
         if key.count('|')!=new.count('|') or not new or new.endswith('\\'):
             return m[0]
         stats['strings'] += 1
-        return '"'+new+'"'
+        return pair(m, new)
     return LIT.sub(sub,line)
 
 def source(f):
@@ -84,20 +90,24 @@ def source(f):
         elif name!='scene2' and (JP.search(line) or name=='custom_tweaks'):
             lines[i] = translate_line(line,name)
     text = '\n'.join(lines)
+    if name in ('scene1','scene2'):
+        return text
+    text = localize(name, text)
     if name=='main':
+        text = text.replace('#include "highdpi.hsp"', '#include "highdpi.hsp"\n' + (HERE/'render.as').read_text('ascii'))
         hook = '\tdevfile = ""'
         assert text.count(hook)==1
         text = text.replace(hook,'\tGXLoadFont exedir + "ElonaGXSC.otf", 16, 0\n'+hook)
         text = text.replace('Elona+ Custom-GX 2.33R.1.1"', 'Elona+ Custom-GX 2.33R.1.1 CN"')
     if name=='uselib':
         text = text.replace('#uselib "gdi32.dll"','#uselib "gdi32.dll"\n#func GXLoadFont "AddFontResourceExA" str,int,int')
-    if name=='config':
-        text = text.replace('s = "Japanese", "English"','s = "简体中文", "English"')
     return text
 
 def font_map(chars):
-    # Never reuse a slot that already occurs in the translated game.
-    need = sorted(c for c in chars if not c.encode('cp932','ignore'))
+    # Japanese uses its own font. Keep the original Chinese save slots stable.
+    mapping = load(HERE/'glyphs.json')
+    chars.update(mapping.values())
+    need = sorted(c for c in chars if c not in mapping and not c.encode('cp932','ignore'))
     slots = []
     for hi in range(0x98,0xf0):
         for lo in range(0x40,0xfd):
@@ -107,7 +117,7 @@ def font_map(chars):
             if len(slot)==1 and '\u4e00'<=slot<='\u9fff' and slot not in chars and slot.encode('cp932')==raw:
                 slots.append(slot)
     assert len(slots)>=len(need), (len(slots),len(need))
-    mapping=dict(zip(need,slots))
+    mapping.update(zip(need,slots))
     (SRC/'glyphs.json').write_text(json.dumps(mapping,ensure_ascii=False),encoding='utf8')
     return str.maketrans(mapping)
 
@@ -151,13 +161,18 @@ def make_font(chars, mapping):
 def run():
     shutil.copytree(ROOT,SRC,dirs_exist_ok=True)
     GAME.mkdir(exist_ok=True)
-    (GAME/'data').mkdir(exist_ok=True)
+    (GAME/'data'/'cn').mkdir(parents=True,exist_ok=True)
     translated={SRC/f.name:source(f) for f in ROOT.glob('*.hsp')}
+    translated[SRC/'scene-cn.hsp']=translated.pop(SRC/'scene1.hsp')
+    intro=(ROOT/'system.hsp').read_text('cp932').split('\n*game_title\n')[1]
+    japanese=LIT.search(intro)[1].replace(r'\n','\n')
+    for lang, notice in [('jp',japanese), ('cn',NOTICE)]:
+        (SRC/f'notice-{lang}.bin').write_bytes((notice+'\0').encode('utf-16le'))
     with ZipFile(DRAFT) as z:
         for entry in z.namelist():
             if entry.startswith('中文底稿/') and not entry.endswith('/'):
-                translated[GAME/'data'/Path(entry).name]=z.read(entry).decode('utf-8-sig').replace('\r\n','\n')
-    assert sum(p.parent==GAME/'data' for p in translated)==7
+                translated[GAME/'data'/'cn'/Path(entry).name]=z.read(entry).decode('utf-8-sig').replace('\r\n','\n')
+    assert sum(p.parent==GAME/'data'/'cn' for p in translated)==7
     chars=set().union(*(set(t) for t in translated.values()))
     mapping=font_map(chars)
     print(stats,'glyphs',len(mapping),flush=True)
@@ -165,8 +180,9 @@ def run():
         path.write_bytes(text.translate(mapping).replace('\n','\r\n').encode('cp932'))
     make_font(chars,mapping)
     cfg=next((WORK/'gx').glob('*/config.txt')).read_text('cp932')
-    cfg=re.sub(r'(?m)^(language\.\s*)"1"',r'\g<1>"0"',cfg)
-    cfg=re.sub(r'(?m)^(font1\.\s*)"[^"]+"',r'\1"ElonaGXSC"',cfg)
+    cfg=re.sub(r'(?m)^(language\.\s*)"1"',r'\g<1>"2"',cfg)
+    cfg=cfg.replace('0=Japanese 1=English','0=Japanese 1=English 2=Simplified Chinese')
+    cfg=cfg.replace('ＭＳ ゴシック','MS Gothic')
     (GAME/'config.txt').write_bytes(cfg.replace('\n','\r\n').encode('cp932'))
     subprocess.run([str(WORK/'Compile.exe'),str(WORK/'hsp36'),str(SRC)],check=True)
     shutil.copyfile(SRC/'elonapluscgx.exe',GAME/'elonapluscgx.exe')

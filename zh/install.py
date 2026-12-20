@@ -27,7 +27,7 @@ for archive in ('base.zip','gx.zip'):
             else:
                 save(name,z.read(entry))
 
-patch = Path('game-cn')
+patch = Path('game-i18n')
 for path in patch.rglob('*'):
     if path.is_file():
         save(path.relative_to(patch),path.read_bytes())
