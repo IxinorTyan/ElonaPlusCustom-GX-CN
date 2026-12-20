@@ -1,0 +1,30 @@
+# Elona+ Custom-GX 2.33R.1.1 简中自用版
+
+上游：BitingChicken/ElonaPlusCustom-GX，标签 2.33R.1.1，提交 a8d2d5b4e21004f59fe5c3d966c417499edaa28b。保留上游历史；脚本在副本中修改日文分支并编译，原始 HSP 保持不变。使用 Git 正常检出（依赖 .gitattributes 的 CP932 转码，不能用 GitHub 源码 ZIP 代替）。
+
+启动新目录中的 elonapluscgx.exe。初次说明为英文；配置 language=0 对应简中，font1=ElonaGXSC。字体由游戏进程临时加载，不写系统字体。进入游戏后 Esc → 玩法调整 → 玩法设置 → 自由存读档。启用会关闭自动保存并影响稀有掉落。F1 保存，F2 读档。
+
+## 本地输入
+
+所有命令在仓库父目录执行，检出目录取名 GX-CN。使用 64 位 Windows、Python 3.11+、fontTools、7-Zip、.NET Framework 4 的 csc。
+
+- base.zip：上游 README 对应的 Elona+ 2.33R 原包。gx.zip：上游 2.33R.1.1 补丁。另将 GX 包解压到 gx/，保留原顶层目录。准备一份原版 GX 安装目录，供 align.py 读取 data。
+- free230/elonaplus2.30/：自备 2.30 免费版的 data/ 文本和 0_readme.txt，不使用旧程序。亦可跳过对齐步骤，直接使用已生成的 matched.zip。
+- cn/：解压 [ClarkWard711/elona-gx-chs](https://github.com/ClarkWard711/elona-gx-chs/tree/c52d292136b31b5d2dcbb76f713d3a00f92f454b) 的源码包，保持 cn/子目录/data/*.json。该项目含机器翻译，部分译文参考 ivanlin630/elonaplus-cgx-cht。
+- hsp36/：[HSP 3.6](https://www.onionsoft.net/hsp/file/hsp36.zip) 的 hspcmp.dll、hsprt 与 common/ 等文件。
+- [Noto Sans CJK SC Regular](https://github.com/notofonts/noto-cjk/tree/main/Sans/OTF/SimplifiedChinese) 重命名为 noto-sc.otf；将 Sans/LICENSE 存为 OFL.md。构建仅生成更名后的游戏字体子集，随附 OFL。
+
+## 构建与安装
+
+```powershell
+python GX-CN/zh/align.py free230/elonaplus2.30/data E:/Somethings/elonaplus2.33R/data matched.zip
+C:/Windows/Microsoft.NET/Framework/v4.0.30319/csc.exe /nologo /platform:x86 /out:Compile.exe GX-CN/zh/Compile.cs
+python GX-CN/zh/build.py matched.zip
+python GX-CN/zh/install.py E:/Somethings/ElonaPlus-GX-2.33R-CN matched.zip
+```
+
+install.py 仅创建新目录。game-cn/ 是本次覆盖层，translated/ 是中间源码与编译日志。重新构建前备份存档。不要直接改输出的 CP932 文件；修改 additions.json、tweaks.json 或 align.py 后重新构建。新增版本需要重新检查 scene1 的行号、角色 ID、变量、文本长度以及 glyphs.json 与已有存档的兼容性。暂未覆盖全部 GX 英文设置和系统对话框。
+
+## 后续维护
+
+首次克隆后添加 upstream 指向 https://github.com/BitingChicken/ElonaPlusCustom-GX.git 。更新前先获取新标签，再在独立分支验证。上游部分 dist 文本在 Windows 检出时会出现全角波浪号的编码差异，按路径提交，不要一并暂存。自备译文和存档放在仓库外。
