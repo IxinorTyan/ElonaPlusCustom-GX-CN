@@ -3428,17 +3428,8 @@
 	fmode = 4
 	gosub *game_ctrlFile
 	file = exedir + "save\\" + playerid
-	dirlist save_buff, file, 5
-	notesel save_buff
-	save_f = 0
-	repeat noteinfo(0)
-		noteget save_s, cnt
-		if ( save_s == playerid ) {
-			save_f = 1
-			break
-		}
-	loop
-	if ( save_f == 0 ) {
+	exist file + "\\header.txt"
+	if ( strsize == (-1) ) {
 		mkdir file
 	}
 	file += "\\"

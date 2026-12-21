@@ -4383,16 +4383,8 @@
 		cmname = randomname()
 	}
 	playerid = "sav_" + cmname
-	dirlist buff, exedir + "save\\*", 5
-	notesel buff
-	f = 0
-	repeat noteinfo(0)
-		noteget s, cnt
-		if ( getpath(s, 16) == getpath(playerid, 16) ) {
-			f = 1
-			break
-		}
-	loop
+	exist exedir + "save\\" + playerid + "\\header.txt"
+	f = (strsize != (-1))
 	if ( f == 1 ) {
 		redraw 0
 		gmode 0
