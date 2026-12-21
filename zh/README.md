@@ -2,7 +2,7 @@
 
 上游：BitingChicken/ElonaPlusCustom-GX，标签 2.33R.1.1，提交 a8d2d5b4e21004f59fe5c3d966c417499edaa28b。保留上游历史；脚本在副本中增加简体中文并编译，原始 HSP 保持不变。使用 Git 正常检出（依赖 .gitattributes 的 CP932 转码，不能用 GitHub 源码 ZIP 代替）。
 
-启动 elonapluscgx.exe，默认简中。主菜单 → 设置 → 语言（Language），切换后重启游戏。config.txt 的 language 值：0 日文、1 英文、2 简体中文、-1 启动时选择。简中自动使用 ElonaGXSC 和 data/cn/，日文使用 font1。日文与简中的画布文本按 CP932 解码后通过 Unicode 绘制，适用于系统代码页为 UTF-8 的 Windows。字体由游戏进程临时加载，不写系统字体。进入游戏后 Esc → 玩法调整 → 玩法设置 → 自由存读档。启用会关闭自动保存并影响稀有掉落。F1 保存，F2 读档。
+启动 elonapluscgx.exe，默认简中。主菜单 → 设置 → 语言（Language），切换后重启游戏。config.txt 的 language 值：0 日文、1 英文、2 简体中文、-1 启动时选择。简中自动使用 ElonaGXSC 和 data/cn/，日文使用 font1。日文与简中的画布文本按 CP932 解码后通过 Unicode 绘制，适用于系统代码页为 UTF-8 的 Windows。字体由游戏进程临时加载，不写系统字体。启动时不显示使用说明弹窗；使用前请阅读随附的 Elona 和 ElonaPlus 说明书。进入游戏后 Esc → 玩法调整 → 玩法设置 → 自由存读档。启用会关闭自动保存并影响稀有掉落。F1 保存，F2 读档。
 
 ## 本地输入
 

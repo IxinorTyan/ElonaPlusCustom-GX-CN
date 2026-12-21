@@ -164,10 +164,6 @@ def run():
     (GAME/'data'/'cn').mkdir(parents=True,exist_ok=True)
     translated={SRC/f.name:source(f) for f in ROOT.glob('*.hsp')}
     translated[SRC/'scene-cn.hsp']=translated.pop(SRC/'scene1.hsp')
-    intro=(ROOT/'system.hsp').read_text('cp932').split('\n*game_title\n')[1]
-    japanese=LIT.search(intro)[1].replace(r'\n','\n')
-    for lang, notice in [('jp',japanese), ('cn',NOTICE)]:
-        (SRC/f'notice-{lang}.bin').write_bytes((notice+'\0').encode('utf-16le'))
     with ZipFile(DRAFT) as z:
         for entry in z.namelist():
             if entry.startswith('中文底稿/') and not entry.endswith('/'):

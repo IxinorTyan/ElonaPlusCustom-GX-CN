@@ -1,8 +1,6 @@
 ; HSP 3.6 stores strings in CP932. Draw with the Unicode API regardless of ACP.
 #uselib "kernel32.dll"
 #func gxWide "MultiByteToWideChar" int,int,str,int,var,int
-#uselib "user32.dll"
-#func gxBox "MessageBoxW" int,var,var,int
 #uselib "gdi32.dll"
 #func gxText "TextOutW" int,int,int,var,int
 #func gxInk "SetTextColor" int,int

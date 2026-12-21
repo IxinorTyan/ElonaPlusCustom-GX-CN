@@ -58,15 +58,6 @@ def title(text):
     end = text.index('\n', start)
     text = text[:start] + '''        if en {
     ''' + text[start:end] + '''
-        }
-        else {
-            gxNoticeFile = gxLoc("notice-jp.bin", "notice-cn.bin")
-            exist gxNoticeFile
-            sdim gxNotice, strsize
-            bload gxNoticeFile, gxNotice
-            sdim gxCaption, 128
-            gxWide 932, 0, VARIANT_TITLE, -1, gxCaption, 64
-            gxBox hwnd, gxNotice, gxCaption, 0
         }''' + text[end:]
     start = text.index('\tif ( jp ) {\n\t\ts = "Restore an adventurer"')
     text = text[:start] + '''    if gxCN {
@@ -82,12 +73,14 @@ def localize(name, text):
         text=title(text)
     if name=='main':
         text=text.replace('#pack "scene1.hsp"', '''#pack "scene1.hsp"
-#pack "scene-cn.hsp"
-#pack "notice-cn.bin"
-#pack "notice-jp.bin"''')
+#pack "scene-cn.hsp"''')
     else:
         text=text.replace('"scene1.hsp"', 'gxLoc("scene1.hsp","scene-cn.hsp")')
     text=re.sub(r'"data\\\\(board\.txt|book\.txt|exhelp\.txt|name\.csv|ndata\.csv|talk\.txt)"',
                 lambda m: 'gxLoc('+m[0]+', "data\\\\cn\\\\'+m[1]+'")',text)
     text=text.replace('"manual_JP.txt"',r'gxLoc("manual_JP.txt","cn\\manual_JP.txt")')
-    return re.sub(r'(?im)^([ \t]*)mes(?:@HSP)?[ \t]+',r'\1gxMes ',text)
+    text = re.sub(r'(?im)^([ \t]*)mes(?:@HSP)?[ \t]+',r'\1gxMes ',text)
+    text = re.sub(r'(?m)^(\s*gxMes )(.+)$',
+                  lambda m: m[1] + '"" + (' + m[2] + ')',
+                  text)
+    return text
