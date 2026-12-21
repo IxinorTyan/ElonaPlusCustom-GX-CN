@@ -518,7 +518,7 @@
 	if ( locvar_item_exchange_p == (-1) ) {
 		if ( inv_getfreeid_charid == (-1) ) {
 			if ( mode != MODELIST_SHOP ) {
-				txt lang("アイテム情報が多すぎる！幾つかのアイテムは破壊された。", "Too many item data! Some items in this area are destroyed.")
+				txt lang3("アイテム情報が多すぎる！幾つかのアイテムは破壊された。", "Too many item data! Some items in this area are destroyed.", "物品信息过多！部分物品已被破坏。")
 				item_compress inv_getfreeid_charid
 			}
 		}
@@ -567,7 +567,7 @@
 		locvar_item_separate_ti = inv_getfreeid(-1)
 		if ( locvar_item_separate_ti == (-1) ) {
 			inv(INV_ITEM_NUM, item_separate_itemid) = 1
-			txt lang("何かが地面に落ちて消えた…", "Something falls on the ground and disappears...")
+			txt lang3("何かが地面に落ちて消えた…", "Something falls on the ground and disappears...", "有什么掉到地上消失了…")
 			return item_separate_itemid
 		}
 	}
@@ -584,7 +584,7 @@
 			inv(INV_ITEM_Y, locvar_item_separate_ti) = inv(INV_ITEM_Y, item_separate_itemid)
 			itemturn locvar_item_separate_ti
 			cell_refresh inv(INV_ITEM_X, locvar_item_separate_ti), inv(INV_ITEM_Y, locvar_item_separate_ti)
-			txt lang("何かが地面に落ちた。", "Something falls down from your backpack.")
+			txt lang3("何かが地面に落ちた。", "Something falls down from your backpack.", "有什么掉到了地上。")
 			gosub *calcBurdenPc
 		}
 	}
@@ -599,7 +599,7 @@
 		locvar_item_separate_ti = inv_getfreeid(-1)
 		if ( locvar_item_separate_ti == (-1) ) {
 			inv(INV_ITEM_NUM, item_separatefish_itemid) = 1
-			txt lang("何かが餌を奪って水底に潜って逃げた…", "Something dives to the bottom of the water and disappears...")
+			txt lang3("何かが餌を奪って水底に潜って逃げた…", "Something dives to the bottom of the water and disappears...", "有什么抢走饵料潜入水底逃走了…")
 			return item_separatefish_itemid
 		}
 	}
@@ -616,7 +616,7 @@
 			inv(INV_ITEM_Y, locvar_item_separate_ti) = inv(INV_ITEM_Y, item_separatefish_itemid)
 			itemturn locvar_item_separate_ti
 			cell_refresh inv(INV_ITEM_X, locvar_item_separate_ti), inv(INV_ITEM_Y, locvar_item_separate_ti)
-			txt lang("何かが餌に気づいて浮かんできた。", "Something has emerged in order to get the bait.")
+			txt lang3("何かが餌に気づいて浮かんできた。", "Something has emerged in order to get the bait.", "有什么察觉到饵料浮了上来。")
 			gosub *calcBurdenPc
 		}
 	}
@@ -722,119 +722,119 @@
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_CF_POTIOMAN | inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_CRUSH_POTIOMAN | inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_BATTLE_POTIOMAN | inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_SUPER_POTIOMAN ) {
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) == 0 ) {
 			if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_CF_POTIOMAN ) {
-				locvar_itemowner_s += lang("ＣＦポーショマン", "CF potioman")
+				locvar_itemowner_s += lang3("ＣＦポーショマン", "CF potioman", "CF药水人")
 			}
 			if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_CRUSH_POTIOMAN ) {
-				locvar_itemowner_s += lang("クラッシュポーショマン", "crush potioman")
+				locvar_itemowner_s += lang3("クラッシュポーショマン", "crush potioman", "碎击药水人")
 			}
 			if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_BATTLE_POTIOMAN ) {
-				locvar_itemowner_s += lang("バトルポーショマン", "battle potioman")
+				locvar_itemowner_s += lang3("バトルポーショマン", "battle potioman", "战斗药水人")
 			}
 			if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_SUPER_POTIOMAN ) {
-				locvar_itemowner_s += lang("スーパーポーショマン", "super potioman")
+				locvar_itemowner_s += lang3("スーパーポーショマン", "super potioman", "超级药水人")
 			}
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) \ 100 == POTIOMAN_NAME_SPINNING ) {
-			locvar_itemowner_s += lang("スピニング", "Spinning")
+			locvar_itemowner_s += lang3("スピニング", "Spinning", "旋转")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) \ 100 == POTIOMAN_NAME_MIGHTY ) {
-			locvar_itemowner_s += lang("マイティ", "Mighty")
+			locvar_itemowner_s += lang3("マイティ", "Mighty", "强力")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) \ 100 == POTIOMAN_NAME_DUAL ) {
-			locvar_itemowner_s += lang("デュアル", "Dual")
+			locvar_itemowner_s += lang3("デュアル", "Dual", "双重")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) \ 100 == POTIOMAN_NAME_RAPID ) {
-			locvar_itemowner_s += lang("ラピッド", "Rapid")
+			locvar_itemowner_s += lang3("ラピッド", "Rapid", "迅捷")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) \ 100 == POTIOMAN_NAME_SNIPE ) {
-			locvar_itemowner_s += lang("スナイプ", "Snipe")
+			locvar_itemowner_s += lang3("スナイプ", "Snipe", "狙击")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) \ 100 == POTIOMAN_NAME_DECEIVE ) {
-			locvar_itemowner_s += lang("デシーヴ", "Deceive")
+			locvar_itemowner_s += lang3("デシーヴ", "Deceive", "欺诈")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_FLAENIX ) {
-			locvar_itemowner_s += lang("フレイクス", "-Flaenix")
+			locvar_itemowner_s += lang3("フレイクス", "-Flaenix", "碎爪")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_GRIFEAK ) {
-			locvar_itemowner_s += lang("グリフビーク", "-Grifeak")
+			locvar_itemowner_s += lang3("グリフビーク", "-Grifeak", "狮鹫喙")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_PEGATHER ) {
-			locvar_itemowner_s += lang("ペガフェザー", "-Pegather")
+			locvar_itemowner_s += lang3("ペガフェザー", "-Pegather", "天马羽")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_DRAGOUL ) {
-			locvar_itemowner_s += lang("ドラゴウル", "-Dragoul")
+			locvar_itemowner_s += lang3("ドラゴウル", "-Dragoul", "龙狼")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_RAVRAIN ) {
-			locvar_itemowner_s += lang("レイヴレイン", "-Ravrain")
+			locvar_itemowner_s += lang3("レイヴレイン", "-Ravrain", "掠劫之雨")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_VALKSPEAR ) {
-			locvar_itemowner_s += lang("バルキスピア", "-Valkspear")
+			locvar_itemowner_s += lang3("バルキスピア", "-Valkspear", "女武神枪")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_ORFIN ) {
-			locvar_itemowner_s += lang("オルフィン", "-Orfin")
+			locvar_itemowner_s += lang3("オルフィン", "-Orfin", "奥尔芬")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_WOLFANG ) {
-			locvar_itemowner_s += lang("ウルファング", "-Wolfang")
+			locvar_itemowner_s += lang3("ウルファング", "-Wolfang", "狼牙")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_LEOHEART ) {
-			locvar_itemowner_s += lang("レオハート", "-Leoheart")
+			locvar_itemowner_s += lang3("レオハート", "-Leoheart", "狮心")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_TIGELAW ) {
-			locvar_itemowner_s += lang("タイガロウ", "-Tigelaw")
+			locvar_itemowner_s += lang3("タイガロウ", "-Tigelaw", "虎啸")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_FOXAIL ) {
-			locvar_itemowner_s += lang("フォクテイル", "-Foxail")
+			locvar_itemowner_s += lang3("フォクテイル", "-Foxail", "狐尾")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_BEARM ) {
-			locvar_itemowner_s += lang("ベアーム", "-Bearm")
+			locvar_itemowner_s += lang3("ベアーム", "-Bearm", "熊臂")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_IFHEAT ) {
-			locvar_itemowner_s += lang("イフヒート", "-Ifheat")
+			locvar_itemowner_s += lang3("イフヒート", "-Ifheat", "炎魔热")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_DINOGUTS ) {
-			locvar_itemowner_s += lang("ダイガッツ", "-Dinoguts")
+			locvar_itemowner_s += lang3("ダイガッツ", "-Dinoguts", "大胃")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_CERBEADS ) {
-			locvar_itemowner_s += lang("ケルヘッズ", "-Cerbeads")
+			locvar_itemowner_s += lang3("ケルヘッズ", "-Cerbeads", "地狱犬首")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_BIHORN ) {
-			locvar_itemowner_s += lang("バイホーン", "-Bihorn")
+			locvar_itemowner_s += lang3("バイホーン", "-Bihorn", "双角兽")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_WYVERNG ) {
-			locvar_itemowner_s += lang("ワイバング", "-Wyverng")
+			locvar_itemowner_s += lang3("ワイバング", "-Wyverng", "飞翼兽")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_LEVIASCALE ) {
-			locvar_itemowner_s += lang("リヴァスケイル", "-Leviascale")
+			locvar_itemowner_s += lang3("リヴァスケイル", "-Leviascale", "河鳞兽")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_BUSHILADE ) {
-			locvar_itemowner_s += lang("ブシレード", "-Bushilade")
+			locvar_itemowner_s += lang3("ブシレード", "-Bushilade", "武者刃")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_OGREAND ) {
-			locvar_itemowner_s += lang("オーガンド", "-Ogreand")
+			locvar_itemowner_s += lang3("オーガンド", "-Ogreand", "食人魔犬")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_STAGITO ) {
-			locvar_itemowner_s += lang("スタアギト", "-Stagito")
+			locvar_itemowner_s += lang3("スタアギト", "-Stagito", "星芒")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_GOLEDY ) {
-			locvar_itemowner_s += lang("ゴレディ", "-Goledy")
+			locvar_itemowner_s += lang3("ゴレディ", "-Goledy", "石魔像")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_KNIMAIL ) {
-			locvar_itemowner_s += lang("ナイメイル", "-Knimail")
+			locvar_itemowner_s += lang3("ナイメイル", "-Knimail", "夜铠")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_SOLDIGUN ) {
-			locvar_itemowner_s += lang("ソルジガン", "-Soldigun")
+			locvar_itemowner_s += lang3("ソルジガン", "-Soldigun", "太阳神枪")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_DEATRANIUM ) {
-			locvar_itemowner_s += lang("デスレニアム", "-Deatranium")
+			locvar_itemowner_s += lang3("デスレニアム", "-Deatranium", "死亡千年")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_GIGANOOT ) {
-			locvar_itemowner_s += lang("ギガンテット", "-Giganoot")
+			locvar_itemowner_s += lang3("ギガンテット", "-Giganoot", "巨神兵")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_KOBOLORD ) {
-			locvar_itemowner_s += lang("コボルード", "-Kobolord")
+			locvar_itemowner_s += lang3("コボルード", "-Kobolord", "眼镜蛇王")
 		}
 		if ( inv(INV_ITEM_PARAM3, itemowner_itemid) / 100 == POTIOMAN_SUBNAME_HERCUREST ) {
-			locvar_itemowner_s += lang("ヘラクレスト", "-Hercurest")
+			locvar_itemowner_s += lang3("ヘラクレスト", "-Hercurest", "赫拉克勒斯")
 		}
 		if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 50 ) {
 			locvar_itemowner_s += lang("Ｆ", " F")
@@ -873,51 +873,51 @@
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_ANCIENT_BOOK ) {
 		if ( jp ) {
 			if ( inv(INV_ITEM_PARAM2, itemowner_itemid) != 0 ) {
-				locvar_itemowner_s += "解読済みの"
+				locvar_itemowner_s += localText("解読済みの", "已解读的")
 			}
 		}
 		if ( inv(INV_ITEM_KNOWN, itemowner_itemid) >= ITEM_KNOWN_FULL ) {
-			locvar_itemowner_s += lang("《" + magebookn(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + "》という題名の", " titled <" + magebookn(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + ">")
+			locvar_itemowner_s += lang("《" + magebookn(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + localText("》という題名の", "题为《》的"), " titled <" + magebookn(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + ">")
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_RECIPE ) {
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == 0 ) {
-			locvar_itemowner_s += lang("もう使えない", " which cannot be used anymore")
+			locvar_itemowner_s += lang3("もう使えない", " which cannot be used anymore", "已无法使用")
 		}
 		else {
 			if ( inv(INV_ITEM_SUB_NAME, itemowner_itemid) == CREATURE_ID_BUG ) {
-				locvar_itemowner_s += lang("カスタム", "")
+				locvar_itemowner_s += lang3("カスタム", "", "自定义")
 			}
 			else {
-				locvar_itemowner_s += lang("" + rpname(inv(INV_ITEM_SUB_NAME, itemowner_itemid)) + "の", " of " + rpname(inv(INV_ITEM_SUB_NAME, itemowner_itemid)) + "")
+				locvar_itemowner_s += lang("" + rpname(inv(INV_ITEM_SUB_NAME, itemowner_itemid)) + localText("の", "的"), " of " + rpname(inv(INV_ITEM_SUB_NAME, itemowner_itemid)) + "")
 			}
 		}
 	}
 	if ( locvar_itemowner_a == FILTER_ITEM_BOOK ) {
 		if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_SKILLBOOK ) {
-			locvar_itemowner_s += lang("《" + skillname(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + "》という題名の", " titled <Art of " + skillname(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + ">")
+			locvar_itemowner_s += lang("《" + skillname(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + localText("》という題名の", "题为《》的"), " titled <Art of " + skillname(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + ">")
 		}
 		else {
 			if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_BOOK_RACHEL ) {
-				locvar_itemowner_s += lang("第", " of Rachel No.") + inv(INV_ITEM_PARAM2, itemowner_itemid) + lang("巻目の", "")
+				locvar_itemowner_s += lang("第", " of Rachel No.") + inv(INV_ITEM_PARAM2, itemowner_itemid) + lang3("巻目の", "", "卷的")
 			}
 			else {
 				if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_RED_BOOK ) {
 					booktitlefix itemowner_itemid // BOOKS COMPATIABILITY
-					locvar_itemowner_s += lang("《" + booktitle(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + "》という題名の", " titled <" + booktitle(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + ">")
+					locvar_itemowner_s += lang("《" + booktitle(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + localText("》という題名の", "题为《》的"), " titled <" + booktitle(inv(INV_ITEM_BOOK_ID, itemowner_itemid)) + ">")
 				}
 			}
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_MEMORY_FRAGMENT | inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_MEMORY_CONVERTER ) {
-		locvar_itemowner_s += lang("《" + skillname(inv(INV_ITEM_PARAM1, itemowner_itemid)) + "》の", " <Art of " + skillname(inv(INV_ITEM_PARAM1, itemowner_itemid)) + ">")
+		locvar_itemowner_s += lang("《" + skillname(inv(INV_ITEM_PARAM1, itemowner_itemid)) + localText("》の", "》的"), " <Art of " + skillname(inv(INV_ITEM_PARAM1, itemowner_itemid)) + ">")
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_SPIRITIUM ) {
-		locvar_itemowner_s += lang("《" + _seikaku(inv(INV_ITEM_PARAM1, itemowner_itemid)) + "》の", "<" + _seikaku(inv(INV_ITEM_PARAM1, itemowner_itemid)) + "> ")
+		locvar_itemowner_s += lang("《" + _seikaku(inv(INV_ITEM_PARAM1, itemowner_itemid)) + localText("》の", "》的"), "<" + _seikaku(inv(INV_ITEM_PARAM1, itemowner_itemid)) + "> ")
 	}
 	if ( locvar_itemowner_a == FILTER_FURNITURE_ALTAR ) {
 		if ( inv(INV_ITEM_GOD, itemowner_itemid) != GOD_EYTH ) {
-			locvar_itemowner_s += lang(godname(inv(INV_ITEM_GOD, itemowner_itemid)) + "の", " <" + godname(inv(INV_ITEM_GOD, itemowner_itemid)) + ">")
+			locvar_itemowner_s += lang(godname(inv(INV_ITEM_GOD, itemowner_itemid)) + localText("の", "的"), " <" + godname(inv(INV_ITEM_GOD, itemowner_itemid)) + ">")
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_JUICE ) {
@@ -927,29 +927,29 @@
 			inv(INV_ITEM_ID, itemowner_itemid) = ITEM_ID_JUICE
 		}
 		if ( ibit(ITEM_BIT_HERBED_IN, itemowner_itemid) == 1 ) {
-			locvar_itemowner_s += lang("ミックス", "mix")
+			locvar_itemowner_s += lang3("ミックス", "mix", "混合")
 		}
 		if ( ibit(ITEM_BIT_ACIDPROOF, itemowner_itemid) == 1 ) {
-			locvar_itemowner_s += lang("オーレ", "milk")
+			locvar_itemowner_s += lang3("オーレ", "milk", "欧蕾")
 		}
 		if ( ibit(ITEM_BIT_ACIDPROOF, itemowner_itemid) != 1 ) {
-			locvar_itemowner_s += lang("ジュース", "juice")
+			locvar_itemowner_s += lang3("ジュース", "juice", "果汁")
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_COFFEE ) {
 		if ( ibit(ITEM_BIT_ACIDPROOF, itemowner_itemid) == 1 ) {
-			locvar_itemowner_s += lang("カフェオーレ", "milk coffee")
+			locvar_itemowner_s += lang3("カフェオーレ", "milk coffee", "咖啡欧蕾")
 		}
 		if ( ibit(ITEM_BIT_ACIDPROOF, itemowner_itemid) != 1 ) {
-			locvar_itemowner_s += lang("コーヒー", "coffee")
+			locvar_itemowner_s += lang3("コーヒー", "coffee", "咖啡")
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_BLACK_TEA ) {
 		if ( ibit(ITEM_BIT_ACIDPROOF, itemowner_itemid) == TRUE ) {
-			locvar_itemowner_s += lang("ミルクティー", "milk tea")
+			locvar_itemowner_s += lang3("ミルクティー", "milk tea", "奶茶")
 		}
 		if ( ibit(ITEM_BIT_ACIDPROOF, itemowner_itemid) != TRUE ) {
-			locvar_itemowner_s += lang("紅茶", "black tea")
+			locvar_itemowner_s += lang3("紅茶", "black tea", "红茶")
 		}
 	}
 	if ( locvar_itemowner_a == FILTER_ITEM_FOOD ) {
@@ -971,7 +971,7 @@
 			}
 		}
 		if ( inv(INV_ITEM_PROPERTY, itemowner_itemid) == PROP_QUEST ) {
-			locvar_itemowner_s += lang("", " grown ") + _weight(inv(INV_ITEM_SUB_NAME, itemowner_itemid)) + lang("育った", "")
+			locvar_itemowner_s += lang("", " grown ") + _weight(inv(INV_ITEM_SUB_NAME, itemowner_itemid)) + lang3("育った", "", "已成长")
 		}
 	}
 	if ( jp ) {
@@ -1006,7 +1006,7 @@
 					if ( inv(INV_ITEM_PROPERTY, itemowner_itemid) != PROP_QUEST ) {
 						locvar_itemowner_s += lang("", " of ") + refchara(inv(INV_ITEM_SUB_NAME, itemowner_itemid), DBSPEC_CHARA_NAME_ORG, 1)
 						if ( jp ) {
-							locvar_itemowner_s += "との"
+							locvar_itemowner_s += localText("との", "与")
 						}
 					}
 				}
@@ -1023,7 +1023,7 @@
 					if ( inv(INV_ITEM_PROPERTY, itemowner_itemid) != PROP_QUEST ) {
 						locvar_itemowner_s += lang("", " of ") + refchara(inv(INV_ITEM_SUB_NAME, itemowner_itemid), DBSPEC_CHARA_NAME_ORG, 1)
 						if ( jp ) {
-							locvar_itemowner_s += "の"
+							locvar_itemowner_s += localText("の", "的")
 						}
 					}
 					if ( en ) {
@@ -1033,31 +1033,31 @@
 					}
 					if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_NECRO_PARTS & jp ) {
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 1 ) {
-							locvar_itemowner_s += lang("あたま", "head")
+							locvar_itemowner_s += lang3("あたま", "head", "头")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 2 ) {
-							locvar_itemowner_s += lang("くび", "neck")
+							locvar_itemowner_s += lang3("くび", "neck", "颈")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 3 ) {
-							locvar_itemowner_s += lang("せなか", "back")
+							locvar_itemowner_s += lang3("せなか", "back", "背")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 4 ) {
-							locvar_itemowner_s += lang("どうたい", "chest")
+							locvar_itemowner_s += lang3("どうたい", "chest", "躯干")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 5 ) {
-							locvar_itemowner_s += lang("て", "hand")
+							locvar_itemowner_s += lang3("て", "hand", "手")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 6 ) {
-							locvar_itemowner_s += lang("ゆび", "finger")
+							locvar_itemowner_s += lang3("ゆび", "finger", "手指")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 7 ) {
-							locvar_itemowner_s += lang("うで", "arm")
+							locvar_itemowner_s += lang3("うで", "arm", "手臂")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 8 ) {
-							locvar_itemowner_s += lang("こし", "waist")
+							locvar_itemowner_s += lang3("こし", "waist", "腰")
 						}
 						if ( inv(INV_ITEM_PARTS, itemowner_itemid) == 9 ) {
-							locvar_itemowner_s += lang("あし", "leg")
+							locvar_itemowner_s += lang3("あし", "leg", "腿")
 						}
 					}
 				}
@@ -1089,40 +1089,40 @@
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_DEED ) {
-			locvar_itemowner_s += lang("", " of ") + _homename(inv(INV_ITEM_PARAM1, itemowner_itemid)) + lang("の", "")
+			locvar_itemowner_s += lang("", " of ") + _homename(inv(INV_ITEM_PARAM1, itemowner_itemid)) + lang3("の", "", "的")
 		}
 		if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_BILL ) {
-			locvar_itemowner_s += lang("" + inv(INV_ITEM_SUB_NAME, itemowner_itemid) + "goldの", " <" + inv(INV_ITEM_SUB_NAME, itemowner_itemid) + "gp>")
+			locvar_itemowner_s += lang("" + inv(INV_ITEM_SUB_NAME, itemowner_itemid) + localText("goldの", "gold的"), " <" + inv(INV_ITEM_SUB_NAME, itemowner_itemid) + "gp>")
 		}
 		if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_VOMIT | inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_URINE ) {
 			if ( inv(INV_ITEM_SUB_NAME, itemowner_itemid) < 0 | inv(INV_ITEM_SUB_NAME, itemowner_itemid) >= MAX_DB ) {
 				locvar_itemowner_s += "/bugged/"
 				return
 			}
-			locvar_itemowner_s += lang("" + refchara(inv(INV_ITEM_SUB_NAME, itemowner_itemid), DBSPEC_CHARA_NAME_ORG, 1) + "の", " of " + refchara(inv(INV_ITEM_SUB_NAME, itemowner_itemid), DBSPEC_CHARA_NAME_ORG, 1))
+			locvar_itemowner_s += lang("" + refchara(inv(INV_ITEM_SUB_NAME, itemowner_itemid), DBSPEC_CHARA_NAME_ORG, 1) + localText("の", "的"), " of " + refchara(inv(INV_ITEM_SUB_NAME, itemowner_itemid), DBSPEC_CHARA_NAME_ORG, 1))
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemowner_itemid) == ITEM_ID_SECRET_TREASURE ) {
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == TRAIT_OTHER_SAINT ) {
-			locvar_itemowner_s += lang("善人の", " of saint")
+			locvar_itemowner_s += lang3("善人の", " of saint", "善人的")
 		}
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == TRAIT_OTHER_WICKED ) {
-			locvar_itemowner_s += lang("悪人の", " of wicked")
+			locvar_itemowner_s += lang3("悪人の", " of wicked", "恶人的")
 		}
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == TRAIT_GOD_EHEKATL ) {
-			locvar_itemowner_s += lang("エヘカトルの", " of Ehekatl")
+			locvar_itemowner_s += lang3("エヘカトルの", " of Ehekatl", "埃赫卡特尔的")
 		}
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == TRAIT_GOD_OPATOS ) {
-			locvar_itemowner_s += lang("オパートスの", " of Opatos")
+			locvar_itemowner_s += lang3("オパートスの", " of Opatos", "奥帕托斯的")
 		}
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == TRAIT_GOD_ITZPALT ) {
-			locvar_itemowner_s += lang("イツパロトルの", " of Itzpalt")
+			locvar_itemowner_s += lang3("イツパロトルの", " of Itzpalt", "伊茨帕洛特尔的")
 		}
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == TRAIT_GOD_JURE ) {
-			locvar_itemowner_s += lang("ジュアの", " of Jure")
+			locvar_itemowner_s += lang3("ジュアの", " of Jure", "朱亚的")
 		}
 		if ( inv(INV_ITEM_PARAM1, itemowner_itemid) == locvar_itemowner_traitmanifeat ) { // seems like there was a plan to have a Mani feat at some point
-			locvar_itemowner_s += lang("マニの", " of Mani")
+			locvar_itemowner_s += lang3("マニの", " of Mani", "玛尼的")
 		}
 	}
 	return
@@ -1131,7 +1131,7 @@
 	itemnamehack = inv(INV_ITEM_ID, itemname_itemid) + 1
 	if ( inv(INV_ITEM_ID, itemname_itemid) >= maxitemid - 2 | inv(INV_ITEM_ID, itemname_itemid) > length(ioriginalnameref) ) {
 		itemnamehack = 0
-		return lang("未知のアイテム(バージョン非互換)", "unknown item (incompatible version)")
+		return lang3("未知のアイテム(バージョン非互換)", "unknown item (incompatible version)", "未知物品（版本不兼容）")
 	}
 
 	/********** ORIGINAL - BEGINNING **********
@@ -1160,38 +1160,38 @@
 	locvar_itemowner_a = refitem(inv(INV_ITEM_ID, itemname_itemid), DBSPEC_TYPE)
 	if ( jp ) {
 		if ( locvar_itemowner_num2 > 1 ) {
-			locvar_itemname_s2 = "個の"
+			locvar_itemname_s2 = localText("個の", "个")
 			if ( locvar_itemowner_a == FILTER_ARMOR ) {
-				locvar_itemname_s2 = "着の"
+				locvar_itemname_s2 = localText("着の", "件")
 			}
 			if ( locvar_itemowner_a == FILTER_ITEM_SPELLBOOK | locvar_itemowner_a == FILTER_ITEM_BOOK ) {
 				if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_RECIPE ) {
-					locvar_itemname_s2 = "枚の"
+					locvar_itemname_s2 = localText("枚の", "张")
 				}
 				else {
-					locvar_itemname_s2 = "冊の"
+					locvar_itemname_s2 = localText("冊の", "册")
 				}
 			}
 			if ( locvar_itemowner_a == FILTER_WEAPON ) {
-				locvar_itemname_s2 = "本の"
+				locvar_itemname_s2 = localText("本の", "本")
 			}
 			if ( locvar_itemowner_a == FILTER_ITEM_POTION ) {
-				locvar_itemname_s2 = "服の"
+				locvar_itemname_s2 = localText("服の", "件")
 			}
 			if ( locvar_itemowner_a == FILTER_ITEM_SCROLL ) {
-				locvar_itemname_s2 = "巻の"
+				locvar_itemname_s2 = localText("巻の", "卷")
 			}
 			if ( locvar_itemowner_a == FILTER_GLOVES | locvar_itemowner_a == FILTER_BOOTS | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SOCKS2 ) {
-				locvar_itemname_s2 = "対の"
+				locvar_itemname_s2 = localText("対の", "对")
 			}
 			if ( locvar_itemowner_a == FILTER_GOLD | locvar_itemowner_a == FILTER_PLATINUM | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SMALL_MEDAL | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_MUSIC_TICKET | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_TOKEN_FRIENDSHIP | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SOCKS | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_PANTY | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_1_2_MILLION_TAX_CERTIFICATE | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_12_MILLION_TAX_CERTIFICATE | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_BRONZE_COIN | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SKILL_TICKET | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_MANUSCRIPT ) {
-				locvar_itemname_s2 = "枚の"
+				locvar_itemname_s2 = localText("枚の", "张")
 			}
 			if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_FISH ) {
-				locvar_itemname_s2 = "匹の"
+				locvar_itemname_s2 = localText("匹の", "只")
 			}
 			if ( inv(INV_ITEM_ID, itemname_itemid) >= ITEM_ID_CHAIN_LETTER_OF_MISFORTUNE & inv(INV_ITEM_ID, itemname_itemid) <= ITEM_ID_INVITATION_LETTER ) {
-				locvar_itemname_s2 = "通の"
+				locvar_itemname_s2 = localText("通の", "封")
 			}
 			locvar_itemowner_s = "" + locvar_itemowner_num2 + locvar_itemname_s2
 		}
@@ -1305,20 +1305,20 @@
 	if ( ibit(ITEM_BIT_ALIVE, itemname_itemid) == TRUE ) {
 		if ( inv(INV_ITEM_PARAM1, itemname_itemid) < 15 ) {
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) >= inv(INV_ITEM_PARAM1, itemname_itemid) * 100 ) {
-				locvar_itemowner_s += lang("[成長可能な]", "[Growable] ")
+				locvar_itemowner_s += lang3("[成長可能な]", "[Growable] ", "[可成长的]")
 			}
 		}
 	}
 	if ( ibit(ITEM_BIT_SHOP_SAMPLE, itemname_itemid) == TRUE ) {
-		locvar_itemowner_s += lang("見本用の", "sample ")
+		locvar_itemowner_s += lang3("見本用の", "sample ", "样品用的")
 	}
 	if ( inv(INV_ITEM_MATERIAL, itemname_itemid) == ITEM_MATERIAL_RAW ) {
 		if ( inv(INV_ITEM_ROT, itemname_itemid) < 0 ) {
-			locvar_itemowner_s += lang("腐った", "rotten ")
+			locvar_itemowner_s += lang3("腐った", "rotten ", "腐烂的")
 		}
 	}
 	if ( locvar_itemowner_a == FILTER_ITEM_FOOD & inv(INV_ITEM_PARAM1, itemname_itemid) / 1000 == 6 & inv(INV_ITEM_PARAM2, itemname_itemid) == 0 ) {
-		locvar_itemowner_s += "" + inv(INV_ITEM_WEIGHT, itemname_itemid) / 100 * sqrt(sqrt(inv(INV_ITEM_WEIGHT, itemname_itemid) + 4000)) + lang("cmの", "cm ")
+		locvar_itemowner_s += "" + inv(INV_ITEM_WEIGHT, itemname_itemid) / 100 * sqrt(sqrt(inv(INV_ITEM_WEIGHT, itemname_itemid) + 4000)) + lang3("cmの", "cm ", "厘米的")
 	}
 	if ( en ) {
 		if ( locvar_itemowner_a == FILTER_ITEM_FOOD ) {
@@ -1404,11 +1404,11 @@
 	}
 	/********** JAMES CUSTOM - DISPLAY CUSTOM ITEM FROM OMAKE - ENDING *********/
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_MATERIAL_KIT ) {
-		locvar_itemowner_s += "" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + lang("製の", " ")
+		locvar_itemowner_s += "" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + lang3("製の", " ", "制的")
 	}
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_HANDMADE_CHOCOLATE ) {
 		if ( inv(INV_ITEM_PARAM3, itemname_itemid) == 6 ) {
-			locvar_itemowner_s += lang("願いの女神の", "Wish Goddess ")
+			locvar_itemowner_s += lang3("願いの女神の", "Wish Goddess ", "愿望女神的")
 		}
 	}
 	if ( jp ) {
@@ -1417,51 +1417,51 @@
 	if ( locvar_itemowner_a == FILTER_FURNITURE ) {
 		if ( inv(INV_ITEM_ID, itemname_itemid) != ITEM_ID_WILD_FLOWER ) {
 			if ( inv(INV_ITEM_MATERIAL, itemname_itemid) != ITEM_MATERIAL_SAND ) {
-				locvar_itemowner_s += "" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + lang("細工の", "work ")
+				locvar_itemowner_s += "" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + lang3("細工の", "work ", "工艺的")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_WILD_FLOWER ) {
 			if ( inv(INV_ITEM_MATERIAL, itemname_itemid) != ITEM_MATERIAL_RAW ) {
-				locvar_itemowner_s += "" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + lang("細工の", "work ")
+				locvar_itemowner_s += "" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + lang3("細工の", "work ", "工艺的")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 0 ) {
 				locvar_itemowner_s += lang("野花", "wild flower")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 1 ) {
-				locvar_itemowner_s += lang("スイセン", "daffodil")
+				locvar_itemowner_s += lang3("スイセン", "daffodil", "水仙")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 2 ) {
-				locvar_itemowner_s += lang("マーガレット", "margaret")
+				locvar_itemowner_s += lang3("マーガレット", "margaret", "玛格丽特")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 3 ) {
-				locvar_itemowner_s += lang("たんぽぽ", "dandelion")
+				locvar_itemowner_s += lang3("たんぽぽ", "dandelion", "蒲公英")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 4 ) {
-				locvar_itemowner_s += lang("チューリップ", "tulip")
+				locvar_itemowner_s += lang3("チューリップ", "tulip", "郁金香")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 5 ) {
-				locvar_itemowner_s += lang("バラ", "rose")
+				locvar_itemowner_s += lang3("バラ", "rose", "玫瑰")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 6 ) {
-				locvar_itemowner_s += lang("アジサイ", "hydrangea")
+				locvar_itemowner_s += lang3("アジサイ", "hydrangea", "绣球花")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 7 ) {
 				locvar_itemowner_s += lang("百合", "lily")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 8 ) {
-				locvar_itemowner_s += lang("ひまわり", "sunflower")
+				locvar_itemowner_s += lang3("ひまわり", "sunflower", "向日葵")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 9 ) {
-				locvar_itemowner_s += lang("マリーゴールド", "marigold")
+				locvar_itemowner_s += lang3("マリーゴールド", "marigold", "万寿菊")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 10 ) {
-				locvar_itemowner_s += lang("コスモス", "cosmos")
+				locvar_itemowner_s += lang3("コスモス", "cosmos", "波斯菊")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) == 11 ) {
-				locvar_itemowner_s += lang("キク", "chrysanthemum")
+				locvar_itemowner_s += lang3("キク", "chrysanthemum", "菊花")
 			}
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) >= 12 ) {
-				locvar_itemowner_s += lang("プリムラ", "primula")
+				locvar_itemowner_s += lang3("プリムラ", "primula", "报春花")
 			}
 		}
 	}
@@ -1476,7 +1476,7 @@
 		if ( locvar_itemowner_a < FILTER_ITEM_MIN ) {
 			if ( ibit(ITEM_BIT_ULTIMATE, itemname_itemid) ) {
 				locvar_itemname_alpha = 1
-				locvar_itemowner_s += lang("エターナルフォース", "eternal force") + strblank
+				locvar_itemowner_s += lang3("エターナルフォース", "eternal force", "永恒之力") + strblank
 			}
 			else {
 				if ( inv(INV_ITEM_SUB_NAME, itemname_itemid) >= 10000 ) {
@@ -1507,7 +1507,7 @@
 									locvar_itemname_alpha = 1
 								}
 								else {
-									locvar_itemowner_s += "の"
+									locvar_itemowner_s += localText("の", "的")
 								}
 							}
 						}
@@ -1993,7 +1993,7 @@
 			locvar_itemowner_s += "  (Lv." + locvar_itemname_init + ")"
 		}
 		if ( ibit(ITEM_BIT_CHARGE_ITEM, itemname_itemid) == 1 ) {
-			locvar_itemowner_s += lang("(残り" + inv(INV_ITEM_CHARGE, itemname_itemid) + "回)", " (Charges: " + inv(INV_ITEM_CHARGE, itemname_itemid) + ")")
+			locvar_itemowner_s += lang(localText("(残り", "(剩余") + inv(INV_ITEM_CHARGE, itemname_itemid) + "回)", " (Charges: " + inv(INV_ITEM_CHARGE, itemname_itemid) + ")")
 		}
 		if ( refitem(inv(INV_ITEM_ID, itemname_itemid), DBSPEC_TYPE) == FILTER_ITEM_FOOD ) {
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) != 0 ) {
@@ -2008,131 +2008,131 @@
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SLIME_FUKAGURUMI ) {
 			locvar_itemowner_s += lang("", " of ")
 			if ( jp ) {
-				locvar_itemowner_s += "の"
+				locvar_itemowner_s += localText("の", "的")
 			}
 			randomize inv(INV_ITEM_PARAM1, itemname_itemid)
 			locvar_itemowner_s += randomname()
 			if ( jp ) {
-				locvar_itemowner_s += "ちゃん"
+				locvar_itemowner_s += localText("ちゃん", "酱")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_CF_POTIOMAN | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_CRUSH_POTIOMAN | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_BATTLE_POTIOMAN | inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SUPER_POTIOMAN ) {
-			locvar_itemowner_s += lang("(装弾数" + inv(INV_ITEM_PARAM2, itemname_itemid) + ")", " (Bullets: " + inv(INV_ITEM_PARAM2, itemname_itemid) + ")")
+			locvar_itemowner_s += lang(localText("(装弾数", "(装弹数") + inv(INV_ITEM_PARAM2, itemname_itemid) + ")", " (Bullets: " + inv(INV_ITEM_PARAM2, itemname_itemid) + ")")
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_FILTRATION_BOTTLE ) {
-			locvar_itemowner_s += lang("(残り" + inv(INV_ITEM_PARAM2, itemname_itemid) + "/5)", " (Remain: " + inv(INV_ITEM_PARAM2, itemname_itemid) + "/5)")
+			locvar_itemowner_s += lang(localText("(残り", "(剩余") + inv(INV_ITEM_PARAM2, itemname_itemid) + "/5)", " (Remain: " + inv(INV_ITEM_PARAM2, itemname_itemid) + "/5)")
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_JADE_DARK_ORB ) {
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 0 ) {
-				locvar_itemowner_s += lang("(アブラツボ)", " (oil pot)")
+				locvar_itemowner_s += lang3("(アブラツボ)", " (oil pot)", "(油壶)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 1 ) {
-				locvar_itemowner_s += lang("(ギロチンフォール)", " (guillotine fall)")
+				locvar_itemowner_s += lang3("(ギロチンフォール)", " (guillotine fall)", "(断头台坠落)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 2 ) {
-				locvar_itemowner_s += lang("(ハンマーペンデュラム)", " (hammer pendulum)")
+				locvar_itemowner_s += lang3("(ハンマーペンデュラム)", " (hammer pendulum)", "(锤摆)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 3 ) {
-				locvar_itemowner_s += lang("(レインロック)", " (rock rain)")
+				locvar_itemowner_s += lang3("(レインロック)", " (rock rain)", "(雨锁)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 4 ) {
-				locvar_itemowner_s += lang("(マジンビーム)", " (Mazin beam)")
+				locvar_itemowner_s += lang3("(マジンビーム)", " (Mazin beam)", "(魔机光束)")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_AZURE_DARK_ORB ) {
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 0 ) {
-				locvar_itemowner_s += lang("(トラバサミ)", " (torabasami)")
+				locvar_itemowner_s += lang3("(トラバサミ)", " (torabasami)", "(捕兽夹)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 1 ) {
-				locvar_itemowner_s += lang("(エレキホース)", " (electric horse)")
+				locvar_itemowner_s += lang3("(エレキホース)", " (electric horse)", "(电马)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 2 ) {
-				locvar_itemowner_s += lang("(デンジカタパルト)", " (electromagnetic)")
+				locvar_itemowner_s += lang3("(デンジカタパルト)", " (electromagnetic)", "(电磁投石机)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 3 ) {
-				locvar_itemowner_s += lang("(ガスフロア)", " (gas floor)")
+				locvar_itemowner_s += lang3("(ガスフロア)", " (gas floor)", "(毒气地板)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 4 ) {
-				locvar_itemowner_s += lang("(マジンパンチ)", " (Mazin punch)")
+				locvar_itemowner_s += lang3("(マジンパンチ)", " (Mazin punch)", "(魔机拳)")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_CRIMSON_DARK_ORB ) {
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 0 ) {
-				locvar_itemowner_s += lang("(スプラッシュ)", " (splash)")
+				locvar_itemowner_s += lang3("(スプラッシュ)", " (splash)", "(飞溅)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 1 ) {
-				locvar_itemowner_s += lang("(フレイムアロー)", " (flame Arrow)")
+				locvar_itemowner_s += lang3("(フレイムアロー)", " (flame Arrow)", "(火焰箭)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 2 ) {
-				locvar_itemowner_s += lang("(インパクトウォール)", " (impact wall)")
+				locvar_itemowner_s += lang3("(インパクトウォール)", " (impact wall)", "(冲击墙)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 3 ) {
-				locvar_itemowner_s += lang("(メガバズソー)", " (mega buzzsaw)")
+				locvar_itemowner_s += lang3("(メガバズソー)", " (mega buzzsaw)", "(巨型圆锯)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 4 ) {
-				locvar_itemowner_s += lang("(マジンファイヤー)", " (Mazin fire)")
+				locvar_itemowner_s += lang3("(マジンファイヤー)", " (Mazin fire)", "(魔机火焰)")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_WHITE_DARK_ORB ) {
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 0 ) {
-				locvar_itemowner_s += lang("(バイブロスピア)", " (vibrating spear)")
+				locvar_itemowner_s += lang3("(バイブロスピア)", " (vibrating spear)", "(振动长矛)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 1 ) {
-				locvar_itemowner_s += lang("(ポイズンスピア)", " (poison spear)")
+				locvar_itemowner_s += lang3("(ポイズンスピア)", " (poison spear)", "(毒长矛)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 2 ) {
-				locvar_itemowner_s += lang("(サイミンスピア)", " (sleepy spear)")
+				locvar_itemowner_s += lang3("(サイミンスピア)", " (sleepy spear)", "(黏液长矛)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 3 ) {
-				locvar_itemowner_s += lang("(インクスピア)", " (ink spear)")
+				locvar_itemowner_s += lang3("(インクスピア)", " (ink spear)", "(墨汁长矛)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 4 ) {
-				locvar_itemowner_s += lang("(スメリースピア)", " (smelly spear)")
+				locvar_itemowner_s += lang3("(スメリースピア)", " (smelly spear)", "(恶臭长矛)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 5 ) {
-				locvar_itemowner_s += lang("(シビレスピア)", " (paralyze spear)")
+				locvar_itemowner_s += lang3("(シビレスピア)", " (paralyze spear)", "(麻痹长矛)")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_CLOTHWORLD ) {
 			locvar_itemname_form = inv(INV_ITEM_PIC, itemname_itemid) - 1122
-			locvar_itemowner_s += lang("モード" + locvar_itemname_form + "", " (Model-" + locvar_itemname_form + ")")
+			locvar_itemowner_s += lang(localText("モード", "模式") + locvar_itemname_form + "", " (Model-" + locvar_itemname_form + ")")
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_GENOCIDE_TAIL ) {
 			locvar_itemname_form = inv(INV_ITEM_PIC, itemname_itemid) - 1320
-			locvar_itemowner_s += lang("モード" + locvar_itemname_form + "", " (Model-" + locvar_itemname_form + ")")
+			locvar_itemowner_s += lang(localText("モード", "模式") + locvar_itemname_form + "", " (Model-" + locvar_itemname_form + ")")
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_HAIRMET ) {
 			locvar_itemname_form = inv(INV_ITEM_PIC, itemname_itemid) - 1323
-			locvar_itemowner_s += lang("モード" + locvar_itemname_form + "", " (Model-" + locvar_itemname_form + ")")
+			locvar_itemowner_s += lang(localText("モード", "模式") + locvar_itemname_form + "", " (Model-" + locvar_itemname_form + ")")
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_COFFIN_OF_NECROMANCY ) {
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) <= 2 ) {
-				locvar_itemowner_s += lang("(猫ゾンビ)", " (cat)")
+				locvar_itemowner_s += lang3("(猫ゾンビ)", " (cat)", "(猫僵尸)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 3 ) {
-				locvar_itemowner_s += lang("(ゾンビ)", " (zombie)")
+				locvar_itemowner_s += lang3("(ゾンビ)", " (zombie)", "(僵尸)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 4 ) {
-				locvar_itemowner_s += lang("(マミー)", " (mummy)")
+				locvar_itemowner_s += lang3("(マミー)", " (mummy)", "(木乃伊)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 5 ) {
-				locvar_itemowner_s += lang("(骸骨戦士)", " (skeleton)")
+				locvar_itemowner_s += lang3("(骸骨戦士)", " (skeleton)", "(骸骨战士)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 6 ) {
-				locvar_itemowner_s += lang("(リッチ)", " (lich)")
+				locvar_itemowner_s += lang3("(リッチ)", " (lich)", "(巫妖)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 7 ) {
-				locvar_itemowner_s += lang("(ネクロドール)", " (doll)")
+				locvar_itemowner_s += lang3("(ネクロドール)", " (doll)", "(死灵人偶)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 8 ) {
-				locvar_itemowner_s += lang("(ドラゴンゾンビ)", " (dragon)")
+				locvar_itemowner_s += lang3("(ドラゴンゾンビ)", " (dragon)", "(僵尸龙)")
 			}
 			if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 9 ) {
-				locvar_itemowner_s += lang("(デッドアイズ)", " (dead-eyes)")
+				locvar_itemowner_s += lang3("(デッドアイズ)", " (dead-eyes)", "(死眼)")
 			}
 			necromancyParam2Fix ci
 			if ( inv(INV_ITEM_PARAM2, itemname_itemid) >= 12000 & inv(INV_ITEM_PARAM2, itemname_itemid) < 18000 ) {
-				locvar_itemowner_s += lang("-欺繕", "-Deceive")
+				locvar_itemowner_s += lang3("-欺繕", "-Deceive", "-欺瞒")
 			}
 		}
 		if ( inv(INV_ITEM_ID, itemname_itemid) != ITEM_ID_CHEST ) {
@@ -2169,7 +2169,7 @@
 	}
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_FISHING_POLE ) {
 		if ( inv(INV_ITEM_CHARGE, itemname_itemid) != 0 ) {
-			locvar_itemowner_s += lang("(" + biten(inv(INV_ITEM_FISHING_BAIT, itemname_itemid)) + "残り" + inv(INV_ITEM_CHARGE, itemname_itemid) + "回)", " (" + inv(INV_ITEM_CHARGE, itemname_itemid) + " " + biten(inv(INV_ITEM_FISHING_BAIT, itemname_itemid)) + ")")
+			locvar_itemowner_s += lang("(" + biten(inv(INV_ITEM_FISHING_BAIT, itemname_itemid)) + localText("残り", "剩余") + inv(INV_ITEM_CHARGE, itemname_itemid) + "回)", " (" + inv(INV_ITEM_CHARGE, itemname_itemid) + " " + biten(inv(INV_ITEM_FISHING_BAIT, itemname_itemid)) + ")")
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_MONSTER_BALL ) {
@@ -2193,49 +2193,49 @@
 		if ( locvar_itemowner_a < FILTER_ITEM_MIN ) {
 			locvar_itemowner_s += " (" + cnven(_quality(inv(INV_ITEM_QUALITY, itemname_itemid))) + ")"
 			if ( inv(INV_ITEM_PARAM4, itemname_itemid) == 0 ) {
-				locvar_itemowner_s += lang("[" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + "製]", "[" + cnven(mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid))) + "]")
+				locvar_itemowner_s += lang("[" + mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid)) + localText("製]", "制]"), "[" + cnven(mtname(0, inv(INV_ITEM_MATERIAL, itemname_itemid))) + "]")
 			}
 			if ( inv(INV_ITEM_STATUS, itemname_itemid) == ITEM_STATUS_CURSED ) {
-				locvar_itemowner_s += lang("(恐ろしい)", " (Scary)")
+				locvar_itemowner_s += lang3("(恐ろしい)", " (Scary)", "(恐怖)")
 			}
 			if ( inv(INV_ITEM_STATUS, itemname_itemid) == ITEM_STATUS_DOOMED ) {
-				locvar_itemowner_s += lang("(禍々しい)", " (Dreadful)")
+				locvar_itemowner_s += lang3("(禍々しい)", " (Dreadful)", "(不祥)")
 			}
 		}
 	}
 	if ( locvar_itemowner_a == FILTER_CONTAINER ) {
 		if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SHOPKEEPERS_TRUNK ) {
-			locvar_itemowner_s += lang("(移動時消滅)", " (Temporal)")
+			locvar_itemowner_s += lang3("(移動時消滅)", " (Temporal)", "(移动时消失)")
 		}
 		else {
 			if ( inv(INV_ITEM_FILE, itemname_itemid) == ITEM_ROLE_FILE_NONE ) {
 				if ( inv(INV_ITEM_PARAM1, itemname_itemid) == 0 ) {
-					locvar_itemowner_s += lang("(空っぽ)", " (Empty)")
+					locvar_itemowner_s += lang3("(空っぽ)", " (Empty)", "(空无一物)")
 				}
 			}
 		}
 	}
 	if ( locvar_itemowner_a == FILTER_CARGO_TRADE ) {
 		if ( inv(INV_ITEM_PARAM2, itemname_itemid) != 0 ) {
-			locvar_itemowner_s += lang("(仕入れ値 " + inv(INV_ITEM_PARAM2, itemname_itemid) + "g)", "(Buying price: " + inv(INV_ITEM_PARAM2, itemname_itemid) + ")")
+			locvar_itemowner_s += lang(localText("(仕入れ値 ", "(进货价 ") + inv(INV_ITEM_PARAM2, itemname_itemid) + "g)", "(Buying price: " + inv(INV_ITEM_PARAM2, itemname_itemid) + ")")
 		}
 	}
 	if ( ibit(ITEM_BIT_LOVE_BLEND, itemname_itemid) == 1 ) {
-		locvar_itemowner_s += lang("(媚薬混入)", " (Aphrodisiac)")
+		locvar_itemowner_s += lang3("(媚薬混入)", " (Aphrodisiac)", "(混入媚药)")
 	}
 	if ( ibit(ITEM_BIT_POISON_BLEND, itemname_itemid) == 1 ) {
-		locvar_itemowner_s += lang("(毒物混入)", " (Poisoned)")
+		locvar_itemowner_s += lang3("(毒物混入)", " (Poisoned)", "(混入毒物)")
 	}
 	if ( ibit(ITEM_BIT_HAZARD, itemname_itemid) == 1 ) {
-		locvar_itemowner_s += lang("(危険！)", " (Danger!)")
+		locvar_itemowner_s += lang3("(危険！)", " (Danger!)", "(危险！)")
 	}
 	if ( ibit(ITEM_BIT_HERBED_IN, itemname_itemid) == 1 ) {
 		if ( locvar_itemowner_a == FILTER_ITEM_FOOD ) {
-			locvar_itemowner_s += lang("(ハーブ入り)", " (Herb)")
+			locvar_itemowner_s += lang3("(ハーブ入り)", " (Herb)", "(含草药)")
 		}
 	}
 	if ( ibit(ITEM_BIT_ANTISEPTIC, itemname_itemid) == 1 ) {
-		locvar_itemowner_s += lang("(防腐処理)", " (Antiseptic)")
+		locvar_itemowner_s += lang3("(防腐処理)", " (Antiseptic)", "(防腐处理)")
 	}
 	if ( ibit(ITEM_BIT_PERIOD, itemname_itemid) == 1 ) {
 		if ( gdata(GDATA_AREA) == AREA_VALM ) {
@@ -2251,32 +2251,28 @@
 			gdata(GDATA_FLAG_DATE_OF_LAST_BREAKFAST) = 1
 		}
 		if ( gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 < inv(INV_ITEM_NEXT_PERIOD, itemname_itemid) ) {
-			locvar_itemowner_s += lang("(" + (inv(INV_ITEM_NEXT_PERIOD, itemname_itemid) - (gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12)) + "時間)", "(Next: " + (inv(INV_ITEM_NEXT_PERIOD, itemname_itemid) - (gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12)) + "h.)")
+			locvar_itemowner_s += lang("(" + (inv(INV_ITEM_NEXT_PERIOD, itemname_itemid) - (gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12)) + localText("時間)", "时间)"), "(Next: " + (inv(INV_ITEM_NEXT_PERIOD, itemname_itemid) - (gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12)) + "h.)")
 		}
 		if ( inv(INV_ITEM_NEED_SLEEP, itemname_itemid) > 1 ) {
 			if ( inv(INV_ITEM_NEED_SLEEP, itemname_itemid) >= gdata(GDATA_FLAG_DATE_OF_LAST_BREAKFAST) ) {
-				locvar_itemowner_s += lang("(要睡眠)", " (Need Sleep)")
+				locvar_itemowner_s += lang3("(要睡眠)", " (Need Sleep)", "(需睡眠)")
 			}
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_SHELTER ) {
 		if ( inv(INV_ITEM_FILE, itemname_itemid) != ITEM_ROLE_FILE_NONE ) {
-			locvar_itemowner_s += lang(" シリアルNo.", " Serial No.") + inv(INV_ITEM_FILE, itemname_itemid)
+			locvar_itemowner_s += lang3(" シリアルNo.", " Serial No.", " 序列号") + inv(INV_ITEM_FILE, itemname_itemid)
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_DEED_PROPERTY_TRANSFER ) {
 		if ( inv(INV_ITEM_PARAM2, itemname_itemid) != 0 ) {
-			locvar_itemowner_s += lang(" 物件No.", " Property No.") + inv(INV_ITEM_PARAM2, itemname_itemid)
+			locvar_itemowner_s += lang3(" 物件No.", " Property No.", " 物件编号") + inv(INV_ITEM_PARAM2, itemname_itemid)
 		}
 	}
 	if ( inv(INV_ITEM_ID, itemname_itemid) == ITEM_ID_DISC ) {
 		locvar_itemowner_s += " <BGM" + inv(INV_ITEM_PARAM1, itemname_itemid) + ">"
 	}
-	if ( strlen(locvar_itemowner_s) > 66 ) {
-		locvar_itemname_len = zentohan(locvar_itemowner_s, locvar_itemname_buf, 0)
-		sdim locvar_itemname_buf, locvar_itemname_len
-		locvar_itemname_ret = zentohan(locvar_itemowner_s, locvar_itemowner_s, locvar_itemname_len)
-	}
+	cutname locvar_itemowner_s, 66
 	locvar_itemowner_skip = 0
 	itemnamehack = 0
 	return capitalize(locvar_itemowner_s, cfg_capitalizeItemName)
@@ -2438,7 +2434,7 @@
 		}
 		if ( item_stack_mode != 0 ) {
 			txtmore
-			txt lang(itemname(ti, 1) + "をまとめた(計" + inv(INV_ITEM_NUM, ti) + "個) ", itemname(ti, 1) + " has been stacked. (Total:" + inv(INV_ITEM_NUM, ti) + ")")
+			txt lang(itemname(ti, 1) + localText("をまとめた(計", "汇总(共") + inv(INV_ITEM_NUM, ti) + localText("個) ", "个) "), itemname(ti, 1) + " has been stacked. (Total:" + inv(INV_ITEM_NUM, ti) + ")")
 		}
 	}
 	return locvar_item_stack_p
@@ -2483,7 +2479,7 @@
 /********** MMAH - BEGINNING **********/
 #deffunc display_show_resist int display_show_resist_arg1, int display_show_resist_arg2
 	if ( display_show_resist_arg1 == 1 ) {
-		s = lang("火","Fi"), lang("冷","Co"), lang("雷","Li"), lang("闇","Da"), lang("幻","Mi"), lang("毒","Po"), lang("獄","Nt"), lang("音","So"), lang("神","Nr"), lang("沌","Ch"), lang("魔","Ma")
+		s = lang("火","Fi"), lang("冷","Co"), lang("雷","Li"), lang3("闇", "Da", "暗"), lang("幻","Mi"), lang("毒","Po"), lang3("獄", "Nt", "狱"), lang("音","So"), lang("神","Nr"), lang("沌","Ch"), lang("魔","Ma")
 		pos wx + 320, wy + 40
 		color 0, 0, 0
 		repeat 11
@@ -2492,7 +2488,7 @@
 		loop
 	}
 	if ( display_show_resist_arg1 == 2 ) {
-		s = lang("筋","St"), lang("耐","Co"), lang("器","De"), lang("感","Pe"), lang("習","Le"), lang("意","Wi"), lang("魔","Ma"), lang("魅","Ch"), lang("速","Sp"), lang("運","Lu"), lang("盲","Bl"), lang("麻","Pa"), lang("混","Co"), lang("恐","Fe"), lang("睡","Sl"), lang("毒","Po")
+		s = lang("筋","St"), lang("耐","Co"), lang("器","De"), lang("感","Pe"), lang3("習", "Le", "习"), lang("意","Wi"), lang("魔","Ma"), lang("魅","Ch"), lang("速","Sp"), lang3("運", "Lu", "运"), lang("盲","Bl"), lang3("麻", "Pa", "麻痹"), lang3("混", "Co", "混乱"), lang3("恐", "Fe", "恐惧"), lang3("睡", "Sl", "睡眠"), lang("毒","Po")
 		semoji = 10, 15, 11, 13, 14, 8, 9
 		color 0, 100, 100
 		repeat 10
@@ -2515,12 +2511,12 @@
 	if ( display_show_resist_arg1 == 3 ) {
 		pos wx + display_show_resist_arg2, wy + 40
 		color 0, 0, 0
-		mes lang("修正される技能と能力値", "Modified skills and attributes")
+		mes lang3("修正される技能と能力値", "Modified skills and attributes", "被修正的技能与能力值")
 	}
 	if ( display_show_resist_arg1 == 4 ) {
 		pos wx + display_show_resist_arg2, wy + 40
 		color 0, 0, 0
-		mes lang("特定のエンチャント", "Special Enchantment")
+		mes lang3("特定のエンチャント", "Special Enchantment", "特定附魔")
 	}
 	return
 #deffunc equipinfo_mmah int equipinfo_arg1, int equipinfo_arg2, int equipinfo_arg3
@@ -2627,7 +2623,7 @@
 			if ( strlen(locvar_equipinfo_s) > 4 ) {
 				if ( jp ) {
 					if ( locvar_colorres_i == SKILL_NORMAL_MAGIC_CAPACITY | locvar_colorres_i == SKILL_NORMAL_CONTROL_MAGIC ) {
-						locvar_equipinfo_s = strmid(locvar_equipinfo_s, 0, 2) + strmid(locvar_equipinfo_s, 4 + (locvar_colorres_i == 164) * 2, 2)
+						locvar_equipinfo_s = textLeft(locvar_equipinfo_s, 2) + strmid(locvar_equipinfo_s, 6 + (locvar_colorres_i == 164) * 3, 3)
 					}
 				} else {
 					if ( locvar_colorres_i == SKILL_NORMAL_LITERACY ) { locvar_equipinfo_s = "Read" }
@@ -2647,7 +2643,7 @@
 					if ( locvar_colorres_i == SKILL_NORMAL_CONTROL_MAGIC ) { locvar_equipinfo_s = "Ct-M" }
 				}
 				if ( strlen(locvar_equipinfo_s) > 4 ) {
-					locvar_equipinfo_s = strmid(locvar_equipinfo_s, 0, 4)
+					locvar_equipinfo_s = textLeft(locvar_equipinfo_s, 4)
 				}
 			}
 			locvar_equipinfo_p = inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, equipinfo_arg1)
@@ -2669,7 +2665,7 @@
 			}
 			pos locvar_equipinfo_x, equipinfo_arg3
 			mes locvar_equipinfo_s
-			locvar_equipinfo_x += strlen(locvar_equipinfo_s) * 8
+			locvar_equipinfo_x += textWidth(locvar_equipinfo_s) * 8
 		loop
 	}
 	if ( showresist == 4 ) {
@@ -2685,93 +2681,93 @@
 			locvar_equipinfo_s = "????"
 			color 80, 50, 0
 			if ( locvar_equipinfo_f == ENCHANT_ELEMENTAL_DMG & locvar_colorres_i >= 0 & locvar_colorres_i < MAX_SKILL ) { 
-				locvar_equipinfo_s = "" + capitalize(skillname(locvar_colorres_i),1) + ""+lang("ダメ","Dmg") + ":" + (locvar_equipinfo_pow / 100 + 1)
+				locvar_equipinfo_s = "" + capitalize(skillname(locvar_colorres_i),1) + ""+lang3("ダメ", "Dmg", "伤害") + ":" + (locvar_equipinfo_pow / 100 + 1)
 				colorres
 			}
 			if ( locvar_equipinfo_f == ENCHANT_PROC & locvar_colorres_i >= 0 & locvar_colorres_i < MAX_EHCHANTMENT_PROC ) { 
 				locvar_equipinfo_s = "[" + capitalize(skillname(encprocref(0, locvar_colorres_i)),1) + "]" + ":" + (locvar_equipinfo_pow / 50 + 1)
 			}
 			if ( locvar_equipinfo_p == ENCHANT_RANDOM_TELEPORT ) { 
-				locvar_equipinfo_s = lang("ランダムなテレポート","RandTeleport") + ":" + (locvar_equipinfo_pow / 50 + 1)
+				locvar_equipinfo_s = lang3("ランダムなテレポート", "RandTeleport", "随机传送") + ":" + (locvar_equipinfo_pow / 50 + 1)
 				color 180, 0, 0
 			}
 			if ( locvar_equipinfo_p == ENCHANT_PREVENT_TELEPORT ) { 
-				locvar_equipinfo_s = lang("テレポートを妨害", "NoTeleport") + ":" + (locvar_equipinfo_pow / 50 + 1)
+				locvar_equipinfo_s = lang3("テレポートを妨害", "NoTeleport", "妨碍传送") + ":" + (locvar_equipinfo_pow / 50 + 1)
 				color 180, 0, 0
 			}
 			if ( locvar_equipinfo_p == ENCHANT_SUCK_BLOOD ) { 
-				locvar_equipinfo_s = lang("血を吸う", "Bloodsucking") + ":" + (locvar_equipinfo_pow / 50 + 1)
+				locvar_equipinfo_s = lang3("血を吸う", "Bloodsucking", "吸血") + ":" + (locvar_equipinfo_pow / 50 + 1)
 				color 180, 0, 0
 			}
 			if ( locvar_equipinfo_p == ENCHANT_SUCK_MP ) { 
-				locvar_equipinfo_s = lang("ＭＰを吸う", "MP-Absorb") + ":" + (locvar_equipinfo_pow / 50 + 1)
+				locvar_equipinfo_s = lang3("ＭＰを吸う", "MP-Absorb", "吸魔") + ":" + (locvar_equipinfo_pow / 50 + 1)
 				color 180, 0, 0
 			}
 			if ( locvar_equipinfo_p == ENCHANT_DISTURB_GROWTH ) { 
-				locvar_equipinfo_s = lang("成長を妨げる", "EXP-Absorb") + ":" + (locvar_equipinfo_pow / 50 + 1)
+				locvar_equipinfo_s = lang3("成長を妨げる", "EXP-Absorb", "阻碍成长") + ":" + (locvar_equipinfo_pow / 50 + 1)
 				color 180, 0, 0
 			}
 			if ( locvar_equipinfo_p == ENCHANT_ATTRACT_MONSTER ) { 
-				locvar_equipinfo_s = lang("魔物を呼び", "SummonMonster") + ":" + (locvar_equipinfo_pow / 50 + 1)
+				locvar_equipinfo_s = lang3("魔物を呼び", "SummonMonster", "召唤魔物") + ":" + (locvar_equipinfo_pow / 50 + 1)
 				color 180, 0, 0
 			}
-			if ( locvar_equipinfo_p == ENCHANT_ABSORB_MP ) { locvar_equipinfo_s = lang("MPを回復", "HealMP") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_ABSORB_STAMINA ) { locvar_equipinfo_s = lang("スタミナを回復", "HealSP") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_ABSORB_MP ) { locvar_equipinfo_s = lang3("MPを回復", "HealMP", "恢复MP") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_ABSORB_STAMINA ) { locvar_equipinfo_s = lang3("スタミナを回復", "HealSP", "恢复体力") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 
-			if ( locvar_equipinfo_p == ENCHANT_FLOAT ) { locvar_equipinfo_s = lang("浮遊","Float") }
-			if ( locvar_equipinfo_p == ENCHANT_EAT_ROTTEN ) { locvar_equipinfo_s = lang("腐消化", "DigestRot") }
-			if ( locvar_equipinfo_p == ENCHANT_FAST_TRAVEL ) { locvar_equipinfo_s = lang("ワールド移動時間","WorldTravel") + ":" + (locvar_equipinfo_pow / 100 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_SEE_INVISIBLE ) { locvar_equipinfo_s = lang("透明見る","SeeInvisible") }
-			if ( locvar_equipinfo_p == ENCHANT_RES_CURSE ) { locvar_equipinfo_s = lang("呪い保護","ResCurse") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_RES_STEAL ) { locvar_equipinfo_s = lang("盗無効", "ResSteal") }
-			if ( locvar_equipinfo_p == ENCHANT_RES_ETHERWIND ) { locvar_equipinfo_s = lang("エーテル風保護","ResEther") }
-			if ( locvar_equipinfo_p == ENCHANT_RES_WEATHER ) { locvar_equipinfo_s = lang("雷雨足止無効","ResWeather") }
-			if ( locvar_equipinfo_p == ENCHANT_RES_PREGNANCY ) { locvar_equipinfo_s = lang("異物防ぐ","ResPregnant") }
-			if ( locvar_equipinfo_p == ENCHANT_RES_MUTATION ) { locvar_equipinfo_s = lang("変異保護","ResMutation") }
+			if ( locvar_equipinfo_p == ENCHANT_FLOAT ) { locvar_equipinfo_s = lang3("浮遊", "Float", "漂浮") }
+			if ( locvar_equipinfo_p == ENCHANT_EAT_ROTTEN ) { locvar_equipinfo_s = lang3("腐消化", "DigestRot", "腐化消化") }
+			if ( locvar_equipinfo_p == ENCHANT_FAST_TRAVEL ) { locvar_equipinfo_s = lang3("ワールド移動時間", "WorldTravel", "世界移动时间") + ":" + (locvar_equipinfo_pow / 100 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_SEE_INVISIBLE ) { locvar_equipinfo_s = lang3("透明見る", "SeeInvisible", "看穿隐形") }
+			if ( locvar_equipinfo_p == ENCHANT_RES_CURSE ) { locvar_equipinfo_s = lang3("呪い保護", "ResCurse", "诅咒保护") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_RES_STEAL ) { locvar_equipinfo_s = lang3("盗無効", "ResSteal", "防盗无效") }
+			if ( locvar_equipinfo_p == ENCHANT_RES_ETHERWIND ) { locvar_equipinfo_s = lang3("エーテル風保護", "ResEther", "以太风保护") }
+			if ( locvar_equipinfo_p == ENCHANT_RES_WEATHER ) { locvar_equipinfo_s = lang3("雷雨足止無効", "ResWeather", "雷雨止步无效") }
+			if ( locvar_equipinfo_p == ENCHANT_RES_PREGNANCY ) { locvar_equipinfo_s = lang3("異物防ぐ", "ResPregnant", "防止异物") }
+			if ( locvar_equipinfo_p == ENCHANT_RES_MUTATION ) { locvar_equipinfo_s = lang3("変異保護", "ResMutation", "变异保护") }
 		
 			if ( locvar_equipinfo_p == ENCHANT_ENHANCE_SPELL ) { locvar_equipinfo_s = lang("魔法威力","SpellPow+") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 			if ( locvar_equipinfo_p == ENCHANT_ENHANCE_BREATH ) { locvar_equipinfo_s = lang("放射威力","BreathPow+") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 			if ( locvar_equipinfo_p == ENCHANT_ROCK_THROWING ) { locvar_equipinfo_s = lang("投石性能","ThrowPow+") }
-			if ( locvar_equipinfo_p == ENCHANT_CHARGING ) { locvar_equipinfo_s = lang("チャージ性能","ChargePow+") }
+			if ( locvar_equipinfo_p == ENCHANT_CHARGING ) { locvar_equipinfo_s = lang3("チャージ性能", "ChargePow+", "蓄力性能") }
 
-			if ( locvar_equipinfo_p == ENCHANT_FIRE_AND_COLD ) { locvar_equipinfo_s = lang("火炎冷気複合","Fire/Cold-Combine") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_MIND_AND_SOUND ) { locvar_equipinfo_s = lang("幻惑音複合","Mind/Sound-Combine") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_POISON_AND_NERVE ) { locvar_equipinfo_s = lang("毒神経複合","Poison/Nerver-Comine") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_DARKNESS_AND_NETHER ) { locvar_equipinfo_s = lang("暗黒地獄複合","Dark/Nether-Combine") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_FIRE_AND_COLD ) { locvar_equipinfo_s = lang3("火炎冷気複合", "Fire/Cold-Combine", "火焰冰霜复合") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_MIND_AND_SOUND ) { locvar_equipinfo_s = lang3("幻惑音複合", "Mind/Sound-Combine", "幻惑音波复合") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_POISON_AND_NERVE ) { locvar_equipinfo_s = lang3("毒神経複合", "Poison/Nerver-Comine", "毒素神经复合") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_DARKNESS_AND_NETHER ) { locvar_equipinfo_s = lang3("暗黒地獄複合", "Dark/Nether-Combine", "暗黑地狱复合") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 
-			if ( locvar_equipinfo_p == ENCHANT_REMOTE_BLOW ) { locvar_equipinfo_s = lang("遠隔打撃","DistantAttack") }
-			if ( locvar_equipinfo_p == ENCHANT_PIERCING_CHANCE ) { locvar_equipinfo_s = lang("完全貫通","Pierce") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_CRIT_CHANCE ) { locvar_equipinfo_s = lang("クリティカル","Critical") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_EXTRA_MELEE ) { locvar_equipinfo_s = lang("追加打撃","ExtraMelee") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_EXTRA_RANGED ) { locvar_equipinfo_s = lang("追加射撃","ExtraShot") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_SHOOTING_MECHANISM ) { locvar_equipinfo_s = lang("連動射撃","InterlockShot") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_PROXIMITY_ASSIST ) { locvar_equipinfo_s = lang("近接補助","ProximityAttack") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_TIME_STOP ) { locvar_equipinfo_s = lang("時を止める","StopTime") + ":" + (locvar_equipinfo_pow / 100 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_REMOTE_BLOW ) { locvar_equipinfo_s = lang3("遠隔打撃", "DistantAttack", "远程打击") }
+			if ( locvar_equipinfo_p == ENCHANT_PIERCING_CHANCE ) { locvar_equipinfo_s = lang3("完全貫通", "Pierce", "完全贯通") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_CRIT_CHANCE ) { locvar_equipinfo_s = lang3("クリティカル", "Critical", "暴击") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_EXTRA_MELEE ) { locvar_equipinfo_s = lang3("追加打撃", "ExtraMelee", "追加打击") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_EXTRA_RANGED ) { locvar_equipinfo_s = lang3("追加射撃", "ExtraShot", "追加射击") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_SHOOTING_MECHANISM ) { locvar_equipinfo_s = lang3("連動射撃", "InterlockShot", "联动射击") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_PROXIMITY_ASSIST ) { locvar_equipinfo_s = lang3("近接補助", "ProximityAttack", "近战辅助") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_TIME_STOP ) { locvar_equipinfo_s = lang3("時を止める", "StopTime", "时间停止") + ":" + (locvar_equipinfo_pow / 100 + 1) }
 
-			if ( locvar_equipinfo_p == ENCHANT_REFLECT_DAMAGE ) { locvar_equipinfo_s = lang("切り傷","CutReflect") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_REFLECT_DAMAGE ) { locvar_equipinfo_s = lang3("切り傷", "CutReflect", "割伤") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 			if ( locvar_equipinfo_p == ENCHANT_REFLECT_MAGIC ) { locvar_equipinfo_s = lang("魔法反射","MagicReflect") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_QUICK_SHOOTING ) { locvar_equipinfo_s = lang("早撃","ShotReflect") }
-			if ( locvar_equipinfo_p == ENCHANT_DEC_ENEMY_CRIT_CHANCE ) { locvar_equipinfo_s = lang("クリティカル受ける","CritiGuard") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_RES_PHYSICAL ) { locvar_equipinfo_s = lang("物理ダメージ軽減","PhysicalRes") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_IMMUNE_DAMAGE ) { locvar_equipinfo_s = lang("ダメージ無効","DmgImmune") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_QUICK_SHOOTING ) { locvar_equipinfo_s = lang3("早撃", "ShotReflect", "速射") }
+			if ( locvar_equipinfo_p == ENCHANT_DEC_ENEMY_CRIT_CHANCE ) { locvar_equipinfo_s = lang3("クリティカル受ける", "CritiGuard", "受到暴击") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_RES_PHYSICAL ) { locvar_equipinfo_s = lang3("物理ダメージ軽減", "PhysicalRes", "物理伤害减免") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_IMMUNE_DAMAGE ) { locvar_equipinfo_s = lang3("ダメージ無効", "DmgImmune", "伤害无效") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 
-			if ( locvar_equipinfo_p == ENCHANT_BANE_DRAGON ) { locvar_equipinfo_s = lang("竜族殺し","Dragonkiller") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_BANE_UNDEAD ) { locvar_equipinfo_s = lang("不死殺し","Undeadkiller") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_BANE_FLYING ) { locvar_equipinfo_s = lang("空敵殺し","Birdkiller") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_BANE_GOD ) { locvar_equipinfo_s = lang("神殺し","Godkiller") + ":" + (locvar_equipinfo_pow / 50 + 1) }
-			if ( locvar_equipinfo_p == ENCHANT_BANE_METAL ) { locvar_equipinfo_s = lang("金属殺し","MetalKiller") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_BANE_DRAGON ) { locvar_equipinfo_s = lang3("竜族殺し", "Dragonkiller", "屠龙") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_BANE_UNDEAD ) { locvar_equipinfo_s = lang3("不死殺し", "Undeadkiller", "灭不死") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_BANE_FLYING ) { locvar_equipinfo_s = lang3("空敵殺し", "Birdkiller", "猎空敌") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_BANE_GOD ) { locvar_equipinfo_s = lang3("神殺し", "Godkiller", "弑神") + ":" + (locvar_equipinfo_pow / 50 + 1) }
+			if ( locvar_equipinfo_p == ENCHANT_BANE_METAL ) { locvar_equipinfo_s = lang3("金属殺し", "MetalKiller", "金属杀手") + ":" + (locvar_equipinfo_pow / 50 + 1) }
 
-			if ( locvar_equipinfo_p == ENCHANT_PRESERVE_PIETY ) { locvar_equipinfo_s = lang("信仰を明らか","Reveal Religion") }
-			if ( locvar_equipinfo_p == ENCHANT_GOD_SIGNALS ) { locvar_equipinfo_s = lang("神電波","Radiowave") }
+			if ( locvar_equipinfo_p == ENCHANT_PRESERVE_PIETY ) { locvar_equipinfo_s = lang3("信仰を明らか", "Reveal Religion", "信仰显现") }
+			if ( locvar_equipinfo_p == ENCHANT_GOD_SIGNALS ) { locvar_equipinfo_s = lang3("神電波", "Radiowave", "神电波") }
 
-			if ( locvar_equipinfo_p == ENCHANT_RAGNAROK ) { locvar_equipinfo_s = lang("終結","Ragnarok") }
-			if ( locvar_equipinfo_p == ENCHANT_MANA_TO_ATTACK ) { locvar_equipinfo_s = lang("マナを攻撃力に変える","ManaOvercharge") }
-			if ( locvar_equipinfo_p == ENCHANT_REWARD_QUALITY ) { locvar_equipinfo_s = lang("演奏報酬","PerformReward+") }
-			if ( locvar_equipinfo_p == ENCHANT_KALPA_HAND ) { locvar_equipinfo_s = lang("時を纏っている","Clock-Up") }
-			if ( locvar_equipinfo_p == ENCHANT_DRUNK_LISTENER ) { locvar_equipinfo_s = lang("音色酔わす","BoozeMelody") }
+			if ( locvar_equipinfo_p == ENCHANT_RAGNAROK ) { locvar_equipinfo_s = lang3("終結", "Ragnarok", "终结") }
+			if ( locvar_equipinfo_p == ENCHANT_MANA_TO_ATTACK ) { locvar_equipinfo_s = lang3("マナを攻撃力に変える", "ManaOvercharge", "将魔力转化为攻击力") }
+			if ( locvar_equipinfo_p == ENCHANT_REWARD_QUALITY ) { locvar_equipinfo_s = lang3("演奏報酬", "PerformReward+", "演奏报酬") }
+			if ( locvar_equipinfo_p == ENCHANT_KALPA_HAND ) { locvar_equipinfo_s = lang3("時を纏っている", "Clock-Up", "身缠时间") }
+			if ( locvar_equipinfo_p == ENCHANT_DRUNK_LISTENER ) { locvar_equipinfo_s = lang3("音色酔わす", "BoozeMelody", "音色醉人") }
 			pos locvar_equipinfo_x, equipinfo_arg3
 			mes locvar_equipinfo_s
-			locvar_equipinfo_x += strlen(locvar_equipinfo_s) * 8
+			locvar_equipinfo_x += textWidth(locvar_equipinfo_s) * 8
 		loop
 	}
 	return
@@ -2867,11 +2863,11 @@
 	necromancy_return_count = 0
 	necromancy_return_charge = 6666
 	if ( necromancy_returnmode == "push" ) {
-		txt lang(name(necromancy_rc) + "を棺に戻した。", "You push " + name(necromancy_rc) + " back into the coffin.")
+		txt lang(name(necromancy_rc) + localText("を棺に戻した。", "放回了棺材。"), "You push " + name(necromancy_rc) + " back into the coffin.")
 		necromancy_return_charge = 1
 	}
 	if ( necromancy_returnmode == "killed" ) {
-		txt lang(name(necromancy_rc) + "を棺に戻した。", "You push " + name(necromancy_rc) + " back into the coffin.")
+		txt lang(name(necromancy_rc) + localText("を棺に戻した。", "放回了棺材。"), "You push " + name(necromancy_rc) + " back into the coffin.")
 		necromancy_return_charge = 24
 	}
 	if ( necromancy_returnmode == "fusion" ) { // Necro-fusion, basically killed and put under player's foot
@@ -3041,7 +3037,7 @@
 	}
 	if ( necromancy_returnmode == "coffin" ) {
 		snd SOUNDLIST_CURSE3
-		txt lang("闇と共に棺からアンデッドが這いずり出てきた。", "An undead monster creeps out from the coffin.")
+		txt lang3("闇と共に棺からアンデッドが這いずり出てきた。", "An undead monster creeps out from the coffin.", "亡灵随黑暗从棺中爬出。")
 		if ( spact(SKILL_SPACT_NECRO_FORCE - STARTING_SKILL_SPACT) == 0 ) {
 			spact(SKILL_SPACT_NECRO_FORCE - STARTING_SKILL_SPACT) = 1
 			txtmore

@@ -97,7 +97,7 @@
 			sy = 8
 			pos sx - 30, 5
 			gcopy 3, 192, 360, 24, 16
-			pos sx + strlen(atxinfon(0)) * 13 / 2 + 14, 5
+			pos sx + textWidth(atxinfon(0)) * 13 / 2 + 14, 5
 			gcopy 3, 216, 360, 24, 16
 		}
 		else {
@@ -150,8 +150,8 @@
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 0
 	color 0, 0, 0
 	pos inf_raderw + 24, inf_bary + 3 + vfix - en
-	if ( strlen(mdatan(MDATAN_NAME)) > 16 - (maplevel() != "") * 4 ) {
-		mes cnven(strmid(mdatan(MDATAN_NAME), 0, 16 - (maplevel() != "") * 4))
+	if ( textWidth(mdatan(MDATAN_NAME)) > 16 - (maplevel() != "") * 4 ) {
+		mes cnven(textLeft(mdatan(MDATAN_NAME), 16 - (maplevel() != "") * 4))
 	}
 	else {
 		mes cnven(mdatan(MDATAN_NAME))
@@ -539,7 +539,7 @@
 			pos sx, sy
 			gcopy BUFFER_INF, 0 + en * 84, 416, 65 + en * 30, 15
 			pos sx + 6, sy + 1
-			mes lang("力の解放", "Gauge Ready")
+			mes lang3("力の解放", "Gauge Ready", "力量解放")
 			sy -= 20
 		}
 	}
@@ -1001,7 +1001,7 @@
 			pos sx, sy
 			gcopy 3, 0, 416, 65 + en * 15, 15
 			pos sx + 6, sy + 1
-			mes lang("自動拾い", "Autopickup")
+			mes lang3("自動拾い", "Autopickup", "自动拾取")
 			sy -= 20
 		}
 	}
@@ -1113,7 +1113,7 @@
 	mes "" + gdata(GDATA_YEAR) + "/" + gdata(GDATA_MONTH) + "/" + gdata(GDATA_DAY)
 	if ( gdata(GDATA_AREA) == AREA_AMUR_CAGE & gdata(GDATA_LEVEL) >= 20 ) {
 		pos inf_clockw + 6, inf_clocky + 35
-		bmes lang("赤い雨", "Blood"), 235, 35, 35
+		bmes lang3("赤い雨", "Blood", "赤红之雨"), 235, 35, 35
 	}
 	else {
 		pos inf_clockw + 6, inf_clocky + 35
@@ -1151,7 +1151,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "<混沌の秩序>", 235, 5, 155
+			bmes localText("<混沌の秩序>", "<混沌的秩序>"), 235, 5, 155
 		}
 		if ( en ) {
 			bmes "<Order of Chaos>", 235, 5, 155
@@ -1161,7 +1161,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "<終末の空>", 235, 235, 235
+			bmes localText("<終末の空>", "<终末之空>"), 235, 235, 235
 		}
 		if ( en ) {
 			bmes "<Doomsday sky>", 235, 235, 235
@@ -1171,7 +1171,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "[電磁獄]", 235, 235, 5
+			bmes localText("[電磁獄]", "[电磁狱]"), 235, 235, 5
 		}
 		if ( en ) {
 			bmes "[E-Mag Cage]", 235, 235, 5
@@ -1191,7 +1191,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "[暴虐の庭園]", 5, 235, 5
+			bmes localText("[暴虐の庭園]", "[暴虐庭园]"), 5, 235, 5
 		}
 		if ( en ) {
 			bmes "[Violent Garden]", 5, 235, 5
@@ -1201,7 +1201,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "[ロックラッシュ]", 235, 135, 5
+			bmes localText("[ロックラッシュ]", "[岩石冲击]"), 235, 135, 5
 		}
 		if ( en ) {
 			bmes "[Rocrush]", 235, 135, 5
@@ -1211,7 +1211,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "[狂気満ちる劇場]", 235, 5, 235
+			bmes localText("[狂気満ちる劇場]", "[疯狂剧场]"), 235, 5, 235
 		}
 		if ( en ) {
 			bmes "[Crazy Theater]", 235, 5, 235
@@ -1221,7 +1221,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "[懲罰結界]", 250, 250, 50
+			bmes localText("[懲罰結界]", "[惩罚结界]"), 250, 250, 50
 		}
 		if ( en ) {
 			bmes "[Reprimand Room]", 250, 250, 50
@@ -1231,7 +1231,7 @@
 		pos inf_clockw + 6, inf_clocky + 50
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "[破滅同好会]", 250, 100, 170
+			bmes localText("[破滅同好会]", "[破灭同好会]"), 250, 100, 170
 		}
 		if ( en ) {
 			bmes "[Destrudo Club]", 250, 100, 170
@@ -1245,7 +1245,7 @@
 		if ( jp ) {
 			pos inf_clockw + 380, inf_clocky + 37
 			color 0, 0, 0
-			bmes "ESCキーで棄権できる", 235, 235, 235
+			bmes localText("ESCキーで棄権できる", "按ESC键弃权"), 235, 235, 235
 		}
 		else {
 			pos inf_clockw + 380, inf_clocky + 37
@@ -1277,7 +1277,7 @@
 		pos inf_clockw + 230, inf_clocky + 37
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "船の状態：" + _shiphp(cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)) + " ", 35, 235, 235
+			bmes localText("船の状態：", "船的状态：") + _shiphp(cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)) + " ", 35, 235, 235
 		}
 		if ( en ) {
 			bmes "Ship-Condition < " + _shiphp(cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)) + " > ", 35, 235, 235
@@ -1286,7 +1286,7 @@
 			pos inf_clockw + 230, inf_clocky + 77
 			color 0, 0, 0
 			if ( jp ) {
-				bmes "相手の船の状態：" + _shiphp(enemyhp) + " ", 15, 215, 215
+				bmes localText("相手の船の状態：", "对方船的状态：") + _shiphp(enemyhp) + " ", 15, 215, 215
 			}
 			if ( en ) {
 				bmes "Opponent's Ship-Condition < " + _shiphp(enemyhp) + " > ", 15, 215, 215
@@ -1317,7 +1317,7 @@
 		pos inf_clockw + 230, inf_clocky + 57
 		color 0, 0, 0
 		if ( jp ) {
-			bmes "回収人数：" + gdata(GDATA_FLAG_SAVED_DRIFTERS) + "/" + maxship + "人", 35, 235, 235
+			bmes localText("回収人数：", "回收人数：") + gdata(GDATA_FLAG_SAVED_DRIFTERS) + "/" + maxship + "人", 35, 235, 235
 		}
 		if ( en ) {
 			bmes "Drifters-Limit < " + gdata(GDATA_FLAG_SAVED_DRIFTERS) + "/" + maxship + " > ", 35, 235, 235
@@ -1328,7 +1328,7 @@
 			if ( jp ) {
 				pos inf_clockw + 230, inf_clocky + 37
 				color 0, 0, 0
-				bmes "クエスト[残り" + (gdata(GDATA_TIME_LIMIT) + 1) + "ターン]", 235, 135, 235
+				bmes localText("クエスト[残り", "任务[剩余") + (gdata(GDATA_TIME_LIMIT) + 1) + localText("ターン]", "回合]"), 235, 135, 235
 			}
 			if ( en ) {
 				pos inf_clockw + 230, inf_clocky + 37
@@ -1343,7 +1343,7 @@
 				if ( jp ) {
 					pos inf_clockw + 230, inf_clocky + 37
 					color 0, 0, 0
-					bmes "進行度[ " + gdata(GDATA_FLAG_KAMIKAZE) + " / 500 ]", 235, 135, 235
+					bmes localText("進行度[ ", "进度[ ") + gdata(GDATA_FLAG_KAMIKAZE) + " / 500 ]", 235, 135, 235
 				}
 				if ( en ) {
 					pos inf_clockw + 230, inf_clocky + 37
@@ -1359,7 +1359,7 @@
 				if ( jp ) {
 					pos inf_clockw + 230, inf_clocky + 37
 					color 0, 0, 0
-					bmes "進行度[ " + gdata(GDATA_FLAG_KAMIKAZE) + " / 250 ]", 235, 135, 235
+					bmes localText("進行度[ ", "进度[ ") + gdata(GDATA_FLAG_KAMIKAZE) + " / 250 ]", 235, 135, 235
 				}
 				if ( en ) {
 					pos inf_clockw + 230, inf_clocky + 37
@@ -1378,7 +1378,7 @@
 				soulimit--
 				if ( soulimit == 0 ) {
 					gdata(GDATA_FLAG_SUB_AMURDAD) += 9
-					txt lang("ネヘルタード「間に合わなかった…。救済するべき魂はもう助からない…。君だけでも逃げて…」", "Amurdad: " + cnvtalk("We couldn't make it in time... The souls that needed to be saved can no longer be saved.... Escape with your life... I can't lose you either..."))
+					txt lang(localText("ネヘルタード「間に合わなかった…。救済するべき魂はもう助からない…。君だけでも逃げて…」", "奈赫尔塔德“没赶上……该拯救的灵魂已经救不回来了……至少你一个人快逃……”"), "Amurdad: " + cnvtalk("We couldn't make it in time... The souls that needed to be saved can no longer be saved.... Escape with your life... I can't lose you either..."))
 				}
 			}
 		}
@@ -1392,24 +1392,24 @@
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_1)++
 		pos inf_clockw + 80, inf_clocky + 50
 		color 0, 0, 0
-		bmes lang("ゼーム「さぁ、神との戦いを見せてもらおう！私の知的探求心を満たしてくれ！」", "Zeome laughs, " + cnvtalk("Show me the battle of the gods! Satisfy my intellectual curiosity!")), 235, 235, 35
+		bmes lang(localText("ゼーム「さぁ、神との戦いを見せてもらおう！私の知的探求心を満たしてくれ！」", "泽姆“来吧，让我见识你与神之战！满足我的求知欲吧！”"), "Zeome laughs, " + cnvtalk("Show me the battle of the gods! Satisfy my intellectual curiosity!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 400 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_1)++
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 300 ) {
 			pos inf_clockw + 80, inf_clocky + 50
 			color 0, 0, 0
-			bmes lang("エリステア「どうか、イルヴァの歴史を守って…！」", "Erystia prays, " + cnvtalk("Please protect the history of Irva!")), 235, 235, 35
+			bmes lang(localText("エリステア「どうか、イルヴァの歴史を守って…！」", "艾莉丝缇亚“请务必守护伊尔瓦的历史……！”"), "Erystia prays, " + cnvtalk("Please protect the history of Irva!")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 250 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 350 ) {
 			pos inf_clockw + 30, inf_clocky + 65
 			color 0, 0, 0
-			bmes lang("ガベラ「死ぬなよ" + cdatan(CDATAN_NAME, CHARA_PLAYER) + "…もう俺にあんな思いをさせないでくれ」", "Gavela mutters, " + cnvtalk("Don't die, " + cdatan(CDATAN_NAME, CHARA_PLAYER) + "! I don't want any more tragedies...")), 235, 235, 35
+			bmes lang(localText("ガベラ「死ぬなよ", "加贝拉「别死啊") + cdatan(CDATAN_NAME, CHARA_PLAYER) + localText("…もう俺にあんな思いをさせないでくれ」", "…别再让我经历那种事了」"), "Gavela mutters, " + cnvtalk("Don't die, " + cdatan(CDATAN_NAME, CHARA_PLAYER) + "! I don't want any more tragedies...")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 400 ) {
 			pos inf_clockw + 80, inf_clocky + 80
 			color 0, 0, 0
-			bmes lang("ソピアー「アカシックネットワークに光が流れ込んでいる…？」", "Sophia wonders, " + cnvtalk("Light is flowing into the Akashic Network...?")), 235, 235, 35
+			bmes lang(localText("ソピアー「アカシックネットワークに光が流れ込んでいる…？」", "索皮亚“光正流入阿卡夏网络……？”"), "Sophia wonders, " + cnvtalk("Light is flowing into the Akashic Network...?")), 235, 235, 35
 		}
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 700 ) {
@@ -1417,71 +1417,71 @@
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 600 ) {
 			pos inf_clockw + 80, inf_clocky + 50
 			color 0, 0, 0
-			bmes lang("ノルン「君の旅は…こんなところで終わっちゃいけない」", "Norne mutters, " + cnvtalk("Your journey... shouldn't end here...")), 235, 235, 35
+			bmes lang(localText("ノルン「君の旅は…こんなところで終わっちゃいけない」", "诺伦“你的旅程……不能在这种地方结束”"), "Norne mutters, " + cnvtalk("Your journey... shouldn't end here...")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 550 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 650 ) {
 			pos inf_clockw + 30, inf_clocky + 65
 			color 0, 0, 0
-			bmes lang("ヴェセル「希望はまだあるはずだ」", "Vessel says, " + cnvtalk("There should still be hope.")), 235, 235, 35
+			bmes lang(localText("ヴェセル「希望はまだあるはずだ」", "维塞尔“应该还有希望”"), "Vessel says, " + cnvtalk("There should still be hope.")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 700 ) {
 			pos inf_clockw + 80, inf_clocky + 80
 			color 0, 0, 0
-			bmes lang("オルフェ「私が決戦因子として至らなかったばかりに、後任がこのような…」", "Orphe apologizes, " + cnvtalk("Because of my failure, my junior is suffering...")), 235, 235, 35
+			bmes lang(localText("オルフェ「私が決戦因子として至らなかったばかりに、後任がこのような…」", "奥尔菲“都怪我不够格当决战因子，继任者竟落得如此……”"), "Orphe apologizes, " + cnvtalk("Because of my failure, my junior is suffering...")), 235, 235, 35
 		}
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 850 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 900 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_1)++
 		pos inf_clockw + 80, inf_clocky + 50
 		color 0, 0, 0
-		bmes lang("エヘカトル「死なにゃいで！死なにゃいって約束して！して！」", "Ehekatl shouts, " + cnvtalk("Don't die! Promise you don't die!")), 235, 235, 35
+		bmes lang(localText("エヘカトル「死なにゃいで！死なにゃいって約束して！して！」", "埃赫卡特尔「不要死！答应我不要死！答应我！」"), "Ehekatl shouts, " + cnvtalk("Don't die! Promise you don't die!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 900 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1400 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_1)++
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 900 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1000 ) {
 			pos inf_clockw + 80, inf_clocky + 50
 			color 0, 0, 0
-			bmes lang("イツパロトル「願いの力が、回廊と来光の牙を通じて集いつつあるのか…？」", "Itzpalt mutters, " + cnvtalk("Is the light of wishes gathering to Origin of Light?")), 235, 235, 35
+			bmes lang(localText("イツパロトル「願いの力が、回廊と来光の牙を通じて集いつつあるのか…？」", "伊茨帕洛特尔“愿望之力正通过回廊与来光之牙汇聚……？”"), "Itzpalt mutters, " + cnvtalk("Is the light of wishes gathering to Origin of Light?")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 950 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1050 ) {
 			pos inf_clockw + 30, inf_clocky + 65
 			color 0, 0, 0
-			bmes lang("ヤカテクト「よっしゃ！ウチらの残りの神力もまとめて投資したるっ！」", "Yacatect says, " + cnvtalk("OK! OK! We will also invest the remaining power in you!")), 235, 235, 35
+			bmes lang(localText("ヤカテクト「よっしゃ！ウチらの残りの神力もまとめて投資したるっ！」", "雅卡泰克特“好嘞！把咱们剩下的神力也全投进去！”"), "Yacatect says, " + cnvtalk("OK! OK! We will also invest the remaining power in you!")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1000 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1100 ) {
 			pos inf_clockw + 80, inf_clocky + 80
 			color 0, 0, 0
-			bmes lang("オパートス「フハハハハッフハー！！！」", "Opatos laughs, " + cnvtalk("Muwahahahahahaha!")), 235, 235, 35
+			bmes lang(localText("オパートス「フハハハハッフハー！！！」", "奥帕托斯“哈哈哈哈哈哈——！！！”"), "Opatos laughs, " + cnvtalk("Muwahahahahahaha!")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1050 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1150 ) {
 			pos inf_clockw + 80, inf_clocky + 50
 			color 0, 0, 0
-			bmes lang("ルルウィ「戦いなさい、子猫ちゃん。今こそ私の役に立つ時よ」", "Lulwy sneers, " + cnvtalk("Fight, kitty. Now is the time to help me.")), 235, 235, 35
+			bmes lang(localText("ルルウィ「戦いなさい、子猫ちゃん。今こそ私の役に立つ時よ」", "露露薇“战斗吧，小猫。现在正是你为我效力之时”"), "Lulwy sneers, " + cnvtalk("Fight, kitty. Now is the time to help me.")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1200 ) {
 			pos inf_clockw + 30, inf_clocky + 65
 			color 0, 0, 0
-			bmes lang("クミロミ「…大丈夫…だよね？」", "Kumiromi worries, " + cnvtalk("Are you...okay..?")), 235, 235, 35
+			bmes lang(localText("クミロミ「…大丈夫…だよね？」", "库米罗米「…没问题的…对吧？」"), "Kumiromi worries, " + cnvtalk("Are you...okay..?")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1150 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1250 ) {
 			pos inf_clockw + 80, inf_clocky + 80
 			color 0, 0, 0
-			bmes lang("マニ「長引かせるな。お前の身体は既に限界を超えている」", "Mani warns., " + cnvtalk("Hurry. Your body is already over the limit.")), 235, 235, 35
+			bmes lang(localText("マニ「長引かせるな。お前の身体は既に限界を超えている」", "玛尼“别拖太久。你的身体早已超越极限”"), "Mani warns., " + cnvtalk("Hurry. Your body is already over the limit.")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1300 ) {
 			pos inf_clockw + 80, inf_clocky + 50
 			color 0, 0, 0
-			bmes lang("ジュア「バカ！これで死んだりしたら許さないんだから…！」", "Jure cries, " + cnvtalk("Stupid! If you die then I will not forgive you...!")), 235, 235, 35
+			bmes lang(localText("ジュア「バカ！これで死んだりしたら許さないんだから…！」", "朱亚“笨蛋！要是就这样死了我可不饶你……！”"), "Jure cries, " + cnvtalk("Stupid! If you die then I will not forgive you...!")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1250 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1350 ) {
 			pos inf_clockw + 30, inf_clocky + 65
 			color 0, 0, 0
-			bmes lang("ミクラネシス「「「アカシックネットワークがこのように動作するとは想定外だね…」」」", "Mikraanesis says, " + cnvtalk("Akashic Network is unexpected to work this way.")), 235, 235, 35
+			bmes lang(localText("ミクラネシス「「「アカシックネットワークがこのように動作するとは想定外だね…」」」", "米克拉内希斯“““没想到阿卡夏网络会这样运作……”””"), "Mikraanesis says, " + cnvtalk("Akashic Network is unexpected to work this way.")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1400 ) {
 			pos inf_clockw + 80, inf_clocky + 80
 			color 0, 0, 0
-			bmes lang("テスカトリポカ「我の魂もここにある。共に戦うぞ、" + cdatan(CDATAN_NAME, CHARA_PLAYER) + "！」", "Tezcatlipoca cheers, " + cnvtalk("My soul is also here. I will fight together!")), 235, 235, 35
+			bmes lang(localText("テスカトリポカ「我の魂もここにある。共に戦うぞ、", "特斯卡特利波卡「我的灵魂也在此。一同战斗吧，") + cdatan(CDATAN_NAME, CHARA_PLAYER) + "！」", "Tezcatlipoca cheers, " + cnvtalk("My soul is also here. I will fight together!")), 235, 235, 35
 		}
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1650 ) {
@@ -1489,355 +1489,355 @@
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1600 ) {
 			pos inf_clockw + 80, inf_clocky + 50
 			color 0, 0, 0
-			bmes lang("ラーネイレ「いけない。このままでは…手遅れになってしまうわ…！」", "Larneire cries, " + cnvtalk("No...before it is too late...!")), 235, 235, 35
+			bmes lang(localText("ラーネイレ「いけない。このままでは…手遅れになってしまうわ…！」", "拉内蕾“不行。再这样下去……就来不及了……！”"), "Larneire cries, " + cnvtalk("No...before it is too late...!")), 235, 235, 35
 		}
 		if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) >= 1550 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_1) < 1650 ) {
 			pos inf_clockw + 30, inf_clocky + 65
 			color 0, 0, 0
-			bmes lang("ロミアス「まだまだ、これからだろう！？」", "Lomias encourages, " + cnvtalk("It hasn't even started yet... hasn't it!?")), 235, 235, 35
+			bmes lang(localText("ロミアス「まだまだ、これからだろう！？」", "罗米亚斯“这才刚开始呢！？”"), "Lomias encourages, " + cnvtalk("It hasn't even started yet... hasn't it!?")), 235, 235, 35
 		}
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("シナア「この猫蛇野郎が生み出す不幸を、アタシは認めないのニャ！」", "Sinaha growls, " + cnvtalk("I don't approve of the misery this cat-snake creates meow!")), 235, 235, 35
+		bmes lang(localText("シナア「この猫蛇野郎が生み出す不幸を、アタシは認めないのニャ！」", "希娜亚“这猫蛇混蛋制造的不幸，我可不承认喵！”"), "Sinaha growls, " + cnvtalk("I don't approve of the misery this cat-snake creates meow!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 290 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ラシエル「失敗したらお仕置きよ」", "Arasiel laughs, " + cnvtalk("I will punish you if you fail!")), 235, 235, 35
+		bmes lang(localText("ラシエル「失敗したらお仕置きよ」", "拉希尔“失败了就惩罚你哦”"), "Arasiel laughs, " + cnvtalk("I will punish you if you fail!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ネヘルタード「今こそ、星の光の祝福を…」", "Amurdad prays, " + cnvtalk("May you have the blessing of the Starlight...")), 235, 235, 35
+		bmes lang(localText("ネヘルタード「今こそ、星の光の祝福を…」", "奈赫尔塔德“现在，献上星光之祝福……”"), "Amurdad prays, " + cnvtalk("May you have the blessing of the Starlight...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ウリカグアル「フハハ！根性見せな！」", "Urcaguary laughs, " + cnvtalk("Muwahaha! Show your guts!")), 235, 235, 35
+		bmes lang(localText("ウリカグアル「フハハ！根性見せな！」", "乌利卡古阿尔“哈哈！拿出骨气来！”"), "Urcaguary laughs, " + cnvtalk("Muwahaha! Show your guts!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("カラヴィカ「イェーイ！愛してるぜベイベー！」", "Karavika shouts, " + cnvtalk("Yeahhhhh! I love you, baby!!")), 235, 235, 35
+		bmes lang(localText("カラヴィカ「イェーイ！愛してるぜベイベー！」", "卡拉维卡“耶！我爱你宝贝！”"), "Karavika shouts, " + cnvtalk("Yeahhhhh! I love you, baby!!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ガルジエム「貴君の戦いは勲章ものだ」", "Garziem praises, " + cnvtalk("I want to give your battle a medal!")), 235, 235, 35
+		bmes lang(localText("ガルジエム「貴君の戦いは勲章ものだ」", "加尔杰姆“你的战斗足以授勋”"), "Garziem praises, " + cnvtalk("I want to give your battle a medal!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 700 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 790 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ロヴィト「君は大勢の想いに守られているのですね…」", "Rovid nods, " + cnvtalk("You are protected by many wishes...")), 235, 235, 35
+		bmes lang(localText("ロヴィト「君は大勢の想いに守られているのですね…」", "罗维特「你被众人的思念守护着呢…」"), "Rovid nods, " + cnvtalk("You are protected by many wishes...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2000 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2090 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ミシェス「冒険者さん、お願いだから、負けないで」", "Miches prays, " + cnvtalk("I beg of you adventurer, don't lose...")), 235, 235, 35
+		bmes lang(localText("ミシェス「冒険者さん、お願いだから、負けないで」", "米歇斯「冒险者，拜托了，不要输」"), "Miches prays, " + cnvtalk("I beg of you adventurer, don't lose...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("シーナ「お客さま、大丈夫ですか？！」", "Shena panics, " + cnvtalk("Ahhh! Are you alright sir?")), 235, 235, 35
+		bmes lang(localText("シーナ「お客さま、大丈夫ですか？！」", "谢娜「客人，您没事吧？！」"), "Shena panics, " + cnvtalk("Ahhh! Are you alright sir?")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2290 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ロイター「おい。この脳裏に流れてくる悪夢を早く終わらせろ」", "Loyter orders " + cnvtalk("Hey you! End the nightmare that runs through my brain early!")), 235, 235, 35
+		bmes lang(localText("ロイター「おい。この脳裏に流れてくる悪夢を早く終わらせろ」", "罗伊特「喂。快让这脑海中流淌的噩梦结束吧」"), "Loyter orders " + cnvtalk("Hey you! End the nightmare that runs through my brain early!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("パエル「悪い神様なんていらない！」", "Pael cries, " + cnvtalk("I don't need a bad god!")), 235, 235, 35
+		bmes lang(localText("パエル「悪い神様なんていらない！」", "帕艾尔「不需要什么坏神明！」"), "Pael cries, " + cnvtalk("I don't need a bad god!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ラファエロ「負けるんじゃないぞ。お前さんから貰った嫁が悲しむからな」", "Raphael worries, " + cnvtalk("The wife I got from you seems to cry...")), 235, 235, 35
+		bmes lang(localText("ラファエロ「負けるんじゃないぞ。お前さんから貰った嫁が悲しむからな」", "拉斐罗「可别输了。你给的媳妇会伤心的」"), "Raphael worries, " + cnvtalk("The wife I got from you seems to cry...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("リリアン「今、ポピーといっしょに冒険者さんを応援しているの！」", "Rilian encourages, " + cnvtalk("I support adventurer with Poppy!")), 235, 235, 35
+		bmes lang(localText("リリアン「今、ポピーといっしょに冒険者さんを応援しているの！」", "莉莉安「现在正和波比一起为冒险者加油呢！」"), "Rilian encourages, " + cnvtalk("I support adventurer with Poppy!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("タム「こんな猫顔の怪物と戦ってくれていたんですね…」", "Tam moans, " + cnvtalk("You were fighting a cat-faced monster like this!?")), 235, 235, 35
+		bmes lang(localText("タム「こんな猫顔の怪物と戦ってくれていたんですね…」", "塔姆「你一直在和这种猫脸怪物战斗啊…」"), "Tam moans, " + cnvtalk("You were fighting a cat-faced monster like this!?")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2700 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2790 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ギルバート「おお、勇者よ！諦めないでくれ！フハハハア！」", "Gilbert laughs, " + cnvtalk("Ah, the bravest of the brave! Don't give up! Muwahaha!")), 235, 235, 35
+		bmes lang(localText("ギルバート「おお、勇者よ！諦めないでくれ！フハハハア！」", "吉尔伯特「噢，勇者啊！不要放弃！呼哈哈哈哈！」"), "Gilbert laughs, " + cnvtalk("Ah, the bravest of the brave! Don't give up! Muwahaha!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2800 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2890 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("アインク「私にはできないことも、あなたならきっとできるはずです！」", "Ainc encourages, " + cnvtalk("You can do things I can't do!")), 235, 235, 35
+		bmes lang(localText("アインク「私にはできないことも、あなたならきっとできるはずです！」", "艾因克「我做不到的事，你一定可以做到！」"), "Ainc encourages, " + cnvtalk("You can do things I can't do!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 2900 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 2990 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("アーノルド「どうか、この死地を切り抜けて生還してください！」", "Arnord wishes, " + cnvtalk("Please survive this battlefield!")), 235, 235, 35
+		bmes lang(localText("アーノルド「どうか、この死地を切り抜けて生還してください！」", "阿诺德「请务必闯过这死地，活着回来！」"), "Arnord wishes, " + cnvtalk("Please survive this battlefield!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3000 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3090 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ミーア「にゃんこ溢れるこの世界を～守ってほしいでありますぅ！」", "Mia prays, " + cnvtalk("Mia want nyou to protect this world full of cats!")), 235, 235, 35
+		bmes lang(localText("ミーア「にゃんこ溢れるこの世界を～守ってほしいでありますぅ！」", "米娅「希望你能守护这个充满喵喵的世界～！」"), "Mia prays, " + cnvtalk("Mia want nyou to protect this world full of cats!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("レントン「君には生きる価値がある…私と違って」", "Renton mutters, " + cnvtalk("You are worth living...unlike me...")), 235, 235, 35
+		bmes lang(localText("レントン「君には生きる価値がある…私と違って」", "伦顿「你有活下去的价值…和我不一样」"), "Renton mutters, " + cnvtalk("You are worth living...unlike me...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3290 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("マークス「フッ。泥棒に応援される気分はどうです？」", "Marks laughs, " + cnvtalk("Heh, how do you feel about being supported by a thief?")), 235, 235, 35
+		bmes lang(localText("マークス「フッ。泥棒に応援される気分はどうです？」", "马克斯「呵。被小偷加油是什么感觉？」"), "Marks laughs, " + cnvtalk("Heh, how do you feel about being supported by a thief?")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ノエル「そいつに勝ったらカミゴロシくんって呼んであげるわ」", "Noel laughs, " + cnvtalk("If you win, I'll call you god-killer!")), 235, 235, 35
+		bmes lang(localText("ノエル「そいつに勝ったらカミゴロシくんって呼んであげるわ」", "诺伊尔「打赢那家伙，我就叫你弑神君」"), "Noel laughs, " + cnvtalk("If you win, I'll call you god-killer!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("イコール「おうおう、諦めたらそこで実験終了じゃぞ」", "Icolle yells, " + cnvtalk("Oh oh oh! If you give up, the experiment is over!")), 235, 235, 35
+		bmes lang(localText("イコール「おうおう、諦めたらそこで実験終了じゃぞ」", "伊可尔「哦哦，放弃的话实验就到此结束了哦」"), "Icolle yells, " + cnvtalk("Oh oh oh! If you give up, the experiment is over!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("バルザック「世界規模のゴミ野郎を片づけちまいな！」", "Balzak shouts, " + cnvtalk("Clean up world-class trash!")), 235, 235, 35
+		bmes lang(localText("バルザック「世界規模のゴミ野郎を片づけちまいな！」", "巴尔扎克「把世界级的垃圾混蛋收拾掉吧！」"), "Balzak shouts, " + cnvtalk("Clean up world-class trash!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("レヴラス「あなたなら勝ってくれると信じていますよ」", "Revlus says, " + cnvtalk("I believe you will win!")), 235, 235, 35
+		bmes lang(localText("レヴラス「あなたなら勝ってくれると信じていますよ」", "雷弗拉斯「我相信你一定会赢的」"), "Revlus says, " + cnvtalk("I believe you will win!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3700 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3790 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("フレイ「神だろうと鍛えれば打倒できる。そうだろう？」", "Fray laughs, " + cnvtalk("You can kill even god if you train!")), 235, 235, 35
+		bmes lang(localText("フレイ「神だろうと鍛えれば打倒できる。そうだろう？」", "弗雷「就算是神，锻炼也能打倒。对吧？」"), "Fray laughs, " + cnvtalk("You can kill even god if you train!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 3800 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 3890 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("シン「生きろ。命を奪われるくらいなら先に奪え」", "Sin orders, " + cnvtalk("Survive! Don't lose your life...")), 235, 235, 35
+		bmes lang(localText("シン「生きろ。命を奪われるくらいなら先に奪え」", "辛「活下去。与其被夺命，不如先夺」"), "Sin orders, " + cnvtalk("Survive! Don't lose your life...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4290 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("コネリー「おぬしはわしらの誇りだ！」", "Conery encourages, " + cnvtalk("You are our pride!")), 235, 235, 35
+		bmes lang(localText("コネリー「おぬしはわしらの誇りだ！」", "康奈利「你是我们的骄傲！」"), "Conery encourages, " + cnvtalk("You are our pride!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("謎の科学者「お願い。あの子達には希望が必要なの」", "Strange scientist says, " + cnvtalk("Little sisters need hope...")), 235, 235, 35
+		bmes lang(localText("謎の科学者「お願い。あの子達には希望が必要なの」", "谜之科学家「拜托了。那些孩子需要希望」"), "Strange scientist says, " + cnvtalk("Little sisters need hope...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("犬のおまわりさん「この世界のためにも、どうかよろしくお願いなのです！」", "Dog cop asks, " + cnvtalk("Good luck for this world!")), 235, 235, 35
+		bmes lang(localText("犬のおまわりさん「この世界のためにも、どうかよろしくお願いなのです！」", "狗巡警「为了这个世界，拜托你了！」"), "Dog cop asks, " + cnvtalk("Good luck for this world!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ミーリス「もはや軍では対処できない…！貴方に託します」", "Milis exclaims, " + cnvtalk("The military is finding themselves in over their heads!! I leave this to you.")), 235, 235, 35
+		bmes lang(localText("ミーリス「もはや軍では対処できない…！貴方に託します」", "米莉斯「军队已经无法应对了…！就托付给你了」"), "Milis exclaims, " + cnvtalk("The military is finding themselves in over their heads!! I leave this to you.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4700 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4790 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("オービル「ちょっ、あんたならなんとかできるだろ？そう言ってくれ！」", "Orville asks, " + cnvtalk("Hey, you can handle this, can't you? Tell me!")), 235, 235, 35
+		bmes lang(localText("オービル「ちょっ、あんたならなんとかできるだろ？そう言ってくれ！」", "奥维尔「喂，你总能想办法的吧？快这么说啊！」"), "Orville asks, " + cnvtalk("Hey, you can handle this, can't you? Tell me!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4800 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4890 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ザナード「よう。俺様はお前を信じてるぜ！」", "Zernard laughs, " + cnvtalk("Hey. I believe in you, man!")), 235, 235, 35
+		bmes lang(localText("ザナード「よう。俺様はお前を信じてるぜ！」", "扎纳德「哟。本大爷相信你！」"), "Zernard laughs, " + cnvtalk("Hey. I believe in you, man!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 4900 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 4990 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("豹頭の戦士「俺などの力が何かになるものならば、いくらでも力になってやりたいと思う」", "The leopard warrior says, " + cnvtalk("If I were able to, I would help in any way I could.")), 235, 235, 35
+		bmes lang(localText("豹頭の戦士「俺などの力が何かになるものならば、いくらでも力になってやりたいと思う」", "豹头战士「若我的力量能派上用场，我愿倾尽全力相助」"), "The leopard warrior says, " + cnvtalk("If I were able to, I would help in any way I could.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 5000 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 5090 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("メファン「すまない！報酬は出せないが頑張ってほしい！」", "Mefan apologizes, " + cnvtalk("Apologies! I can't pay you back for this, but do your best!")), 235, 235, 35
+		bmes lang(localText("メファン「すまない！報酬は出せないが頑張ってほしい！」", "梅凡「抱歉！虽然给不了报酬，但请你加油！」"), "Mefan apologizes, " + cnvtalk("Apologies! I can't pay you back for this, but do your best!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 5100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 5190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ルーネ「ご主人様、メイドの皆で勝利を願っています！」", "Lune cheers, " + cnvtalk("Master, all the maids wish you victory!")), 235, 235, 35
+		bmes lang(localText("ルーネ「ご主人様、メイドの皆で勝利を願っています！」", "露内「主人，女仆们都在为您祈祷胜利！」"), "Lune cheers, " + cnvtalk("Master, all the maids wish you victory!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 5200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 5290 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("たけのこ「世界全土が焼き払われちゃかなわないからな！」", "Bamboo Sprout laughs, " + cnvtalk("We can't afford to have the whole world burn to the ground!")), 235, 235, 35
+		bmes lang(localText("たけのこ「世界全土が焼き払われちゃかなわないからな！」", "竹笋「要是全世界都被烧光可就糟了！」"), "Bamboo Sprout laughs, " + cnvtalk("We can't afford to have the whole world burn to the ground!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 5300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 5390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("カイル「父さま、冒険者さんの無事を一緒に祈ろう」", "Kyle prays, " + cnvtalk("Father, let us pray together for the adventurer's safety.")), 235, 235, 35
+		bmes lang(localText("カイル「父さま、冒険者さんの無事を一緒に祈ろう」", "凯尔「父亲大人，我们一起为冒险者祈祷平安吧」"), "Kyle prays, " + cnvtalk("Father, let us pray together for the adventurer's safety.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 5400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 5490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("姉「お姉ちゃんを泣かせないでね？」", "Older sister requests, " + cnvtalk("Don't make my big sister cry, okay?")), 235, 235, 35
+		bmes lang(localText("姉「お姉ちゃんを泣かせないでね？」", "姐姐「别让姐姐哭哦？」"), "Older sister requests, " + cnvtalk("Don't make my big sister cry, okay?")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 6400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 6490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ライエ「君が、平穏な生活を取り戻せますように…」", "Eila prays, " + cnvtalk("May you find peace in your life.")), 235, 235, 35
+		bmes lang(localText("ライエ「君が、平穏な生活を取り戻せますように…」", "莱艾「愿你……能重拾平静的生活……」"), "Eila prays, " + cnvtalk("May you find peace in your life.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 6600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 6690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("シラハ「" + _onii(cdata(CDATA_SEX, CHARA_PLAYER)) + "さん、負けないで！」", "Siraha cries, " + cnvtalk("Don't lose, " + name(CHARA_PLAYER) + "!")), 235, 235, 35
+		bmes lang(localText("シラハ「", "希拉哈「") + _onii(cdata(CDATA_SEX, CHARA_PLAYER)) + localText("さん、負けないで！」", "先生，别输啊！"), "Siraha cries, " + cnvtalk("Don't lose, " + name(CHARA_PLAYER) + "!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 7100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 7190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ナプラス「私、あなたの持つ可能性を信じてるよ」", "Naplus says, " + cnvtalk("I have faith in your potential.")), 235, 235, 35
+		bmes lang(localText("ナプラス「私、あなたの持つ可能性を信じてるよ」", "纳普拉斯「我相信你所拥有的可能性」"), "Naplus says, " + cnvtalk("I have faith in your potential.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 7300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 7390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ナズナ「もっと鍛えておくべきだったな」", "Nazuna remarks, " + cnvtalk("I should have trained you even harder.")), 235, 235, 35
+		bmes lang(localText("ナズナ「もっと鍛えておくべきだったな」", "娜兹娜「早该多加锻炼的」"), "Nazuna remarks, " + cnvtalk("I should have trained you even harder.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 7600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 7690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("アリス「死中ニ活アリッス」", "Alice says, " + cnvtalk("There is life in death, Alice.")), 235, 235, 35
+		bmes lang(localText("アリス「死中ニ活アリッス」", "爱丽丝「死中有生」"), "Alice says, " + cnvtalk("There is life in death, Alice.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 7700 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 7790 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ネイン「よく分からないけど…負けるんじゃないわよ！」", "Nein cheers, " + cnvtalk("I have no idea what's going on, but... you'd better not lose!")), 235, 235, 35
+		bmes lang(localText("ネイン「よく分からないけど…負けるんじゃないわよ！」", "内因「虽然不太懂……你可别输啊！」"), "Nein cheers, " + cnvtalk("I have no idea what's going on, but... you'd better not lose!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 7900 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 7990 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ガージンド「この星にこんな怪物が潜んでいたとは…」", "Jin remarks, " + cnvtalk("I had no idea such a monster was lurking on this planet...")), 235, 235, 35
+		bmes lang(localText("ガージンド「この星にこんな怪物が潜んでいたとは…」", "加金德「没想到这颗星上竟潜藏着这种怪物……」"), "Jin remarks, " + cnvtalk("I had no idea such a monster was lurking on this planet...")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 8000 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 8090 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("イルマ「どんな力も、どんな技術も、全ては使う者次第なんじゃ！」", "Irma laughs, " + cnvtalk("It doesn't matter how much power or skill you have - it's all about how you use it!")), 235, 235, 35
+		bmes lang(localText("イルマ「どんな力も、どんな技術も、全ては使う者次第なんじゃ！」", "伊尔玛「无论什么力量、什么技术，全看使用者如何运用！」"), "Irma laughs, " + cnvtalk("It doesn't matter how much power or skill you have - it's all about how you use it!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 8100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 8190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("スピファル「なんだ、半竜じゃなくて半蛇か…あなたに任せるね」", "Spipha orders, " + cnvtalk("So it's half snake instead of half dragon... I leave this to you.")), 235, 235, 35
+		bmes lang(localText("スピファル「なんだ、半竜じゃなくて半蛇か…あなたに任せるね」", "斯皮法尔「什么嘛，不是半龙而是半蛇啊……就交给你了」"), "Spipha orders, " + cnvtalk("So it's half snake instead of half dragon... I leave this to you.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 8400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 8490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ミヅキ「わしは…おぬしに勝ってほしいっ！」", "Abyss Princess cheers, " + cnvtalk("I... want you to win!")), 235, 235, 35
+		bmes lang(localText("ミヅキ「わしは…おぬしに勝ってほしいっ！」", "米兹奇「我……希望你能赢！」"), "Abyss Princess cheers, " + cnvtalk("I... want you to win!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 9100 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 9190 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("エユル「横でレナイも応援しているよ」", "Regulus says, " + cnvtalk("Renai is cheering for you at my side.")), 235, 235, 35
+		bmes lang(localText("エユル「横でレナイも応援しているよ」", "艾尤尔「蕾娜伊也在旁边为你加油哦」"), "Regulus says, " + cnvtalk("Renai is cheering for you at my side.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 9200 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 9290 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ライゼル「…！」", "Raizel gasps, " + cnvtalk("!!")), 235, 235, 35
+		bmes lang(localText("ライゼル「…！」", "莱泽尔「……！」"), "Raizel gasps, " + cnvtalk("!!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 9300 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 9390 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("シュライダ「忘れるな、生きて帰るまでが仕事だ」", "Shuraida states, " + cnvtalk("Don't forget - it's your job to make it out of this alive.")), 235, 235, 35
+		bmes lang(localText("シュライダ「忘れるな、生きて帰るまでが仕事だ」", "舒莱达「别忘了，活着回来才算完成任务」"), "Shuraida states, " + cnvtalk("Don't forget - it's your job to make it out of this alive.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 9400 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 9490 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("マルカ「そいつが何を企んでるのか知らないけど、やっちゃえ！」", "Marka cheers, " + cnvtalk("I don't know what that guy is up to, but get him good!")), 235, 235, 35
+		bmes lang(localText("マルカ「そいつが何を企んでるのか知らないけど、やっちゃえ！」", "玛尔卡「不知道那家伙在打什么主意，上吧！」"), "Marka cheers, " + cnvtalk("I don't know what that guy is up to, but get him good!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 10500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 10590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("シズル「いひひ…少しばかり介入させてもらいますのじゃ」", "Ssil snickers, " + cnvtalk("Heehee... Looks like I'll have to intervene for a bit.")), 235, 235, 35
+		bmes lang(localText("シズル「いひひ…少しばかり介入させてもらいますのじゃ」", "静「嘻嘻……让我稍微介入一下吧」"), "Ssil snickers, " + cnvtalk("Heehee... Looks like I'll have to intervene for a bit.")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 10900 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 10990 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ベルファート「君はクロやんと再会させてくれた恩人だ！無事を祈っている！」", "Belphat prays, " + cnvtalk("You're the one who reunited me with Kuro-chan! I hope you'll be okay!")), 235, 235, 35
+		bmes lang(localText("ベルファート「君はクロやんと再会させてくれた恩人だ！無事を祈っている！」", "贝尔法特「你可是让我和克罗重逢的恩人！祝你平安！」"), "Belphat prays, " + cnvtalk("You're the one who reunited me with Kuro-chan! I hope you'll be okay!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 11500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 11590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("ランカータ「母上…あの人をお守りください…！」", "Lankata pleads, " + cnvtalk("Mother... please protect this adventurer!")), 235, 235, 35
+		bmes lang(localText("ランカータ「母上…あの人をお守りください…！」", "兰卡塔「母亲大人……请保佑那个人……！」"), "Lankata pleads, " + cnvtalk("Mother... please protect this adventurer!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 12600 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 12690 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("カラ太「ゼミでやったところを思い出して！」", "Karata pleads, " + cnvtalk("Remember all of your training back in the seminars!")), 235, 235, 35
+		bmes lang(localText("カラ太「ゼミでやったところを思い出して！」", "卡拉太「回想一下研讨课上讲过的内容！」"), "Karata pleads, " + cnvtalk("Remember all of your training back in the seminars!")), 235, 235, 35
 	}
 	if ( gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) >= 13500 & gdata(GDATA_FLAG_CUT_IN_MESSAGE_2) < 13590 ) {
 		gdata(GDATA_FLAG_CUT_IN_MESSAGE_2)++
 		pos inf_clockw + 80, inf_clocky + 95
 		color 0, 0, 0
-		bmes lang("カルラ「Etherwindの因果が、あなたの力になるわ」", "Karura reassures, " + cnvtalk("The fate of the Etherwind will give you strength.")), 235, 235, 35
+		bmes lang(localText("カルラ「Etherwindの因果が、あなたの力になるわ」", "卡尔拉「以太之风的因果，将成为你的力量」"), "Karura reassures, " + cnvtalk("The fate of the Etherwind will give you strength.")), 235, 235, 35
  	}
 
 	if ( TweakData(TWEAK_GAMEPLAY_CG_DISABLE_CURTAIN_CALL, TWEAK_CATEGORY_GAMEPLAY) == FALSE ) {
@@ -1845,7 +1845,7 @@
 			if ( jp ) {
 				pos inf_clockw + 380, inf_clocky + 17
 				color 0, 0, 0
-				bmes "早くこの場を離れたほうがいい気がする…", 235, 35, 35
+				bmes localText("早くこの場を離れたほうがいい気がする…", "感觉最好快点离开这里…"), 235, 35, 35
 			}
 			if ( en ) {
 				pos inf_clockw + 380, inf_clocky + 17
@@ -1857,7 +1857,7 @@
 			if ( jp ) {
 				pos inf_clockw + 380, inf_clocky + 17
 				color 0, 0, 0
-				bmes "*カーテンコール*", 235, 35, 35
+				bmes localText("*カーテンコール*", "*谢幕*"), 235, 35, 35
 			}
 			if ( en ) {
 				pos inf_clockw + 380, inf_clocky + 17
@@ -2041,7 +2041,7 @@
 		}
 		pos 16, inf_clocky + 105 + ap3 * 16
 		color 0, 0, 0
-		bmes "" + strmid(skillname(ap), 0, 6), 255, 255, 255
+		bmes "" + textLeft(skillname(ap), 6), 255, 255, 255
 		skilltmps = "" + sdata(STARTING_SKILL_SPACT + ap, ap2) / 1000
 		pos 66, inf_clocky + 105 + ap3 * 16
 		color 0, 0, 0
@@ -2068,7 +2068,7 @@
 		}
 		pos 16 + xshift@DP, inf_clocky + 105 + ap3 * 16
 		color 0, 0, 0
-		bmes "" + strmid(skillname(ap), 0, 6), 255, 255, 255
+		bmes "" + textLeft(skillname(ap), 6), 255, 255, 255
 		skilltmps = "" + sdata(STARTING_SKILL_SPACT + ap, ap2) / 1000
 		pos 66 + xshift@DP, inf_clocky + 105 + ap3 * 16
 		color 0, 0, 0
@@ -2097,7 +2097,7 @@
 			if ( cnt > 15 & cdata(CDATA_RELATION, cnt) != RELATION_ALLY ) { continue }
 			if ((cdata(CDATA_EXIST, cnt) == CHAR_STATE_ALIVE | cdata(CDATA_EXIST, cnt) == CHAR_STATE_ALLY_DEAD) & (cbit(CHARA_BIT_STETHOSCOPE, cnt) | (cnt > 15 & cdata(CDATA_RELATION, cnt) == RELATION_ALLY))) {
 				s@DP = cdatan(CDATAN_NAME, cnt)
-				s@DP = strmid(s@DP, 0, 20)
+				s@DP = textLeft(s@DP, 20)
 				pos 16 + othersidexshift@DP, apright@dp
 				color 0, 0, 0
 				bmes s@DP, 255, 35 + 220 * (cdata(CDATA_EXIST, cnt) == CHAR_STATE_ALIVE), 35 + 220 * (cdata(CDATA_EXIST, cnt) == CHAR_STATE_ALIVE)
@@ -2301,7 +2301,7 @@
 	msgx = 20
 	msgy = 30
 	sx = 760
-	sx = strlen(s) * 8 + 45
+	sx = textWidth(s) * 8 + 45
 	if ( sx > 760 ) {
 		sx = 760
 	}
@@ -6670,14 +6670,14 @@
 
 #defcfunc cnveqweight int cnveqweight_arg1
 	if ( cdata(CDATA_EQUIP_WEIGHT, cnveqweight_arg1) >= 35000 ) {
-		return lang("(重装備)", "(Heavy)")
+		return lang3("(重装備)", "(Heavy)", "(重装备)")
 	}
 
 	if ( cdata(CDATA_EQUIP_WEIGHT, cnveqweight_arg1) >= 15000 ) {
-		return lang("(中装備)", "(Medium)")
+		return lang3("(中装備)", "(Medium)", "(中装备)")
 	}
 
-	return lang("(軽装備)", "(Light)")
+	return lang3("(軽装備)", "(Light)", "(轻装备)")
 
 #defcfunc calcexpalive int calcexpalive_arg1
 	return calcexpalive_arg1 * 100
@@ -6708,7 +6708,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_NECK) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_NECK) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_NECK) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_NECK) + "!")
 				break
 			}
 		}
@@ -6718,7 +6718,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_BACK) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_BACK) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_BACK) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_BACK) + "!")
 				break
 			}
 		}
@@ -6728,7 +6728,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_HAND) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_HAND) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_HAND) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_HAND) + "!")
 				break
 			}
 		}
@@ -6738,7 +6738,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_RING) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_RING) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_RING) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_RING) + "!")
 				break
 			}
 		}
@@ -6748,7 +6748,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_ARM) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_ARM) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_ARM) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_ARM) + "!")
 				break
 			}
 		}
@@ -6758,7 +6758,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_WAIST) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_WAIST) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_WAIST) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_WAIST) + "!")
 				break
 			}
 		}
@@ -6768,7 +6768,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_LEG) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_LEG) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_LEG) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_LEG) + "!")
 				break
 			}
 		}
@@ -6778,7 +6778,7 @@
 				break
 			}
 			else {
-				txt lang(name(r1) + "の身体から新たな" + bodyn(EQUIP_SLOT_HEAD) + "が生えてきた！", name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_HEAD) + "!")
+				txt lang(name(r1) + localText("の身体から新たな", "的身体长出了新的") + bodyn(EQUIP_SLOT_HEAD) + localText("が生えてきた！", "！"), name(r1) + " grow" + _s(r1) + " a new " + bodyn(EQUIP_SLOT_HEAD) + "!")
 				break
 			}
 		}
@@ -6798,10 +6798,10 @@
 			if ( r2 == 0 ) {
 				txtef COLOR_GREEN
 				if ( r1 == CHARA_PLAYER ) {
-					txt lang(name(r1) + "はレベル" + cdata(CDATA_LEVEL, r1) + "になった！", name(r1) + " have gained a level.")
+					txt lang(name(r1) + localText("はレベル", "是等级") + cdata(CDATA_LEVEL, r1) + localText("になった！", "成为了！"), name(r1) + " have gained a level.")
 				}
 				else {
-					txt lang(name(r1) + "は成長した。", name(r1) + " " + have(r1) + " grown up.")
+					txt lang(name(r1) + localText("は成長した。", "成长了。"), name(r1) + " " + have(r1) + " grown up.")
 				}
 			}
 		}
@@ -6831,7 +6831,7 @@
 				if ( gdata(GDATA_FLAG_GAME_MODE) != 2 & gdata(GDATA_FLAG_GAME_MODE) != 5 ) {
 					snd SOUNDLIST_CHIME
 					txtef COLOR_RED
-					txt lang("注意！スペルボーナスは100以上あると新たに獲得できない。", "Caution! While the spell bonus is 100 or more, you cannot get new.")
+					txt lang3("注意！スペルボーナスは100以上あると新たに獲得できない。", "Caution! While the spell bonus is 100 or more, you cannot get new.", "注意！法术加成超过100时无法再获得。")
 				}
 			}
 
@@ -8115,7 +8115,7 @@
 			}
 			if ( synccheck(cc, -1) ) {
 				txtef COLOR_RED
-				txt lang(name(cc) + "の渾身の一撃が炸裂した。", name(cc) + " attacked with full power.")
+				txt lang(name(cc) + localText("の渾身の一撃が炸裂した。", "的全力一击炸裂了。"), name(cc) + " attacked with full power.")
 				txtmore
 			}
 			if ( encharge == 100 ) {
@@ -8149,7 +8149,7 @@
 				pierce = 100
 				if ( synccheck(cc, -1) ) {
 					txtef COLOR_YELLOW
-					txt lang(name(cc) + "は腕をねじり鋭い突きを放った。", "\"Drill Sword!\" " + name(cc) + " twist" + _s(cc) + " " + his(cc) + " arm and deliver" + _s(cc) + " a piercing blow.")
+					txt lang(name(cc) + localText("は腕をねじり鋭い突きを放った。", "扭动手臂放出了锐利的突刺。"), "\"Drill Sword!\" " + name(cc) + " twist" + _s(cc) + " " + his(cc) + " arm and deliver" + _s(cc) + " a piercing blow.")
 					gdata(GDATA_PIERCING_BONUS) = 3
 					txtmore
 				}
@@ -8159,7 +8159,7 @@
 			pierce = 100
 			if ( synccheck(cc, -1) ) {
 				txtef COLOR_YELLOW
-				txt lang(" *シャキーン* ", " *vorpal* ")
+				txt lang3(" *シャキーン* ", " *vorpal* ", " *锵* ")
 				gdata(GDATA_PIERCING_BONUS) = 3
 				txtmore
 			}
@@ -8182,7 +8182,7 @@
 			pierce = 100
 			if ( synccheck(cc, -1) ) {
 				txtef COLOR_YELLOW
-				txt lang(" *ズバシュッ* ", " *vorpal* ")
+				txt lang3(" *ズバシュッ* ", " *vorpal* ", " *唰！* ")
 				gdata(GDATA_PIERCING_BONUS) = 1
 				txtmore
 			}
@@ -8275,18 +8275,18 @@
 #deffunc cnvbonus int cnvbonus_arg1, int cnvbonus_arg2
 	if ( cnvbonus_arg1 >= 50 & cnvbonus_arg1 < 61 ) {
 		if ( cnvbonus_arg2 > 0 ) {
-			buff += lang("　　" + skillname(cnvbonus_arg1) + "耐性に <green>クラス" + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + ") のボーナス\n", skillname(cnvbonus_arg1) + " resist <green> Class " + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + ") bonus\n")
+			buff += lang("　　" + skillname(cnvbonus_arg1) + localText("耐性に <green>クラス", "抗性获得 <green>等级") + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + localText(") のボーナス\n", ") 的加成\n"), skillname(cnvbonus_arg1) + " resist <green> Class " + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + ") bonus\n")
 		}
 		if ( cnvbonus_arg2 < 0 ) {
-			buff += lang("　　" + skillname(cnvbonus_arg1) + "耐性に <red>クラス" + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + ") のマイナス修正\n", skillname(cnvbonus_arg1) + " resist <red> Class " + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + ") penalty\n")
+			buff += lang("　　" + skillname(cnvbonus_arg1) + localText("耐性に <red>クラス", "抗性受到 <red>等级") + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + localText(") のマイナス修正\n", ") 的负面修正\n"), skillname(cnvbonus_arg1) + " resist <red> Class " + cnvbonus_arg2 / 50 + "<col>(" + cnvbonus_arg2 + ") penalty\n")
 		}
 	}
 	else {
 		if ( cnvbonus_arg2 > 0 ) {
-			buff += lang("　　" + skillname(cnvbonus_arg1) + "に <green>+" + cnvbonus_arg2 + "<col> のボーナス\n", skillname(cnvbonus_arg1) + " <green> +" + cnvbonus_arg2 + "<col> bonus\n")
+			buff += lang("　　" + skillname(cnvbonus_arg1) + localText("に <green>+", "获得 <green>+") + cnvbonus_arg2 + localText("<col> のボーナス\n", "<col> 的加成\n"), skillname(cnvbonus_arg1) + " <green> +" + cnvbonus_arg2 + "<col> bonus\n")
 		}
 		if ( cnvbonus_arg2 < 0 ) {
-			buff += lang("　　" + skillname(cnvbonus_arg1) + "に <red>" + cnvbonus_arg2 + "<col> のマイナス修正\n", skillname(cnvbonus_arg1) + " <red> " + cnvbonus_arg2 + "<col> penalty\n")
+			buff += lang("　　" + skillname(cnvbonus_arg1) + localText("に <red>", "在 <red>") + cnvbonus_arg2 + localText("<col> のマイナス修正\n", "<col> 的负修正\n"), skillname(cnvbonus_arg1) + " <red> " + cnvbonus_arg2 + "<col> penalty\n")
 		}
 	}
 	return

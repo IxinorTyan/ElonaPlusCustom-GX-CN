@@ -610,18 +610,18 @@
 		if ( gdata(GDATA_LEVEL) == 5 ) {
 			if ( gdata(GDATA_FLAG_SUB_KARAVIKA_OF_SONG_AND_DANCE) \ 3 == 0 ) {
 				txtef COLOR_GREEN
-				txt lang("コンサートを守り抜いた！", "A Legendary stage!")
+				txt lang3("コンサートを守り抜いた！", "A Legendary stage!", "成功守住了演唱会！")
 			}
 			else {
 				txtef COLOR_PURPLE
-				txt lang("コンサートを守れなかった…", "The party turned out to be a big flop...")
+				txt lang3("コンサートを守れなかった…", "The party turned out to be a big flop...", "没能守住演唱会…")
 			}
 		}
 	}
 	if ( gdata(GDATA_AREA_PREV) == AREA_DOCK ) {
 		if ( gdata(GDATA_LEVEL) == 100 ) {
 			snd SOUNDLIST_BOLT1
-			txt lang("あなた達は小型艇で消毒を行ってから帰還した。", "You return via a small boat after disinfecting it.")
+			txt lang3("あなた達は小型艇で消毒を行ってから帰還した。", "You return via a small boat after disinfecting it.", "你们用小型艇消毒后返回了。")
 			repeat MAX_CHARA_TOTAL
 				if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
 					continue
@@ -636,7 +636,7 @@
 	if ( gdata(GDATA_AREA_PREV) == AREA_BLIMP ) {
 		if ( gdata(GDATA_LEVEL) == 100 ) {
 			snd SOUNDLIST_BOLT1
-			txt lang("あなた達はエウダーナ王都から帰還した。", "You return from the Eulderna capital.")
+			txt lang3("あなた達はエウダーナ王都から帰還した。", "You return from the Eulderna capital.", "你们从艾乌达纳王都返回了。")
 			gdata(GDATA_HOUR) += 2
 			gosub *advance_hour
 		}
@@ -667,7 +667,7 @@
 					cdata(CDATA_HP, cnt) = 1
 				}
 			loop
-			txt lang("あなた達はどうにかノイエルに戻ってこられた。", "You somehow make it back to Noyel.")
+			txt lang3("あなた達はどうにかノイエルに戻ってこられた。", "You somehow make it back to Noyel.", "你们总算回到了诺伊尔。")
 			gdata(GDATA_HOUR) += 2
 			gosub *advance_hour
 		}
@@ -697,7 +697,7 @@
 					cdata(CDATA_HP, cnt) = 1
 				}
 			loop
-			txt lang("あなた達はどうにか関所に戻ってこられた。", "You return to the border station.")
+			txt lang3("あなた達はどうにか関所に戻ってこられた。", "You return to the border station.", "你们设法回到了关卡。")
 			gdata(GDATA_HOUR) += 2
 			gosub *advance_hour
 		}
@@ -725,7 +725,7 @@
 		}
 		f = 0
 		if ( feat(1) == CELL_FEATURE_DOWNSTAIRS ) {
-			msgtemp += lang("階段を降りた。", "You walk down the stairs.")
+			msgtemp += lang3("階段を降りた。", "You walk down the stairs.", "下了楼梯。")
 			f = 1
 			gdata(GDATA_LEVEL_START_ON) = 1
 			mdata(MDATA_DOWNSTAIRS_POS) = cdata(CDATA_Y, CHARA_PLAYER) * 1000 + cdata(CDATA_X, CHARA_PLAYER)
@@ -739,7 +739,7 @@
 		}
 		if ( feat(1) == CELL_FEATURE_UPSTAIRS ) {
 			if ( gdata(GDATA_AREA_PREV) != AREA_NT_SOUTH_BORDER & gdata(GDATA_LEVEL) != 100 & gdata(GDATA_AREA_PREV) != AREA_OCEAN ) {
-				msgtemp += lang("階段を昇った。", "You walk up the stairs.")
+				msgtemp += lang3("階段を昇った。", "You walk up the stairs.", "上了楼梯。")
 			}
 			f = 1
 			gdata(GDATA_LEVEL_START_ON) = 2
@@ -770,7 +770,7 @@
 				snd SOUNDLIST_MIZU
 				if ( gdata(GDATA_FLAG_SAVED_DRIFTERS) > 0 ) {
 					modkarma CHARA_PLAYER, gdata(GDATA_FLAG_SAVED_DRIFTERS) * 2
-					msgtemp += lang("漂流者は礼を言って去っていった。", "Drifter thanked you and left. (Karma + " + gdata(GDATA_FLAG_SAVED_DRIFTERS) * 2 + ")")
+					msgtemp += lang(localText("漂流者は礼を言って去っていった。", "漂流者道谢后离开了。"), "Drifter thanked you and left. (Karma + " + gdata(GDATA_FLAG_SAVED_DRIFTERS) * 2 + ")")
 				}
 			}
 		}
@@ -783,12 +783,12 @@
 					gdata(GDATA_AREA) = feat(2) + feat(3) * 100
 					/********** JAMES CUSTOM - CHALLENGE - NUKE THE BEGGAR CAVE - BEGINNING **********/
 					if ( gdata(GDATA_FLAG_MAIN) < 5 & adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_VERNIS & TweakData(TWEAK_CHALLENGE_NUKE_BEGGAR_CAVE, TWEAK_CATEGORY_CHALLENGE) == 1 ) {
-						s = lang("ヴェルニースに入る。", "Entering Vernis.")
+						s = lang3("ヴェルニースに入る。", "Entering Vernis.", "进入韦尔尼斯。")
 						file = "bg_re6"
-						buff = lang("あなたはまだ、あなたの家のエレアたちに別れを告げていない。本当にヴェルニースに入るのですか？", "You haven't said goodbye to the Eleas in your home yet. Are you sure to enter Vernis?")
+						buff = lang3("あなたはまだ、あなたの家のエレアたちに別れを告げていない。本当にヴェルニースに入るのですか？", "You haven't said goodbye to the Eleas in your home yet. Are you sure to enter Vernis?", "你还没和家里的艾蕾亚她们告别。真的要进入韦尔尼斯吗？")
 						listmax = 0
-						chatList 1, lang("当然だ", "I will enter Vernis.")
-						chatList 2, lang("彼らにはそう言うよ。", "Maybe later.")
+						chatList 1, lang3("当然だ", "I will enter Vernis.", "当然")
+						chatList 2, lang3("彼らにはそう言うよ。", "Maybe later.", "我会这样告诉他们的。")
 						gosub *re_select
 						if ( rtval == 1 ) {
 							TweakData(TWEAK_CHALLENGE_NUKE_BEGGAR_CAVE, TWEAK_CATEGORY_CHALLENGE) = (-1)
@@ -799,59 +799,59 @@
 					/********** JAMES CUSTOM - CHALLENGE - NUKE THE BEGGAR CAVE - ENDING **********/
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_VOID ) {
 						if ( itemfind(CHARA_PLAYER, ITEM_ID_LICENCE_THE_VOID_EXPLORER) == (-1) ) {
-							txt lang("あなたはこの洞窟の探索を許可されていない。", "You are not permitted to explore this dungeon.")
+							txt lang3("あなたはこの洞窟の探索を許可されていない。", "You are not permitted to explore this dungeon.", "你未被允许探索这个洞窟。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_PYRAMID ) {
 						if ( gdata(GDATA_FLAG_SUB_PYRAMID) == 0 ) {
-							txt lang("あなたはピラミッドへの招待状を持っていない。", "You don't have an invitation.")
+							txt lang3("あなたはピラミッドへの招待状を持っていない。", "You don't have an invitation.", "你没有前往金字塔的邀请函。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_JAIL ) {
-						txt lang("あなたはガードに追い返された。", "The guards turn you away from the jail.")
+						txt lang3("あなたはガードに追い返された。", "The guards turn you away from the jail.", "你被守卫赶了回来。")
 						msg_halt
 						gdata(GDATA_AREA) = AREA_WILDERNESS
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_JAIL2 ) {
-						txt lang("あなたはガードに追い返された。", "The guards turn you away from the jail.")
+						txt lang3("あなたはガードに追い返された。", "The guards turn you away from the jail.", "你被守卫赶了回来。")
 						msg_halt
 						gdata(GDATA_AREA) = AREA_WILDERNESS
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_MOUNTAIN_PASS_WINDY ) {
 						if ( gdata(GDATA_FLAG_MAIN) < 300 ) {
-							txt lang("高濃度のエーテルが辺りに充満している。近寄らない方がいいだろう。", "A high concentration of ether fills the area. You'd better stay away.")
+							txt lang3("高濃度のエーテルが辺りに充満している。近寄らない方がいいだろう。", "A high concentration of ether fills the area. You'd better stay away.", "周围充满高浓度以太。最好别靠近。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_REMIDO ) {
 						if ( gdata(GDATA_FLAG_MAIN) < 260 ) {
-							txt lang("イェルス軍が施した電子ロックによって入口は固く閉ざされていた。ロックを解除する方法を探そう。", "The Yerles army has closed the entrance via an electronic lock. I should look for a way through.")
+							txt lang3("イェルス軍が施した電子ロックによって入口は固く閉ざされていた。ロックを解除する方法を探そう。", "The Yerles army has closed the entrance via an electronic lock. I should look for a way through.", "入口被耶鲁斯军设置的电子锁牢牢封住。找找解锁的方法吧。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_ST_NORTH_BORDER ) {
 						if ( gdata(GDATA_FLAG_MAIN) == 366 ) {
-							txt lang("先にメルガスのガベラのところに話を聞きに行こう。", "I should hear what Gavela in Melugas has to say.")
+							txt lang3("先にメルガスのガベラのところに話を聞きに行こう。", "I should hear what Gavela in Melugas has to say.", "先去梅尔加斯的加贝拉那里打听消息吧。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_MAID_MANSION ) {
 						if ( gdata(GDATA_FLAG_SUB_MANSION_FOR_SALE) < 1000 ) {
-							txt lang("どうやら屋敷は売りに出されているらしく、覗いても誰もいなかった。", "No one answered the door. There's a For Sale sign in front of the mansion.")
+							txt lang3("どうやら屋敷は売りに出されているらしく、覗いても誰もいなかった。", "No one answered the door. There's a For Sale sign in front of the mansion.", "看来宅邸正在出售，窥探了一下里面没人。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_HARVEST_SHIP ) {
 						if ( gdata(GDATA_FLAG_SUB_THE_DISTANT_SEA_OF_STARS) < 2 ) {
-							txt lang("正面の入り口は固く閉ざされている。どこから入ればよいのだろう。", "The front entrance is shut tight. You have no idea how to get inside.")
+							txt lang3("正面の入り口は固く閉ざされている。どこから入ればよいのだろう。", "The front entrance is shut tight. You have no idea how to get inside.", "正门紧闭。该从哪里进去呢。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
@@ -863,21 +863,21 @@
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_YLVA_LIBRARY | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_BLIMP | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_AMUR_CAGE | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_MIRAGE_TOWER | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_RUST_PLAZA | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_DOCK | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_OL_DRAN | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_WAR_GROUND ) {
 						if ( gdata(GDATA_FLAG_MAIN) < 368 ) {
-							txt lang("先にノルンに言われた森の遺跡に行こう。", "I should go to the ruin of forest ahead.")
+							txt lang3("先にノルンに言われた森の遺跡に行こう。", "I should go to the ruin of forest ahead.", "先去诺伦所说的森林遗迹吧。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CHAOS_CRADLE ) {
 						if ( gdata(GDATA_FLAG_MAIN) < 370 ) {
-							txt lang("ただならぬ気配を感じる。もう少しこのネフィアについて調べてから探索したほうがよいだろう。", "You sense an extraordinary presence. It would be better to learn more information about this Nefia before exploring it.")
+							txt lang3("ただならぬ気配を感じる。もう少しこのネフィアについて調べてから探索したほうがよいだろう。", "You sense an extraordinary presence. It would be better to learn more information about this Nefia before exploring it.", "感觉到不寻常的气息。最好先调查一下这个奈菲亚再探索。")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
 					}
 					if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_GUARDIAN_SHRINE ) {
 						if ( gdata(GDATA_FLAG_MAIN) < 390 ) {
-							txt lang("門が固く閉じられている…。", "The gate is firmly closed...")
+							txt lang3("門が固く閉じられている…。", "The gate is firmly closed...", "大门紧闭……")
 							msg_halt
 							gdata(GDATA_AREA) = AREA_WILDERNESS
 						}
@@ -885,7 +885,7 @@
 				}
 				else {
 					if ( gdata(GDATA_WORLD_X) == 51 & gdata(GDATA_WORLD_Y) == 39 & gdata(GDATA_WORLD) == AREA_LOST_YLVA ) {
-						txt lang("中に入ろうとすると、塔は幻のように霧散してしまった…。", "When you try to enter it, the tower dissipates as a mirage...")
+						txt lang3("中に入ろうとすると、塔は幻のように霧散してしまった…。", "When you try to enter it, the tower dissipates as a mirage...", "正想进去，塔便如幻影般消散了……")
 						msg_halt
 					}
 					gdata(GDATA_AREA) = AREA_WILDERNESS
@@ -906,10 +906,10 @@
 		if ( adata(ADATA_TYPE, gdata(GDATA_AREA)) == MAP_TYPE_TOWN ) {
 			if ( gdata(GDATA_AREA) == gdata(GDATA_AREA_PREV) ) {
 				if ( gdata(GDATA_LEVEL) == 1 ) {
-					msgtemp += lang(mapname(gdata(GDATA_AREA)) + "の表層に戻った。", "You returned to the surface of " + mapname(gdata(GDATA_AREA)) + ".")
+					msgtemp += lang(mapname(gdata(GDATA_AREA)) + localText("の表層に戻った。", "回到了地表。"), "You returned to the surface of " + mapname(gdata(GDATA_AREA)) + ".")
 				}
 				else {
-					msgtemp += lang(mapname(gdata(GDATA_AREA)) + "の表層を後にした。", "You left the surface of " + mapname(gdata(GDATA_AREA)) + ".")
+					msgtemp += lang(mapname(gdata(GDATA_AREA)) + localText("の表層を後にした。", "离开了地表。"), "You left the surface of " + mapname(gdata(GDATA_AREA)) + ".")
 				}
 			}
 		}
@@ -1050,33 +1050,33 @@
 			gdata(GDATA_LEVEL_START_ON) = adata(ADATA_START_ON, gdata(GDATA_AREA))
 		}
 		if ( evfind(EVENT_DEAD) ) {
-			msgtemp += lang("あなたは復帰ポイントまで運ばれた。", "You were delivered to your home.")
+			msgtemp += lang3("あなたは復帰ポイントまで運ばれた。", "You were delivered to your home.", "你被送到了复活点。")
 			gosub *weather_change
 		}
 		else {
 			if ( adata(ADATA_TYPE, gdata(GDATA_AREA_PREV)) == MAP_TYPE_WORLD ) {
 				if ( gdata(GDATA_WORLD) == AREA_OCEAN & gdata(GDATA_AREA) != AREA_OCEAN ) {
-					msgtemp += lang("船から降りた。", "You leave your ship.")
+					msgtemp += lang3("船から降りた。", "You leave your ship.", "下了船。")
 				}
 				else {
 					if ( gdata(GDATA_FLAG_WORLD_MAP_VEHICLE_KIND) > VEHICLE_NONE ) {
-						msgtemp += lang("乗り物から降りて" + mapname(gdata(GDATA_AREA)) + "に入った。", "You got off the world-vehicle and entered " + mapname(gdata(GDATA_AREA)) + ".")
+						msgtemp += lang(localText("乗り物から降りて", "下了载具，") + mapname(gdata(GDATA_AREA)) + localText("に入った。", "进入了。"), "You got off the world-vehicle and entered " + mapname(gdata(GDATA_AREA)) + ".")
 					}
 					if ( gdata(GDATA_FLAG_WORLD_MAP_VEHICLE_KIND) == VEHICLE_NONE ) {
-						msgtemp += lang(mapname(gdata(GDATA_AREA)) + "に入った。", "You entered " + mapname(gdata(GDATA_AREA)) + ".")
+						msgtemp += lang(mapname(gdata(GDATA_AREA)) + localText("に入った。", "进入了。"), "You entered " + mapname(gdata(GDATA_AREA)) + ".")
 					}
 				}
 			}
 			else {
 				if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_OCEAN ) {
-					msgtemp += lang("船に乗った。", "You boarded your ship")
+					msgtemp += lang3("船に乗った。", "You boarded your ship", "上了船。")
 				}
 				else {
 					if ( mdata(MDATA_TYPE) == MAP_TYPE_QUEST ) {
-						msgtemp += lang(mapname(gdata(GDATA_AREA)) + "に戻った。", "You returned to " + mapname(gdata(GDATA_AREA)))
+						msgtemp += lang(mapname(gdata(GDATA_AREA)) + localText("に戻った。", "回到了。"), "You returned to " + mapname(gdata(GDATA_AREA)))
 					}
 					else {
-						msgtemp += lang(mapname(gdata(GDATA_AREA_PREV)) + "を後にした。", "You left " + mapname(gdata(GDATA_AREA_PREV)) + ".")
+						msgtemp += lang(mapname(gdata(GDATA_AREA_PREV)) + localText("を後にした。", "离开了。"), "You left " + mapname(gdata(GDATA_AREA_PREV)) + ".")
 					}
 				}
 			}
@@ -1084,14 +1084,14 @@
 		if ( gdata(GDATA_FLAG_WORLD_MAP_VEHICLE_KIND) == VEHICLE_NONE ) {
 			if ( gdata(GDATA_CARGO_WEIGHT) > gdata(GDATA_CARGO_LIMIT) ) {
 				if ( adata(ADATA_TYPE, gdata(GDATA_AREA)) == MAP_TYPE_WORLD | adata(ADATA_TYPE, gdata(GDATA_AREA)) == MAP_TYPE_LOCAL ) {
-					msgtemp += lang("荷車の重量超過でかなり鈍足になっている！ ", "The weight of your cargo burdens your traveling speed.")
+					msgtemp += lang3("荷車の重量超過でかなり鈍足になっている！ ", "The weight of your cargo burdens your traveling speed.", "货车超重，速度变得相当慢！")
 				}
 			}
 		}
 		if ( gdata(GDATA_FLAG_WORLD_MAP_VEHICLE_KIND) > VEHICLE_NONE ) {
 			if ( gdata(GDATA_CARGO_WEIGHT) > gdata(GDATA_CARGO_LIMIT) ) {
 				if ( adata(ADATA_TYPE, gdata(GDATA_AREA)) == MAP_TYPE_WORLD ) {
-					msgtemp += lang("荷車の重量超過でかなり鈍足になっている！ ", "The weight of your cargo burdens your traveling speed.")
+					msgtemp += lang3("荷車の重量超過でかなり鈍足になっている！ ", "The weight of your cargo burdens your traveling speed.", "货车超重，速度变得相当慢！")
 				}
 			}
 		}
@@ -1136,7 +1136,7 @@
 			gdata(GDATA_AREA) = AREA_MOUNTAIN_PASS
 			gdata(GDATA_LEVEL) = adata(ADATA_MAX_LEVEL, gdata(GDATA_AREA)) - 1
 			gdata(GDATA_LEVEL_START_ON) = 1
-			msgtemp += lang("マウンテンパスに降りた。", "You entered the Mountain Pass.")
+			msgtemp += lang3("マウンテンパスに降りた。", "You entered the Mountain Pass.", "下了山道。")
 		}
 	}
 	if ( gdata(GDATA_AREA) == AREA_MOUNTAIN_PASS ) {
@@ -1144,7 +1144,7 @@
 			gdata(GDATA_AREA) = AREA_LARNA
 			gdata(GDATA_LEVEL) = 1
 			gdata(GDATA_LEVEL_START_ON) = 2
-			msgtemp += lang("ラーナの村に辿りついた。", "You reached the town of Larna.")
+			msgtemp += lang3("ラーナの村に辿りついた。", "You reached the town of Larna.", "抵达了拉纳村。")
 		}
 	}
 	if ( gdata(GDATA_AREA) == AREA_ANCIENT_GARDEN ) {
@@ -1152,7 +1152,7 @@
 			gdata(GDATA_AREA) = AREA_MOUNTAIN_PASS_WINDY
 			gdata(GDATA_LEVEL) = adata(ADATA_MAX_LEVEL, gdata(GDATA_AREA)) - 1
 			gdata(GDATA_LEVEL_START_ON) = 1
-			msgtemp += lang("風の山道に降りた。", "You entered the Mountain Pass.")
+			msgtemp += lang3("風の山道に降りた。", "You entered the Mountain Pass.", "下了风之山道。")
 		}
 	}
 	if ( gdata(GDATA_AREA) == AREA_MOUNTAIN_PASS_WINDY ) {
@@ -1160,7 +1160,7 @@
 			gdata(GDATA_AREA) = AREA_ANCIENT_GARDEN
 			gdata(GDATA_LEVEL) = 1
 			gdata(GDATA_LEVEL_START_ON) = 2
-			msgtemp += lang("古の庭園に辿りついた。", "You reached the ancient garden.")
+			msgtemp += lang3("古の庭園に辿りついた。", "You reached the ancient garden.", "抵达了古老庭园。")
 		}
 	}
 	if ( gdata(GDATA_WORLD) == AREA_OCEAN ) {
@@ -1308,7 +1308,7 @@
 	if ( a ) {
 		existwrapper exedir + "tmp\\mdata_" + mid + ".s2"
 		if ( strsize != (-1) ) {
-			dialog lang("マップを初期化しますか？（注：ゲームに影響が出る可能性があります。エラーが出てマップが読み込めない場合のみ、必ず元のセーブのバックアップをとった上で実行してください。）", "Reinitialize this map? (Warning, only do this if an error occurs when loading this map. Make sure you have a backup of the current save folder before doing this.)"), 3
+			dialog lang3("マップを初期化しますか？（注：ゲームに影響が出る可能性があります。エラーが出てマップが読み込めない場合のみ、必ず元のセーブのバックアップをとった上で実行してください。）", "Reinitialize this map? (Warning, only do this if an error occurs when loading this map. Make sure you have a backup of the current save folder before doing this.)", "要初始化地图吗？（注：可能影响游戏。仅在出错导致地图无法读取时，务必先备份原存档后再执行。）"), 3
 			if ( stat == 6 ) {
 				fmode = 11
 				gosub *game_ctrlFile
@@ -1407,8 +1407,8 @@
 		randomize gdata(GDATA_RAND_SEED_A) + gdata(GDATA_AREA) * 1000 + gdata(GDATA_LEVEL)
 	}
 	if ( gdata(GDATA_AREA) == AREA_HOME ) {
-		if ( mdatan(MDATAN_NAME) == "" | mdatan(MDATAN_NAME) == lang("ノースティリス", "North Tyris") ) {
-			mdatan(MDATAN_NAME) = lang("わが家", "Your Home")
+		if ( mdatan(MDATAN_NAME) == "" | mdatan(MDATAN_NAME) == lang3("ノースティリス", "North Tyris", "诺斯提利斯") ) {
+			mdatan(MDATAN_NAME) = lang3("わが家", "Your Home", "我家")
 		}
 	}
 	else {
@@ -1497,7 +1497,7 @@
 					}
 				loop
 				if ( map_has_enemy ) {
-					usermsg += lang("  …このフロアには運命を感じる…！", "  ...You sense fortune on this map...!")
+					usermsg += lang3("  …このフロアには運命を感じる…！", "  ...You sense fortune on this map...!", "  …这层楼让我感到命运…！")
 				}
 			}
 			if ( map_has_enemy == 0 ) {
@@ -1874,52 +1874,52 @@
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_MUSIC) = MUSICLIST_MCCHAOS
 				mdata(MDATA_NO_RENEW) = 1
-				mdatan(MDATAN_NAME) = lang("新生体兵器実験場", "New Test Site")
+				mdatan(MDATAN_NAME) = lang3("新生体兵器実験場", "New Test Site", "新生体兵器实验场")
 				gdata(GDATA_LEVEL_START_ON) = 7
 				mapstartx = 4
 				mapstarty = 4
 				flt
 				characreate -1, CREATURE_ID_TESTER, 35, 1
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・キガツ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・キガツ", "tester", "梅谢拉·基加茨")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 35, 7
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・クトワ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・クトワ", "tester", "梅谢拉·克托瓦")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 39, 1
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・タシハ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・タシハ", "tester", "梅谢拉·塔西哈")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 39, 7
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・メシエ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・メシエ", "tester", "梅谢拉·梅谢")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 43, 1
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ラニサ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ラニサ", "tester", "梅谢拉·拉尼萨")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 43, 7
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・レテイ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・レテイ", "tester", "梅谢拉·雷泰")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 47, 1
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・タダケ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・タダケ", "tester", "梅谢拉·塔达凯")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 47, 7
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ドトマ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ドトマ", "tester", "梅谢拉·多托马")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 47, 10
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ラナイ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ラナイ", "tester", "梅谢拉·拉奈")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 47, 16
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ゲキツ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ゲキツ", "tester", "梅谢拉·盖基茨")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 43, 10
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ウハカ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ウハカ", "tester", "梅谢拉·乌哈卡")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 43, 16
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ナシム", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ナシム", "tester", "梅谢拉·纳西姆")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 38, 10
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・コトサ", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・コトサ", "tester", "梅谢拉·科托萨")
 				flt
 				characreate -1, CREATURE_ID_TESTER, 35, 10
-				cdatan(CDATAN_NAME, rc) = lang("メシェーラ・シテク", "tester")
+				cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・シテク", "tester", "梅谢拉·西特克")
 				put_questtarget
 				flt
 				characreate -1, CREATURE_ID_REGULUS_THE_ALTERED, 6, 4
@@ -2118,11 +2118,11 @@
 		flt
 		characreate -1, CREATURE_ID_SHOPKEEPER, 9, 44
 		cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN1, 5
-		cdatan(CDATAN_NAME, rc) = lang("染色店の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the dye vendor")
+		cdatan(CDATAN_NAME, rc) = lang(localText("染色店の", "染色店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the dye vendor")
 		flt
 		characreate -1, CREATURE_ID_SHOPKEEPER, 13, 37
 		cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 30
-		cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+		cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 		flt
 		characreate -1, CREATURE_ID_BARTENDER, 24, 48
 		cdata(CDATA_ROLE, rc) = ROLE_BARTENDER
@@ -2452,7 +2452,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 29, 4
 			cdata(CDATA_ROLE, rc) = ROLE_SLAVER
-			cdatan(CDATAN_NAME, rc) = lang("謎の奴隷商人", "The slave master")
+			cdatan(CDATAN_NAME, rc) = lang3("謎の奴隷商人", "The slave master", "神秘奴隶商人")
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 10, 6
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_ARMOR, 12
@@ -2463,7 +2463,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 9, 18
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ダルフィ" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Derphy")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ダルフィ", "达尔菲") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Derphy")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 13, 18
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -2497,7 +2497,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 25
 			mdata(MDATA_MUSIC) = MUSICLIST_MCRUIN
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("盗賊ギルド", "Thieves Guild")
+			mdatan(MDATAN_NAME) = lang3("盗賊ギルド", "Thieves Guild", "盗贼公会")
 			map_placeplayer
 			flt
 			characreate -1, CREATURE_ID_SIN_THE_THIEF_GUILDMASTER, 21, 9
@@ -2520,7 +2520,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 21, 19
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_THIEF, 10
-			cdatan(CDATAN_NAME, rc) = lang("盗賊店の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the fence")
+			cdatan(CDATAN_NAME, rc) = lang(localText("盗賊店の", "盗贼店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the fence")
 			repeat 16
 				flt
 				characreate -1, CREATURE_ID_THIEF_GUILD_MEMBER, -3, 0
@@ -2609,7 +2609,7 @@
 		flt
 		characreate -1, CREATURE_ID_ELDER, 49, 11
 		cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-		cdatan(CDATAN_NAME, rc) = lang("パルミア市街地の" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Palmia city")
+		cdatan(CDATAN_NAME, rc) = lang(localText("パルミア市街地の", "帕罗米亚市区的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Palmia city")
 		flt
 		characreate -1, CREATURE_ID_TRAINER, 30, 27
 		cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -2750,7 +2750,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 3, 38
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ルミエストの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Lumiest")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ルミエストの", "露米艾斯特的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Lumiest")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 21, 28
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -2789,7 +2789,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 25
 			mdata(MDATA_MUSIC) = MUSICLIST_MCTOWN2
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("魔術士ギルド", "Mages Guild")
+			mdatan(MDATAN_NAME) = lang3("魔術士ギルド", "Mages Guild", "魔术师公会")
 			map_placeplayer
 			flt
 			characreate -1, CREATURE_ID_REVLUS_THE_MAGE_GUILDMASTER, 24, 3
@@ -2797,7 +2797,7 @@
 			flt
 			characreate -1, CREATURE_ID_WIZARD, 27, 8
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_BOOK_RESERVE
-			cdatan(CDATAN_NAME, rc) = lang("魔法書作家の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the spell writer")
+			cdatan(CDATAN_NAME, rc) = lang(localText("魔法書作家の", "魔法书作家的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the spell writer")
 			flt
 			characreate -1, CREATURE_ID_WIZARD, 22, 8
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MAGIC, 11
@@ -2825,7 +2825,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("ルミエスト下水道", "The Sewer")
+			mdatan(MDATAN_NAME) = lang3("ルミエスト下水道", "The Sewer", "鲁米埃斯特下水道")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 1
 			map_placeplayer
@@ -2980,7 +2980,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 35, 18
 			cdata(CDATA_ROLE, rc) = ROLE_HORSE_MASTER
-			cdatan(CDATAN_NAME, rc) = lang("馬屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the horse master")
+			cdatan(CDATAN_NAME, rc) = lang(localText("馬屋の", "马厩的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the horse master")
 			flt
 			characreate -1, CREATURE_ID_LAME_HORSE, 33, 16
 			cdata(CDATA_ROLE, rc) = ROLE_SPECIAL
@@ -2996,7 +2996,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 3, 4
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ヨウィンの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Yowyn")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ヨウィンの", "约温的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Yowyn")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 20, 14
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -3035,7 +3035,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("タムの猫屋敷", "Cat Mansion")
+			mdatan(MDATAN_NAME) = lang3("タムの猫屋敷", "Cat Mansion", "塔姆的猫屋")
 			put_questtarget
 			map_placeplayer
 		}
@@ -3048,7 +3048,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_NO_RENEW) = 1
 			mdata(MDATA_CAN_SAVE) = 0
-			mdatan(MDATAN_NAME) = lang("防衛線", "Battle Field")
+			mdatan(MDATAN_NAME) = lang3("防衛線", "Battle Field", "防线")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 8
 			map_placeplayer
@@ -3153,7 +3153,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 5, 18
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ノイエルの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Noyel")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ノイエルの", "诺伊尔的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Noyel")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 18, 20
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -3197,7 +3197,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS5
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("氷の城", "Castle of Ice")
+			mdatan(MDATAN_NAME) = lang3("氷の城", "Castle of Ice", "冰之城")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 20
 			mapstarty = 55
@@ -3287,7 +3287,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 8, 12
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ポート・カプールの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Port Kapul")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ポート・カプールの", "卡普尔港的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Port Kapul")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 16, 4
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -3336,7 +3336,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 25
 			mdata(MDATA_MUSIC) = MUSICLIST_MCTOWN2
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("戦士ギルド", "Fighters Guild")
+			mdatan(MDATAN_NAME) = lang3("戦士ギルド", "Fighters Guild", "战士公会")
 			map_placeplayer
 			flt
 			characreate -1, CREATURE_ID_FRAY_THE_FIGHTER_GUILDMASTER, 27, 4
@@ -3369,7 +3369,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBATTLE1
 			mdata(MDATA_NO_RENEW) = 1
 			mdata(MDATA_CAN_SAVE) = 0
-			mdatan(MDATAN_NAME) = lang("戦場", "Doom Ground")
+			mdatan(MDATAN_NAME) = lang3("戦場", "Doom Ground", "战场")
 			gdata(GDATA_LEVEL_START_ON) = 4
 			gdata(GDATA_FLAG_KAMIKAZE) = 0
 			map_placeplayer
@@ -3457,7 +3457,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 10, 7
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ヴェルニースの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Vernis")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ヴェルニースの", "韦尔尼斯的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Vernis")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 27, 16
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -3493,7 +3493,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("スライムの坑道", "The Mine")
+			mdatan(MDATAN_NAME) = lang3("スライムの坑道", "The Mine", "史莱姆坑道")
 			put_questtarget
 			map_placeplayer
 		}
@@ -3505,7 +3505,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("盗賊の隠れ家", "Robber's Hideout")
+			mdatan(MDATAN_NAME) = lang3("盗賊の隠れ家", "Robber's Hideout", "盗贼藏身处")
 			put_questtarget
 			map_placeplayer
 		}
@@ -3517,7 +3517,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCCHAOS
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("生体兵器実験場", "Test Site")
+			mdatan(MDATAN_NAME) = lang3("生体兵器実験場", "Test Site", "生体兵器实验场")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 6
@@ -3544,7 +3544,7 @@
 		loop
 		mdatan(MDATAN_NAME) = ""
 		if ( 4 <= gdata(GDATA_WORLD_TILE) & gdata(GDATA_WORLD_TILE) < 9 ) {
-			mdatan(MDATAN_NAME) = lang("森", "Forest")
+			mdatan(MDATAN_NAME) = lang3("森", "Forest", "森林")
 			map_randomtile 8, 25
 			map_randomtile 0, 10
 			map_randomtile 1, 4
@@ -3613,7 +3613,7 @@
 			loop
 		}
 		if ( chipm(CHIPM_ROLE, gdata(GDATA_WORLD_TILE)) == MAP_CHIP_ROLE_SAND | chipm(CHIPM_ROLE, gdata(GDATA_WORLD_TILE)) == MAP_CHIP_ROLE_SAND_HARD ) {
-			mdatan(MDATAN_NAME) = lang("砂丘", "Sand")
+			mdatan(MDATAN_NAME) = lang3("砂丘", "Sand", "沙丘")
 			map_randomtile 24, 25
 			map_randomtile 25, 1
 			map_randomtile 28, 1
@@ -3635,7 +3635,7 @@
 		}
 		if ( chipm(CHIPM_ROLE, gdata(GDATA_WORLD_TILE)) == MAP_CHIP_ROLE_WATER ) {
 			if ( gdata(GDATA_WORLD) == AREA_SOUTH_TYRIS ) {
-				mdatan(MDATAN_NAME) = lang("メルカ大湿原", "moor")
+				mdatan(MDATAN_NAME) = lang3("メルカ大湿原", "moor", "梅尔卡大湿原")
 			}
 			else {
 				mdatan(MDATAN_NAME) = lang("湿原", "moor")
@@ -3979,7 +3979,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 10, 11
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_WANDER, encounterlv
-			cdatan(CDATAN_NAME, rc) = lang("行商人の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the wandering vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("行商人の", "行商的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the wandering vendor")
 			generatemoney rc
 			repeat encounterlv / 2 + 1
 				r1 = rc
@@ -4049,7 +4049,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCHUGE
 			mdata(MDATA_CAN_SAVE) = 1
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("カプール近海", "Kapul coastal")
+			mdatan(0) = lang3("カプール近海", "Kapul coastal", "卡普尔近海")
 			map_placeplayer
 			cell_featset 94, 51, tile_upstairs, CELL_FEATURE_UPSTAIRS, 1
 		}
@@ -4061,7 +4061,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCHUGE
 			mdata(MDATA_CAN_SAVE) = 1
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("ルミエスト近海", "Lumiest coastal")
+			mdatan(0) = lang3("ルミエスト近海", "Lumiest coastal", "露米艾斯特近海")
 			map_placeplayer
 			cell_featset 57, 47, tile_upstairs, CELL_FEATURE_UPSTAIRS, 1
 		}
@@ -4073,7 +4073,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCHUGE
 			mdata(MDATA_CAN_SAVE) = 1
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("クルアルム近海", "Kurualm coastal")
+			mdatan(0) = lang3("クルアルム近海", "Kurualm coastal", "克鲁阿尔姆近海")
 			map_placeplayer
 			cell_featset 89, 89, tile_upstairs, CELL_FEATURE_UPSTAIRS, 1
 		}
@@ -4085,7 +4085,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCHUGE
 			mdata(MDATA_CAN_SAVE) = 1
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("ヴァルム近海", "Valm coastal")
+			mdatan(0) = lang3("ヴァルム近海", "Valm coastal", "瓦尔姆近海")
 			map_placeplayer
 			cell_featset 74, 11, tile_upstairs, CELL_FEATURE_UPSTAIRS, 1
 		}
@@ -4097,7 +4097,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCHUGE
 			mdata(MDATA_CAN_SAVE) = 1
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("悪魔岬近海", "Devil coastal")
+			mdatan(0) = lang3("悪魔岬近海", "Devil coastal", "恶魔岬近海")
 			map_placeplayer
 			cell_featset 46, 70, tile_upstairs, CELL_FEATURE_UPSTAIRS, 1
 		}
@@ -4121,7 +4121,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("海賊船内部", "Pirate ship")
+			mdatan(0) = lang3("海賊船内部", "Pirate ship", "海盗船内部")
 			map_placeplayer
 			cell_featset 31, 10, tile_upstairs, CELL_FEATURE_UPSTAIRS, gdata(GDATA_RETURN_LEVEL)
 		}
@@ -4134,7 +4134,7 @@
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 0
 				mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS
-				mdatan(MDATAN_NAME) = lang("レシマス最深層", "The Depth")
+				mdatan(MDATAN_NAME) = lang3("レシマス最深層", "The Depth", "雷希玛斯最深层")
 				if ( gdata(GDATA_FLAG_MAIN) < 170 ) {
 					evadd EVENT_BOSS_LESIMAS
 				}
@@ -4180,7 +4180,7 @@
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 1
 				mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS
-				mdatan(MDATAN_NAME) = lang("15階大広間", "Hall")
+				mdatan(MDATAN_NAME) = lang3("15階大広間", "Hall", "15层大厅")
 				if ( gdata(GDATA_FLAG_MAIN) <= 269 & gdata(GDATA_FLAG_ORPHE_IN_REMIDO) == 0 ) {
 					evadd EVENT_ORPHE
 					gdata(GDATA_FLAG_MAIN) = 269
@@ -4195,7 +4195,7 @@
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 0
 				mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS
-				mdatan(MDATAN_NAME) = lang("古の研究施設", "Ancient Research Facility")
+				mdatan(MDATAN_NAME) = lang3("古の研究施設", "Ancient Research Facility", "古代研究设施")
 				if ( gdata(GDATA_FLAG_MAIN) < 340 ) {
 					evadd EVENT_MESHERA_PLANT
 					flt
@@ -4211,19 +4211,19 @@
 					cdata(CDATA_AI_CALM, rc) = 4
 					cdata(CDATA_PIC, rc) = 1129 + 16 * 1000
 					cdata(CDATA_CHARA_PIC, rc) = xy2pic(1, 0)
-					cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ギルク", "meshera Gilk")
+					cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ギルク", "meshera Gilk", "梅谢拉·基尔克")
 					flt
 					characreate -1, CREATURE_ID_ANABOLIC_RESISTANCE, 16, 8
 					cdata(CDATA_AI_CALM, rc) = 4
 					cdata(CDATA_PIC, rc) = 1129 + 17 * 1000
 					cdata(CDATA_CHARA_PIC, rc) = xy2pic(1, 0)
-					cdatan(CDATAN_NAME, rc) = lang("メシェーラ・エルマナ", "meshera Hermana")
+					cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・エルマナ", "meshera Hermana", "梅谢拉·艾尔玛娜")
 					flt
 					characreate -1, CREATURE_ID_ANABOLIC_RESISTANCE, 16, 8
 					cdata(CDATA_AI_CALM, rc) = 4
 					cdata(CDATA_PIC, rc) = 1129 + 19 * 1000
 					cdata(CDATA_CHARA_PIC, rc) = xy2pic(1, 0)
-					cdatan(CDATAN_NAME, rc) = lang("メシェーラ・ライモンド", "meshera Raimond")
+					cdatan(CDATAN_NAME, rc) = lang3("メシェーラ・ライモンド", "meshera Raimond", "梅谢拉·雷蒙德")
 				}
 				proc "Rehmido1"
 				x = 16
@@ -4289,7 +4289,7 @@
 				mdata(MDATA_MODERATE_CROWD) = 3
 				mdata(MDATA_CAN_SAVE) = 1
 				mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS
-				mdatan(MDATAN_NAME) = lang("眷属の間", "Hall of evil")
+				mdatan(MDATAN_NAME) = lang3("眷属の間", "Hall of evil", "眷属之间")
 				if ( gdata(GDATA_FLAG_MAIN) < 390 ) {
 					flt
 					novoidlv = 1
@@ -4374,7 +4374,7 @@
 				map_initcustom "chaos4"
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 0
-				mdatan(MDATAN_NAME) = lang("15階大広間", "Hall")
+				mdatan(MDATAN_NAME) = lang3("15階大広間", "Hall", "15层大厅")
 				if ( gdata(GDATA_FLAG_SUB_BELPHAT_THE_COSMIC_SWORD) < 1000 ) {
 					if ( findally(CREATURE_ID_BELPHAT_THE_COSMIC_SWORD) == (-1) ) {
 						flt
@@ -4395,7 +4395,7 @@
 				map_initcustom "chaos4"
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 1
-				mdatan(MDATAN_NAME) = lang("20階大広間", "Hall")
+				mdatan(MDATAN_NAME) = lang3("20階大広間", "Hall", "20层大厅")
 				flt
 				novoidlv = 1
 				characreate -1, CREATURE_ID_MANYTIA_THE_ADVENTURE_MERCHANT, 10, 11
@@ -4411,7 +4411,7 @@
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 1
 				mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS5
-				mdatan(MDATAN_NAME) = lang("25階大広間", "Hall")
+				mdatan(MDATAN_NAME) = lang3("25階大広間", "Hall", "25层大厅")
 				flt
 				novoidlv = 1
 				characreate -1, CREATURE_ID_LANKATA_THE_LIGHTNING_OF_BLUE, 8, 12
@@ -4433,7 +4433,7 @@
 				mdata(MDATA_MODERATE_CROWD) = 0
 				mdata(MDATA_CAN_SAVE) = 1
 				mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS
-				mdatan(MDATAN_NAME) = lang("30階大広間", "Hall")
+				mdatan(MDATAN_NAME) = lang3("30階大広間", "Hall", "30层大厅")
 				flt , 4
 				novoidlv = 1
 				initlv = 140
@@ -4487,7 +4487,7 @@
 					map_initcustom "chaos11"
 					mdata(MDATA_MODERATE_CROWD) = 0
 					mdata(MDATA_CAN_SAVE) = 1
-					mdatan(0) = lang("大広間", "Hall")
+					mdatan(0) = lang3("大広間", "Hall", "大厅")
 					flt
 					initlv = 200
 					novoidlv = 1
@@ -4501,7 +4501,7 @@
 					map_initcustom "chaos7"
 					mdata(MDATA_MODERATE_CROWD) = 0
 					mdata(MDATA_CAN_SAVE) = 1
-					mdatan(0) = lang("大広間", "Hall")
+					mdatan(0) = lang3("大広間", "Hall", "大厅")
 					flt
 					initlv = 200
 					novoidlv = 1
@@ -4518,7 +4518,7 @@
 					mdata(MDATA_MODERATE_CROWD) = 0
 					mdata(MDATA_CAN_SAVE) = 0
 					mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS3
-					mdatan(0) = lang("神の間<復元>", "The Eternal Seal")
+					mdatan(0) = lang3("神の間<復元>", "The Eternal Seal", "神之间<复原>")
 					proc "Chaos10"
 					map_placeplayer
 					tc = CHARA_PLAYER
@@ -4532,7 +4532,7 @@
 					mdata(MDATA_MODERATE_CROWD) = 0
 					mdata(MDATA_CAN_SAVE) = 0
 					mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS3
-					mdatan(0) = lang("神の間<崩壊>", "The Eternal Seal")
+					mdatan(0) = lang3("神の間<崩壊>", "The Eternal Seal", "神之间<崩塌>")
 					proc "Chaos9"
 					flt
 					initlv = 200
@@ -4562,7 +4562,7 @@
 					mdata(MDATA_MODERATE_CROWD) = 0
 					mdata(MDATA_CAN_SAVE) = 0
 					mdata(MDATA_MUSIC) = MUSICLIST_MCLASTBOSS
-					mdatan(0) = lang("神の間", "The Eternal Seal")
+					mdatan(0) = lang3("神の間", "The Eternal Seal", "神之间")
 					flt
 					initlv = 200
 					novoidlv = 1
@@ -4954,7 +4954,7 @@
 		cdata(CDATA_TONE_SEX, rc) = 1
 		cdata(CDATA_PIC, rc) = xy2pic(1, 32)
 		cdata(CDATA_ROLE, rc) = ROLE_SHOP_INN, 5
-		cdatan(CDATAN_NAME, rc) = lang("旅糧売り", "the traveler's food vendor")
+		cdatan(CDATAN_NAME, rc) = lang3("旅糧売り", "the traveler's food vendor", "旅行食品商")
 		flt
 		characreate -1, CREATURE_ID_CLERK, 17, 27
 		cdata(CDATA_AI_CALM, rc) = 3
@@ -4964,7 +4964,7 @@
 		cdata(CDATA_PIC, rc) = xy2pic(4, 31)
 		cdata(CDATA_PORTRAIT, rc) = 18
 		cdata(CDATA_ROLE, rc) = ROLE_SHOP_OFFICE, 10
-		cdatan(CDATAN_NAME, rc) = lang("装飾品売り", "the interior goods vendor")
+		cdatan(CDATAN_NAME, rc) = lang3("装飾品売り", "the interior goods vendor", "饰品商")
 		flt
 		characreate -1, CREATURE_ID_CLERK, 18, 42
 		cdata(CDATA_AI_CALM, rc) = 3
@@ -4973,7 +4973,7 @@
 		cdata(CDATA_TONE_SEX, rc) = 1
 		cdata(CDATA_PIC, rc) = xy2pic(1, 32)
 		cdata(CDATA_ROLE, rc) = ROLE_SHOP_TRADE, 30
-		cdatan(CDATAN_NAME, rc) = lang("交易商人", "the trader")
+		cdatan(CDATAN_NAME, rc) = lang3("交易商人", "the trader", "贸易商人")
 		flt
 		characreate -1, CREATURE_ID_CLERK, 59, 35
 		cdata(CDATA_AI_CALM, rc) = 3
@@ -4983,7 +4983,7 @@
 		cdata(CDATA_PIC, rc) = xy2pic(3, 31)
 		cdata(CDATA_PORTRAIT, rc) = 6
 		cdata(CDATA_ROLE, rc) = ROLE_SHOP_BAKERY, 5
-		cdatan(CDATAN_NAME, rc) = lang("パン屋の店員", "the bakery clerk")
+		cdatan(CDATAN_NAME, rc) = lang3("パン屋の店員", "the bakery clerk", "面包店店员")
 	}
 	if ( gdata(GDATA_AREA) == AREA_WEST_RASKILIS ) {
 		if ( gdata(GDATA_LEVEL) == 1 ) {
@@ -5477,30 +5477,30 @@
 			characreate -1, CREATURE_ID_SHOPKEEPER_CROW, 26, 17
 			cdata(CDATA_AI_CALM, rc) = 3
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN1, 50
-			cdatan(CDATAN_NAME, rc) = lang("染色店の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the dye vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("染色店の", "染色店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the dye vendor")
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER_CROW, 39, 32
 			cdata(CDATA_AI_CALM, rc) = 3
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 50
-			cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 			flt
 			characreate -1, CREATURE_ID_GOOSE, 13, 32
 			cdata(CDATA_RELATION, rc) = 0
 			cdata(CDATA_RELATION_ORG, rc) = 0
 			cdata(CDATA_ROLE, rc) = ROLE_BARTENDER
-			cdatan(CDATAN_NAME, rc) = lang("喫茶店の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the barten")
+			cdatan(CDATAN_NAME, rc) = lang(localText("喫茶店の", "咖啡店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the barten")
 			flt
 			characreate -1, CREATURE_ID_GOOSE, 42, 10
 			cdata(CDATA_RELATION, rc) = 0
 			cdata(CDATA_RELATION_ORG, rc) = 0
 			cdata(CDATA_ROLE, rc) = ROLE_ARENA_MASTER
-			cdatan(CDATAN_NAME, rc) = lang("アリーナの" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "of arena")
+			cdatan(CDATAN_NAME, rc) = lang(localText("アリーナの", "竞技场的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "of arena")
 			flt
 			characreate -1, CREATURE_ID_GOOSE, 42, 15
 			cdata(CDATA_RELATION, rc) = 0
 			cdata(CDATA_RELATION_ORG, rc) = 0
 			cdata(CDATA_ROLE, rc) = ROLE_PET_ARENA_MASTER
-			cdatan(CDATAN_NAME, rc) = lang("ペットアリーナの" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "of pet arena")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ペットアリーナの", "宠物竞技场的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "of pet arena")
 			flt
 			initlv = 125
 			characreate -1, CREATURE_ID_GOLDEN_KNIGHT, 4, 3
@@ -5861,7 +5861,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON9
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("仮", "Underground passage")
+			mdatan(MDATAN_NAME) = lang3("仮", "Underground passage", "临时")
 			put_questtarget
 			map_placeplayer
 		}
@@ -5872,7 +5872,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("コンサート会場", "Concert hall")
+			mdatan(MDATAN_NAME) = lang3("コンサート会場", "Concert hall", "音乐会会场")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 14
 			mapstarty = 9
@@ -5904,7 +5904,7 @@
 				cdata(CDATA_RELATION, rc) = 0
 				cdata(CDATA_RELATION_ORG, rc) = 0
 				cdata(CDATA_ROLE, rc) = ROLE_SHOP_MAGIC, 30
-				cdatan(CDATAN_NAME, rc) = lang("魔法店の使い魔", "magic shop slave")
+				cdatan(CDATAN_NAME, rc) = lang3("魔法店の使い魔", "magic shop slave", "魔法店使魔")
 			}
 			flt
 			characreate -1, CREATURE_ID_IMP, 22, 20
@@ -5913,7 +5913,7 @@
 				cdata(CDATA_RELATION, rc) = 0
 				cdata(CDATA_RELATION_ORG, rc) = 0
 				cdata(CDATA_ROLE, rc) = ROLE_SHOP_GENERAL, 20
-				cdatan(CDATAN_NAME, rc) = lang("雑貨屋の使い魔", "general shop slave")
+				cdatan(CDATAN_NAME, rc) = lang3("雑貨屋の使い魔", "general shop slave", "杂货店使魔")
 			}
 			flt
 			characreate -1, CREATURE_ID_IMP, 16, 28
@@ -5922,7 +5922,7 @@
 				cdata(CDATA_RELATION, rc) = 0
 				cdata(CDATA_RELATION_ORG, rc) = 0
 				cdata(CDATA_ROLE, rc) = ROLE_SHOP_OFFICE, 20
-				cdatan(CDATAN_NAME, rc) = lang("家具屋の使い魔", "furniture shop slave")
+				cdatan(CDATAN_NAME, rc) = lang3("家具屋の使い魔", "furniture shop slave", "家具店使魔")
 			}
 			flt
 			characreate -1, CREATURE_ID_BARTENDER, 36, 24
@@ -5982,7 +5982,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON9
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("仮", "Underground passage")
+			mdatan(MDATAN_NAME) = lang3("仮", "Underground passage", "临时")
 			put_questtarget
 			map_placeplayer
 		}
@@ -5994,7 +5994,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS5
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("王宮近隣", "Eulderna city")
+			mdatan(MDATAN_NAME) = lang3("王宮近隣", "Eulderna city", "王宫附近")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 5
 			mapstarty = 13
@@ -6546,7 +6546,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮入口", "LabyrinDeath 1F")
+			mdatan(0) = lang3("冥宮入口", "LabyrinDeath 1F", "冥宫入口")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 3
@@ -6560,7 +6560,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮入口", "LabyrinDeath 1F")
+			mdatan(0) = lang3("冥宮入口", "LabyrinDeath 1F", "冥宫入口")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 24
@@ -6586,7 +6586,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮入口", "LabyrinDeath 1F")
+			mdatan(0) = lang3("冥宮入口", "LabyrinDeath 1F", "冥宫入口")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 24
@@ -6612,7 +6612,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("悪鬼の掌", "Area of Curse")
+			mdatan(0) = lang3("悪鬼の掌", "Area of Curse", "恶鬼之掌")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 16
@@ -6643,7 +6643,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　2層", "LabyrinDeath 2F")
+			mdatan(0) = lang3("冥宮　2層", "LabyrinDeath 2F", "冥宫 2层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 23
 			mapstarty = 4
@@ -6657,7 +6657,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　2層", "LabyrinDeath 2F")
+			mdatan(0) = lang3("冥宮　2層", "LabyrinDeath 2F", "冥宫 2层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6683,7 +6683,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　2層", "LabyrinDeath 2F")
+			mdatan(0) = lang3("冥宮　2層", "LabyrinDeath 2F", "冥宫 2层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6709,7 +6709,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("悪鬼の掌", "Area of Curse")
+			mdatan(0) = lang3("悪鬼の掌", "Area of Curse", "恶鬼之掌")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 16
@@ -6740,7 +6740,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　3層", "LabyrinDeath 3F")
+			mdatan(0) = lang3("冥宮　3層", "LabyrinDeath 3F", "冥宫 3层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 2
@@ -6754,7 +6754,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　3層", "LabyrinDeath 3F")
+			mdatan(0) = lang3("冥宮　3層", "LabyrinDeath 3F", "冥宫 3层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6781,7 +6781,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　3層", "LabyrinDeath 3F")
+			mdatan(0) = lang3("冥宮　3層", "LabyrinDeath 3F", "冥宫 3层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6808,7 +6808,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("悪鬼の掌", "Area of Curse")
+			mdatan(0) = lang3("悪鬼の掌", "Area of Curse", "恶鬼之掌")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 16
@@ -6839,7 +6839,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　4層", "LabyrinDeath 4F")
+			mdatan(0) = lang3("冥宮　4層", "LabyrinDeath 4F", "冥宫 4层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 11
 			mapstarty = 4
@@ -6853,7 +6853,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　4層", "LabyrinDeath 4F")
+			mdatan(0) = lang3("冥宮　4層", "LabyrinDeath 4F", "冥宫 4层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6879,7 +6879,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　4層", "LabyrinDeath 4F")
+			mdatan(0) = lang3("冥宮　4層", "LabyrinDeath 4F", "冥宫 4层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6905,7 +6905,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("悪鬼の掌", "Area of Curse")
+			mdatan(0) = lang3("悪鬼の掌", "Area of Curse", "恶鬼之掌")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 16
@@ -6936,7 +6936,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　5層", "LabyrinDeath 5F")
+			mdatan(0) = lang3("冥宮　5層", "LabyrinDeath 5F", "冥宫 5层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 6
 			mapstarty = 7
@@ -6950,7 +6950,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　5層", "LabyrinDeath 5F")
+			mdatan(0) = lang3("冥宮　5層", "LabyrinDeath 5F", "冥宫 5层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -6976,7 +6976,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　5層", "LabyrinDeath 5F")
+			mdatan(0) = lang3("冥宮　5層", "LabyrinDeath 5F", "冥宫 5层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 31
 			mapstarty = 16
@@ -7002,7 +7002,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("悪鬼の掌", "Area of Curse")
+			mdatan(0) = lang3("悪鬼の掌", "Area of Curse", "恶鬼之掌")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 16
@@ -7033,7 +7033,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON14
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("冥宮　6層", "LabyrinDeath 6F")
+			mdatan(0) = lang3("冥宮　6層", "LabyrinDeath 6F", "冥宫 6层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 26
 			mapstarty = 26
@@ -7090,7 +7090,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER_CROW, 1, 22
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_BOOK_RESERVE
-			cdatan(CDATAN_NAME, rc) = lang("魔法書作家の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the spell writer")
+			cdatan(CDATAN_NAME, rc) = lang(localText("魔法書作家の", "魔法书作家的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the spell writer")
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER_CROW, 22, 23
 			cdata(CDATA_AI_CALM, rc) = 3
@@ -7235,7 +7235,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCCASINO
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("オアシスリゾート", "Oasis in tower")
+			mdatan(MDATAN_NAME) = lang3("オアシスリゾート", "Oasis in tower", "绿洲度假村")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 32
 			mapstarty = 12
@@ -7325,7 +7325,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCHUGE
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("眠れる神艦・上層", "Albedrion")
+			mdatan(MDATAN_NAME) = lang3("眠れる神艦・上層", "Albedrion", "沉睡神舰・上层")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 4
 			mapstarty = 48
@@ -7384,7 +7384,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCMELAN
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("作業区画", "Work area")
+			mdatan(0) = lang3("作業区画", "Work area", "作业区")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 15
 			mapstarty = 12
@@ -7512,7 +7512,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS5
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("死の街", "Ruined city")
+			mdatan(MDATAN_NAME) = lang3("死の街", "Ruined city", "死亡之城")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 5
 			mapstarty = 52
@@ -7887,7 +7887,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 29, 4
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("エイレルの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Eirel")
+			cdatan(CDATAN_NAME, rc) = lang(localText("エイレルの", "艾蕾尔的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Eirel")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 25, 13
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -7923,7 +7923,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBATTLE1
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("エウダーナ駐屯地", "The Mine")
+			mdatan(MDATAN_NAME) = lang3("エウダーナ駐屯地", "The Mine", "艾乌达纳驻地")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 9
@@ -8026,7 +8026,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCPUTI
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("きのこ達の山", "Hill of mushroom")
+			mdatan(MDATAN_NAME) = lang3("きのこ達の山", "Hill of mushroom", "蘑菇山")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 1
 			map_placeplayer
@@ -8039,7 +8039,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS4
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("すぎのこ廃村近辺", "Near the ruins")
+			mdatan(MDATAN_NAME) = lang3("すぎのこ廃村近辺", "Near the ruins", "杉子废村附近")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 1
 			map_placeplayer
@@ -8107,7 +8107,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 21, 29
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("メルカーンの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Melkawn")
+			cdatan(CDATAN_NAME, rc) = lang(localText("メルカーンの", "梅尔卡恩的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Melkawn")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 31, 13
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -8155,7 +8155,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 40
 			mdata(MDATA_MUSIC) = MUSICLIST_MCTOWN3
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("地下賭博場", "Gambling hall")
+			mdatan(MDATAN_NAME) = lang3("地下賭博場", "Gambling hall", "地下赌场")
 			map_placeplayer
 			flt
 			itemcreate -1, ITEM_ID_ALTAR, 15, 17, 0
@@ -8164,7 +8164,7 @@
 			flt
 			characreate -1, CREATURE_ID_ROGUE, 29, 20
 			cbitmod CHARA_BIT_SANDBAG, rc, 1
-			cdatan(CDATAN_NAME, rc) = lang("負け犬", "loser")
+			cdatan(CDATAN_NAME, rc) = lang3("負け犬", "loser", "败犬")
 			flt
 			characreate -1, CREATURE_ID_LEND_THE_TAKER, 3, 3
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOYER, 10
@@ -8179,7 +8179,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 22, 20
 			cdata(CDATA_ROLE, rc) = ROLE_SLAVER
-			cdatan(CDATAN_NAME, rc) = lang("謎の奴隷商人", "The slave master")
+			cdatan(CDATAN_NAME, rc) = lang3("謎の奴隷商人", "The slave master", "神秘奴隶商人")
 			flt
 			characreate -1, CREATURE_ID_ARENA_MASTER, 29, 11
 			cdata(CDATA_ROLE, rc) = ROLE_ARENA_MASTER
@@ -8258,7 +8258,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 42, 17
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("クルアルムの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Kurualm")
+			cdatan(CDATAN_NAME, rc) = lang(localText("クルアルムの", "克鲁阿尔姆的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Kurualm")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 53, 5
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -8272,7 +8272,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 67, 3
 			cdata(CDATA_ROLE, rc) = ROLE_HORSE_MASTER
-			cdatan(CDATAN_NAME, rc) = lang("馬屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the horse master")
+			cdatan(CDATAN_NAME, rc) = lang(localText("馬屋の", "马厩的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the horse master")
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 45, 28
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_BAKERY, 20
@@ -8313,7 +8313,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS3
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("海賊船内部", "Pirate ship")
+			mdatan(MDATAN_NAME) = lang3("海賊船内部", "Pirate ship", "海盗船内部")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 4
@@ -8328,7 +8328,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS3
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("忍者屋敷", "Ninja House")
+			mdatan(MDATAN_NAME) = lang3("忍者屋敷", "Ninja House", "忍者宅邸")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 23
@@ -8383,7 +8383,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 24, 14
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ヴァルムの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Valm")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ヴァルムの", "瓦尔姆的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Valm")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 32, 23
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -8430,7 +8430,7 @@
 			mdata(MDATA_MUSIC) = MUSICLIST_MCRUIN
 			mdata(MDATA_CAN_SAVE) = 0
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("九頭竜の城", "Deep-Sea Castle")
+			mdatan(MDATAN_NAME) = lang3("九頭竜の城", "Deep-Sea Castle", "九头龙城")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 17
 			mapstarty = 24
@@ -8465,7 +8465,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 14
 			mdata(MDATA_MUSIC) = MUSICLIST_MCRUIN
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("狂気列島", "Island in madness")
+			mdatan(MDATAN_NAME) = lang3("狂気列島", "Island in madness", "疯狂群岛")
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 18
 			mapstarty = 65
@@ -8618,7 +8618,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCDUNGEON9
 			mdata(MDATA_NO_RENEW) = 1
-			mdatan(MDATAN_NAME) = lang("地下通路", "Underground passage")
+			mdatan(MDATAN_NAME) = lang3("地下通路", "Underground passage", "地下通道")
 			put_questtarget
 			map_placeplayer
 		}
@@ -8693,7 +8693,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 25, 4
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("アーク・ベルクの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Arcbelc")
+			cdatan(CDATAN_NAME, rc) = lang(localText("アーク・ベルクの", "阿库·贝尔克的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Arcbelc")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 36, 5
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -8707,7 +8707,7 @@
 			flt
 			characreate -1, CREATURE_ID_SHOPKEEPER, 20, 4
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 50
-			cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 			flt
 			characreate -1, CREATURE_ID_TOURIST, 8, 8
 			flt
@@ -8780,7 +8780,7 @@
 			flt
 			characreate -1, CREATURE_ID_ELDER, 40, 11
 			cdata(CDATA_ROLE, rc) = ROLE_MAYOR
-			cdatan(CDATAN_NAME, rc) = lang("ルードゥスの" + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Ludus")
+			cdatan(CDATAN_NAME, rc) = lang(localText("ルードゥスの", "鲁杜斯的") + cdatan(CDATAN_NAME, rc), cdatan(CDATAN_NAME, rc) + " of Ludus")
 			flt
 			characreate -1, CREATURE_ID_TRAINER, 31, 11
 			cdata(CDATA_ROLE, rc) = ROLE_TRAINER
@@ -8831,7 +8831,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCCHURCH
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(0) = lang("姉の教会", "the Church of Older Sister")
+			mdatan(0) = lang3("姉の教会", "the Church of Older Sister", "姐姐的教会")
 			flt
 			characreate -1, CREATURE_ID_SIST_THE_OLDER_SISTER, 20, 3
 			cdata(CDATA_ROLE, rc) = ROLE_SPECIAL
@@ -8933,7 +8933,7 @@
 			mdata(MDATA_MODERATE_CROWD) = 0
 			mdata(MDATA_MUSIC) = MUSICLIST_MCBOSS4
 			mdata(MDATA_NO_RENEW) = 0
-			mdatan(MDATAN_NAME) = lang("悪魔の巣", "basement")
+			mdatan(MDATAN_NAME) = lang3("悪魔の巣", "basement", "恶魔巢穴")
 			put_questtarget
 			gdata(GDATA_LEVEL_START_ON) = 7
 			mapstartx = 16
@@ -9117,7 +9117,7 @@
 								if ( i == 0 ) {
 									continue
 								}
-								dialog lang("ワールド" + prevworld + "からワールド" + gdata(GDATA_WORLD) + "へ移動に伴い、エリア" + adata(ADATA_PARENT, p) + "が再配置されます。" + mapname(p) + "の位置は、x" + adata(ADATA_X, p) + ":y" + adata(ADATA_Y, p) + "からx" + x + ":y" + y + "に変更されます。", "The location of " + mapname(p) + " has been changed from x" + adata(ADATA_X, p) + ":y" + adata(ADATA_Y, p) + " to x" + x + ":y" + y + ".")
+								dialog lang(localText("ワールド", "世界") + prevworld + localText("からワールド", "从世界") + gdata(GDATA_WORLD) + localText("へ移動に伴い、エリア", "随着移动到，区域") + adata(ADATA_PARENT, p) + localText("が再配置されます。", "将被重新配置。") + mapname(p) + localText("の位置は、x", "的位置将从x") + adata(ADATA_X, p) + ":y" + adata(ADATA_Y, p) + localText("からx", "变为x") + x + ":y" + y + localText("に変更されます。", "。"), "The location of " + mapname(p) + " has been changed from x" + adata(ADATA_X, p) + ":y" + adata(ADATA_Y, p) + " to x" + x + ":y" + y + ".")
 								adata(ADATA_X, p) = x
 								adata(ADATA_Y, p) = y
 								f++
@@ -9187,7 +9187,7 @@
 			gdata(GDATA_RUN_DIR) = 1
 			gdata(GDATA_LAST_EDGE_X) = -1
 			msg_newline
-			msgtemp = lang("  三年の月日が経ち、あなたは再びノースティリスに降り立った。", "  Three years have passed. You set foot onto the cool soil of North Tyris once more.")
+			msgtemp = lang3("  三年の月日が経ち、あなたは再びノースティリスに降り立った。", "  Three years have passed. You set foot onto the cool soil of North Tyris once more.", "  三年时光流逝，你再次降临北提里斯。")
 		}
 	}
 	if ( gdata(GDATA_AREA) == AREA_SOUTH_TYRIS ) {
@@ -9197,7 +9197,7 @@
 			gdata(GDATA_RUN_DIR) = 1
 			gdata(GDATA_LAST_EDGE_X) = -1
 			msg_newline
-			msgtemp = lang("  三年の月日が経ち、あなたは再び冒険の旅に出た。", "  Three years have passed. You set out on adventure once more.")
+			msgtemp = lang3("  三年の月日が経ち、あなたは再び冒険の旅に出た。", "  Three years have passed. You set out on adventure once more.", "  三年时光流逝，你再次踏上冒险之旅。")
 		}
 	}
 	repeat MAX_CHARA_ADVENTURER, MAX_CHARA_FOLLOWER
@@ -9581,7 +9581,7 @@
 						cdata(CDATA_RELATION, rc) = RELATION_NEUTRAL
 						cdata(CDATA_AI_AGGRO, rc) = 0
 						cdata(CDATA_ADVENTURER_MESSAGE_RECEIVED, rc) = ADVENTURER_MESSAGE_NONE
-						msgtemp += lang(cdatan(CDATAN_AKA, rc) + "はあなたからのメッセージを思い出した…。", cdatan(CDATAN_AKA, rc) + " recalled your message...")
+						msgtemp += lang(cdatan(CDATAN_AKA, rc) + localText("はあなたからのメッセージを思い出した…。", "想起了你发来的消息……"), cdatan(CDATAN_AKA, rc) + " recalled your message...")
 					}
 				}
 			}
@@ -9624,7 +9624,7 @@
 	dim efmap, 4, mdata(MDATA_WIDTH), mdata(MDATA_HEIGHT)
 	if ( mdata(MDATA_WIDTH) == 0 | mdata(MDATA_HEIGHT) == 0 ) {
 		if ( medit == 0 ) {
-			dialog lang("マップのロードに失敗しました。", "Map loading failed.")
+			dialog lang3("マップのロードに失敗しました。", "Map loading failed.", "地图加载失败。")
 			mode = MODELIST_NEW
 			gdata(GDATA_AREA) = AREA_HOME
 			gdata(GDATA_LEVEL) = 1
@@ -10509,7 +10509,7 @@
 		snd SOUNDLIST_BEAST02
 		snd SOUNDLIST_BEAST02
 		txtef COLOR_BLUE
-		msgtemp += lang("ビッグダディの唸り声が聞こえる…。", " You heard a growl of Big Daddy...")
+		msgtemp += lang3("ビッグダディの唸り声が聞こえる…。", " You heard a growl of Big Daddy...", "能听到大老爹的低吼声…。")
 	}
 	if ( gdata(GDATA_AREA) == AREA_CHAOS_CRADLE ) {
 		tc = findchara(CREATURE_ID_GETUEI_THE_NINJA_MASTER)
@@ -10565,43 +10565,43 @@
 	}
 	if ( gdata(GDATA_AREA) == AREA_AMUR_CAGE ) {
 		if ( gdata(GDATA_LEVEL) == 10 ) {
-			msgtemp += lang("ネヘルタード「時間がない…Shiftキーで走って…」", "Amurdad whispers, " + cnvtalk("There's no time to spare...so run by Shift key..."))
+			msgtemp += lang(localText("ネヘルタード「時間がない…Shiftキーで走って…」", "内赫尔塔德「没时间了…按Shift键跑…」"), "Amurdad whispers, " + cnvtalk("There's no time to spare...so run by Shift key..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 11 ) {
-			msgtemp += lang("ネヘルタード「みぎの…どに……」", "Amurdad whispers, " + cnvtalk("...ig...t co....r..."))
+			msgtemp += lang(localText("ネヘルタード「みぎの…どに……」", "内赫尔塔德「右…的…」"), "Amurdad whispers, " + cnvtalk("...ig...t co....r..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 12 ) {
-			msgtemp += lang("ネヘルタード「ひ…りの…どに…」", "Amurdad whispers, " + cnvtalk("..ef.. c..r..er.."))
+			msgtemp += lang(localText("ネヘルタード「ひ…りの…どに…」", "内赫尔塔德「左…的…」"), "Amurdad whispers, " + cnvtalk("..ef.. c..r..er.."))
 		}
 		if ( gdata(GDATA_LEVEL) == 20 ) {
-			msgtemp += lang("ネヘルタード「何度も親指を目指して…」", "Amurdad whispers, " + cnvtalk("Go thumb stairs...again and again..."))
+			msgtemp += lang(localText("ネヘルタード「何度も親指を目指して…」", "内赫尔塔德「一直朝着拇指…」"), "Amurdad whispers, " + cnvtalk("Go thumb stairs...again and again..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 21 ) {
-			msgtemp += lang("ネヘルタード「…か…びの…段…」", "Amurdad whispers, " + cnvtalk("...dle.. fin..."))
+			msgtemp += lang(localText("ネヘルタード「…か…びの…段…」", "内赫尔塔德「…的…阶…」"), "Amurdad whispers, " + cnvtalk("...dle.. fin..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 22 ) {
-			msgtemp += lang("ネヘルタード「こ…びの……だ…」", "Amurdad whispers, " + cnvtalk("...ittl.. fin..."))
+			msgtemp += lang(localText("ネヘルタード「こ…びの……だ…」", "奈赫尔塔德「这…楼梯……是…」"), "Amurdad whispers, " + cnvtalk("...ittl.. fin..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 31 ) {
-			msgtemp += lang("ネヘルタード「あお…階だ…」", "Amurdad whispers, " + cnvtalk("Bl.. sta..."))
+			msgtemp += lang(localText("ネヘルタード「あお…階だ…」", "奈赫尔塔德「蓝…层…」"), "Amurdad whispers, " + cnvtalk("Bl.. sta..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 32 ) {
-			msgtemp += lang("ネヘルタード「あおの…いだ…」", "Amurdad whispers, " + cnvtalk("Bl.. sta..."))
+			msgtemp += lang(localText("ネヘルタード「あおの…いだ…」", "奈赫尔塔德「蓝…的…」"), "Amurdad whispers, " + cnvtalk("Bl.. sta..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 41 ) {
-			msgtemp += lang("ネヘルタード「赤の階…ん…」", "Amurdad whispers, " + cnvtalk("R..d st..irs..."))
+			msgtemp += lang(localText("ネヘルタード「赤の階…ん…」", "奈赫尔塔德「红之层…嗯…」"), "Amurdad whispers, " + cnvtalk("R..d st..irs..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 42 ) {
-			msgtemp += lang("ネヘルタード「くすりゆ…の階だ…」", "Amurdad whispers, " + cnvtalk("Ri..g fi...ger st...irs..."))
+			msgtemp += lang(localText("ネヘルタード「くすりゆ…の階だ…」", "奈赫尔塔德「药指…之层…」"), "Amurdad whispers, " + cnvtalk("Ri..g fi...ger st...irs..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 51 ) {
-			msgtemp += lang("ネヘルタード「ひとさしゆびの階段だよ…」", "Amurdad whispers, " + cnvtalk("Index finger stairs..."))
+			msgtemp += lang(localText("ネヘルタード「ひとさしゆびの階段だよ…」", "奈赫尔塔德「是食指之楼梯哦…」"), "Amurdad whispers, " + cnvtalk("Index finger stairs..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 52 ) {
-			msgtemp += lang("ネヘルタード「青の階段だよ…」", "Amurdad whispers, " + cnvtalk("Blue stairs..."))
+			msgtemp += lang(localText("ネヘルタード「青の階段だよ…」", "奈赫尔塔德「是蓝之楼梯哦…」"), "Amurdad whispers, " + cnvtalk("Blue stairs..."))
 		}
 		if ( gdata(GDATA_LEVEL) == 60 ) {
-			msgtemp += lang("ネヘルタード「まだ…こちら側の岸にいるはず…」", "Amurdad whispers, " + cnvtalk("There's the child...on the shore on this side..."))
+			msgtemp += lang(localText("ネヘルタード「まだ…こちら側の岸にいるはず…」", "奈赫尔塔德「应该…还在这一侧的岸边…」"), "Amurdad whispers, " + cnvtalk("There's the child...on the shore on this side..."))
 		}
 	}
 	if ( mdata(MDATA_TYPE) >= MAP_TYPE_DUNGEON_MIN ) {
@@ -10611,7 +10611,7 @@
 					if ( gdata(GDATA_DAY) == 1 | gdata(GDATA_DAY) == 3 | (gdata(GDATA_DAY) >= 11 & gdata(GDATA_DAY) <= 19) | gdata(GDATA_DAY) == 21 | gdata(GDATA_DAY) == 23 | gdata(GDATA_DAY) == 30 ) {
 						snd SOUNDLIST_CURSE2
 						txtef COLOR_RED
-						msgtemp += lang("何かが階段から這い出してきた！", "Something has been crawled from the stairs!")
+						msgtemp += lang3("何かが階段から這い出してきた！", "Something has been crawled from the stairs!", "有什么东西从楼梯爬出来了！")
 						evadd EVENT_SPECIAL_SPAWN_COND
 					}
 					zyuusann = 0
@@ -10672,7 +10672,7 @@
 				flt
 				initlv = encounterlv + 10
 				characreate -1, CREATURE_ID_ROGUE_BOSS, 29, 10
-				cdatan(CDATAN_NAME, rc) = lang("『海賊船長』", "<the pirate captain>")
+				cdatan(CDATAN_NAME, rc) = lang3("『海賊船長』", "<the pirate captain>", "『海盗船长』")
 				cdatan(CDATAN_NAME, rc) += " Lv" + cdata(CDATA_LEVEL, rc)
 				repeat 3 + rnd(3)
 					flt
@@ -10910,7 +10910,7 @@
 				if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_ANCIENT_BOOK & inv(INV_ITEM_PARAM1, cnt) >= 16 ) {
 					f = 1
 					txtef COLOR_YELLOW
-					msgtemp += lang("異常な物質を感知。" + inv(INV_ITEM_ID, cnt) + "番消去プログラムの" + inv(INV_ITEM_PARAM1, cnt) + "号を作動…。", "Detect the abnormal material. ... Erase operation is complete.")
+					msgtemp += lang(localText("異常な物質を感知。", "检测到异常物质。") + inv(INV_ITEM_ID, cnt) + localText("番消去プログラムの", "号清除程序的") + inv(INV_ITEM_PARAM1, cnt) + localText("号を作動…。", "编号已启动…。"), "Detect the abnormal material. ... Erase operation is complete.")
 					inv(INV_ITEM_NUM, cnt) = 0
 				}
 			}
@@ -10918,7 +10918,7 @@
 				if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_DEED & inv(INV_ITEM_PARAM1, cnt) >= 7 ) {
 					f = 1
 					txtef COLOR_YELLOW
-					msgtemp += lang("異常な物質を感知。" + inv(INV_ITEM_ID, cnt) + "番消去プログラムの" + inv(INV_ITEM_PARAM1, cnt) + "号を作動…。", "Detect the abnormal material. ... Erase operation is complete.")
+					msgtemp += lang(localText("異常な物質を感知。", "检测到异常物质。") + inv(INV_ITEM_ID, cnt) + localText("番消去プログラムの", "号清除程序的") + inv(INV_ITEM_PARAM1, cnt) + localText("号を作動…。", "编号已启动…。"), "Detect the abnormal material. ... Erase operation is complete.")
 					inv(INV_ITEM_NUM, cnt) = 0
 				}
 			}
@@ -10926,7 +10926,7 @@
 				if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_BAIT & inv(INV_ITEM_PARAM1, cnt) >= 6 ) {
 					f = 1
 					txtef COLOR_YELLOW
-					msgtemp += lang("異常な物質を感知。" + inv(INV_ITEM_ID, cnt) + "番消去プログラムの" + inv(INV_ITEM_PARAM1, cnt) + "号を作動…。", "Detect the abnormal material. ... Erase operation is complete.")
+					msgtemp += lang(localText("異常な物質を感知。", "检测到异常物质。") + inv(INV_ITEM_ID, cnt) + localText("番消去プログラムの", "号清除程序的") + inv(INV_ITEM_PARAM1, cnt) + localText("号を作動…。", "编号已启动…。"), "Detect the abnormal material. ... Erase operation is complete.")
 					inv(INV_ITEM_NUM, cnt) = 0
 				}
 			}
@@ -10936,7 +10936,7 @@
 						inv(INV_ITEM_PARAM1, cnt) = EVITEM_HEART_EVOLUTION
 						f = 1
 						txtef COLOR_YELLOW
-						msgtemp += lang("進化プログラムの再構成を完了…。", "Detect the abnormal material. ... Erase operation is complete.")
+						msgtemp += lang3("進化プログラムの再構成を完了…。", "Detect the abnormal material. ... Erase operation is complete.", "进化程序重构完成…。")
 					}
 				}
 			}
@@ -10961,16 +10961,16 @@
 		evadd EVENT_NEFIA_EFFECT
 		adata(ADATA_WAKEUP_NEFIA, gdata(GDATA_AREA)) = WAKEUP_NEFIA_NORMAL + gdata(GDATA_LEVEL) - gdata(GDATA_LEVEL) / 10 * 10
 		if ( adata(ADATA_WAKEUP_NEFIA, gdata(GDATA_AREA)) == WAKEUP_NEFIA_NORMAL ) {
-			msgtemp += lang("この階層は帯電しているようだ。", "The floor seems to be charged.")
+			msgtemp += lang3("この階層は帯電しているようだ。", "The floor seems to be charged.", "这层似乎带电。")
 		}
 		if ( adata(ADATA_WAKEUP_NEFIA, gdata(GDATA_AREA)) == WAKEUP_NEFIA_TIME ) {
-			msgtemp += lang("この階層は時の流れが不安定だ。", "Passage of time is unstable on this floor.")
+			msgtemp += lang3("この階層は時の流れが不安定だ。", "Passage of time is unstable on this floor.", "这层的时间流动不稳定。")
 		}
 		if ( adata(ADATA_WAKEUP_NEFIA, gdata(GDATA_AREA)) == WAKEUP_NEFIA_POISON ) {
-			msgtemp += lang("この階層には毒が充満しているようだ。", "Poison seems to fill this floor.")
+			msgtemp += lang3("この階層には毒が充満しているようだ。", "Poison seems to fill this floor.", "这层似乎充满毒素。")
 		}
 		if ( adata(ADATA_WAKEUP_NEFIA, gdata(GDATA_AREA)) == WAKEUP_NEFIA_GRAVITY ) {
-			msgtemp += lang("この階層の重力は強い。", "Gravity is strong on this floor.")
+			msgtemp += lang3("この階層の重力は強い。", "Gravity is strong on this floor.", "这层重力很强。")
 		}
 	}
 	if ( gdata(GDATA_WORLD) == AREA_NORTH_TYRIS | gdata(GDATA_WORLD) == AREA_SOUTH_TYRIS ) {
@@ -11275,8 +11275,8 @@
 		if ( gdata(GDATA_FLAG_MAIN) >= 835 ) {
 			tc = findchara(CREATURE_ID_CARLA_OF_THE_FORGOTTEN_WORLD)
 			if ( tc != CHARA_PLAYER ) {
-				evname = lang("忘れられない世界の『カルラ』", "<Karura> the unforgettable singularity")
-				evold = lang("忘れられた世界の『カルラ』", "<Karura> hail flom Erusia")
+				evname = lang3("忘れられない世界の『カルラ』", "<Karura> the unforgettable singularity", "被遗忘世界的『卡尔拉』")
+				evold = lang3("忘れられた世界の『カルラ』", "<Karura> hail flom Erusia", "被遗忘世界的『卡尔拉』")
 				if ( strmid(cdatan(CDATAN_NAME, tc), 0, strlen(evold)) == evold ) {
 					cdatan(CDATAN_NAME, tc) = evname + strmid(cdatan(CDATAN_NAME, tc), strlen(evold), strlen(cdatan(CDATAN_NAME, tc)) - strlen(evold))
 				}
@@ -11286,8 +11286,8 @@
 			}
 			tc = findchara(CREATURE_ID_MILOS_OF_THE_FORGOTTEN_WORLD)
 			if ( tc != CHARA_PLAYER ) {
-				evname = lang("忘れられない世界の『ミロス』", "<Miros> the unforgettable singularity")
-				evold = lang("忘れられた世界の『ミロス』", "<Miros> hail flom Erusia")
+				evname = lang3("忘れられない世界の『ミロス』", "<Miros> the unforgettable singularity", "被遗忘世界的『米洛斯』")
+				evold = lang3("忘れられた世界の『ミロス』", "<Miros> hail flom Erusia", "被遗忘世界的『米洛斯』")
 				if ( strmid(cdatan(CDATAN_NAME, tc), 0, strlen(evold)) == evold ) {
 					cdatan(CDATAN_NAME, tc) = evname + strmid(cdatan(CDATAN_NAME, tc), strlen(evold), strlen(cdatan(CDATAN_NAME, tc)) - strlen(evold))
 				}
@@ -11479,7 +11479,7 @@
 			gosub *scene
 			gdata(GDATA_FLAG_MAIN) = 355
 			msg_newline
-			msgtemp = lang("  あなたはヨウィンで荷馬車から抜け出した。", "  You disembark from the wagon in Yowyn.")
+			msgtemp = lang3("  あなたはヨウィンで荷馬車から抜け出した。", "  You disembark from the wagon in Yowyn.", "  你在约温从马车里溜了出来。")
 		}
 		if ( gdata(GDATA_FLAG_MAIN) == 400 ) {
 			sceneid = 131
@@ -11810,7 +11810,7 @@
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_MAID_MANSION ) {
 		if ( gdata(GDATA_LEVEL) == 3 ) {
 			if ( gdata(GDATA_FLAG_SUB_MANSION_FOR_SALE) == 1001 ) {
-				txt lang("この屋敷の地下室は思ったより広い…とあなたは感じた。", "...The basement is larger than you thought.")
+				txt lang3("この屋敷の地下室は思ったより広い…とあなたは感じた。", "...The basement is larger than you thought.", "你感觉这宅邸的地下室比想象中更宽敞…")
 			}
 		}
 	}
@@ -11826,7 +11826,7 @@
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_RANDOM_DUNGEON ) {
 		if ( gdata(GDATA_LEVEL) == adata(ADATA_MAX_LEVEL, gdata(GDATA_AREA)) ) {
 			if ( adata(ADATA_BOSS, gdata(GDATA_AREA)) == (-1) ) {
-				msgtemp += lang("辺りからは何の緊張感も感じられない。" + mapname(gdata(GDATA_AREA)) + "の主はもういないようだ。", "This place is pretty dull. The dungeon master is no longer sighted here.")
+				msgtemp += lang(localText("辺りからは何の緊張感も感じられない。", "周围感觉不到任何紧张感。") + mapname(gdata(GDATA_AREA)) + localText("の主はもういないようだ。", "的主人似乎已经不在了。"), "This place is pretty dull. The dungeon master is no longer sighted here.")
 			}
 		}
 	}
@@ -12051,7 +12051,7 @@
 		if ( gdata(GDATA_TRAVEL_DISTANCE) < -300 ) {
 			p = gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 - gdata(GDATA_TRAVEL_TIME)
 			txtmore
-			txt lang(cnvdate(gdata(GDATA_TRAVEL_TIME)) + "に" + mapname(gdata(GDATA_LAST_TOWN)) + "を発ってから、" + p / 24 + "日と" + p \ 24 + "時間の旅を終えた。", "" + p / 24 + " days and " + p \ 24 + " hours have passed since you left " + mapname(gdata(GDATA_LAST_TOWN)) + ".")
+			txt lang(cnvdate(gdata(GDATA_TRAVEL_TIME)) + localText("に", "对") + mapname(gdata(GDATA_LAST_TOWN)) + localText("を発ってから、", "离开后，结束了") + p / 24 + localText("日と", "天") + p \ 24 + localText("時間の旅を終えた。", "小时的旅程。"), "" + p / 24 + " days and " + p \ 24 + " hours have passed since you left " + mapname(gdata(GDATA_LAST_TOWN)) + ".")
 			p = 0
 			repeat MAX_CHARA_FOLLOWER
 				if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
@@ -12180,18 +12180,18 @@
 				ens2 += limit((sdata(SKILL_NORMAL_LITERACY, tc) + sdata(SKILL_NORMAL_MEMORIZATION, tc) + 1) / 2, 3, 3 + sdata(SKILL_NORMAL_LITERACY, cc) / 5)
 			loop
 			if ( locvar_map_begin_friends == 0 ) {
-				s = lang("あなた", "You've")
+				s = lang3("あなた", "You've", "你")
 			}
 			else {
 				if ( locvar_map_begin_friends == 1 ) {
-					s = lang("あなたと" + name(locvar_map_begin_friendtc), "You and " + name(locvar_map_begin_friendtc) + " have")
+					s = lang(localText("あなたと", "和你") + name(locvar_map_begin_friendtc), "You and " + name(locvar_map_begin_friendtc) + " have")
 				}
 				else {
-					s = lang("あなたとその仲間", "You and your friends have")
+					s = lang3("あなたとその仲間", "You and your friends have", "你和你的伙伴")
 				}
 			}
 			txtmore
-			txt lang(s + "は" + gdata(GDATA_TRAVEL_DISTANCE) + "マイルの距離を歩き、経験を積んだ。", s + " walked about " + gdata(GDATA_TRAVEL_DISTANCE) + " miles and have gained experience.")
+			txt lang(s + localText("は", "是") + gdata(GDATA_TRAVEL_DISTANCE) + localText("マイルの距離を歩き、経験を積んだ。", "步行了英里，积累了经验。"), s + " walked about " + gdata(GDATA_TRAVEL_DISTANCE) + " miles and have gained experience.")
 			gdata(GDATA_TRAVEL_DISTANCE) = 0
 		}
 	}
@@ -12271,14 +12271,14 @@
 		loop
 		txtef COLOR_YELLOW
 		txtmore
-		txt lang("門下生は修行で少し成長しているようだ。", "The students seem to have improved a bit through training.")
+		txt lang3("門下生は修行で少し成長しているようだ。", "The students seem to have improved a bit through training.", "门生似乎通过修行略有成长。")
 		gdata(GDATA_DOJO_TURNS) = 0
 	}
 	proc "Map:Quest message"
 	if ( gdata(GDATA_AREA) == AREA_QUEST ) {
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_PARTY ) {
 			txtef COLOR_SKY_BLUE
-			txt lang("" + gdata(GDATA_TIME_LIMIT) + "分間の間にパーティーを盛り上げよう。目標は" + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + "ポイント。", "You have to warm up the party within " + gdata(GDATA_TIME_LIMIT) + " minutes. Your target score is " + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + " points.")
+			txt lang("" + gdata(GDATA_TIME_LIMIT) + localText("分間の間にパーティーを盛り上げよう。目標は", "在分钟内活跃队伍气氛。目标是") + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + localText("ポイント。", "分。"), "You have to warm up the party within " + gdata(GDATA_TIME_LIMIT) + " minutes. Your target score is " + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + " points.")
 		}
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_HARVEST ) {
 			if ( qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) <= 0 ) {
@@ -12286,15 +12286,15 @@
 				qdata(QDATA_REWARD, gdata(GDATA_QUEST_REF)) = 400
 			}
 			txtef COLOR_SKY_BLUE
-			txt lang("" + gdata(GDATA_TIME_LIMIT) + "分以内に、納入箱に" + cnvweight(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF))) + "の作物を納入しよう。", "To complete the quest, you have to harvest " + cnvweight(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF))) + " worth farm products and put them into the delivery chest within " + gdata(GDATA_TIME_LIMIT) + " minutes.")
+			txt lang("" + gdata(GDATA_TIME_LIMIT) + localText("分以内に、納入箱に", "在分钟内，向交付箱交付") + cnvweight(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF))) + localText("の作物を納入しよう。", "的作物。"), "To complete the quest, you have to harvest " + cnvweight(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF))) + " worth farm products and put them into the delivery chest within " + gdata(GDATA_TIME_LIMIT) + " minutes.")
 		}
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_MINEFIELD ) {
 			txtef COLOR_SKY_BLUE
-			txt lang("" + gdata(GDATA_TIME_LIMIT) + "ターン以内に、罠を可能な限り撤去しよう。目標は" + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + "ポイント。", "To complete the quest, you have to remove " + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + " traps within " + gdata(GDATA_TIME_LIMIT) + " turns.")
+			txt lang("" + gdata(GDATA_TIME_LIMIT) + localText("ターン以内に、罠を可能な限り撤去しよう。目標は", "在回合内尽可能拆除陷阱。目标是") + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + localText("ポイント。", "分。"), "To complete the quest, you have to remove " + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + " traps within " + gdata(GDATA_TIME_LIMIT) + " turns.")
 		}
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_CONQUER ) {
 			txtef COLOR_SKY_BLUE
-			txt lang("" + gdata(GDATA_TIME_LIMIT) + "分以内に、" + refchara(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)), DBSPEC_CHARA_NAME_ORG, 1) + "を討伐しなければならない。", "You have to slay " + refchara(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)), DBSPEC_CHARA_NAME_ORG, 1) + " within " + gdata(GDATA_TIME_LIMIT) + " minutes.")
+			txt lang("" + gdata(GDATA_TIME_LIMIT) + localText("分以内に、", "在分钟内，必须讨伐") + refchara(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)), DBSPEC_CHARA_NAME_ORG, 1) + localText("を討伐しなければならない。", "。"), "You have to slay " + refchara(qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)), DBSPEC_CHARA_NAME_ORG, 1) + " within " + gdata(GDATA_TIME_LIMIT) + " minutes.")
 		}
 	}
 	refreshspeed CHARA_PLAYER // CUSTOM Vehicle/Cargo speed to local speed fix, because speed stack calculation happens in 'main_init', before player speed reset in 'game_main'.
@@ -12344,7 +12344,7 @@
 							if ( cbit(CHARA_BIT_TOIL_ENERGY_DRINK, cnt) == TRUE ) {
 								txtmore
 								txtef COLOR_GREEN
-								txt lang(cdatan(CDATAN_NAME, cnt) + "は労働エナジーで疲労をこらえたようだ。", cdatan(CDATAN_NAME, cnt) + " seems to have endured the fatigue with Toil-Energy.")
+								txt lang(cdatan(CDATAN_NAME, cnt) + localText("は労働エナジーで疲労をこらえたようだ。", "似乎用劳动能量忍耐了疲劳。"), cdatan(CDATAN_NAME, cnt) + " seems to have endured the fatigue with Toil-Energy.")
 								cbitmod CHARA_BIT_TOIL_ENERGY_DRINK, cnt, FALSE
 							}
 							else {
@@ -12366,7 +12366,7 @@
 					}
 					txtmore
 					txtef COLOR_YELLOW2
-					txt lang("今回の労働エナジーの生産量は" + work + "のようだ。[現在の労働エナジー：" + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + "]", "It seems that " + work + " Toil-Energy has been produced. Current Toil-Energy is " + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + ".")
+					txt lang(localText("今回の労働エナジーの生産量は", "本次劳动能量产量为") + work + localText("のようだ。[現在の労働エナジー：", "的样子。[当前劳动能量：") + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + "]", "It seems that " + work + " Toil-Energy has been produced. Current Toil-Energy is " + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + ".")
 				}
 				if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CROP ) {
 					repeat mdata(MDATA_HEIGHT)
@@ -13007,7 +13007,7 @@
 	if ( p <= 25 | gdata(GDATA_FLAG_RENEW_DUNGEON) != 0 | gdata(GDATA_WORLD_RENEW) ) {
 		proc "world_update_rand_dungeon"
 		gdata(GDATA_FLAG_RENEW_DUNGEON) = 0
-		msgtemp += lang("この大陸に大きな地殻変動が起こった。", " A sudden diastrophism hits the continent.")
+		msgtemp += lang3("この大陸に大きな地殻変動が起こった。", " A sudden diastrophism hits the continent.", "这片大陆发生了巨大的地壳变动。")
 		repeat MAX_AREA_COUNT - STARTING_RANDOM_AREA, STARTING_RANDOM_AREA
 			if ( adata(ADATA_ID, cnt) == AREA_RANDOM_DUNGEON ) {
 				if ( gdata(GDATA_FLAG_STATUE_OPATOS) == 1 | rnd(5) == 0 | adata(ADATA_BOSS, cnt) == (-1) ) {
@@ -14833,7 +14833,7 @@
 				dmg = (4 - r) * (4 - r) * 2
 				txtef COLOR_RED
 				txtmore
-				txt lang("熱い！", "It's hot!")
+				txt lang3("熱い！", "It's hot!", "好烫！")
 				dmghp cc, dmg, DAMAGE_FROM_FIRE
 			}
 		}
@@ -14846,10 +14846,10 @@
 			tuey = rnd(mdata(MDATA_HEIGHT))
 			txtef COLOR_SKY_BLUE
 			if ( rnd(2) == 0 ) {
-				txt lang("空を裂いて何かが落ちてきた！", "Something falls through the sky!")
+				txt lang3("空を裂いて何かが落ちてきた！", "Something falls through the sky!", "有什么东西撕裂天空落了下来！")
 			}
 			else {
-				txt lang("神の杖が地上に振り下ろされた！", "A rods from God is swung down!")
+				txt lang3("神の杖が地上に振り下ろされた！", "A rods from God is swung down!", "神之杖被挥向地面！")
 			}
 			snd SOUNDLIST_ATK_FIRE
 			range = 6
@@ -14899,7 +14899,7 @@
 			if ( rnd(20) == 0 ) {
 				txtef COLOR_RED
 				txtmore
-				txt lang("神経ガスが漂ってきた！", "Nerve gas was released!")
+				txt lang3("神経ガスが漂ってきた！", "Nerve gas was released!", "神经毒气飘了过来！")
 				snd SOUNDLIST_ATK_NERVE
 				repeat MAX_CHARA_TOTAL
 					if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
@@ -14967,7 +14967,7 @@
 					loop
 					if ( reve == 100 ) {
 						txtef COLOR_RED
-						txt lang("敵の魔法使いたちは復讐心を煽られた。", "Rebel magicians were fueled by revenge.")
+						txt lang3("敵の魔法使いたちは復讐心を煽られた。", "Rebel magicians were fueled by revenge.", "敌方魔法师们的复仇心被煽动了。")
 					}
 					reve = 0
 				}
@@ -14981,7 +14981,7 @@
 				if ( rnd(15) == 0 ) {
 					snd SOUNDLIST_CURSE2
 					txtef COLOR_RED
-					txt lang("悪魔による空間干渉が始まった。", "Distortion jammers")
+					txt lang3("悪魔による空間干渉が始まった。", "Distortion jammers", "恶魔的空间干涉开始了。")
 					tc = findcharala(CREATURE_ID_MELUGAST_TYPEM)
 					if ( rnd(100) >= 94 ) {
 						tc = CHARA_PLAYER
@@ -14999,7 +14999,7 @@
 					}
 					else {
 						txtef COLOR_BLUE
-						txt lang("…Ｄジャマーで軽減されたようだ。", "Distortion jammer was activated.")
+						txt lang3("…Ｄジャマーで軽減されたようだ。", "Distortion jammer was activated.", "…似乎被Ｄ干扰器减轻了。")
 						repeat MAX_CHARA_TOTAL
 							if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
 								continue
@@ -15019,7 +15019,7 @@
 					if ( rnd(20) == 0 ) {
 						snd SOUNDLIST_CHEER
 						txtef COLOR_RED
-						txt lang("「奮い立て！ロスリアの理想のために命を賭けよ！」", "Soldiers morale went up.")
+						txt lang3("「奮い立て！ロスリアの理想のために命を賭けよ！」", "Soldiers morale went up.", "「奋起吧！为罗丝莉亚的理想赌上性命！」")
 						repeat MAX_CHARA_TOTAL
 							if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
 								continue
@@ -15042,7 +15042,7 @@
 		if ( rnd(10) == 0 ) {
 			txtef COLOR_RED
 			txtmore
-			txt lang("熱風が吹き抜けた！", "It's hot!")
+			txt lang3("熱風が吹き抜けた！", "It's hot!", "热风吹过！")
 			repeat MAX_CHARA_TOTAL
 				if ( sdata(SKILL_RES_FIRE, cnt) / 50 < 6 ) {
 					dmghp cnt, gdata(GDATA_LEVEL) * 2 + 50, DAMAGE_FROM_TRAP, SKILL_RES_FIRE, 1000
@@ -15055,7 +15055,7 @@
 		if ( rnd(10) == 0 ) {
 			txtef COLOR_RED
 			txtmore
-			txt lang("ネフィアが放電を行った！", "Nefia released an electrical discharge!")
+			txt lang3("ネフィアが放電を行った！", "Nefia released an electrical discharge!", "奈菲亚放电了！")
 			snd SOUNDLIST_PUNISH1
 			repeat MAX_CHARA_TOTAL
 				if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
@@ -15070,7 +15070,7 @@
 		if ( rnd(20) == 0 ) {
 			txtef COLOR_RED
 			txtmore
-			txt lang("ネフィアが猛毒を噴きだした！", "Nefia released deadly poison!")
+			txt lang3("ネフィアが猛毒を噴きだした！", "Nefia released deadly poison!", "奈菲亚喷出剧毒！")
 			snd SOUNDLIST_ATK_POISON
 			repeat MAX_CHARA_TOTAL
 				if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
@@ -15085,7 +15085,7 @@
 		if ( rnd(5) == 0 ) {
 			txtef COLOR_RED
 			txtmore
-			txt lang("ネフィアが重力を発した！", "Nefia generated gravity!")
+			txt lang3("ネフィアが重力を発した！", "Nefia generated gravity!", "奈菲亚释放了重力！")
 			snd SOUNDLIST_POP3
 			snd SOUNDLIST_POP3
 			repeat MAX_CHARA_TOTAL
@@ -15105,7 +15105,7 @@
 				if ( rnd(10) == 0 ) {
 					txtef COLOR_RED
 					txtmore
-					txt lang("頭の中におぞましい呼び声が響いた…。", "A horrifying call rings in your head...")
+					txt lang3("頭の中におぞましい呼び声が響いた…。", "A horrifying call rings in your head...", "脑海中响起可怕的呼唤声…。")
 					snd SOUNDLIST_CURSE2
 					repeat MAX_CHARA_TOTAL
 						if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
@@ -15133,7 +15133,7 @@
 						}
 					loop
 					if ( cdata(CDATA_SANITY, CHARA_PLAYER) >= 100 ) {
-						txt lang("レイキ「これ以上は精神が壊れてしまいます！」", "Leiki says: \"If you go any further your mind will break! I'm getting you out!\"")
+						txt lang3("レイキ「これ以上は精神が壊れてしまいます！」", "Leiki says: \"If you go any further your mind will break! I'm getting you out!\"", "蕾琪「再这样下去精神会崩溃的！」")
 						msg_halt
 						evadd EVENT_QUEST_TIMEOUT
 					}
@@ -15149,7 +15149,7 @@
 			}
 			if ( synccheck(cc, -1) ) {
 				txtef COLOR_PURPLE
-				txt lang("エーテルがあなたの体を蝕む…。", "Ether corrupts your body...")
+				txt lang3("エーテルがあなたの体を蝕む…。", "Ether corrupts your body...", "以太正在侵蚀你的身体…。")
 			}
 			modcorrupt 100
 			return
@@ -15275,7 +15275,7 @@
 				cdata(CDATA_AI_AGGRO, rc) = 3000
 				cbitmod CHARA_BIT_SUMMONED, rc, 1
 				cdata(CDATA_TARGET, rc) = qtc
-				cdatan(CDATAN_NAME, rc) = lang("カラヴィカのストーカー", "Stalker of Karavika")
+				cdatan(CDATAN_NAME, rc) = lang3("カラヴィカのストーカー", "Stalker of Karavika", "卡拉维卡的跟踪者")
 			}
 			if ( gdata(GDATA_FLAG_KAMIKAZE) >= 400 ) {
 				flt , 4
@@ -15283,7 +15283,7 @@
 				cdata(CDATA_AI_AGGRO, rc) = 3000
 				cbitmod CHARA_BIT_SUMMONED, rc, 1
 				cdata(CDATA_TARGET, rc) = qtc
-				cdatan(CDATAN_NAME, rc) = lang("『カラヴィカのストーカー』", "<Stalker of Karavika>")
+				cdatan(CDATAN_NAME, rc) = lang3("『カラヴィカのストーカー』", "<Stalker of Karavika>", "『卡拉维卡的跟踪者』")
 			}
 			return
 		}
@@ -15326,9 +15326,9 @@
 				gdata(GDATA_FLAG_SUB_KAMIKAZE) = 3
 				snd SOUNDLIST_SIREN
 				txtef COLOR_SKY_BLUE
-				txt lang("伝令「パルミア軍の撤退が完了しました！これ以上ここに留まる必要はありません。機を見て地下から退却してください！」", "The messenger says: \"The retreat of our army is over now. You don't need to fight them any more. Please leave at once!\"")
+				txt lang3("伝令「パルミア軍の撤退が完了しました！これ以上ここに留まる必要はありません。機を見て地下から退却してください！」", "The messenger says: \"The retreat of our army is over now. You don't need to fight them any more. Please leave at once!\"", "传令「帕罗米亚军撤退完毕！无需再留在此处。请伺机从地下撤退！」")
 				txtmore
-				txt lang("階段が現れた。", "Suddenly, stairs appear.")
+				txt lang3("階段が現れた。", "Suddenly, stairs appear.", "出现了楼梯。")
 				cell_featset 18, 9, tile_downstairs, CELL_FEATURE_DOWNSTAIRS, 1
 			}
 			if ( gdata(GDATA_FLAG_KAMIKAZE) \ 2 == 1 ) {
@@ -15404,7 +15404,7 @@
 	if ( gdata(GDATA_AREA) == AREA_JAIL ) {
 		if ( rnd(50) == 0 ) {
 			if ( cdata(CDATA_KARMA, CHARA_PLAYER) < (-30) ) {
-				txt lang("あなたは罪を悔いた。", "You repent of your sin.")
+				txt lang3("あなたは罪を悔いた。", "You repent of your sin.", "你悔悟了自己的罪过。")
 				modkarma CHARA_PLAYER, 1
 				p = rnd(MAX_SKILL_ATTR_BASIC) + STARTING_SKILL_ATTR
 				if ( sorg(p, CHARA_PLAYER) >= STARTING_SKILL_ATTR ) {
@@ -15416,9 +15416,9 @@
 			if ( rnd(10) == 0 ) {
 				cell_featread 29, 6
 				if ( feat(1) == CELL_FEATURE_DOOR_CLOSED ) {
-					txt lang("あなたはガードの足音が近づいてくるのに気付いた。", "You hear footsteps coming towards your cell.")
-					txt lang("「そこのお前、出てもいいぞ」", cnvtalk("Hey punk, our boss says you can leave the jail now. Do not come back, okay?"))
-					txt lang("ガードは面倒くさそうにあなたの牢の扉を開けた。", "A guard unenthusiastically unlocks your cell.")
+					txt lang3("あなたはガードの足音が近づいてくるのに気付いた。", "You hear footsteps coming towards your cell.", "你察觉到守卫的脚步声正在靠近。")
+					txt lang(localText("「そこのお前、出てもいいぞ」", "「那边的你，可以出去了」"), cnvtalk("Hey punk, our boss says you can leave the jail now. Do not come back, okay?"))
+					txt lang3("ガードは面倒くさそうにあなたの牢の扉を開けた。", "A guard unenthusiastically unlocks your cell.", "守卫不耐烦地打开了牢门。")
 					cell_featset 29, 6, tile_dooropen, CELL_FEATURE_DOOR_OPENED, 0, -1
 					snd SOUNDLIST_DOOR1
 				}
@@ -15430,7 +15430,7 @@
 			if ( cdata(CDATA_HUNGER, CHARA_PLAYER) < 5000 ) {
 				if ( cbit(CHARA_BIT_ANOREXIA, CHARA_PLAYER) == 0 ) {
 					snd SOUNDLIST_EAT1
-					txt lang("シェルターの貯蔵食品を食べた。", "You eat stored food.")
+					txt lang3("シェルターの貯蔵食品を食べた。", "You eat stored food.", "你吃了避难所的储备食品。")
 					cdata(CDATA_HUNGER, CHARA_PLAYER) += 5000
 					gosub *eat_finish
 				}
@@ -15438,7 +15438,7 @@
 			if ( TweakData(TWEAK_GAMEPLAY_CG_DISABLE_THIRST, TWEAK_CATEGORY_GAMEPLAY) == FALSE ) {
 				if ( cdata(CDATA_THIRST, CHARA_PLAYER) < 5000 ) {
 					snd SOUNDLIST_DRINK1
-					txt lang("シェルターの貯蔵飲料を飲んだ。", "You drink some beverages stored in the shelter.")
+					txt lang3("シェルターの貯蔵飲料を飲んだ。", "You drink some beverages stored in the shelter.", "你喝了避难所的储备饮料。")
 					cdata(CDATA_THIRST, CHARA_PLAYER) += 5000
 				}
 			}
@@ -15453,7 +15453,7 @@
 				repeat MAX_CHARA_TOTAL
 					cdata(CDATA_SPEED_SUM, cnt) = 0
 				loop
-				txt lang("もうシェルターの中にいる必要は無い。", "You don't need to stay in the shelter any longer.")
+				txt lang3("もうシェルターの中にいる必要は無い。", "You don't need to stay in the shelter any longer.", "已经没必要留在避难所里了。")
 			}
 		}
 	}
@@ -15462,12 +15462,12 @@
 			if ( rnd(25) == 0 ) {
 				txtef COLOR_SKY_BLUE
 				txtmore
-				txt lang(" *ざわざわ* ", "*noise*"), lang("「ふむ…悪くないな」", cnvtalk("Hmm. Not bad.")), lang("「何だろう、これは」", cnvtalk("What's this?")), lang("「ほほう…」", cnvtalk("Ohh...")), lang("「私も死んだらはく製に…」", cnvtalk("I want to be stuffed...")), lang("「ここが噂の…」", cnvtalk("So this is the famous..."))
+				txt lang3(" *ざわざわ* ", "*noise*", " *嘈杂* "), lang(localText("「ふむ…悪くないな」", "「嗯…还不错」"), cnvtalk("Hmm. Not bad.")), lang(localText("「何だろう、これは」", "「这是什么」"), cnvtalk("What's this?")), lang(localText("「ほほう…」", "「哦哦…」"), cnvtalk("Ohh...")), lang(localText("「私も死んだらはく製に…」", "「我死后也做成标本…」"), cnvtalk("I want to be stuffed...")), lang(localText("「ここが噂の…」", "「这就是传说中的…」"), cnvtalk("So this is the famous..."))
 			}
 			if ( rnd(25) == 0 ) {
 				txtef COLOR_SKY_BLUE
 				txtmore
-				txt lang(" *がやがや* ", "*murmur*"), lang("「やだっ気持ち悪い」", cnvtalk("Gross! Disgusting.")), lang("「ねーねーこれ死んでるんでしょ？」", cnvtalk("Hey. Is it really dead?")), lang("「かわ、いー♪」", cnvtalk("Scut!")), lang("「今日はとことん見るぜ」", cnvtalk("Absolutely amazing.")), lang("「触ってもいいの？」", cnvtalk("Can I touch?"))
+				txt lang3(" *がやがや* ", "*murmur*", " *嘈杂* "), lang(localText("「やだっ気持ち悪い」", "「呀，好恶心」"), cnvtalk("Gross! Disgusting.")), lang(localText("「ねーねーこれ死んでるんでしょ？」", "「呐呐，这个死了吧？」"), cnvtalk("Hey. Is it really dead?")), lang(localText("「かわ、いー♪」", "「好可爱～♪」"), cnvtalk("Scut!")), lang(localText("「今日はとことん見るぜ」", "「今天要看个够」"), cnvtalk("Absolutely amazing.")), lang(localText("「触ってもいいの？」", "「可以摸吗？」"), cnvtalk("Can I touch?"))
 			}
 			if ( rnd(15) == 0 ) {
 				txtef COLOR_SKY_BLUE
@@ -15477,22 +15477,22 @@
 						break
 					}
 					if ( gdata(GDATA_RANK_MUSEUM) > 8000 ) {
-						txt "「退屈ぅー」", "「あまり見るものがないな」", "「こんなので見物料とるの？」", "館内は少し寂しい…"
+						txt localText("「退屈ぅー」", "「好无聊啊—」"), localText("「あまり見るものがないな」", "「没什么可看的」"), localText("「こんなので見物料とるの？」", "「就这还收门票？」"), localText("館内は少し寂しい…", "馆内有些冷清…")
 						break
 					}
 					if ( gdata(GDATA_RANK_MUSEUM) > 5000 ) {
-						txt "「いいんじゃない～」", "「まあ、普通の博物館だ」", "「恋人を連れてくればよかったかも」", "まあまあの客足だ。"
+						txt localText("「いいんじゃない～」", "「不是挺好～」"), localText("「まあ、普通の博物館だ」", "「嗯，普通的博物馆」"), localText("「恋人を連れてくればよかったかも」", "「也许该带恋人来的」"), localText("まあまあの客足だ。", "客流量还行。")
 						break
 					}
 					if ( gdata(GDATA_RANK_MUSEUM) > 2500 ) {
-						txt "「この雰囲気好きだなぁ」", "「もう一度来ようよ」", "「時間が経つのを忘れるね！」", "館内はなかなか賑わっている。"
+						txt localText("「この雰囲気好きだなぁ」", "「我喜欢这氛围」"), localText("「もう一度来ようよ」", "「再来一次吧」"), localText("「時間が経つのを忘れるね！」", "「都忘了时间呢！」"), localText("館内はなかなか賑わっている。", "馆内相当热闹。")
 						break
 					}
 					if ( gdata(GDATA_RANK_MUSEUM) > 500 ) {
-						txt "「来て良かった♪」", "「よくこんなに集めたなあ」", "「むぅ…興味深い」", "客足が全く絶えない盛況ぶりだ。"
+						txt localText("「来て良かった♪」", "「来对了♪」"), localText("「よくこんなに集めたなあ」", "「居然收集了这么多」"), localText("「むぅ…興味深い」", "“唔…有意思”"), localText("客足が全く絶えない盛況ぶりだ。", "客流络绎不绝，盛况空前。")
 						break
 					}
-					txt "「素晴らしいコレクションだ！」", "「感動した」", "「帰りたくないわ♪」", "来客は食い入るように展示物を眺めている。"
+					txt localText("「素晴らしいコレクションだ！」", "“很棒的收藏！”"), localText("「感動した」", "“感动了”"), localText("「帰りたくないわ♪」", "“不想回去了♪”"), localText("来客は食い入るように展示物を眺めている。", "来客目不转睛地观赏展品。")
 				loop
 			}
 			return
@@ -15503,7 +15503,7 @@
 			if ( rnd(25) == 0 ) {
 				txtef COLOR_SKY_BLUE
 				txtmore
-				txt lang(" *ざわざわ* ", " *murmur* "), lang("「これ欲しい～」", cnvtalk("I want this! I want this!")), lang("「何だろう、これは」", cnvtalk("Oh what's this?")), lang("「お買い物♪」", cnvtalk("I'm just watching")), lang("「金が足りん…」", cnvtalk("My wallet is empty...")), lang("「ここが噂の…」", cnvtalk("So this is the famous..."))
+				txt lang3(" *ざわざわ* ", " *murmur* ", " *嘈杂* "), lang(localText("「これ欲しい～」", "“想要这个～”"), cnvtalk("I want this! I want this!")), lang(localText("「何だろう、これは」", "「这是什么」"), cnvtalk("Oh what's this?")), lang(localText("「お買い物♪」", "“购物♪”"), cnvtalk("I'm just watching")), lang(localText("「金が足りん…」", "“钱不够…”"), cnvtalk("My wallet is empty...")), lang(localText("「ここが噂の…」", "「这就是传说中的…」"), cnvtalk("So this is the famous..."))
 			}
 			return
 		}
@@ -15543,7 +15543,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_ROGUE, 35, 33
@@ -15554,7 +15554,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_ROGUE, 13, 42
@@ -15565,7 +15565,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_FESTIVAL, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("屋台商人の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("屋台商人の", "摊贩的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_ROGUE, 21, 20
@@ -15576,7 +15576,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_FESTIVAL, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("屋台商人の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("屋台商人の", "摊贩的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_ROGUE, 34, 45
@@ -15587,7 +15587,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_FESTIVAL, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("屋台商人の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("屋台商人の", "摊贩的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
 		}
 		repeat 10
 			flt
@@ -15685,12 +15685,12 @@
 		if ( stat != 0 ) {
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cbitmod CHARA_BIT_SANDBAG, rc, 1
-			cdatan(CDATAN_NAME, rc) = lang("オパートスの信者", "Opatos Fanatic")
+			cdatan(CDATAN_NAME, rc) = lang3("オパートスの信者", "Opatos Fanatic", "奥帕托斯的信徒")
 			if ( rnd(2) ) {
-				cdatan(CDATAN_NAME, rc) = lang("マニの信者", "Mani Fanatic")
+				cdatan(CDATAN_NAME, rc) = lang3("マニの信者", "Mani Fanatic", "玛尼的信徒")
 			}
 			else {
-				cdatan(CDATAN_NAME, rc) = lang("エヘカトルの信者", "Ehekatl Fanatic")
+				cdatan(CDATAN_NAME, rc) = lang3("エヘカトルの信者", "Ehekatl Fanatic", "埃赫卡特尔的信徒")
 			}
 		}
 		flt
@@ -15735,7 +15735,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_ROGUE, 24, 22
@@ -15746,7 +15746,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_MOUNTAIN2, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("おみやげ屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("おみやげ屋の", "特产店的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the souvenir vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_SHOPKEEPER, 38, 12
@@ -15765,7 +15765,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_FESTIVAL, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("屋台商人の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("屋台商人の", "摊贩的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
 		}
 		flt
 		characreate -1, CREATURE_ID_ROGUE, 29, 24
@@ -15776,7 +15776,7 @@
 			cbitmod CHARA_BIT_FESTIVAL, rc, 1
 			cdata(CDATA_ROLE, rc) = ROLE_SHOP_FESTIVAL, 30
 			cdatan(CDATAN_NAME, rc) = randomname()
-			cdatan(CDATAN_NAME, rc) = lang("屋台商人屋の" + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
+			cdatan(CDATAN_NAME, rc) = lang(localText("屋台商人屋の", "摊贩屋的") + cdatan(CDATAN_NAME, rc), sncnv(cdatan(CDATAN_NAME, rc)) + "the street vendor")
 		}
 		repeat 20
 			flt

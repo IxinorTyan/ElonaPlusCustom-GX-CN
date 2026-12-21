@@ -20,7 +20,7 @@
 			locvar_rpmatname_s += "/bugged/"
 			return locvar_rpmatname_s
 		}
-		locvar_rpmatname_s = refchara(locvar_rpmatname_p, DBSPEC_CHARA_NAME_ORG, 1) + lang("の死体", " corpse")
+		locvar_rpmatname_s = refchara(locvar_rpmatname_p, DBSPEC_CHARA_NAME_ORG, 1) + lang3("の死体", " corpse", "的尸体")
 		return locvar_rpmatname_s
 	}
 	return locvar_rpmatname_s
@@ -42,33 +42,33 @@
 
 #defcfunc rpsuccessrate int rpsuccessrate_rate
 	if ( rpsuccessrate_rate == 100 ) {
-		return lang("もう完璧！", "Perfect!")
+		return lang3("もう完璧！", "Perfect!", "完美！")
 	}
 	if ( rpsuccessrate_rate >= 90 ) {
-		return lang("朝飯前！", "A piece of cake!")
+		return lang3("朝飯前！", "A piece of cake!", "小菜一碟！")
 	}
 	if ( rpsuccessrate_rate >= 80 ) {
-		return lang("かんたんね", "Very likely")
+		return lang3("かんたんね", "Very likely", "简单呢")
 	}
 	if ( rpsuccessrate_rate >= 70 ) {
-		return lang("まず大丈夫", "No problem")
+		return lang3("まず大丈夫", "No problem", "大概没问题")
 	}
 	if ( rpsuccessrate_rate >= 60 ) {
-		return lang("たぶんいける", "Probably OK")
+		return lang3("たぶんいける", "Probably OK", "应该能行")
 	}
 	if ( rpsuccessrate_rate >= 50 ) {
-		return lang("ちょっと不安", "Maybe")
+		return lang3("ちょっと不安", "Maybe", "有点不安")
 	}
 	if ( rpsuccessrate_rate >= 40 ) {
-		return lang("だめかも", "Bad")
+		return lang3("だめかも", "Bad", "也许不行")
 	}
 	if ( rpsuccessrate_rate >= 30 ) {
-		return lang("やばい", "Very bad")
+		return lang3("やばい", "Very bad", "糟了")
 	}
 	if ( rpsuccessrate_rate >= 20 ) {
-		return lang("まず無理", "Almost impossible")
+		return lang3("まず無理", "Almost impossible", "基本没戏")
 	}
-	return lang("絶対ムリ！", "Impossible!")
+	return lang3("絶対ムリ！", "Impossible!", "绝对不行！")
 
 #defcfunc rpdiff int, int rpdiff_arg1, int rpdiff_arg2
 	locvar_rpdiff_p1 = 80
@@ -91,12 +91,12 @@
 				repeat
 					if ( locvar_rpdiff_f2 < 0 ) {
 						txtef COLOR_GREEN
-						txt lang("調合の成功率が上がった。", "The success rate goes up.")
+						txt lang3("調合の成功率が上がった。", "The success rate goes up.", "调和成功率上升了。")
 						break
 					}
 					if ( locvar_rpdiff_f2 > 0 ) {
 						txtef COLOR_RED
-						txt lang("調合の成功率が下がった。", "The success rate goes down.")
+						txt lang3("調合の成功率が下がった。", "The success rate goes down.", "调和成功率下降了。")
 						break
 					}
 					break
@@ -376,13 +376,13 @@
 		}
 		locvar_window_recipe2_p += rpdata(RPDATA_TIME, rpid) / 10000 * val * 10000
 	}
-	locvar_window_recipe2_s = "" + locvar_window_recipe2_p \ 10000 + lang("ターン", " turns")
+	locvar_window_recipe2_s = "" + locvar_window_recipe2_p \ 10000 + lang3("ターン", " turns", "回合")
 	if ( locvar_window_recipe2_p >= 10000 ) {
-		locvar_window_recipe2_s += lang("と", " and ") + locvar_window_recipe2_p / 10000 + lang("時間", " hours")
+		locvar_window_recipe2_s += lang3("と", " and ", "与") + locvar_window_recipe2_p / 10000 + lang3("時間", " hours", "时间")
 	}
 	pos locvar_window_recipe2_dx + 140, locvar_window_recipe2_dy + 30
 	color 40, 40, 40
-	bmes lang("必要時間: ", "Time: ") + locvar_window_recipe2_s, 235, 235, 235
+	bmes lang3("必要時間: ", "Time: ", "所需时间: ") + locvar_window_recipe2_s, 235, 235, 235
 	return
 
 #deffunc window_recipe array, int window_recipe_itemid, int window_recipe_arg2, int window_recipe_arg3, int window_recipe_arg4, int window_recipe_arg5
@@ -401,7 +401,7 @@
 	line window_recipe_arg2 + 50 + locvar_window_recipe_xfix, window_recipe_arg3 + window_recipe_arg5 - 48 - window_recipe_arg5 \ 8, window_recipe_arg2 + window_recipe_arg4 - 40, window_recipe_arg3 + window_recipe_arg5 - 48 - window_recipe_arg5 \ 8
 	color 234, 220, 188
 	line window_recipe_arg2 + 50 + locvar_window_recipe_xfix, window_recipe_arg3 + window_recipe_arg5 - 49 - window_recipe_arg5 \ 8, window_recipe_arg2 + window_recipe_arg4 - 40, window_recipe_arg3 + window_recipe_arg5 - 49 - window_recipe_arg5 \ 8
-	locvar_window_recipe_s = "Page." + (rppage + 1) + "/" + (rppage(1) + 1), "" + key_prev + "," + key_next + "" + lang("[ページ切替]  ", "[Page]  ")
+	locvar_window_recipe_s = localText("Page.", "页 ") + (rppage + 1) + "/" + (rppage(1) + 1), "" + key_prev + "," + key_next + "" + lang3("[ページ切替]  ", "[Page]  ", "[切换页面]  ")
 	if ( step == (-1) ) {
 		locvar_window_recipe_s(1) += strhint3
 	}
@@ -414,14 +414,14 @@
 	mes locvar_window_recipe_s(1)
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
 	color 0, 0, 0
-	pos window_recipe_arg2 + window_recipe_arg4 - strlen(locvar_window_recipe_s) * 7 - 40 - locvar_window_recipe_xfix2, window_recipe_arg3 + window_recipe_arg5 - 65 - window_recipe_arg5 \ 8
+	pos window_recipe_arg2 + window_recipe_arg4 - textWidth(locvar_window_recipe_s) * 7 - 40 - locvar_window_recipe_xfix2, window_recipe_arg3 + window_recipe_arg5 - 65 - window_recipe_arg5 \ 8
 	mes locvar_window_recipe_s
 	locvar_window_recipe_dx = window_recipe_arg2 + 35
 	locvar_window_recipe_dy = window_recipe_arg3 + 48
 	font lang(cfg_font1, cfg_font2), 12 - en * 2, 1
 	color 0, 0, 0
 	pos locvar_window_recipe_dx - 10, locvar_window_recipe_dy
-	mes lang("調合の手順", "Blending Procedure")
+	mes lang3("調合の手順", "Blending Procedure", "调和步骤")
 	locvar_window_recipe_dy = locvar_window_recipe_dy + 18
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
 	color 0, 0, 0
@@ -438,11 +438,11 @@
 	}
 	if ( step == (-1) ) {
 		pos locvar_window_recipe_dx, locvar_window_recipe_dy
-		mes "" + locvar_window_recipe_i + "." + lang("レシピを選ぶ", "Choose a recipe")
+		mes "" + locvar_window_recipe_i + "." + lang3("レシピを選ぶ", "Choose a recipe", "选择配方")
 	}
 	else {
 		pos locvar_window_recipe_dx, locvar_window_recipe_dy
-		mes "" + locvar_window_recipe_i + "." + lang(rpname(rpid) + "のレシピを選んだ", "Chose the recipe of " + rpname(rpid))
+		mes "" + locvar_window_recipe_i + "." + lang(rpname(rpid) + localText("のレシピを選んだ", "选择了的配方"), "Chose the recipe of " + rpname(rpid))
 	}
 	locvar_window_recipe_dy += 17
 	locvar_window_recipe_i++
@@ -463,11 +463,11 @@
 		if ( step <= cnt ) {
 			blendmatnum rpdata(RPDATA_MAT + cnt, rpid), cnt
 			locvar_window_recipe_p = stat
-			locvar_window_recipe_s = lang(rpmatname(cnt) + "を加える", "Add " + rpmatname(cnt) + "") + "(" + lang("所持:", "Stock:") + locvar_window_recipe_p + ")"
+			locvar_window_recipe_s = lang(rpmatname(cnt) + localText("を加える", "添加"), "Add " + rpmatname(cnt) + "") + "(" + lang3("所持:", "Stock:", "持有:") + locvar_window_recipe_p + ")"
 		}
 		else {
-			locvar_window_recipe_s = lang("", "Selected ") + itemname(rpref(10 + cnt * 2)) + lang("を選んだ", "")
-			locvar_window_recipe_s = strmid(locvar_window_recipe_s, 0, 44)
+			locvar_window_recipe_s = lang("", "Selected ") + itemname(rpref(10 + cnt * 2)) + lang3("を選んだ", "", "选择了")
+			locvar_window_recipe_s = textLeft(locvar_window_recipe_s, 44)
 		}
 		pos locvar_window_recipe_dx, locvar_window_recipe_dy
 		mes "" + locvar_window_recipe_i + "." + locvar_window_recipe_s
@@ -487,16 +487,16 @@
 		}
 	}
 	pos locvar_window_recipe_dx, locvar_window_recipe_dy
-	mes "" + locvar_window_recipe_i + "." + lang("調合を始める！", "Start blending!")
+	mes "" + locvar_window_recipe_i + "." + lang3("調合を始める！", "Start blending!", "开始调和！")
 	locvar_window_recipe_dy += 30
 	if ( rppage == 0 ) {
 		font lang(cfg_font1, cfg_font2), 12 - en * 2, 1
 		color 0, 0, 0
 		pos locvar_window_recipe_dx - 10, locvar_window_recipe_dy
-		mes lang(rpname(rpid) + "のレシピ", "The recipe of " + rpname(rpid))
+		mes lang(rpname(rpid) + localText("のレシピ", "的配方"), "The recipe of " + rpname(rpid))
 		locvar_window_recipe_dy += 20
 		pos locvar_window_recipe_dx - 10, locvar_window_recipe_dy
-		mes lang("必要なスキル:", "Required Skills:")
+		mes lang3("必要なスキル:", "Required Skills:", "所需技能:")
 		locvar_window_recipe_dy = locvar_window_recipe_dy + 18
 		font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
 		color 0, 0, 0
@@ -517,7 +517,7 @@
 		font lang(cfg_font1, cfg_font2), 12 - en * 2, 1
 		color 0, 0, 0
 		pos locvar_window_recipe_dx - 10, locvar_window_recipe_dy
-		mes lang("必要な機材:", "Required equipment:")
+		mes lang3("必要な機材:", "Required equipment:", "所需器材：")
 		return
 	}
 	if ( window_recipe_itemid == (-1) ) {
@@ -532,15 +532,15 @@
 	color 0, 0, 0
 	if ( rpdata(RPDATA_ITEM, rpid) == ITEM_ID_GOLD_PIECE ) {
 		pos locvar_window_recipe_dx, locvar_window_recipe_dy
-		mes lang("交換金貨＋" + calcitemvalue(window_recipe_itemid, 3) + "枚。", "Add " + calcitemvalue(window_recipe_itemid, 3) + " gold.")
+		mes lang(localText("交換金貨＋", "交换金币＋") + calcitemvalue(window_recipe_itemid, 3) + "枚。", "Add " + calcitemvalue(window_recipe_itemid, 3) + " gold.")
 		locvar_window_recipe_dy += 16
 		pos locvar_window_recipe_dx, locvar_window_recipe_dy
-		mes lang("注意：一度に交換できる金貨は合計9999枚までだ。", "Attention: Up to 9999 gold coins can be exchanged at a time.")
+		mes lang3("注意：一度に交換できる金貨は合計9999枚までだ。", "Attention: Up to 9999 gold coins can be exchanged at a time.", "注意：一次最多可兑换合计9999枚金币。")
 		locvar_window_recipe_dy += 16
 	}
 	if ( inv(INV_ITEM_KNOWN, window_recipe_itemid) < ITEM_KNOWN_QUALITY ) {
 		pos locvar_window_recipe_dx, locvar_window_recipe_dy
-		mes lang("このアイテムは鑑定されていない。", "You haven't identified it yet.")
+		mes lang3("このアイテムは鑑定されていない。", "You haven't identified it yet.", "此物品尚未鉴定。")
 		locvar_window_recipe_dy += 16
 		return
 	}
@@ -569,119 +569,119 @@
 
 	rpid = STARTING_RPID
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("がらくた錬成", "create junk")
+	rpdatan(rpid) = lang3("がらくた錬成", "create junk", "废料炼成")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_WORTHLESS_FAKE_GOLD_BAR, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 1
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ANY, RF_ANY, RF_ANY, RF_ANY, RF_ANY
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("不等価交換", "inequivalent exchange")
+	rpdatan(rpid) = lang3("不等価交換", "inequivalent exchange", "不等价交换")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_GOLD_PIECE, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 18, SKILL_NORMAL_NEGOTIATION, 10
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ANY, RF_ANY, RF_ANY, RF_ANY, RF_ANY
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("蒸留", "distillation")
+	rpdatan(rpid) = lang3("蒸留", "distillation", "蒸馏")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_BOTTLE_WATER, 30 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_MAGIC_DEVICE, 6
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_WOOD_CHIP, ITEM_ID_ROD_FIRE_WALL, ITEM_ID_POTION_SALT_SOLUTION
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("瞬間発酵", "instant ale")
+	rpdatan(rpid) = lang3("瞬間発酵", "instant ale", "瞬间发酵")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_BOTTLE_CRIM_ALE, 5
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 2
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CRIMBERRY
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("抗体結晶", "cure crystal")
+	rpdatan(rpid) = lang3("抗体結晶", "cure crystal", "抗体结晶")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_CURE_CRYSTAL, 15
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 10
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_POTION_CURE_CORRUPTION, ITEM_ID_EARTH_CRYSTAL
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("有害ポーション", "harmful potion")
+	rpdatan(rpid) = lang3("有害ポーション", "harmful potion", "有害药水")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_POISON, 20
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 3, SKILL_NORMAL_ALCHEMY, 12
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SCROLL_CURSE, ITEM_ID_BOTTLE_DIRTY_WATER
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("消毒薬", "disinfectant")
+	rpdatan(rpid) = lang3("消毒薬", "disinfectant", "消毒药")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_DISINFECTANT, 5
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 8, SKILL_NORMAL_MAGIC_DEVICE, 4
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ALE, RF_DISINFECTANT
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("魔物よけ", "encount canceller")
+	rpdatan(rpid) = lang3("魔物よけ", "encount canceller", "驱魔物")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_ENCOUNTER_CANCELLER, 15
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 13, SKILL_NORMAL_ALCHEMY, 13
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_URINE, RF_POISON
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("精油抽出", "extract essential oil")
+	rpdatan(rpid) = lang3("精油抽出", "extract essential oil", "精油提取")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_ESSENTIAL_OIL, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 15
 	rpdata(RPDATA_MAT + 0, rpid) = RF_FRUIT, RF_ALE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("古の薬", "ancient medicine")
+	rpdatan(rpid) = lang3("古の薬", "ancient medicine", "古之药")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_POTION_WISDOM, 50 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 35, SKILL_ATTR_LER, 50
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SCROLL_KNOWLEDGE, ITEM_ID_POTION_HERO, ITEM_ID_POTION_CONCENTRATION, ITEM_ID_POTION_GEM
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("新式の薬", "novelty medicine")
+	rpdatan(rpid) = lang3("新式の薬", "novelty medicine", "新式药")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_POTION_PHYSICAL, 50 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 30, SKILL_ATTR_LER, 70
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_POTION_DEFENDER, ITEM_ID_POTION_TROLL_BLOOD, ITEM_ID_POTION_SPEED, ITEM_ID_POTION_FEATHER
 	
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("苦しみの薬", "agonising medicine")
+	rpdatan(rpid) = lang3("苦しみの薬", "agonising medicine", "痛苦之药")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_POTION_AGONY, 50 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 20, SKILL_NORMAL_MAGIC_DEVICE, 20
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ALE, RF_POISON, RF_POISON
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("呪いの薬", "cursed medicine")
+	rpdatan(rpid) = lang3("呪いの薬", "cursed medicine", "诅咒之药")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_POTION_CALAMITY, 50 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 15, SKILL_NORMAL_MAGIC_DEVICE, 30
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ALE, RF_DEBUFF_POTION, RF_DEBUFF_POTION
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("手作りボール", "ball making")
+	rpdatan(rpid) = lang3("手作りボール", "ball making", "手工球")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_MONSTER_BALL, 50
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_CARPENTRY, 20
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_4D_MIRROR, FILTER_CONTAINER
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("誰かの日記", "mysterious diary")
+	rpdatan(rpid) = lang3("誰かの日記", "mysterious diary", "某人的日记")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_MYSTERIOUS_DIARY, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_LITERACY, 10
 	rpdata(RPDATA_MAT + 0, rpid) = RF_DIARY, FILTER_ITEM_BOOK
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("生体復元", "fossil restoration")
+	rpdatan(rpid) = lang3("生体復元", "fossil restoration", "生体复原")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_BIOLOGICAL_RESTORATION, 50 + 4 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 35, SKILL_NORMAL_GENE_ENGINEER, 30
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_BOOK_RESURRECTION, ITEM_ID_MYSTERIOUS_FOSSIL
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("錆取り", "rust removal")
+	rpdatan(rpid) = lang3("錆取り", "rust removal", "除锈")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_ACID_PROOF, 60, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 10
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ANY, ITEM_ID_LEMON, ITEM_ID_ACIDPROOF_LIQUID
@@ -695,21 +695,21 @@
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("自家製火炎瓶", "homemade molotov")
+	rpdatan(rpid) = lang3("自家製火炎瓶", "homemade molotov", "自制燃烧瓶")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_MOLOTOV, 5
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_CARPENTRY, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_GASOLINE, ITEM_ID_LOT_EMPTY_BOTTLES
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("撒き餌", "ground bait")
+	rpdatan(rpid) = lang3("撒き餌", "ground bait", "诱饵")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_GROUND_BAIT, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_FISHING, 6
  	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_DEAD_FISH, RF_BAIT
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("にぎりプチ", "putitoro")
+	rpdatan(rpid) = lang3("にぎりプチ", "putitoro", "小饭团")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_PUTITORO, 24
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 20, SKILL_NORMAL_GENE_ENGINEER, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CORPSE, RF_FISH
@@ -717,14 +717,14 @@
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("パンつくり", "puff puff bread")
+	rpdatan(rpid) = lang3("パンつくり", "puff puff bread", "制作面包")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_PUFF_PUFF_BREAD, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 20, SKILL_NORMAL_ALCHEMY, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_PANTY, ITEM_ID_SACK_FLOUR
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("マンドラサラダ", "mandrake salad")
+	rpdatan(rpid) = lang3("マンドラサラダ", "mandrake salad", "曼德拉草沙拉")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_MANDRAKE_SALAD, 24
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 20, SKILL_NORMAL_GARDENING, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CORPSE, RF_VEGE
@@ -732,7 +732,7 @@
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("特製の肉まん", "steamed meat bun")
+	rpdatan(rpid) = lang3("特製の肉まん", "steamed meat bun", "特制肉包")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_SPECIAL_STEAMED_MEAT_BUN, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 20, SKILL_NORMAL_ANATOMY, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CORPSE, ITEM_ID_SACK_FLOUR
@@ -740,280 +740,280 @@
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("性転換の儀", "sex change")
+	rpdatan(rpid) = lang3("性転換の儀", "sex change", "性转仪式")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_FORBIDDEN_MEAT, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 15, SKILL_NORMAL_ALCHEMY, 15
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SPELLBOOK_MUTATION, ITEM_ID_CORPSE, ITEM_ID_BOOK_RESURRECTION
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("謎の種", "unknown seed")
+	rpdatan(rpid) = lang3("謎の種", "unknown seed", "神秘之种")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_UNKNOWN_SEED, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GARDENING, 20
 	rpdata(RPDATA_MAT + 0, rpid) = FILTER_ITEM_FOOD, FILTER_ITEM_FOOD, RF_SEED, RF_SEED
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ハーブ調合", "herb infusion")
+	rpdatan(rpid) = lang3("ハーブ調合", "herb infusion", "药草调配")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_HERBED_FOOD, 60, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GARDENING, 20, SKILL_NORMAL_COOKING, 30
 	rpdata(RPDATA_MAT + 0, rpid) = FILTER_ITEM_FOOD, ITEM_ID_STOMAFILLIA, ITEM_ID_CURARIA, RF_HERB
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("進化の側枝", "another evolution")
+	rpdatan(rpid) = lang3("進化の側枝", "another evolution", "进化侧枝")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_ANOTHER_HEART, 30, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 30
 	rpdata(RPDATA_MAT + 0, rpid) = RF_EVITEM, ITEM_ID_SPELLBOOK_MUTATION
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("友情の証", "friendship token")
+	rpdatan(rpid) = lang3("友情の証", "friendship token", "友情的证明")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_TOKEN_FRIENDSHIP, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_TAILORING, 20, SKILL_NORMAL_JEWELER, 20, SKILL_NORMAL_CARPENTRY, 20, SKILL_NORMAL_ALCHEMY, 20
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SMALL_MEDAL, ITEM_ID_MATERIAL_BOX, ITEM_ID_SCROLL_GAIN_MATERIAL
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ネクロマンシー", "necromancy")
+	rpdatan(rpid) = lang3("ネクロマンシー", "necromancy", "死灵术")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_COFFIN_OF_NECROMANCY, 20 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ANATOMY, 10, SKILL_NORMAL_ALCHEMY, 10
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_MANA_CRYSTAL, FILTER_REMAINS, RF_COFFIN
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ネクロチューニング", "necro remodel")
+	rpdatan(rpid) = lang3("ネクロチューニング", "necro remodel", "死灵调律")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_NECRO_REMODEL, 20, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ANATOMY, 20, SKILL_NORMAL_ALCHEMY, 20
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_COFFIN_OF_NECROMANCY, ITEM_ID_FIGURINE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("魔統合", "dark fusion")
+	rpdatan(rpid) = lang3("魔統合", "dark fusion", "魔统合")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_CRIMSON_DARK_ORB, 15
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_DISARM_TRAP, 10, SKILL_NORMAL_JEWELER, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_DEVIL_FRAGMENT, ITEM_ID_DEVIL_FRAGMENT, ITEM_ID_DEVIL_FRAGMENT, ITEM_ID_DEVIL_FRAGMENT, ITEM_ID_DEVIL_FRAGMENT
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ルビナス細工", "brilliant rubynus")
+	rpdatan(rpid) = lang3("ルビナス細工", "brilliant rubynus", "鲁冰花工艺")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_BRILLIANT_RUBYNUS, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 10, SKILL_NORMAL_JEWELER, 10
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_RAW_RUBYNUS_ORE, ITEM_ID_RAW_RUBYNUS_ORE, ITEM_ID_RAW_RUBYNUS_ORE, ITEM_ID_RAW_RUBYNUS_ORE, ITEM_ID_RAW_RUBYNUS_ORE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("エメラルド細工", "emerald tablet")
+	rpdatan(rpid) = lang3("エメラルド細工", "emerald tablet", "绿宝石工艺")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_TABLET_EMERALD, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 15, SKILL_NORMAL_JEWELER, 20
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_RAW_EMERALD_ORE, ITEM_ID_RAW_EMERALD_ORE, ITEM_ID_RAW_EMERALD_ORE, ITEM_ID_RAW_EMERALD_ORE, ITEM_ID_RAW_EMERALD_ORE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ダイヤモンド細工", "brilliant diamond")
+	rpdatan(rpid) = lang3("ダイヤモンド細工", "brilliant diamond", "钻石工艺")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_BRILLIANT_DIAMOND, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 20, SKILL_NORMAL_JEWELER, 30
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_RAW_DIAMOND_ORE, ITEM_ID_RAW_DIAMOND_ORE, ITEM_ID_RAW_DIAMOND_ORE, ITEM_ID_RAW_DIAMOND_ORE, ITEM_ID_RAW_DIAMOND_ORE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("木の加工", "wood craft")
+	rpdatan(rpid) = lang3("木の加工", "wood craft", "木材加工")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_WOODCRAFT, 100
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 2, SKILL_NORMAL_CARPENTRY, 2
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CARPENTERS_TOOL, ITEM_ID_WOOD_MATERIAL, ITEM_ID_WOOD_CHIP
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("石の加工", "stone craft")
+	rpdatan(rpid) = lang3("石の加工", "stone craft", "石材加工")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_STONECRAFT, 100
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 2, SKILL_NORMAL_JEWELER, 2
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_GEM_CUTTER, ITEM_ID_STONE_MATERIAL
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("焼き物", "clay craft")
+	rpdatan(rpid) = lang3("焼き物", "clay craft", "陶艺")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_POTTERY, 100
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 2, SKILL_NORMAL_SENSE_QUALITY, 2, SKILL_ATTR_DEX, 40
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_STOVE, ITEM_ID_CLAY, ITEM_ID_BROKEN_VASE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("クラフトマイン", "craft mine")
+	rpdatan(rpid) = lang3("クラフトマイン", "craft mine", "采矿工艺")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_MINE, 25
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_CARPENTRY, 10, SKILL_NORMAL_DISARM_TRAP, 15
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SULFUR, ITEM_ID_EARTH_CRYSTAL, FILTER_CONTAINER
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("たる爆弾", "barrel bomb")
+	rpdatan(rpid) = lang3("たる爆弾", "barrel bomb", "桶爆弹")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_BOMB_BARREL, 25 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_DISARM_TRAP, 20, SKILL_NORMAL_GENE_ENGINEER, 20
  	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_BOTTLE_SULFURIC, ITEM_ID_CLAY, ITEM_ID_URINE, RF_BARREL
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ウンチ爆弾", "poop bomb")
+	rpdatan(rpid) = lang3("ウンチ爆弾", "poop bomb", "粪便爆弹")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_EXPOOPSION, 15 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_JEWELER, 30, SKILL_NORMAL_CARPENTRY, 10
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SHIT, ITEM_ID_SULFUR, ITEM_ID_GARBAGE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("魔力爆弾", "crystal bomb")
+	rpdatan(rpid) = lang3("魔力爆弾", "crystal bomb", "魔力爆弹")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_MAGISTUS, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 4, SKILL_NORMAL_CONTROL_MAGIC, 4
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_MANA_CRYSTAL, ITEM_ID_GARBAGE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("すごい魔力爆弾", "big crystal bomb")
+	rpdatan(rpid) = lang3("すごい魔力爆弾", "big crystal bomb", "超强魔力爆弹")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_TRISMAGISTUS, 50
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 60, SKILL_NORMAL_CONTROL_MAGIC, 30
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_MAGISTUS, ITEM_ID_MAGISTUS, ITEM_ID_MAGISTUS, ITEM_ID_MAGATAMA
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("魔剣転生", "evil sword")
+	rpdatan(rpid) = lang3("魔剣転生", "evil sword", "魔剑转生")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_SKULL_SWORD, 20 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_MAGIC_DEVICE, 2, SKILL_NORMAL_ALCHEMY, 6
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_BROKEN_SWORD, ITEM_ID_BONE_FRAGMENT
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("真・魔剣転生", "true evil sword")
+	rpdatan(rpid) = lang3("真・魔剣転生", "true evil sword", "真·魔剑转生")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_VIOLENT_SKULL_SWORD, 30 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_MAGIC_DEVICE, 30, SKILL_NORMAL_ALCHEMY, 45
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SKULL_SWORD, ITEM_ID_SKULL_SWORD, ITEM_ID_ORE_PIECE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("空の大型バスケット", "large empty basket")
+	rpdatan(rpid) = lang3("空の大型バスケット", "large empty basket", "空的大型篮")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_LARGE_EMPTY_BASKET, 30 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_TAILORING, 30
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_EMPTY_BASKET, ITEM_ID_EMPTY_BASKET, ITEM_ID_EMPTY_BASKET
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ピクニックバスケット", "large picnic basket")
+	rpdatan(rpid) = lang3("ピクニックバスケット", "large picnic basket", "野餐篮")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_LARGE_PICNIC_BASKET, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 30
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CORPSE, RF_FISH, RF_BREAD, ITEM_ID_EGG, RF_VEGE, RF_FRUIT, ITEM_ID_LARGE_EMPTY_BASKET
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ファーストエイド", "first aid kit")
+	rpdatan(rpid) = lang3("ファーストエイド", "first aid kit", "急救包")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_FIRST_AID_KIT, 20
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_TAILORING, 1
 	rpdata(RPDATA_MAT + 0, rpid) = RF_LEAF, ITEM_ID_BOTTLE_WHISKY, ITEM_ID_WASHINGS
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("特殊矢弾箱", "special ammo box")
+	rpdatan(rpid) = lang3("特殊矢弾箱", "special ammo box", "特殊箭弹箱")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_SPECIAL_AMMO_BOX, 40 + 2 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_CARPENTRY, 10, SKILL_NORMAL_JEWELER, 20
 	rpdata(RPDATA_MAT + 0, rpid) = FILTER_AMMO, FILTER_AMMO, FILTER_AMMO, ITEM_ID_BLACK_CRYSTAL, FILTER_CONTAINER
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("戦術核", "tactical nuke")
+	rpdatan(rpid) = lang3("戦術核", "tactical nuke", "战术核弹")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_ATOMIC_LAUNCHER, 60 + 3 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_DISARM_TRAP, 10, SKILL_NORMAL_CARPENTRY, 40, SKILL_NORMAL_ALCHEMY, 20
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_PANZERFAUST_X, ITEM_ID_NUCLEAR_BOMB
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("煙草加工", "tobacco processing")
+	rpdatan(rpid) = lang3("煙草加工", "tobacco processing", "烟草加工")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_CIGARETTE, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_CARPENTRY, 7, SKILL_NORMAL_GARDENING, 12
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_TOBACCO, ITEM_ID_HEALTHY_LEAF, ITEM_ID_WOOD_CHIP
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("にぎりめし", "onigiri")
+	rpdatan(rpid) = lang3("にぎりめし", "onigiri", "饭团")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_RICE_BALL, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 1, SKILL_NORMAL_ALCHEMY, 1
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_RICE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("こだわりコーヒー", "coffee")
+	rpdatan(rpid) = lang3("こだわりコーヒー", "coffee", "精品咖啡")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_COFFEE, 20
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 5, SKILL_NORMAL_ALCHEMY, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_COFFEE_BEANS
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("喫茶", "tea")
+	rpdatan(rpid) = lang3("喫茶", "tea", "咖啡厅")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_GREEN_TEA, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GARDENING, 10, SKILL_NORMAL_ALCHEMY, 5
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_TEA_LEAF
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("麦加工", "barley and wheat")
+	rpdatan(rpid) = lang3("麦加工", "barley and wheat", "小麦加工")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_SACK_FLOUR, 30
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 10, SKILL_NORMAL_ALCHEMY, 10
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_BANNOU_MUGI
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("乳製品", "dairy products")
+	rpdatan(rpid) = lang3("乳製品", "dairy products", "乳制品")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_CHEESE, 20 + 2 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 10, SKILL_NORMAL_COOKING, 15
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_BOTTLE_MILK, ITEM_ID_BROKEN_VASE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("発酵凝固", "fermentation coagulation")
+	rpdatan(rpid) = lang3("発酵凝固", "fermentation coagulation", "发酵凝固")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_TOFU, 30 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GARDENING, 18, SKILL_NORMAL_COOKING, 18
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SOYBEAN
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("配合飼料", "mix feed")
+	rpdatan(rpid) = lang3("配合飼料", "mix feed", "配合饲料")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_LIVESTOCK_FEED, 15
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 7, SKILL_NORMAL_ANATOMY, 7
 	rpdata(RPDATA_MAT + 0, rpid) = FILTER_ITEM_FOOD, FILTER_REMAINS
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ジャンクフード", "junk food")
+	rpdatan(rpid) = lang3("ジャンクフード", "junk food", "垃圾食品")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_CYBER_SNACK, 20 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 20
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CORN, ITEM_ID_POTATO
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ハンバーガー", "hamburger")
+	rpdatan(rpid) = lang3("ハンバーガー", "hamburger", "汉堡")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_HAMBURGER, 5
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 35
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_SACK_FLOUR, ITEM_ID_CORPSE, ITEM_ID_CHEESE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("鏡開き", "kagami biraki")
+	rpdatan(rpid) = lang3("鏡開き", "kagami biraki", "开镜")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_OZOUNI, 10
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_COOKING, 25
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_KAGAMI_MOCHI
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("肉詰め蘇生", "Meat-filling resuscitation")
+	rpdatan(rpid) = lang3("肉詰め蘇生", "Meat-filling resuscitation", "填肉复苏")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_MEAT_FILLING, 50, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_GENE_ENGINEER, 25, SKILL_NORMAL_MAGIC_DEVICE, 30
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CORPSE, ITEM_ID_FIGURINE, ITEM_ID_ROD_LIFE
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("素敵な花束", "lovely bouquet")
+	rpdatan(rpid) = lang3("素敵な花束", "lovely bouquet", "美丽花束")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_LOVELY_BOUQUET, 20
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_ATTR_WIL, 40, SKILL_NORMAL_GARDENING, 10
 	rpdata(RPDATA_MAT + 0, rpid) = RF_FLOWER, RF_FLOWER, RF_FLOWER, RF_FLOWER, RF_FLOWER
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("ログハウス", "log house")
+	rpdatan(rpid) = lang3("ログハウス", "log house", "木屋")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_DEED, 50 + 12 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_ATTR_CON, 50, SKILL_NORMAL_CARPENTRY, 50
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_WOOD_MATERIAL, ITEM_ID_WOOD_MATERIAL, ITEM_ID_WOOD_MATERIAL, ITEM_ID_WOOD_MATERIAL, ITEM_ID_WOOD_MATERIAL
@@ -1027,56 +1027,56 @@
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("剛武具改修", "Hard equip update")
+	rpdatan(rpid) = lang3("剛武具改修", "Hard equip update", "刚武具改修")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_HARD_EQUIP_UPDATE, 50, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 25, SKILL_NORMAL_JEWELER, 35
 	rpdata(RPDATA_MAT + 0, rpid) = RF_METAL, ITEM_ID_HARD_MATERIUM, RF_EVITEM
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("鋭武具改修", "Sharp equip update")
+	rpdatan(rpid) = lang3("鋭武具改修", "Sharp equip update", "锐武具改修")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_SHARP_EQUIP_UPDATE, 50, 1
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 25, SKILL_NORMAL_CARPENTRY, 35
 	rpdata(RPDATA_MAT + 0, rpid) = RF_SHARP, ITEM_ID_SHARP_MATERIUM, RF_EVITEM
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("柔武具の作成", "Soft equip making")
+	rpdatan(rpid) = lang3("柔武具の作成", "Soft equip making", "柔武具制作")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_SOFT_HIGH_MATERIUM, 80 + 3 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 55, SKILL_NORMAL_TAILORING, 60
 	rpdata(RPDATA_MAT + 0, rpid) = RF_SOFT, ITEM_ID_SOFT_MATERIUM, ITEM_ID_SOFT_HIGH_MATERIUM, RF_STAR
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("剛武具の作成", "Hard equip making")
+	rpdatan(rpid) = lang3("剛武具の作成", "Hard equip making", "刚武具制作")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_HARD_HIGH_MATERIUM, 80 + 3 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 55, SKILL_NORMAL_JEWELER, 60
 	rpdata(RPDATA_MAT + 0, rpid) = RF_METAL, ITEM_ID_HARD_MATERIUM, ITEM_ID_HARD_HIGH_MATERIUM, RF_STAR
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("鋭武具の作成", "Sharp equip making")
+	rpdatan(rpid) = lang3("鋭武具の作成", "Sharp equip making", "锐武具制作")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_SHARP_HIGH_MATERIUM, 80 + 3 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 55, SKILL_NORMAL_CARPENTRY, 60
 	rpdata(RPDATA_MAT + 0, rpid) = RF_SHARP, ITEM_ID_SHARP_MATERIUM, ITEM_ID_SHARP_HIGH_MATERIUM, RF_STAR
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("強化星維", "Starfiber")
+	rpdatan(rpid) = lang3("強化星維", "Starfiber", "强化星维")
 	rpdata(RPDATA_ITEM, rpid) = ITEM_ID_STARFIBER, 15 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_TAILORING, 15, SKILL_NORMAL_ALCHEMY, 32
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_EARTH_CRYSTAL, RF_BLANKET, ITEM_ID_BOTTLE_MILK
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("外見模倣", "Appearance imitation")
+	rpdatan(rpid) = lang3("外見模倣", "Appearance imitation", "外貌模仿")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_APPEARANCE_IMITATION, 50
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 5, SKILL_NORMAL_CARPENTRY, 5
 	rpdata(RPDATA_MAT + 0, rpid) = RF_ANY, RF_REFERENCE_ITEM
 
 	rpid++
 	rplistdef(length(rplistdef)) = 1 * EXT_RECIPES + rpid
-	rpdatan(rpid) = lang("家具の強化合成", "Furniture synthesis")
+	rpdatan(rpid) = lang3("家具の強化合成", "Furniture synthesis", "家具的强化合成")
 	rpdata(RPDATA_ITEM, rpid) = RECIPE_BLEND_ACTION_FURNITURE_SYNTHESIS, 50 + 1 * 10000
 	rpdata(RPDATA_SKILL + 0 * 2, rpid) = SKILL_NORMAL_ALCHEMY, 65, SKILL_NORMAL_CARPENTRY, 55
 	rpdata(RPDATA_MAT + 0, rpid) = RF_REINFORCE_FURNITURE, RF_MATERIAL_FURNITURE, ITEM_ID_MICA_ORE
@@ -1123,38 +1123,38 @@
 	rpdata(RPDATA_EQ + 0, rpid) = 0
 	rpdata(RPDATA_MAT + 0, rpid) = ITEM_ID_CRIMBERRY, ITEM_ID_KISERU, ITEM_ID_EARTH_CRYSTAL
 
-	rfnameorg(RFNAMEORG_ID, RF_FLAVOR - EXT_RF) = "flavor", lang("適当な調味料", "suitable flavoring")
-	rfnameorg(RFNAMEORG_ID, RF_ORE - EXT_RF) = "ore", lang("適当な鉱石", "any ore")
-	rfnameorg(RFNAMEORG_ID, RF_WOOD - EXT_RF) = "wood", lang("木材を含む何か", "something made of wood")
-	rfnameorg(RFNAMEORG_ID, RF_ANY - EXT_RF) = "", lang("何か物体", "any item")
-	rfnameorg(RFNAMEORG_ID, RF_FISH - EXT_RF) = "fish", lang("魚介類", "fish")
-	rfnameorg(RFNAMEORG_ID, RF_EVITEM - EXT_RF) = "EVitem", lang("進化アイテム", "EVitem")
-	rfnameorg(RFNAMEORG_ID, RF_HERB - EXT_RF) = "herb", lang("希少ハーブ", "rare herb")
-	rfnameorg(RFNAMEORG_ID, RF_SEED - EXT_RF) = "seed", lang("適当な種", "any seed")
-	rfnameorg(RFNAMEORG_ID, RF_VEGE - EXT_RF) = "vege", lang("適当な野菜", "any vege")
-	rfnameorg(RFNAMEORG_ID, RF_DIARY - EXT_RF) = "diary", lang("日記帳", "any diary")
-	rfnameorg(RFNAMEORG_ID, RF_POISON - EXT_RF) = "poison", lang("状態異常薬", "toxic potion")
-	rfnameorg(RFNAMEORG_ID, RF_DEBUFF_POTION - EXT_RF) = "debuff", lang("デバフ薬", "debuff potion")
-	rfnameorg(RFNAMEORG_ID, RF_FRUIT - EXT_RF) = "fruit", lang("適当な果物", "any fruit")
-	rfnameorg(RFNAMEORG_ID, RF_BREAD - EXT_RF) = "bread", lang("パン類", "any bread")
-	rfnameorg(RFNAMEORG_ID, RF_ALE - EXT_RF) = "ale", lang("適当なアルコール", "any alcohol")
-	rfnameorg(RFNAMEORG_ID, RF_MAGI - EXT_RF) = "magi", lang("魔力爆弾", "any crystal bomb")
-	rfnameorg(RFNAMEORG_ID, RF_MAKENN - EXT_RF) = "makenn", lang("暴魔剣", "any evil sword")
-	rfnameorg(RFNAMEORG_ID, RF_STAR - EXT_RF) = "star", lang("スターダストなど", "stardust, etc.")
-	rfnameorg(RFNAMEORG_ID, RF_FLOWER - EXT_RF) = "hana", lang("適当な花", "any flower")
-	rfnameorg(RFNAMEORG_ID, RF_BONE - EXT_RF) = "bone", lang("適当な頭の骨", "any head bone")
-	rfnameorg(RFNAMEORG_ID, RF_METAL - EXT_RF) = "metal", lang("適当な剛武具", "any hard equip")
-	rfnameorg(RFNAMEORG_ID, RF_SOFT - EXT_RF) = "soft", lang("適当な柔武具", "any soft equip")
-	rfnameorg(RFNAMEORG_ID, RF_SHARP - EXT_RF) = "sharp", lang("適当な鋭武具", "any sharp equip")
-	rfnameorg(RFNAMEORG_ID, RF_COFFIN - EXT_RF) = "coffin", lang("適当な棺", "any coffin")
-	rfnameorg(RFNAMEORG_ID, RF_BAIT - EXT_RF) = "bait", lang("適当な釣り餌", "any bait")
-	rfnameorg(RFNAMEORG_ID, RF_BARREL - EXT_RF) = "taru", lang("適当なタル", "any barrel")
-	rfnameorg(RFNAMEORG_ID, RF_LEAF - EXT_RF) = "kusuri", lang("薬草類", "any healthy leaf")
-	rfnameorg(RFNAMEORG_ID, RF_DISINFECTANT - EXT_RF) = "holy", lang("適当な浄化アイテム", "any holy item")
-	rfnameorg(RFNAMEORG_ID, RF_BLANKET - EXT_RF) = "blanket", lang("ブランケット類", "any blanket")
-	rfnameorg(RFNAMEORG_ID, RF_REFERENCE_ITEM - EXT_RF) = "", lang("参考にする物体", "reference item")
-	rfnameorg(RFNAMEORG_ID, RF_REINFORCE_FURNITURE - EXT_RF) = "furniture", lang("強化する家具", "reinforce furniture")
-	rfnameorg(RFNAMEORG_ID, RF_MATERIAL_FURNITURE - EXT_RF) = "furniture", lang("素材にする家具", "material furniture")
+	rfnameorg(RFNAMEORG_ID, RF_FLAVOR - EXT_RF) = "flavor", lang3("適当な調味料", "suitable flavoring", "合适的调味料")
+	rfnameorg(RFNAMEORG_ID, RF_ORE - EXT_RF) = "ore", lang3("適当な鉱石", "any ore", "合适的矿石")
+	rfnameorg(RFNAMEORG_ID, RF_WOOD - EXT_RF) = "wood", lang3("木材を含む何か", "something made of wood", "含木材的某物")
+	rfnameorg(RFNAMEORG_ID, RF_ANY - EXT_RF) = "", lang3("何か物体", "any item", "某物体")
+	rfnameorg(RFNAMEORG_ID, RF_FISH - EXT_RF) = "fish", lang3("魚介類", "fish", "鱼贝类")
+	rfnameorg(RFNAMEORG_ID, RF_EVITEM - EXT_RF) = "EVitem", lang3("進化アイテム", "EVitem", "进化道具")
+	rfnameorg(RFNAMEORG_ID, RF_HERB - EXT_RF) = "herb", lang3("希少ハーブ", "rare herb", "稀有药草")
+	rfnameorg(RFNAMEORG_ID, RF_SEED - EXT_RF) = "seed", lang3("適当な種", "any seed", "合适的种子")
+	rfnameorg(RFNAMEORG_ID, RF_VEGE - EXT_RF) = "vege", lang3("適当な野菜", "any vege", "合适的蔬菜")
+	rfnameorg(RFNAMEORG_ID, RF_DIARY - EXT_RF) = "diary", lang3("日記帳", "any diary", "日记本")
+	rfnameorg(RFNAMEORG_ID, RF_POISON - EXT_RF) = "poison", lang3("状態異常薬", "toxic potion", "状态异常药")
+	rfnameorg(RFNAMEORG_ID, RF_DEBUFF_POTION - EXT_RF) = "debuff", lang3("デバフ薬", "debuff potion", "减益药")
+	rfnameorg(RFNAMEORG_ID, RF_FRUIT - EXT_RF) = "fruit", lang3("適当な果物", "any fruit", "合适的水果")
+	rfnameorg(RFNAMEORG_ID, RF_BREAD - EXT_RF) = "bread", lang3("パン類", "any bread", "面包类")
+	rfnameorg(RFNAMEORG_ID, RF_ALE - EXT_RF) = "ale", lang3("適当なアルコール", "any alcohol", "合适的酒类")
+	rfnameorg(RFNAMEORG_ID, RF_MAGI - EXT_RF) = "magi", lang3("魔力爆弾", "any crystal bomb", "魔力爆弹")
+	rfnameorg(RFNAMEORG_ID, RF_MAKENN - EXT_RF) = "makenn", lang3("暴魔剣", "any evil sword", "暴魔剑")
+	rfnameorg(RFNAMEORG_ID, RF_STAR - EXT_RF) = "star", lang3("スターダストなど", "stardust, etc.", "星尘等")
+	rfnameorg(RFNAMEORG_ID, RF_FLOWER - EXT_RF) = "hana", lang3("適当な花", "any flower", "合适的花")
+	rfnameorg(RFNAMEORG_ID, RF_BONE - EXT_RF) = "bone", lang3("適当な頭の骨", "any head bone", "合适的头骨")
+	rfnameorg(RFNAMEORG_ID, RF_METAL - EXT_RF) = "metal", lang3("適当な剛武具", "any hard equip", "合适的硬武具")
+	rfnameorg(RFNAMEORG_ID, RF_SOFT - EXT_RF) = "soft", lang3("適当な柔武具", "any soft equip", "合适的软武具")
+	rfnameorg(RFNAMEORG_ID, RF_SHARP - EXT_RF) = "sharp", lang3("適当な鋭武具", "any sharp equip", "合适的锐武具")
+	rfnameorg(RFNAMEORG_ID, RF_COFFIN - EXT_RF) = "coffin", lang3("適当な棺", "any coffin", "合适的棺材")
+	rfnameorg(RFNAMEORG_ID, RF_BAIT - EXT_RF) = "bait", lang3("適当な釣り餌", "any bait", "合适的鱼饵")
+	rfnameorg(RFNAMEORG_ID, RF_BARREL - EXT_RF) = "taru", lang3("適当なタル", "any barrel", "合适的桶")
+	rfnameorg(RFNAMEORG_ID, RF_LEAF - EXT_RF) = "kusuri", lang3("薬草類", "any healthy leaf", "药草类")
+	rfnameorg(RFNAMEORG_ID, RF_DISINFECTANT - EXT_RF) = "holy", lang3("適当な浄化アイテム", "any holy item", "合适的净化道具")
+	rfnameorg(RFNAMEORG_ID, RF_BLANKET - EXT_RF) = "blanket", lang3("ブランケット類", "any blanket", "毯子类")
+	rfnameorg(RFNAMEORG_ID, RF_REFERENCE_ITEM - EXT_RF) = "", lang3("参考にする物体", "reference item", "参考物体")
+	rfnameorg(RFNAMEORG_ID, RF_REINFORCE_FURNITURE - EXT_RF) = "furniture", lang3("強化する家具", "reinforce furniture", "强化家具")
+	rfnameorg(RFNAMEORG_ID, RF_MATERIAL_FURNITURE - EXT_RF) = "furniture", lang3("素材にする家具", "material furniture", "作为材料的家具")
 
 	return
 
@@ -1173,10 +1173,10 @@
 			rppage = 0
 			window_recipe list2, -1, wx + ww, wy, 400, wh
 			txtnew
-			txt lang("幾つ作る？", "How many items do you want to create?")
-			promptAdd lang("調合を始める", "Start blending"), "a"
-			promptAdd lang("前に戻る", "Go back"), "b"
-			promptAdd lang("最初から", "From the start"), "c"
+			txt lang3("幾つ作る？", "How many items do you want to create?", "制作几个？")
+			promptAdd lang3("調合を始める", "Start blending", "开始调和"), "a"
+			promptAdd lang3("前に戻る", "Go back", "返回"), "b"
+			promptAdd lang3("最初から", "From the start", "从头开始"), "c"
 			p = 10
 			repeat 10
 				if ( rpref(10 + cnt * 2) == (-1) ) {
@@ -1237,7 +1237,7 @@
 		gosub *sort_list
 		windowshadow(1) = 1
 		txtnew
-		txt lang("どのレシピを使う？", "Which recipe do you want to use?")
+		txt lang3("どのレシピを使う？", "Which recipe do you want to use?", "使用哪个配方？")
 		goto *com_blend_recipe_loop_pgchk
 	}
 	rppage = 1
@@ -1259,10 +1259,10 @@
 	loop
 *com_blend_recipe_loop
 	redraw 0
-	s = lang("レシピの選択", "Choose a recipe"), strhint2
+	s = lang3("レシピの選択", "Choose a recipe", "配方选择"), strhint2
 	windowshadow = windowshadow(1)
 	display_window (windoww - 780) / 2 + inf_screenx, winposy(445), 380, 432, 74
-	display_topic lang("レシピの名称", "Name"), wx + 28, wy + 30
+	display_topic lang3("レシピの名称", "Name", "配方名称"), wx + 28, wy + 30
 	s = "" + listmax + " recipes"
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
 	pos wx + 130, wy + wh - 65 - wh \ 8
@@ -1305,7 +1305,7 @@
 		}
 		p = list(0, p)
 		rpid = p
-		s = lang("", "Recipe of ") + cnven(rpname(rpid)) + lang("のレシピ", "")
+		s = lang("", "Recipe of ") + cnven(rpname(rpid)) + lang3("のレシピ", "", "的配方")
 		if ( debug ) {
 			s += ":" + rpdiff(rpid, -1, -1)
 		}
@@ -1382,12 +1382,12 @@
 *com_blend_material_loop
 	windowshadow(1) = 1
 	txtnew
-	txt lang(rpmatname(step) + "を追加しよう。", "Add \"" + rpmatname(step) + "\".")
+	txt lang(rpmatname(step) + localText("を追加しよう。", "来添加吧。"), "Add \"" + rpmatname(step) + "\".")
 *com_blend_material_loop_WHILE1
 	page_check
 	redraw 0
 	if ( jp ) {
-		s = rpmatname(step) + "を追加"
+		s = rpmatname(step) + localText("を追加", "添加")
 	}
 	else {
 		s = "Add " + rpmatname(step)
@@ -1395,8 +1395,8 @@
 	s(1) = strhint2
 	windowshadow = windowshadow(1)
 	display_window (windoww - 780) / 2 + inf_screenx, winposy(445), 380, 432, 74
-	display_topic lang("アイテムの名称", "Name"), wx + 28, wy + 30
-	s = "" + listmax + " items"
+	display_topic lang3("アイテムの名称", "Name", "物品名称"), wx + 28, wy + 30
+	s = "" + listmax + localText(" items", " 件物品")
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
 	pos wx + 130, wy + wh - 65 - wh \ 8
 	mes s
@@ -1424,7 +1424,7 @@
 		}
 		p = list(0, p)
 		s = itemname(p, inv(INV_ITEM_NUM, p))
-		s = strmid(s, 0, 28)
+		s = textLeft(s, 28)
 		display_key wx + 58, wy + 60 + cnt * 19 - 2, cnt
 		p(1) = inv(INV_ITEM_PIC, p) \ COLOR_TINT_MULT
 		if ( inv(INV_ITEM_PIC, p) >= COLOR_TINT_MULT ) {
@@ -1490,7 +1490,7 @@
 		}
 		snd SOUNDLIST_DRINK1
 		rpref(10 + step * 2) = ci, inv(INV_ITEM_ID, ci)
-		txt lang(itemname(ci) + "を選んだ。", "You add " + itemname(ci) + ".")
+		txt lang(itemname(ci) + localText("を選んだ。", "选择了。"), "You add " + itemname(ci) + ".")
 		step++
 		p = rpdiff(rpid, step, step - 1)
 		goto *com_blend_step
@@ -1557,7 +1557,7 @@
 			}
 			else {
 				if ( rnd(3) == 0 ) {
-					txt lang(itemname(rpref(10 + cnt * 2), 1) + "を失った。", "You lose " + itemname(rpref(10 + cnt * 2), 1) + ".")
+					txt lang(itemname(rpref(10 + cnt * 2), 1) + localText("を失った。", "失去了。"), "You lose " + itemname(rpref(10 + cnt * 2), 1) + ".")
 					inv(INV_ITEM_NUM, rpref(10 + cnt * 2))--
 				}
 			}
@@ -1572,7 +1572,7 @@
 	if ( rpdiff(rpid, -1, -1) < rnd(100) ) {
 		rpresult = 0
 		txtef COLOR_RED
-		txt lang("調合失敗！", "The blending attempt failed!")
+		txt lang3("調合失敗！", "The blending attempt failed!", "调和失败！")
 	}
 	else {
 		if ( rpdata(RPDATA_ITEM, rpid) == RECIPE_BLEND_ACTION_WOODCRAFT | rpdata(RPDATA_ITEM, rpid) == RECIPE_BLEND_ACTION_STONECRAFT | rpdata(RPDATA_ITEM, rpid) == RECIPE_BLEND_ACTION_POTTERY ) {
@@ -2474,7 +2474,7 @@
 	}
 	if ( cdata(CDATA_ROW_ACT, cc) == ACTION_NONE ) {
 		txtnew
-		txt lang(name(cc) + "は" + rpname(rpid) + "の調合をはじめた。", name(cc) + " start" + _s(cc) + " blending of " + rpname(rpid) + ".")
+		txt lang(name(cc) + localText("は", "是") + rpname(rpid) + localText("の調合をはじめた。", "开始了的调和。"), name(cc) + " start" + _s(cc) + " blending of " + rpname(rpid) + ".")
 		cdata(CDATA_ROW_ACT, cc) = ACTION_BLEND
 		r1 = CHARA_PLAYER
 		gosub *charaRefresh
@@ -2484,7 +2484,7 @@
 	if ( cdata(CDATA_ACTION_PERIOD, cc) > 0 ) {
 		if ( rnd(30) == 0 ) {
 			txtef COLOR_BLUE
-			txt lang(" *こねこね* ", " *pug* "), lang(" *トントン* ", " *clank* ")
+			txt lang3(" *こねこね* ", " *pug* ", " *揉捏揉捏* "), lang3(" *トントン* ", " *clank* ", " *咚咚* ")
 		}
 		return
 	}
@@ -2498,7 +2498,7 @@
 			gosub *screen_drawStatus
 			if ( cnt \ 5 == 0 ) {
 				txtef COLOR_BLUE
-				txt lang(" *こねこね* ", " *pug* "), lang(" *トントン* ", " *clank* ")
+				txt lang3(" *こねこね* ", " *pug* ", " *揉捏揉捏* "), lang3(" *トントン* ", " *clank* ", " *咚咚* ")
 			}
 			repeat 20
 				redraw 0
@@ -2511,7 +2511,7 @@
 			if ( cdata(CDATA_ACTION_PERIOD, cc) <= 0 ) {
 				gosub *blend_checkMat
 				if ( stat == 0 ) {
-					txt lang("調合に必要な材料が見つからない。", "A required material cannot be found.")
+					txt lang3("調合に必要な材料が見つからない。", "A required material cannot be found.", "找不到调和所需的材料。")
 					break
 				}
 				gosub *blend_complete
@@ -2530,7 +2530,7 @@
 	}
 	gosub *blend_checkMat
 	if ( stat == 0 ) {
-		txt lang("調合に必要な材料が見つからない。", "A required material cannot be found.")
+		txt lang3("調合に必要な材料が見つからない。", "A required material cannot be found.", "找不到调和所需的材料。")
 		rowactend cc
 		return
 	}
@@ -2567,7 +2567,7 @@
 		_switch_sw = 0
 		ibitmod ITEM_BIT_HERBED_IN, ci, 1
 		txt_createitem
-		txt lang("あなたは食べ物にハーブを擦り込んだ。", "You blend herbs with the food.")
+		txt lang3("あなたは食べ物にハーブを擦り込んだ。", "You blend herbs with the food.", "你把香草揉进了食物里。")
 		snd SOUNDLIST_OFFER1
 
 		/********** BLOODYSHADE CUSTOM - BEGINNING **********/
@@ -2582,7 +2582,7 @@
 		_switch_sw = 0
 		inv(INV_ITEM_PARAM1, ci) = 14
 		txtef COLOR_GREEN
-		txt lang("新たな進化の可能性が生まれた。", "A possibility of another evolution was born.")
+		txt lang3("新たな進化の可能性が生まれた。", "A possibility of another evolution was born.", "诞生了新的进化可能性。")
 		snd SOUNDLIST_ENC2
 
 		/********** BLOODYSHADE CUSTOM - BEGINNING **********/
@@ -3105,7 +3105,7 @@
 		inv(INV_ITEM_WEIGHT, ci) = oldweight
 		inv(INV_ITEM_COL, ci) = oldcol
 		txtef COLOR_GREEN
-		txt lang(itemname(ci) + "への改修に成功した！", "You changed the equip to " + itemname(ci) + "!")
+		txt lang(itemname(ci) + localText("への改修に成功した！", "成功改修为！"), "You changed the equip to " + itemname(ci) + "!")
 		snd SOUNDLIST_BUILD1
 		goto *blend_act_SWEND1
 	}
@@ -3378,13 +3378,13 @@
 	if ( _switch_val == RECIPE_BLEND_ACTION_FIRE_FROOF | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_GREEN
-		txt lang(itemname(ci) + "に" + itemname(ti, 1) + "を塗りたくった。", "You put " + itemname(ti, 1) + " on " + itemname(ci) + ".")
+		txt lang(itemname(ci) + localText("に", "对") + itemname(ti, 1) + localText("を塗りたくった。", "涂满了。"), "You put " + itemname(ti, 1) + " on " + itemname(ci) + ".")
 		if ( inv(INV_ITEM_ID, ci) == ITEM_ID_FIREPROOF_BLANKET ) {
-			txt lang("いいアイデアだ！しかし…", "A good idea! But...")
+			txt lang3("いいアイデアだ！しかし…", "A good idea! But...", "好主意！但是…")
 		}
 		else {
 			ibitmod ITEM_BIT_FIREPROOF, ci, 1
-			txt lang(itemname(ci) + "は熱から守られた。", itemname(ci) + " gain" + _s2(in) + " fireproof.")
+			txt lang(itemname(ci) + localText("は熱から守られた。", "受到了热的保护。"), itemname(ci) + " gain" + _s2(in) + " fireproof.")
 		}
 		snd SOUNDLIST_DRINK1
 
@@ -3401,7 +3401,7 @@
 		if ( inv(INV_ITEM_LEVEL, ci) < 0 ) {
 			inv(INV_ITEM_LEVEL, ci) = 0
 			txtef COLOR_GREEN
-			txt lang(itemname(ci) + "の錆が取れた。", "You scour the rust off the " + itemname(ci))
+			txt lang(itemname(ci) + localText("の錆が取れた。", "的锈迹去除了。"), "You scour the rust off the " + itemname(ci))
 			if ( inv_getowner(ci) != (-1) ) {
 				r1 = inv_getowner(ci)
 				gosub *charaRefresh
@@ -3426,7 +3426,7 @@
 		inv(INV_ITEM_COL, ci) = inv(INV_ITEM_COL, ti)
 		inv(INV_ITEM_CHARA_PIC, ci) = inv(INV_ITEM_CHARA_PIC, ti)
 		txtef COLOR_GREEN
-		txt lang(itemname(ci) + "の外見を変えた。", "You changed the appearance of " + itemname(ci) + ".")
+		txt lang(itemname(ci) + localText("の外見を変えた。", "改变了的外表。"), "You changed the appearance of " + itemname(ci) + ".")
 		snd SOUNDLIST_BUILD1
 
 		/********** BLOODYSHADE CUSTOM - BEGINNING **********/
@@ -3451,10 +3451,10 @@
 		}
 		inv(INV_ITEM_SUB_NAME, ci) = para
 		txtef COLOR_GREEN
-		txt lang(itemname(ci) + "になった。", "You have created " + itemname(ci) + ".")
+		txt lang(itemname(ci) + localText("になった。", "变成了。"), "You have created " + itemname(ci) + ".")
 		if ( inv(INV_ITEM_SUB_NAME, ci) == 12 ) {
 			txtef COLOR_BLUE
-			txt lang("これ以上は強化できない。", "It can't rank up any further.")
+			txt lang3("これ以上は強化できない。", "It can't rank up any further.", "无法继续强化了。")
 		}
 		if ( inv(INV_ITEM_SUB_NAME, ci) != 0 ) {
 			inv(INV_ITEM_VALUE, ci) = inv(INV_ITEM_VALUE, ci) * (80 + inv(INV_ITEM_SUB_NAME, ci) * 20) / 100
@@ -3484,7 +3484,7 @@
 	if ( _switch_val == RECIPE_BLEND_ACTION_BAIT | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_GREEN
-		txt lang(itemname(ti, 1) + "を" + itemname(ci) + "に装着した。", "You bait " + itemname(ci) + " with " + itemname(ti, 1) + ".")
+		txt lang(itemname(ti, 1) + localText("を", "把") + itemname(ci) + localText("に装着した。", "装备了。"), "You bait " + itemname(ci) + " with " + itemname(ti, 1) + ".")
 		if ( inv(INV_ITEM_FISHING_BAIT, ci) == inv(INV_ITEM_PARAM1, ti) ) {
 			inv(INV_ITEM_CHARGE, ci) += rnd(10) + 15
 		}
@@ -3498,15 +3498,15 @@
 	if ( _switch_val == RECIPE_BLEND_ACTION_BLESS | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_GREEN
-		txt lang(itemname(ti, 1) + "を" + itemname(ci) + "に降りかけた。", "You shower " + itemname(ci) + " on " + itemname(ti, 1) + ".")
+		txt lang(itemname(ti, 1) + localText("を", "把") + itemname(ci) + localText("に降りかけた。", "降临到了身上。"), "You shower " + itemname(ci) + " on " + itemname(ti, 1) + ".")
 		if ( inv(INV_ITEM_STATUS, ti) >= ITEM_STATUS_BLESSED ) {
 			txtef COLOR_YELLOW
-			txt lang(itemname(ci) + "は銀色に輝いた。", itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " silvery.")
+			txt lang(itemname(ci) + localText("は銀色に輝いた。", "闪耀着银色光芒。"), itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " silvery.")
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_BLESSED
 		}
 		if ( inv(INV_ITEM_STATUS, ti) <= ITEM_STATUS_CURSED ) {
 			txtef COLOR_PURPLE
-			txt lang(itemname(ci) + "は黒いオーラに包まれた。", itemname(ci) + " " + is2(inv(INV_ITEM_NUM, ci)) + " wrapped by a dark aura.")
+			txt lang(itemname(ci) + localText("は黒いオーラに包まれた。", "被黑色光环包裹。"), itemname(ci) + " " + is2(inv(INV_ITEM_NUM, ci)) + " wrapped by a dark aura.")
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_CURSED
 		}
 		snd SOUNDLIST_DRINK1
@@ -3521,24 +3521,24 @@
 	}
 	if ( _switch_val == RECIPE_BLEND_ACTION_WELL | _switch_sw ) {
 		_switch_sw = 0
-		txt lang(itemname(ti, 1) + "を" + itemname(ci) + "に放り込んだ。", "You throw " + itemname(ci) + " into " + itemname(ti, 1) + ".")
+		txt lang(itemname(ti, 1) + localText("を", "把") + itemname(ci) + localText("に放り込んだ。", "扔进了。"), "You throw " + itemname(ci) + " into " + itemname(ti, 1) + ".")
 		if ( inv(INV_ITEM_ID, ti) == ITEM_ID_EMPTY_BOTTLE ) {
-			txt lang("空き瓶の割れる音がした。", "You hear the sound of the empty bottle shatters.")
+			txt lang3("空き瓶の割れる音がした。", "You hear the sound of the empty bottle shatters.", "传来了空瓶碎裂的声音。")
 			goto *blend_act_SWEND1
 		}
 		snd SOUNDLIST_DRINK1
 		if ( inv(INV_ITEM_ID, ci) == ITEM_ID_HOLY_WELL ) {
-			txt lang("井戸は汚れた。", "The holy well is polluted.")
+			txt lang3("井戸は汚れた。", "The holy well is polluted.", "井水被污染了。")
 			goto *blend_act_SWEND1
 		}
 		if ( inv(INV_ITEM_PARAM3, ci) >= 20 ) {
-			txt lang(itemname(ci) + "は完全に枯れている。", itemname(ci) + " is completely dry.")
+			txt lang(itemname(ci) + localText("は完全に枯れている。", "完全枯萎了。"), itemname(ci) + " is completely dry.")
 			goto *blend_act_SWEND1
 		}
 		txtef COLOR_GREEN
-		txt lang(itemname(ci) + "は一瞬輝いた。", itemname(ci) + " shines for a moment.")
+		txt lang(itemname(ci) + localText("は一瞬輝いた。", "瞬间闪耀了。"), itemname(ci) + " shines for a moment.")
 		if ( inv(INV_ITEM_ID, ti) == ITEM_ID_HANDFUL_SNOW ) {
-			txt lang("しかしこんな量では… ", "But the snow just melts.")
+			txt lang3("しかしこんな量では… ", "But the snow just melts.", "但这点量……")
 		}
 		else {
 			inv(INV_ITEM_PARAM1, ci) += rnd(3)
@@ -3549,9 +3549,9 @@
 		_switch_sw = 0
 		if ( inv(INV_ITEM_PARAM1, ci) < (-5) | inv(INV_ITEM_PARAM3, ci) >= 20 | (inv(INV_ITEM_ID, ci) == ITEM_ID_HOLY_WELL & gdata(GDATA_FLAG_HOLY_WELL) <= 0) ) {
 			valn = itemname(ci)
-			txt lang(valn + "は涸れている。", valn + " is dry.")
+			txt lang(valn + localText("は涸れている。", "干涸了。"), valn + " is dry.")
 			txtmore
-			txt lang("あっ！空き瓶を井戸に落としてしまった…", "Oops! You drop the empty bottle into the well...")
+			txt lang3("あっ！空き瓶を井戸に落としてしまった…", "Oops! You drop the empty bottle into the well...", "啊！不小心把空瓶掉进井里了…")
 			goto *blend_act_SWEND1
 		}
 		if ( inv_getfreeid(CHARA_PLAYER) == (-1) ) {
@@ -3574,9 +3574,9 @@
 			flttypemajor = FILTER_ITEM_POTION
 			itemcreate 0, ITEM_ID_DUMMY, -1, -1, 0
 		}
-		txt lang("空き瓶に水をすくった。", "You draw water from the well into the empty bottle.")
+		txt lang3("空き瓶に水をすくった。", "You draw water from the well into the empty bottle.", "用空瓶舀了水。")
 		txtef COLOR_GREEN
-		txt lang(itemname(ci, 1) + "を手に入れた。", "You get " + itemname(ci, 1) + ".")
+		txt lang(itemname(ci, 1) + localText("を手に入れた。", "获得了。"), "You get " + itemname(ci, 1) + ".")
 		item_stack CHARA_PLAYER, ci, 1
 		ci = cibk
 		snd SOUNDLIST_DRINK1

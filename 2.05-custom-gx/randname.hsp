@@ -2,7 +2,7 @@
 	locvar_randname_n = locvar_randname_noun(rnd(length(locvar_randname_noun)))
 	locvar_randname_s = locvar_randname_verbe(rnd(length(locvar_randname_verbe))) + locvar_randname_n
 	locvar_randname_s = locvar_randname_adv(rnd(length(locvar_randname_adv))) + locvar_randname_n
-	locvar_randname_s = locvar_randname_n + "を" + locvar_randname_verbwo(rnd(length(locvar_randname_verbwo))) + locvar_randname_noun(rnd(length(locvar_randname_noun)))
+	locvar_randname_s = locvar_randname_n + localText("を", "把") + locvar_randname_verbwo(rnd(length(locvar_randname_verbwo))) + locvar_randname_noun(rnd(length(locvar_randname_noun)))
 	return locvar_randname_s
 
 #deffunc randnameinit
@@ -13,41 +13,41 @@
 	sdim locvar_randname_adv
 	locvar_randnameinit_c = 0
 	locvar_randnameinit_c = length(locvar_randname_noun) * (length(locvar_randname_noun) != 1)
-	locvar_randname_noun(locvar_randnameinit_c) = "戦士", "魔法使い"
+	locvar_randname_noun(locvar_randnameinit_c) = localText("戦士", "战士"), localText("魔法使い", "魔法师")
 	locvar_randnameinit_c = length(locvar_randname_noun) * (length(locvar_randname_noun) != 1)
-	locvar_randname_noun(locvar_randnameinit_c) = "魔術師", "僧侶"
+	locvar_randname_noun(locvar_randnameinit_c) = localText("魔術師", "魔术师"), localText("僧侶", "僧侣")
 	locvar_randnameinit_c = 0
 	locvar_randnameinit_c = length(locvar_randnameinit_adj) * (length(locvar_randnameinit_adj) != 1)
-	locvar_randnameinit_adj(locvar_randnameinit_c) = "美しい", "汚らわしい"
+	locvar_randnameinit_adj(locvar_randnameinit_c) = localText("美しい", "美丽"), localText("汚らわしい", "肮脏")
 	locvar_randnameinit_c = length(locvar_randnameinit_adj) * (length(locvar_randnameinit_adj) != 1)
-	locvar_randnameinit_adj(locvar_randnameinit_c) = "ひどい", "汚い"
+	locvar_randnameinit_adj(locvar_randnameinit_c) = localText("ひどい", "过分"), localText("汚い", "脏")
 	locvar_randnameinit_c = 0
 	locvar_randnameinit_c = length(locvar_randname_verbe) * (length(locvar_randname_verbe) != 1)
-	locvar_randname_verbe(locvar_randnameinit_c) = "動く", "止まる"
+	locvar_randname_verbe(locvar_randnameinit_c) = localText("動く", "动"), localText("止まる", "停")
 	locvar_randnameinit_c = length(locvar_randname_verbe) * (length(locvar_randname_verbe) != 1)
-	locvar_randname_verbe(locvar_randnameinit_c) = "襲う", "飛べ"
+	locvar_randname_verbe(locvar_randnameinit_c) = localText("襲う", "袭击"), localText("飛べ", "飞")
 	locvar_randnameinit_c = 0
 	locvar_randnameinit_c = length(locvar_randname_verbwo) * (length(locvar_randname_verbwo) != 1)
-	locvar_randname_verbwo(locvar_randnameinit_c) = "止める"
+	locvar_randname_verbwo(locvar_randnameinit_c) = localText("止める", "停止")
 	locvar_randnameinit_c = length(locvar_randname_verbwo) * (length(locvar_randname_verbwo) != 1)
-	locvar_randname_verbwo(locvar_randnameinit_c) = "狩る", "狩りし", "殺す", "飼う", "飼いならす", "手懐ける"
+	locvar_randname_verbwo(locvar_randnameinit_c) = localText("狩る", "狩猎"), localText("狩りし", "狩猎了"), localText("殺す", "杀"), localText("飼う", "饲养"), localText("飼いならす", "驯养"), localText("手懐ける", "驯服")
 	locvar_randnameinit_c = length(locvar_randname_verbwo) * (length(locvar_randname_verbwo) != 1)
-	locvar_randname_verbwo(locvar_randnameinit_c) = "まとう", "まといし", "まとった"
+	locvar_randname_verbwo(locvar_randnameinit_c) = localText("まとう", "缠绕"), localText("まといし", "缠绕了"), localText("まとった", "缠绕着")
 	locvar_randnameinit_c = 0
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "とても", "とてつもなく", "どうしようもなく", "凄く"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("とても", "非常"), localText("とてつもなく", "极其"), localText("どうしようもなく", "无可救药地"), localText("凄く", "非常")
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "激しく"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("激しく", "激烈地")
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "危険な", "危険すぎる", "やばい", "やばすぎる"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("危険な", "危险的"), localText("危険すぎる", "太危险了"), localText("やばい", "糟了"), localText("やばすぎる", "太糟了")
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "まるで", "まったく", "全然"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("まるで", "简直"), localText("まったく", "完全"), "全然"
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "それは", "これこそ", "そして", "しかし"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("それは", "那是"), localText("これこそ", "这才是"), localText("そして", "然后"), localText("しかし", "但是")
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "絶対に", "必ず"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("絶対に", "绝对"), localText("必ず", "必定")
 	locvar_randnameinit_c = length(locvar_randname_adv) * (length(locvar_randname_adv) != 1)
-	locvar_randname_adv(locvar_randnameinit_c) = "かなり", "やや", "多少"
+	locvar_randname_adv(locvar_randnameinit_c) = localText("かなり", "相当"), localText("やや", "稍微"), "多少"
 	return
 
 *randname_test

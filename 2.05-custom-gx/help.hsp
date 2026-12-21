@@ -13,13 +13,13 @@
 	}
 	if ( page == 0 ) {
 		setCom "", "aaa"
-		setCom lang("ヘルプ", "Help"), key_help
-		setCom lang("ログ", "Log"), key_msglog
-		setCom lang("シート", "Chara"), key_charainfo
+		setCom lang3("ヘルプ", "Help", "帮助"), key_help
+		setCom lang3("ログ", "Log", "日志"), key_msglog
+		setCom lang3("シート", "Chara", "状态"), key_charainfo
 		setCom "", "aaa"
-		setCom lang("日誌", "Journal"), key_journal
-		setCom lang("装備", "Wear"), key_wear
-		setCom lang("調べる", "Examine"), key_inventory
+		setCom lang3("日誌", "Journal", "日记"), key_journal
+		setCom lang3("装備", "Wear", "装备"), key_wear
+		setCom lang3("調べる", "Examine", "调查"), key_inventory
 		setCom "", "aaa"
 	}
 	if ( page == 1 ) {
@@ -28,34 +28,34 @@
 		setCom lang("装填", "Ammo"), key_ammo
 		setCom lang("技能", "Skill"), key_skill
 		setCom "", "aaa"
-		setCom lang("射撃", "Fire"), key_fire
-		setCom lang("広技能", "W Skill"), key_wipe
-		setCom lang("拾う", "Pick Up"), key_get
+		setCom lang3("射撃", "Fire", "射击"), key_fire
+		setCom lang3("広技能", "W Skill", "广义技能"), key_wipe
+		setCom lang3("拾う", "Pick Up", "拾取"), key_get
 		setCom "", "aaa"
 	}
 	if ( page == 2 ) {
 		setCom "", "aaa"
-		setCom lang("祈る", "Pray"), key_pray
+		setCom lang3("祈る", "Pray", "祈祷"), key_pray
 		setCom lang("休息", "Rest"), key_rest
-		setCom lang("干渉", "Interact"), key_interact
+		setCom lang3("干渉", "Interact", "干涉"), key_interact
 		setCom "", "aaa"
-		setCom lang("体当り", "Bash"), key_bash
-		setCom lang("掘る", "Dig"), key_dig
+		setCom lang3("体当り", "Bash", "冲撞"), key_bash
+		setCom lang3("掘る", "Dig", "挖掘"), key_dig
 		setCom lang("ｽﾀｯｸ", "Stack"), key_itemstack
 		setCom "", "aaa"
 	}
 	if ( page == 3 ) {
 		setCom "", "aaa"
-		setCom lang("食べる", "Eat"), key_eat
-		setCom lang("読む", "Read"), key_read
-		setCom lang("使う", "Tool"), key_use
-		setCom lang("所持品", "Inventory"), key_quickinv
-		setCom lang("置く", "Drop"), key_drop
-		setCom lang("投げる", "Throw"), key_throw
-		setCom lang("振る", "Zap"), key_zap
+		setCom lang3("食べる", "Eat", "吃"), key_eat
+		setCom lang3("読む", "Read", "阅读"), key_read
+		setCom lang3("使う", "Tool", "使用"), key_use
+		setCom lang3("所持品", "Inventory", "持有物品"), key_quickinv
+		setCom lang3("置く", "Drop", "放置"), key_drop
+		setCom lang3("投げる", "Throw", "投掷"), key_throw
+		setCom lang3("振る", "Zap", "挥动"), key_zap
 		setCom "", "aaa"
 	}
-	s = lang("情報", "Info"), lang("行動", "Action"), lang("特殊", "Etc"), lang("所持品", "Inventory"), "null"
+	s = lang3("情報", "Info", "信息"), lang3("行動", "Action", "行动"), lang("特殊", "Etc"), lang3("所持品", "Inventory", "持有物品"), "null"
 	p = page - 1
 	if ( p == (-1) ) {
 		p = 4
@@ -75,7 +75,7 @@
 	ty = windowh - 255
 	x = 25, 50, 50, 100, 100, 100, 150, 150, 175
 	y = 50, 15, 85, 0, 50, 100, 15, 85, 50
-	s = lang("○コマンド", "*Command")
+	s = lang3("○コマンド", "*Command", "○指令")
 	gmode 2
 	repeat 9
 		p = cnt
@@ -102,7 +102,7 @@
 		}
 		gmode 2
 		s = listn(0, p)
-		pos x(cnt) + tx + 25 - strlen(s) * 3, y(cnt) + ty + 19
+		pos x(cnt) + tx + 25 - textWidth(s) * 3, y(cnt) + ty + 19
 		color 0, 0, 0
 		bmes s, 255, 255, 255
 	loop
@@ -224,7 +224,7 @@
 	gsel 0
 	page = 0
 	notesel buff
-	noteload exedir + "data\\exhelp.txt"
+	noteload exedir + localText("data\\exhelp.txt", "data\\cn\\exhelp.txt")
 	p = instr(buff, 0, "%" + ghelp + "," + lang("JP", "EN"))
 	if ( p == (-1) ) {
 		dialog "help index not found " + "%" + ghelp + "," + lang("JP", "EN")
@@ -254,7 +254,7 @@
 		font lang(cfg_font1, cfg_font2), 16 - en * 2, 1
 		pos wx + 142, wy + 13
 		color 80, 60, 50
-		bmes lang("- ノルンの冒険ガイド -", "- Norne's travel guide -"), 255, 245, 235
+		bmes lang3("- ノルンの冒険ガイド -", "- Norne's travel guide -", "- 诺伦的冒险指南 -"), 255, 245, 235
 		tx = wx + 120
 		ty = wy + 55
 		font lang(cfg_font1, cfg_font2), 15 - en * 2, 0
@@ -328,9 +328,9 @@
 		cs_bk2 = cs
 	}
 	notesel buff
-	noteload exedir + "data\\" + lang("manual_JP.txt", "manual_ENG.txt")
+	noteload exedir + "data\\" + lang(localText("manual_JP.txt","cn\\manual_JP.txt"), "manual_ENG.txt")
 	list(0, 0) = 0
-	listn(0, 0) = lang("キーの一覧", "Key List")
+	listn(0, 0) = lang3("キーの一覧", "Key List", "按键一览")
 	listmax++
 	repeat noteinfo(0)
 		noteget q, cnt
@@ -352,7 +352,7 @@
 	else {
 		display_window (windoww - 780) / 2 + inf_screenx, winposy(496) - 24, 780, 496
 	}
-	display_topic lang("項目", "Topic"), wx + 34, wy + 36
+	display_topic lang3("項目", "Topic", "项目"), wx + 34, wy + 36
 	if ( mode == MODELIST_CHARA_CREATION ) {
 		p = 2
 	}
@@ -379,13 +379,13 @@
 	if ( cs_bk2 == 0 & page_bk == 0 ) {
 		x = wx + 188
 		y = wy + 6
-		display_topic lang("アイテムに関するキー", "Item Keys"), x + 18, y + 30
-		display_topic lang("行動に関するキー", "Action Keys"), x + 18, y + 142
-		display_topic lang("情報に関するキー", "Information Keys"), x + 18, y + 256
-		display_topic lang("その他のキー", "Other Keys"), x + 18, y + 328
+		display_topic lang3("アイテムに関するキー", "Item Keys", "物品相关按键"), x + 18, y + 30
+		display_topic lang3("行動に関するキー", "Action Keys", "行动相关按键"), x + 18, y + 142
+		display_topic lang3("情報に関するキー", "Information Keys", "信息相关按键"), x + 18, y + 256
+		display_topic lang3("その他のキー", "Other Keys", "其他按键"), x + 18, y + 328
 		color 0, 0, 0
-		s = "アイテムを取る(get)", key_get, "アイテムを置く(drop)", key_drop, "アイテムを調べる(examine)", key_inventory, "アイテムスタック(itemstack)", key_itemstack, "食べる(eat)", key_eat
-		s(10) = "飲む(quaff)", key_drink, "読む(read)", key_read, "振る(zap)", key_zap, "道具を使う(tool)", key_use, "調合(blend)", key_dip, "投げる(throw)", key_throw, "装填(ammo)", key_ammo, "装備する(wear,wield)", key_wear
+		s = localText("アイテムを取る(get)", "拾取物品(get)"), key_get, localText("アイテムを置く(drop)", "放下物品(drop)"), key_drop, localText("アイテムを調べる(examine)", "调查物品(examine)"), key_inventory, localText("アイテムスタック(itemstack)", "物品堆叠(itemstack)"), key_itemstack, localText("食べる(eat)", "吃(eat)"), key_eat
+		s(10) = localText("飲む(quaff)", "喝(quaff)"), key_drink, localText("読む(read)", "阅读(read)"), key_read, localText("振る(zap)", "挥动(zap)"), key_zap, localText("道具を使う(tool)", "使用道具(tool)"), key_use, localText("調合(blend)", "调合(blend)"), key_dip, localText("投げる(throw)", "投掷(throw)"), key_throw, "装填(ammo)", key_ammo, localText("装備する(wear,wield)", "装备(wear,wield)"), key_wear
 		gosub *convertHelp
 		repeat 13
 			if ( cnt < 12 ) {
@@ -405,8 +405,8 @@
 				mes s(cnt * 2 + 1)
 			}
 		loop
-		s = "周囲を調べる(search)", key_search, "魔法を唱える(cast)", key_cast, "干渉する(interact)", key_interact, "階段を降りる,入る(go down)", key_godown, "階段を昇る(go up)", key_goup
-		s(10) = "その場で待機(wait)", key_wait, "ターゲットを指定(target)", key_target, "射撃する(fire)", key_fire, "能力を使う(apply)", key_skill, "広域能力を使う(Wide apply)", key_wipe, "体当たりする(bash)", key_bash, "穴を掘る(dig)", key_dig, "鍵を開ける(open)", key_open, "", ""
+		s = localText("周囲を調べる(search)", "调查周围(search)"), key_search, localText("魔法を唱える(cast)", "施放魔法(cast)"), key_cast, localText("干渉する(interact)", "干涉(interact)"), key_interact, localText("階段を降りる,入る(go down)", "下楼,进入(go down)"), key_godown, localText("階段を昇る(go up)", "上楼(go up)"), key_goup
+		s(10) = localText("その場で待機(wait)", "原地等待(wait)"), key_wait, localText("ターゲットを指定(target)", "指定目标(target)"), key_target, localText("射撃する(fire)", "射击(fire)"), key_fire, localText("能力を使う(apply)", "使用能力(apply)"), key_skill, localText("広域能力を使う(Wide apply)", "使用广域能力(Wide apply)"), key_wipe, localText("体当たりする(bash)", "冲撞(bash)"), key_bash, localText("穴を掘る(dig)", "挖掘(dig)"), key_dig, localText("鍵を開ける(open)", "开锁(open)"), key_open, "", ""
 		gosub *convertHelp
 		repeat 13
 			if ( cnt < 12 ) {
@@ -426,8 +426,8 @@
 				mes s(cnt * 2 + 1)
 			}
 		loop
-		s = "能力・スキル情報(chara)", key_charainfo, "冒険日誌を表示(journal)", key_journal, "ヘルプを表示(help)", key_help, "メッセージログを表示(log)", key_msglog
-		s(8) = "マテリアル表示(material)", key_material, "特徴の表示(feat)", key_trait
+		s = localText("能力・スキル情報(chara)", "能力・技能信息(chara)"), key_charainfo, localText("冒険日誌を表示(journal)", "显示冒险日志(journal)"), key_journal, localText("ヘルプを表示(help)", "显示帮助(help)"), key_help, localText("メッセージログを表示(log)", "显示消息记录(log)"), key_msglog
+		s(8) = localText("マテリアル表示(material)", "显示材料(material)"), key_material, localText("特徴の表示(feat)", "显示特征(feat)"), key_trait
 		gosub *convertHelp
 		repeat 6
 			font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
@@ -437,7 +437,7 @@
 			pos x + 248 + cnt / 3 * 290, y + 283 + cnt \ 3 * 14
 			mes s(cnt * 2 + 1)
 		loop
-		s = "セーブして終了(save)", key_save, "神に祈る(pray)", key_pray, "神に捧げる(offer)", key_offer, "ドアを閉める(close)", key_close, "与える(give)", key_give, "ハイジャンプ(hi jump)", key_hijump, "", ""
+		s = localText("セーブして終了(save)", "保存并退出(save)"), key_save, localText("神に祈る(pray)", "向神祈祷(pray)"), key_pray, localText("神に捧げる(offer)", "献给神(offer)"), key_offer, localText("ドアを閉める(close)", "关门(close)"), key_close, localText("与える(give)", "给予(give)"), key_give, localText("ハイジャンプ(hi jump)", "高跳(hi jump)"), key_hijump, "", ""
 		gosub *convertHelp
 		repeat 6
 			font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
@@ -449,7 +449,7 @@
 		loop
 		font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
 		pos x + 38, y + 408
-		mes lang("F8 マップのエクスポート  F9 インタフェース非表示  F11 キャラ情報の出力\nF12 コンソールの表示", "F8 Export map  F9 Hide interface  F11 Export chara sheet\nF12 Console")
+		mes lang3("F8 マップのエクスポート  F9 インタフェース非表示  F11 キャラ情報の出力\nF12 コンソールの表示", "F8 Export map  F9 Hide interface  F11 Export chara sheet\nF12 Console", "F8 导出地图  F9 隐藏界面  F11 输出角色信息\nF12 显示控制台")
 	}
 	else {
 		s(1) = listn(0, pagesize * page_bk + cs_bk2)
@@ -532,7 +532,7 @@
 	wx = (windoww - ww) / 2 + inf_screenx
 	wy = winposy(wh)
 	windowanime wx, wy, ww, wh, 10, 4
-	s = lang("何かキーを押すと閉じる", "Hit any key to close")
+	s = lang3("何かキーを押すと閉じる", "Hit any key to close", "按任意键关闭")
 	showscroll wx, wy, ww, wh
 	net_read
 	buff = ""
@@ -649,7 +649,7 @@
 	ww = windoww - inf_msgx + 6
 	wh = (inf_maxlog - 3) * inf_msgspace, 1, -1
 	snd SOUNDLIST_LOG
-	showtitle lang("過去のメッセージ", "Log"), lang("何かキーを押すと閉じる", "Hit any key to close"), 236, 1
+	showtitle lang3("過去のメッセージ", "Log", "历史消息"), lang3("何かキーを押すと閉じる", "Hit any key to close", "按任意键关闭"), 236, 1
 	drawmenu 2
 	windowanimecorner wx, wy, ww, wh, 8, 4
 	if ( cfg_exlog ) {
@@ -711,10 +711,10 @@
 			picload exedir + "\\graphic\\g" + (cnt + 1) + ".bmp", 1
 		loop
 		gsel 0
-		s = lang("過去のメッセージ", "Log"), lang("何かキーを押すと閉じる", "Hit any key to close")
+		s = lang3("過去のメッセージ", "Log", "历史消息"), lang3("何かキーを押すと閉じる", "Hit any key to close", "按任意键关闭")
 		x = windoww - 90
 		display_window (windoww - x) / 2 + inf_screenx, winposy(432), x, 432
-		display_topic lang("メッセージログの内容", "Message"), wx + 28, wy + 30
+		display_topic lang3("メッセージログの内容", "Message", "消息记录内容"), wx + 28, wy + 30
 		cmbg++
 		x = ww / 5 * 2
 		y = wh - 80
@@ -816,7 +816,7 @@
 	cs = 0
 	cc = CHARA_PLAYER
 	notesel buff
-	noteload lang("scene1.hsp", "scene2.hsp")
+	noteload lang(localText("scene1.hsp","scene-cn.hsp"), "scene2.hsp")
 	p = 0
 	repeat 1000
 		s = "{" + cnt + "}"
@@ -829,7 +829,7 @@
 		}
 	loop
 	redraw 0
-	txt lang("どのシーンを再生する？", "Which scene do you want to replay?")
+	txt lang3("どのシーンを再生する？", "Which scene do you want to replay?", "播放哪个场景？")
 *com_story_loop_pgchk
 	redraw 0
 	page_check
@@ -863,7 +863,7 @@
 	font lang(cfg_font1, cfg_font2), 12 - en * 2, 0
 	color 0, 0, 0
 	pos wx + 390, wy + 50
-	mes lang("アンロックされたシーンを再生できます。\nシーンNoは連続していません。", "You can play the unlocked scenes.")
+	mes lang3("アンロックされたシーンを再生できます。\nシーンNoは連続していません。", "You can play the unlocked scenes.", "可播放已解锁的场景。\n场景编号不连续。")
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	cs_listbk
 	repeat pagesize
@@ -872,7 +872,7 @@
 			break
 		}
 		i = list(0, p)
-		cs_list lang("シーン No.", "Scene No. ") + i, wx + 424, wy + 91 + cnt * 22 - 1, 19
+		cs_list lang3("シーン No.", "Scene No. ", "场景 No.") + i, wx + 424, wy + 91 + cnt * 22 - 1, 19
 	loop
 	font lang(cfg_font1, cfg_font2), 12 - en * 2, 1
 	color 0, 0, 0
@@ -907,7 +907,7 @@
 		screenupdate = -1
 		gosub *screen_refreshFull
 		txtnew
-		txt lang("シーンの再生を終えた。", "The scene has been played.")
+		txt lang3("シーンの再生を終えた。", "The scene has been played.", "场景播放完毕。")
 		goto *com_story
 	}
 	page_change *com_story_loop_pgchk, SOUNDLIST_CARD1

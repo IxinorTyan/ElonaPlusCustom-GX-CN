@@ -43,33 +43,14 @@
 	return (windowh - winposy_arg1) / 2
 
 #deffunc cutname var cutname_arg1, int cutname_arg2
-	if ( strlen(cutname_arg1) > cutname_arg2 ) {
-		locvar_cutname_len = zentohan(cutname_arg1, locvar_cutname_buf, 0)
-		sdim locvar_cutname_buf, locvar_cutname_len
-		locvar_cutname_ret = zentohan(cutname_arg1, cutname_arg1, locvar_cutname_len)
-		if ( strlen(cutname_arg1) > cutname_arg2 ) {
-			locvar_cutname_len = 0
-			repeat
-				if ( locvar_cutname_len >= cutname_arg2 ) {
-					break
-				}
-				locvar_cutname_p = peek(cutname_arg1, locvar_cutname_len)
-				if ( locvar_cutname_p >= 129 & locvar_cutname_p <= 159 | locvar_cutname_p >= 224 & locvar_cutname_p <= 252 ) {
-					locvar_cutname_p = 2
-				}
-				else {
-					locvar_cutname_p = 1
-				}
-				locvar_cutname_len += locvar_cutname_p
-			loop
-			cutname_arg1 = strmid(cutname_arg1, 0, locvar_cutname_len) + ".."
-		}
+	if ( textWidth(cutname_arg1) > cutname_arg2 ) {
+		cutname_arg1 = textLeft(cutname_arg1, cutname_arg2) + ".."
 	}
 	return
 
 #deffunc cs_list str cs_list_arg1, int cs_list_arg2, int cs_list_arg3, int cs_list_arg4, int cs_list_arg5, int cs_list_arg6, int cs_list_arg7
 	if ( cs == cnt ) {
-		locvar_cs_list_tx = limit(strlen(cs_list_arg1) * 7 + 32 + cs_list_arg5, 10, 480)
+		locvar_cs_list_tx = limit(textWidth(cs_list_arg1) * 7 + 32 + cs_list_arg5, 10, 480)
 		gsel 3
 		pos 264, 96
 		gcopy 0, cs_list_arg2, cs_list_arg3, locvar_cs_list_tx, cs_list_arg4
@@ -208,13 +189,13 @@
 	else {
 		txtef COLOR_PURPLE
 	}
-	txt lang("カルマ変動(" + locvar_modkarma_a + ") ", "Karma(" + locvar_modkarma_a + ")")
+	txt lang(localText("カルマ変動(", "业力变动(") + locvar_modkarma_a + ") ", "Karma(" + locvar_modkarma_a + ")")
 	if ( locvar_modkarma_a > 0 ) {
 		if ( cdata(CDATA_KARMA, modkarma_arg1) < (-30) ) {
 			if ( cdata(CDATA_KARMA, modkarma_arg1) + locvar_modkarma_a >= (-30) ) {
 				txtmore
 				txtef COLOR_GREEN
-				txt lang("あなたの罪は軽くなった。", "You are no longer a criminal.")
+				txt lang3("あなたの罪は軽くなった。", "You are no longer a criminal.", "你的罪孽减轻了。")
 			}
 		}
 	}
@@ -223,7 +204,7 @@
 			if ( cdata(CDATA_KARMA, modkarma_arg1) + locvar_modkarma_a < (-30) ) {
 				txtmore
 				txtef COLOR_PURPLE
-				txt lang("あなたは今や罪人だ。", "You are a criminal now.")
+				txt lang3("あなたは今や罪人だ。", "You are a criminal now.", "你现在是罪人。")
 				gohostile
 			}
 		}
@@ -278,13 +259,13 @@
 			txtef COLOR_PURPLE
 		}
 		locvar_modrank_s = " " + locvar_modrank_orgrank / 100 + lang("位 → ", " -> ") + gdata(locvar_modrank_p) / 100 + lang("位 ", "")
-		txt lang("ランク変動", "Ranking Change ") + "(" + rankn(10, modrank_arg1) + locvar_modrank_s + ") " + lang("《", "<") + ranktitle(modrank_arg1) + lang("》", ">")
+		txt lang3("ランク変動", "Ranking Change ", "等级变动") + "(" + rankn(10, modrank_arg1) + locvar_modrank_s + ") " + lang("《", "<") + ranktitle(modrank_arg1) + lang("》", ">")
 	}
 	else {
 		if ( locvar_modrank_i > 0 ) {
 			txtef COLOR_GREEN
 			txtmore
-			txt lang("着実に次のランクに近づいている。", "You are one step closer to the next rank.")
+			txt lang3("着実に次のランクに近づいている。", "You are one step closer to the next rank.", "正稳步接近下一等级。")
 		}
 	}
 	return
@@ -4173,9 +4154,9 @@
 		pos locvar_showscroll_x + 68, locvar_showscroll_y + showscroll_arg4 - 63 - showscroll_arg4 \ 8
 		mes s
 		if ( pagesize != 0 ) {
-			s = "Page." + (page + 1) + "/" + (pagemax + 1)
+			s = localText("Page.", "页 ") + (page + 1) + "/" + (pagemax + 1)
 			font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
-			pos locvar_showscroll_x + showscroll_arg3 - strlen(s) * 7 - 40, locvar_showscroll_y + showscroll_arg4 - 63 - showscroll_arg4 \ 8
+			pos locvar_showscroll_x + showscroll_arg3 - textWidth(s) * 7 - 40, locvar_showscroll_y + showscroll_arg4 - 63 - showscroll_arg4 \ 8
 			mes s
 		}
 	}
@@ -4343,12 +4324,12 @@
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
 	color 0, 0, 0
 	if ( s != "" ) {
-		pos display_window2_arg1 + display_window2_arg3 - strlen(s) * 7 - 140, display_window2_arg2 + display_window2_arg4 - 24 - display_window2_arg4 \ 8 + display_window2_arg6
+		pos display_window2_arg1 + display_window2_arg3 - textWidth(s) * 7 - 140, display_window2_arg2 + display_window2_arg4 - 24 - display_window2_arg4 \ 8 + display_window2_arg6
 		mes s
 	}
 	if ( pagesize != 0 ) {
-		s = "Page." + (page + 1) + "/" + (pagemax + 1)
-		pos display_window2_arg1 + display_window2_arg3 - strlen(s) * 7 - 40, display_window2_arg2 + display_window2_arg4 - 24 - display_window2_arg4 \ 8 + display_window2_arg6
+		s = localText("Page.", "页 ") + (page + 1) + "/" + (pagemax + 1)
+		pos display_window2_arg1 + display_window2_arg3 - textWidth(s) * 7 - 40, display_window2_arg2 + display_window2_arg4 - 24 - display_window2_arg4 \ 8 + display_window2_arg6
 		mes s
 	}
 	return
@@ -4360,7 +4341,7 @@
 	}
 	window display_window_arg1, display_window_arg2, display_window_arg3, display_window_arg4 - display_window_arg4 \ 8, 0, 0
 	if ( s != "" ) {
-		window2 display_window_arg1 + 34, display_window_arg2 - 4, 45 * display_window_arg3 / 100 + limit(strlen(s) * 8 - 120, 0, 200), 32, 1, 1
+		window2 display_window_arg1 + 34, display_window_arg2 - 4, 45 * display_window_arg3 / 100 + limit(textWidth(s) * 8 - 120, 0, 200), 32, 1, 1
 	}
 	gmode 2
 	pos display_window_arg1 + 30 + display_window_arg5, display_window_arg2 + display_window_arg4 - 47 - display_window_arg4 \ 8
@@ -4371,7 +4352,7 @@
 	line display_window_arg1 + 50 + display_window_arg5, display_window_arg2 + display_window_arg4 - 49 - display_window_arg4 \ 8, display_window_arg1 + display_window_arg3 - 40, display_window_arg2 + display_window_arg4 - 49 - display_window_arg4 \ 8
 	font lang(cfg_font1, cfg_font2), 15 + en - en * 2, 0
 	color 0, 0, 0
-	pos display_window_arg1 + 45 * display_window_arg3 / 200 + 34 - strlen(s) * 4 + limit(strlen(s) * 8 - 120, 0, 200) / 2, display_window_arg2 + 4 + vfix
+	pos display_window_arg1 + 45 * display_window_arg3 / 200 + 34 - textWidth(s) * 4 + limit(textWidth(s) * 8 - 120, 0, 200) / 2, display_window_arg2 + 4 + vfix
 	color 20, 10, 0
 	bmes s, 255, 255, 255
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 0
@@ -4379,9 +4360,9 @@
 	pos display_window_arg1 + 58 + display_window_arg5, display_window_arg2 + display_window_arg4 - 43 - display_window_arg4 \ 8
 	mes s(1)
 	if ( pagesize != 0 ) {
-		s = "Page." + (page + 1) + "/" + (pagemax + 1)
+		s = localText("Page.", "页 ") + (page + 1) + "/" + (pagemax + 1)
 		font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
-		pos display_window_arg1 + display_window_arg3 - strlen(s) * 7 - 40 - display_window_arg6, display_window_arg2 + display_window_arg4 - 65 - display_window_arg4 \ 8
+		pos display_window_arg1 + display_window_arg3 - textWidth(s) * 7 - 40 - display_window_arg6, display_window_arg2 + display_window_arg4 - 65 - display_window_arg4 \ 8
 		mes s
 	}
 	wx = display_window_arg1
@@ -4392,7 +4373,7 @@
 
 #deffunc display_note str display_note_arg1, int display_note_arg2
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 1
-	pos wx + ww - strlen(display_note_arg1) * 7 - 140 - display_note_arg2, wy + wh - 65 - wh \ 8
+	pos wx + ww - textWidth(display_note_arg1) * 7 - 140 - display_note_arg2, wy + wh - 65 - wh \ 8
 	mes display_note_arg1
 	return
 
@@ -4404,7 +4385,7 @@
 	pos display_topic_arg2 + 26, display_topic_arg3 + 8
 	mes display_topic_arg1
 	color 0, 0, 0
-	line display_topic_arg2 + 22, display_topic_arg3 + 21, display_topic_arg2 + strlen(display_topic_arg1) * 7 + 36, display_topic_arg3 + 21
+	line display_topic_arg2 + 22, display_topic_arg3 + 21, display_topic_arg2 + textWidth(display_topic_arg1) * 7 + 36, display_topic_arg3 + 21
 	return
 
 #deffunc display_msg int display_msg_arg1, int display_msg_arg2
@@ -4837,16 +4818,16 @@
 	return cnv_str_arg1
 
 #deffunc fix_wish var fix_wish_arg1
-	cnv_str fix_wish_arg1, "の剥製", ""
-	cnv_str fix_wish_arg1, "剥製", ""
-	cnv_str fix_wish_arg1, "のはく製", ""
-	cnv_str fix_wish_arg1, "はく製", ""
-	cnv_str fix_wish_arg1, "のカード", ""
-	cnv_str fix_wish_arg1, "カード", ""
-	cnv_str fix_wish_arg1, "の黄金像", ""
+	cnv_str fix_wish_arg1, localText("の剥製", "的剥制标本"), ""
+	cnv_str fix_wish_arg1, localText("剥製", "剥制标本"), ""
+	cnv_str fix_wish_arg1, localText("のはく製", "的剥制标本"), ""
+	cnv_str fix_wish_arg1, localText("はく製", "掌握了剥制"), ""
+	cnv_str fix_wish_arg1, localText("のカード", "的卡牌"), ""
+	cnv_str fix_wish_arg1, localText("カード", "卡片"), ""
+	cnv_str fix_wish_arg1, localText("の黄金像", "的黄金像"), ""
 	cnv_str fix_wish_arg1, "黄金像", ""
-	cnv_str fix_wish_arg1, "の肉人形", ""
-	cnv_str fix_wish_arg1, "肉人形", ""
+	cnv_str fix_wish_arg1, localText("の肉人形", "的肉人偶"), ""
+	cnv_str fix_wish_arg1, localText("肉人形", "肉人偶"), ""
 	cnv_str fix_wish_arg1, "card of ", ""
 	cnv_str fix_wish_arg1, "card ", ""
 	cnv_str fix_wish_arg1, "card", ""
@@ -4964,12 +4945,7 @@
 	repeat
 		locvar_gmes_p = peek(locvar_gmes_msg, locvar_gmes_i)
 		locvar_gmes_brwait = 0
-		if ( locvar_gmes_p >= 129 & locvar_gmes_p <= 159 | locvar_gmes_p >= 224 & locvar_gmes_p <= 252 ) {
-			locvar_gmes_p = 2
-		}
-		else {
-			locvar_gmes_p = 1
-		}
+		locvar_gmes_p = utfBytes(locvar_gmes_p)
 		locvar_gmes_m = strmid(locvar_gmes_msg, locvar_gmes_i, locvar_gmes_p)
 		locvar_gmes_i += locvar_gmes_p
 		if ( locvar_gmes_m == "$" ) {
@@ -5046,7 +5022,7 @@
 		color locvar_gmes_col(0), locvar_gmes_col(1), locvar_gmes_col(2)
 		pos@HSP gmesx, gmesy
 		mes locvar_gmes_m
-		gmesx += HIGHDPI_Y(locvar_gmes_size) / 2 * locvar_gmes_p
+		gmesx += HIGHDPI_Y(locvar_gmes_size) / 2 * textWidth(locvar_gmes_m)
 	loop
 	gmesx = locvar_gmes_xorg
 	gmesy += HIGHDPI_Y(locvar_gmes_size + 4)
@@ -5180,22 +5156,22 @@
 	if ( drawmenu_arg1 == 0 ) {
 		locvar_drawmenu_x = windoww - 260, 240
 		p = 9, 10, 11, 12
-		s = lang("情報", "Chara"), lang("装備", "Wear"), lang("特徴", "Feat"), lang("ﾏﾃﾘｱﾙ", "Material"), ""
+		s = lang3("情報", "Chara", "信息"), lang3("装備", "Wear", "装备"), lang3("特徴", "Feat", "特征"), lang("ﾏﾃﾘｱﾙ", "Material"), ""
 	}
 	if ( drawmenu_arg1 == 1 ) {
 		locvar_drawmenu_x = windoww - 210, 190
 		p = 13, 14, 22
-		s = lang("魔法", "Spell"), lang("技能", "Skill"), lang("広域技能", "Wide Skill"), ""
+		s = lang("魔法", "Spell"), lang("技能", "Skill"), lang3("広域技能", "Wide Skill", "广域技能"), ""
 	}
 	if ( drawmenu_arg1 == 2 ) {
 		locvar_drawmenu_x = windoww - 210, 190
 		p = 15, 3, 16
-		s = lang("ログ", "Log"), lang("日誌", "Journal"), lang("チャット", "Chat"), ""
+		s = lang3("ログ", "Log", "日志"), lang3("日誌", "Journal", "日记"), lang3("チャット", "Chat", "聊天"), ""
 	}
 	if ( drawmenu_arg1 == 3 ) {
 		locvar_drawmenu_x = windoww - 210, 190
 		p = 19, 20, 21
-		s = lang("チャート", "Chart"), lang("街情報", "City"), lang("法律", "Law"), ""
+		s = lang3("チャート", "Chart", "图表"), lang3("街情報", "City", "城镇情报"), lang("法律", "Law"), ""
 	}
 	if ( menucycle == 0 ) {
 		return
@@ -5216,7 +5192,7 @@
 			gcopy 3, 288 + p(cnt) * 48, 48, 48, 48
 			gmode 2
 		}
-		pos locvar_drawmenu_x + cnt * 50 + 46 - strlen(s(cnt)) * 3, locvar_drawmenu_y + 7
+		pos locvar_drawmenu_x + cnt * 50 + 46 - textWidth(s(cnt)) * 3, locvar_drawmenu_y + 7
 		color 0, 0, 0
 		if ( curmenu == cnt ) {
 			bmes s(cnt), 255, 255, 255
@@ -5227,7 +5203,7 @@
 	loop
 	color 0, 0, 0
 	pos locvar_drawmenu_x + locvar_drawmenu_x(1) - 150, locvar_drawmenu_y + 28
-	bmes "" + key_prev + "," + key_next + ",Tab " + lang("[メニュー切替]", "[Change]"), 255, 255, 255
+	bmes "" + key_prev + "," + key_next + ",Tab " + lang3("[メニュー切替]", "[Change]", "[切换菜单] "), 255, 255, 255
 	return
 
 #deffunc fillbg int fillbg_arg1, int fillbg_arg2, int fillbg_arg3, int fillbg_arg4, int fillbg_arg5

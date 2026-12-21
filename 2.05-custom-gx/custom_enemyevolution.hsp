@@ -5,16 +5,16 @@
     p@PE = rnd(6), rnd(6), rnd(6)
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YOUNGER_CAT_SISTER ) {
         if ( p@PE == 0 ) {
-            evname = lang("猫の王女", "Cat Princess")
-            evold = lang("妹猫", "younger cat sister")
+            evname = lang3("猫の王女", "Cat Princess", "猫公主")
+            evold = lang3("妹猫", "younger cat sister", "猫妹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(8, 17)
             skillmod SKILL_ATTR_LIFE, tc@PE, 50000
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
-            evname = lang("妹猫の神", "Catsister God")
-            evold = lang("妹猫", "younger cat sister")
+            evname = lang3("妹猫の神", "Catsister God", "猫妹之神")
+            evold = lang3("妹猫", "younger cat sister", "猫妹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(18, 10)
             skillmod SKILL_ATTR_SPD, tc@PE, 100000
             gosub *custom_enemy_evolution_finish
@@ -22,21 +22,21 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LAME_HORSE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_WILD_HORSE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_NOYEL_HORSE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_YOWYN_HORSE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_THOROUGHBRED ) {
         if ( p@PE == 0 ) {
-            evname = lang("ユニコーン", "Unicorn")
+            evname = lang3("ユニコーン", "Unicorn", "独角兽")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LAME_HORSE ) {
-                evold = lang("駄馬", "lame horse")
+                evold = lang3("駄馬", "lame horse", "驮马")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WILD_HORSE ) {
-                evold = lang("野生馬", "wild horse")
+                evold = lang3("野生馬", "wild horse", "野马")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_NOYEL_HORSE ) {
-                evold = lang("ノイエル馬", "Noyel horse")
+                evold = lang3("ノイエル馬", "Noyel horse", "诺伊尔马")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YOWYN_HORSE ) {
-                evold = lang("ヨウィン馬", "Yowyn horse")
+                evold = lang3("ヨウィン馬", "Yowyn horse", "约温马")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_THOROUGHBRED ) {
-                evold = lang("サラブレッド", "wild horse")
+                evold = lang3("サラブレッド", "wild horse", "纯血马")
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(23, 13)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -48,7 +48,7 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GIRAFFE ) {
         if ( p@PE == 0 ) {
             evname = lang("麒麟", "Kirin")
-            evold = lang("キリンさん", "giraffe")
+            evold = lang3("キリンさん", "giraffe", "长颈鹿先生")
             cdata(CDATA_PIC, tc@PE) = xy2pic(29, 13)
             skillmod SKILL_ATTR_SPD, tc@PE, 35000
             skillmod SKILL_ATTR_STR, tc@PE, 25000
@@ -60,13 +60,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DOG | cdata(CDATA_ID, tc@PE) == CREATURE_ID_HOUND ) {
         if ( p@PE == 0 ) {
-            evname = lang("シルバーファング", "Silver Fang")
+            evname = lang3("シルバーファング", "Silver Fang", "银牙")
             cdata(CDATA_PIC, tc@PE) = xy2pic(29, 7)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DOG ) {
-                evold = lang("犬", "dog")
+                evold = lang3("犬", "dog", "狗")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HOUND ) {
-                evold = lang("猟犬", "hound")
+                evold = lang3("猟犬", "hound", "猎犬")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -74,7 +74,7 @@
             if ( p@PE(1) == 0 ) {
                 evname = lang("狼王", "Wolf Lord")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(15, 16)
-                evold = lang("シルバーファング", "Silver Fang")
+                evold = lang3("シルバーファング", "Silver Fang", "银牙")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_STR, tc@PE, 30000
                 cdata(CDATA_EVOLUTION_STAGE, tc@PE) = 10
@@ -84,8 +84,8 @@
                 gosub *custom_enemy_evolution_finish
             } 
             if ( p@PE(1) == 1 ) {
-                evname = lang("シヴァ犬", "Siva Inu")
-                evold = lang("シルバーファング", "Silver Fang")
+                evname = lang3("シヴァ犬", "Siva Inu", "湿婆犬")
+                evold = lang3("シルバーファング", "Silver Fang", "银牙")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(28, 9) + COLOR_PINK * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 50000
                 skillmod SKILL_ATTR_STR, tc@PE, 50000
@@ -95,23 +95,23 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CAT | cdata(CDATA_ID, tc@PE) == CREATURE_ID_SILVER_CAT | cdata(CDATA_ID, tc@PE) == CREATURE_ID_STRAY_CAT ) {
         if ( p@PE == 0 ) {
-            evname = lang("ネコマタ", "Nekomata")
+            evname = lang3("ネコマタ", "Nekomata", "猫又")
             cdata(CDATA_PIC, tc@PE) = xy2pic(28, 7)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CAT ) {
                 evold = lang("猫", "cat")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SILVER_CAT ) {
-                evold = lang("シルバーキャット", "silver cat")
+                evold = lang3("シルバーキャット", "silver cat", "银猫")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_STRAY_CAT ) {
-                evold = lang("迷子の子猫", "stray cat")
+                evold = lang3("迷子の子猫", "stray cat", "迷路小猫")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_DEX, tc@PE, 10000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
                 evname = lang("白虎", "White Tiger")
-                evold = lang("ネコマタ", "Nekomata")
+                evold = lang3("ネコマタ", "Nekomata", "猫又")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(19, 14)
                 skillmod SKILL_ATTR_SPD, tc@PE, 50000
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -128,10 +128,10 @@
         if ( p@PE == 0 ) {
             evname = lang("新型武装兵", "Yerles latest outfit soldier")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YERLES_MACHINE_INFANTRY ) {
-                evold = lang("イェルス機械兵", "Yerles machine infantry")
+                evold = lang3("イェルス機械兵", "Yerles machine infantry", "耶鲁斯机械兵")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YERLES_ELITE_MACHINE_INFANTRY ) {
-                evold = lang("イェルスエリート機械兵", "Yerles elite machine infantry")
+                evold = lang3("イェルスエリート機械兵", "Yerles elite machine infantry", "耶鲁斯精锐机械兵")
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(11, 13)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -140,7 +140,7 @@
             cbitmod CHARA_BIT_FLOAT, tc@PE, 1
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("装甲機兵", "Yerles Cyborg Soldier")
+                evname = lang3("装甲機兵", "Yerles Cyborg Soldier", "装甲机兵")
                 evold = lang("新型武装兵", "Yerles latest outfit soldier")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 17)
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -154,18 +154,18 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR_MAGICIAN | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR_BOXER | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR_KING ) {
         if ( p@PE == 0 ) {
-            evname = lang("ミノタウロスの王者", "Minotaur Champion")
+            evname = lang3("ミノタウロスの王者", "Minotaur Champion", "牛头人之王")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR ) {
-                evold = lang("ミノタウロス", "minotaur")
+                evold = lang3("ミノタウロス", "minotaur", "牛头人")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR_MAGICIAN ) {
-                evold = lang("ミノタウロスの術士", "minotaur magician")
+                evold = lang3("ミノタウロスの術士", "minotaur magician", "牛头人术士")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR_BOXER ) {
-                evold = lang("ミノタウロスの闘士", "minotaur boxer")
+                evold = lang3("ミノタウロスの闘士", "minotaur boxer", "牛头人斗士")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MINOTAUR_KING ) {
-                evold = lang("ミノタウロスの戦士", "minotaur king")
+                evold = lang3("ミノタウロスの戦士", "minotaur king", "牛头人战士")
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(2, 12) + COLOR_PINK * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -174,8 +174,8 @@
             cbitmod CHARA_BIT_TEMPER, tc@PE, 1
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("アルデバラン", "Aldebaran")
-                evold = lang("ミノタウロスの王者", "Minotaur Champion")
+                evname = lang3("アルデバラン", "Aldebaran", "阿尔德巴兰")
+                evold = lang3("ミノタウロスの王者", "Minotaur Champion", "牛头人之王")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(29, 19) + COLOR_YELLOW * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_STR, tc@PE, 50000
@@ -185,12 +185,12 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_COBRA | cdata(CDATA_ID, tc@PE) == CREATURE_ID_KING_COBRA ) {
         if ( p@PE == 0 ) {
-            evname = lang("ククルカン", "Kukulkan")
+            evname = lang3("ククルカン", "Kukulkan", "库库尔坎")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_COBRA ) {
-                evold = lang("コブラ", "cobra")
+                evold = lang3("コブラ", "cobra", "眼镜蛇")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KING_COBRA ) {
-                evold = lang("キングコブラ", "king cobra")
+                evold = lang3("キングコブラ", "king cobra", "眼镜王蛇")
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(27, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
@@ -203,13 +203,13 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 & evoisfemale(tc@PE) ) {
-            evname = lang("ラミア", "Lamia")
+            evname = lang3("ラミア", "Lamia", "拉米亚")
             cdata(CDATA_PIC, tc@PE) = xy2pic(12, 22)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_COBRA ) {
-                evold = lang("コブラ", "cobra")
+                evold = lang3("コブラ", "cobra", "眼镜蛇")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KING_COBRA ) {
-                evold = lang("キングコブラ", "king cobra")
+                evold = lang3("キングコブラ", "king cobra", "眼镜王蛇")
             }
             skillmod SKILL_ATTR_STR, tc@PE, 10000
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -219,8 +219,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GOOSE ) {
         if ( p@PE == 0 ) {
-            evname = lang("キンナリー", "Golden Goose")
-            evold = lang("白金ガチョウ", "goose")
+            evname = lang3("キンナリー", "Golden Goose", "金丝雀")
+            evold = lang3("白金ガチョウ", "goose", "白金鹅")
             cdata(CDATA_PIC, tc@PE) = xy2pic(5, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -232,8 +232,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLACK_CAT ) {
         if ( p@PE == 0 & evoismale(tc@PE) ) {
-            evname = lang("大黒猫", "Big Black Cat")
-            evold = lang("黒猫", "black cat")
+            evname = lang3("大黒猫", "Big Black Cat", "大黑猫")
+            evold = lang3("黒猫", "black cat", "黑猫")
             cdata(CDATA_PIC, tc@PE) = xy2pic(26, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -245,8 +245,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 & evoisfemale(tc@PE) ) {
-            evname = lang("黒猫娘", "Black Catsister")
-            evold = lang("黒猫", "black cat")
+            evname = lang3("黒猫娘", "Black Catsister", "黑猫娘")
+            evold = lang3("黒猫", "black cat", "黑猫")
             cdata(CDATA_PIC, tc@PE) = xy2pic(6, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -260,8 +260,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CUTE_FAIRY ) {
         if ( p@PE == 0 & evoismale(tc@PE) ) {
-            evname = lang("デスサイズ", "Deathscythe")
-            evold = lang("妖精さん", "cute fairy")
+            evname = lang3("デスサイズ", "Deathscythe", "死亡镰刀")
+            evold = lang3("妖精さん", "cute fairy", "妖精")
             cdata(CDATA_PIC, tc@PE) = xy2pic(28, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_DEX, tc@PE, 20000
@@ -272,8 +272,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 & evoisfemale(tc@PE) ) {
-            evname = lang("ドリュアス", "Dryas")
-            evold = lang("妖精さん", "cute fairy")
+            evname = lang3("ドリュアス", "Dryas", "树精")
+            evold = lang3("妖精さん", "cute fairy", "妖精")
             cdata(CDATA_PIC, tc@PE) = xy2pic(13, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_PER, tc@PE, 10000
@@ -287,8 +287,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ANDROID ) {
         if ( p@PE == 0 & evoismale(tc@PE) ) {
-            evname = lang("ガンレイザー", "Gun Laser")
-            evold = lang("アンドロイド", "android")
+            evname = lang3("ガンレイザー", "Gun Laser", "枪炮射线")
+            evold = lang3("アンドロイド", "android", "人造人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(30, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -299,8 +299,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 & evoisfemale(tc@PE) ) {
-            evname = lang("ガングリフ", "Gun Glyph")
-            evold = lang("アンドロイド", "android")
+            evname = lang3("ガングリフ", "Gun Glyph", "钢狮鹫")
+            evold = lang3("アンドロイド", "android", "人造人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(31, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 15000
@@ -313,8 +313,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLACK_ANGEL ) {
         if ( p@PE == 0 ) {
-            evname = lang("黒熾天使", "Black Seraph")
-            evold = lang("黒天使", "black angel")
+            evname = lang3("黒熾天使", "Black Seraph", "黑炽天使")
+            evold = lang3("黒天使", "black angel", "黑天使")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_PER, tc@PE, 10000
@@ -325,8 +325,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_EXILE ) {
         if ( p@PE == 0 & evoismale(tc@PE) ) {
-            evname = lang("暗黒魔竜", "Dark Demon Dragon")
-            evold = lang("追放者", "exile")
+            evname = lang3("暗黒魔竜", "Dark Demon Dragon", "暗黑魔龙")
+            evold = lang3("追放者", "exile", "被流放者")
             cdata(CDATA_PIC, tc@PE) = xy2pic(32, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_CON, tc@PE, 20000
@@ -338,8 +338,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 & evoisfemale(tc@PE) ) {
-            evname = lang("永久追放者", "Permanent Exile")
-            evold = lang("追放者", "exile")
+            evname = lang3("永久追放者", "Permanent Exile", "永久流放者")
+            evold = lang3("追放者", "exile", "被流放者")
             cdata(CDATA_PIC, tc@PE) = xy2pic(8, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_DEX, tc@PE, 10000
@@ -351,8 +351,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GOLDEN_KNIGHT ) {
         if ( p@PE == 0 ) {
-            evname = lang("黄金聖騎士", "Golden Holy Knight")
-            evold = lang("黄金の騎士", "golden knight")
+            evname = lang3("黄金聖騎士", "Golden Holy Knight", "黄金圣骑士")
+            evold = lang3("黄金の騎士", "golden knight", "黄金骑士")
             cdata(CDATA_PIC, tc@PE) = xy2pic(9, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 40000
@@ -362,8 +362,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEFENDER ) {
         if ( p@PE == 0 ) {
-            evname = lang("絶対防衛者", "Absolute Defender")
-            evold = lang("防衛者", "defender")
+            evname = lang3("絶対防衛者", "Absolute Defender", "绝对防卫者")
+            evold = lang3("防衛者", "defender", "防卫者")
             cdata(CDATA_PIC, tc@PE) = xy2pic(4, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_CON, tc@PE, 40000
@@ -373,13 +373,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUTIT | cdata(CDATA_ID, tc@PE) == CREATURE_ID_RED_PUTIT ) {
         if ( p@PE == 0 ) {
-            evname = lang("ロイヤルプチ", "Royal Putit")
+            evname = lang3("ロイヤルプチ", "Royal Putit", "皇家普奇")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUTIT ) {
-                evold = lang("プチ", "putit")
+                evold = lang3("プチ", "putit", "普奇")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(21, 16)
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_RED_PUTIT ) {
-                evold = lang("ベスプチ", "red putit")
+                evold = lang3("ベスプチ", "red putit", "贝斯普奇")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(21, 16) + COLOR_RED * COLOR_TINT_MULT
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
@@ -395,23 +395,23 @@
             evname = lang("鬼熊", "Demon Bear")
             cdata(CDATA_PIC, tc@PE) = xy2pic(23, 16)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BROWN_BEAR ) {
-                evold = lang("ブラウンベア", "brown bear")
+                evold = lang3("ブラウンベア", "brown bear", "棕熊")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GRIZZLY ) {
-                evold = lang("グリズリー", "grizzly")
+                evold = lang3("グリズリー", "grizzly", "灰熊")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 30000
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
-            evname = lang("ナヌーク", "Nanook")
+            evname = lang3("ナヌーク", "Nanook", "纳努克")
             cdata(CDATA_PIC, tc@PE) = xy2pic(7, 17)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BROWN_BEAR ) {
-                evold = lang("ブラウンベア", "brown bear")
+                evold = lang3("ブラウンベア", "brown bear", "棕熊")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GRIZZLY ) {
-                evold = lang("グリズリー", "grizzly")
+                evold = lang3("グリズリー", "grizzly", "灰熊")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_STR, tc@PE, 40000
@@ -421,14 +421,14 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( cdata(CDATA_EVOLUTION_STAGE, tc@PE) > 0 & p@PE(1) == 0 ) {
-            evname = lang("ベアーガ", "Bearga")
+            evname = lang3("ベアーガ", "Bearga", "熊牙")
             if ( cdata(CDATA_EVOLUTION_STAGE, tc@PE) == 1 ) {
                 evold = lang("鬼熊", "Demon Bear")
                 skillmod SKILL_NORMAL_TACTICS, tc@PE, 10000
                 cdata(CDATA_PIC, tc@PE) = xy2pic(19, 23) + COLOR_RED2 * COLOR_TINT_MULT
             }
             if ( cdata(CDATA_EVOLUTION_STAGE, tc@PE) == 2 ) {
-                evold = lang("ナヌーク", "Nanook")
+                evold = lang3("ナヌーク", "Nanook", "纳努克")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(19, 23)
             }
             cdata(CDATA_EVOLUTION_STAGE, tc@PE) = 3
@@ -440,14 +440,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MILITARY_PUTIT ) {
         if ( p@PE == 0 ) {
-            evname = lang("プチコマンド", "Putit Commando")
-            evold = lang("軍用プチ", "military putit")
+            evname = lang3("プチコマンド", "Putit Commando", "普奇指挥官")
+            evold = lang3("軍用プチ", "military putit", "军用普奇")
             cdata(CDATA_PIC, tc@PE) = xy2pic(2, 9) + COLOR_RED * COLOR_TINT_MULT
             skillmod SKILL_ATTR_PER, tc@PE, 50000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("機甲軍用プチ", "Putit Tank")
-                evold = lang("プチコマンド", "Putit Commando")
+                evname = lang3("機甲軍用プチ", "Putit Tank", "机甲军用普奇")
+                evold = lang3("プチコマンド", "Putit Commando", "普奇指挥官")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(0, 22)
                 skillmod SKILL_ATTR_LIFE, tc@PE, 20000
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -458,13 +458,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CARBUNCLE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_LION ) {
         if ( p@PE == 0 ) {
-            evname = lang("マンティコア", "Manticore")
+            evname = lang3("マンティコア", "Manticore", "蝎尾狮")
             cdata(CDATA_PIC, tc@PE) = xy2pic(6, 11)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CARBUNCLE ) {
-                evold = lang("カーバンクル", "carbuncle")
+                evold = lang3("カーバンクル", "carbuncle", "卡邦克鲁")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LION ) {
-                evold = lang("ライオン", "lion")
+                evold = lang3("ライオン", "lion", "狮子")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -477,16 +477,16 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_OLDER_SISTER ) {
         if ( p@PE == 0 ) {
-            evname = lang("夏姉", "Summer Older Sister")
-            evold = lang("姉", "older sister")
+            evname = lang3("夏姉", "Summer Older Sister", "夏姐")
+            evold = lang3("姉", "older sister", "姐姐")
             cdata(CDATA_PIC, tc@PE) = xy2pic(24, 15)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_CHA, tc@PE, 40000
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
-            evname = lang("ちび姉", "Small Older Sister")
-            evold = lang("姉", "older sister")
+            evname = lang3("ちび姉", "Small Older Sister", "小鬼姐姐")
+            evold = lang3("姉", "older sister", "姐姐")
             cdata(CDATA_PIC, tc@PE) = xy2pic(25, 16)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             cdata(CDATA_EVOLUTION_STAGE, tc@PE) = 10
@@ -498,15 +498,15 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YOUNGER_SISTER ) {
         if ( p@PE == 0 ) {
-            evname = lang("妹猫？", "Sister cat?")
-            evold = lang("妹", "younger sister")
+            evname = lang3("妹猫？", "Sister cat?", "妹妹猫？")
+            evold = lang3("妹", "younger sister", "妹妹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 9)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
             evname = lang("病妹", "Yandere Sister")
-            evold = lang("妹", "younger sister")
+            evold = lang3("妹", "younger sister", "妹妹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(6, 17)
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -517,8 +517,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FIRE_DRAGON_CHILD ) {
         if ( p@PE == 0 ) {
-            evname = lang("火炎竜の成体", "Adult Dragon Flame")
-            evold = lang("火炎竜の幼体", "fire dragon child")
+            evname = lang3("火炎竜の成体", "Adult Dragon Flame", "火焰龙成体")
+            evold = lang3("火炎竜の幼体", "fire dragon child", "火焰龙幼体")
             cdata(CDATA_PIC, tc@PE) = xy2pic(8, 10)
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -529,8 +529,8 @@
             cdata(CDATA_WEIGHT, tc@PE) += rnd(5000) + 5000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("火炎機竜", "Machine Dragon Flame")
-                evold = lang("火炎竜の成体", "Adult Dragon Flame")
+                evname = lang3("火炎機竜", "Machine Dragon Flame", "火焰机龙")
+                evold = lang3("火炎竜の成体", "Adult Dragon Flame", "火焰龙成体")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(27, 13)
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -539,8 +539,8 @@
                 cdata(CDATA_WEIGHT, tc@PE) += rnd(500) + 500
                 gosub *custom_enemy_evolution_finish
                 if ( p@PE(2) == 0 ) {
-                    evname = lang("華炎輝竜", "Blazing Flower Dragon")
-                    evold = lang("火炎機竜", "Machine Dragon Flame")
+                    evname = lang3("華炎輝竜", "Blazing Flower Dragon", "华炎辉龙")
+                    evold = lang3("火炎機竜", "Machine Dragon Flame", "火焰机龙")
                     cdata(CDATA_PIC, tc@PE) = xy2pic(18, 17)
                     skillmod SKILL_ATTR_SPD, tc@PE, 10000
                     skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -553,8 +553,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BEETLE ) {
         if ( p@PE == 0 ) {
-            evname = lang("カブテリオン", "Kabuterion")
-            evold = lang("かぶと虫", "beetle")
+            evname = lang3("カブテリオン", "Kabuterion", "甲虫王")
+            evold = lang3("かぶと虫", "beetle", "独角仙")
             cdata(CDATA_PIC, tc@PE) = xy2pic(2, 17)
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_STR, tc@PE, 70000
@@ -565,16 +565,16 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KABUTO ) {
         if ( p@PE == 0 ) {
-            evname = lang("ハイパービートル", "Hyper Beetle")
-            evold = lang("ヘブンズビートル", "kabuto")
+            evname = lang3("ハイパービートル", "Hyper Beetle", "超级甲虫")
+            evold = lang3("ヘブンズビートル", "kabuto", "天堂甲虫")
             skillmod SKILL_ATTR_SPD, tc@PE, 40000
             gosub *custom_enemy_evolution_finish
         }
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DRAGON_ZOMBIE ) {
         if ( p@PE == 0 ) {
-            evname = lang("ブラックドラゴン", "Black Dragon")
-            evold = lang("ドラゴンゾンビ", "dragon zombie")
+            evname = lang3("ブラックドラゴン", "Black Dragon", "黑龙")
+            evold = lang3("ドラゴンゾンビ", "dragon zombie", "龙僵尸")
             cdata(CDATA_PIC, tc@PE) = xy2pic(12, 10)
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_STR, tc@PE, 30000
@@ -584,16 +584,16 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LICH | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MASTER_LICH | cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEMI_LICH ) {
         if ( p@PE == 0 ) {
-            evname = lang("オルガシズル", "Orugashizuru")
+            evname = lang3("オルガシズル", "Orugashizuru", "奥尔加希兹尔")
             cdata(CDATA_PIC, tc@PE) = xy2pic(9, 10) + COLOR_BLUE * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LICH ) {
-                evold = lang("リッチ", "lich")
+                evold = lang3("リッチ", "lich", "巫妖")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MASTER_LICH ) {
-                evold = lang("マスターリッチ", "master lich")
+                evold = lang3("マスターリッチ", "master lich", "巫妖大师")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEMI_LICH ) {
-                evold = lang("デミリッチ", "demi lich")
+                evold = lang3("デミリッチ", "demi lich", "半巫妖")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_MAG, tc@PE, 40000
@@ -602,13 +602,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SKELETON_WARRIOR | cdata(CDATA_ID, tc@PE) == CREATURE_ID_SKELETON_BERSERKER ) {
         if ( p@PE == 0 ) {
-            evname = lang("スカルビースト", "Skull Beast")
+            evname = lang3("スカルビースト", "Skull Beast", "骷髅兽")
             cdata(CDATA_PIC, tc@PE) = xy2pic(19, 13)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SKELETON_WARRIOR ) {
-                evold = lang("骸骨戦士", "skeleton warrior")
+                evold = lang3("骸骨戦士", "skeleton warrior", "骸骨战士")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SKELETON_BERSERKER ) {
-                evold = lang("骸骨狂戦士", "skeleton berserker")
+                evold = lang3("骸骨狂戦士", "skeleton berserker", "骸骨狂战士")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 30000
@@ -616,9 +616,9 @@
             cdata(CDATA_WEIGHT, tc@PE) += rnd(20) + 50
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("逝眼の白骨龍", "Dragon Skeleton of Death Eye")
+                evname = lang3("逝眼の白骨龍", "Dragon Skeleton of Death Eye", "逝眼白骨龙")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(20, 13)
-                evold = lang("スカルビースト", "Skull Beast")
+                evold = lang3("スカルビースト", "Skull Beast", "骷髅兽")
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
                 skillmod SKILL_ATTR_STR, tc@PE, 40000
                 skillmod SKILL_ATTR_DEX, tc@PE, 10000
@@ -630,25 +630,25 @@
     }
     if ( cdata(CDATA_ID, tc@PE) >= CREATURE_ID_PAWN & cdata(CDATA_ID, tc@PE) <= CREATURE_ID_KING ) {
         if ( p@PE == 0 ) {
-            evname = lang("＜チェックメイター＞", "<Checkmate>")
+            evname = lang3("＜チェックメイター＞", "<Checkmate>", "＜将死者＞")
             cdata(CDATA_PIC, tc@PE) = xy2pic(0, 17)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PAWN ) {
-                evold = lang("＜ポーン＞", "<Pawn>")
+                evold = lang3("＜ポーン＞", "<Pawn>", "＜兵卒＞")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ROOK ) {
-                evold = lang("＜ルーク＞", "<Rook>")
+                evold = lang3("＜ルーク＞", "<Rook>", "＜城堡＞")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BISHOP ) {
-                evold = lang("＜ビショップ＞", "<Bishop>")
+                evold = lang3("＜ビショップ＞", "<Bishop>", "＜主教＞")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KNIGHT ) {
-                evold = lang("＜ナイト＞", "<Knight>")
+                evold = lang3("＜ナイト＞", "<Knight>", "<骑士>")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_QUEEN ) {
-                evold = lang("＜クィーン＞", "<Queen>")
+                evold = lang3("＜クィーン＞", "<Queen>", "<女王>")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KING ) {
-                evold = lang("＜キング＞", "<King>")
+                evold = lang3("＜キング＞", "<King>", "<国王>")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -660,13 +660,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FIRE_CENTIPEDE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_CENTIPEDE ) {
         if ( p@PE == 0 ) {
-            evname = lang("黄金龍虫", "Golden Dragon Centipede")
+            evname = lang3("黄金龍虫", "Golden Dragon Centipede", "黄金龙虫")
             cdata(CDATA_PIC, tc@PE) = xy2pic(1, 17) + COLOR_YELLOW * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FIRE_CENTIPEDE ) {
-                evold = lang("火炎ムカデ", "fire centipede")
+                evold = lang3("火炎ムカデ", "fire centipede", "火焰蜈蚣")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CENTIPEDE ) {
-                evold = lang("ムカデ", "centipede")
+                evold = lang3("ムカデ", "centipede", "蜈蚣")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 30000
@@ -677,13 +677,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MAN_EATER_FLOWER | cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_FLOWER ) {
         if ( p@PE == 0 ) {
-            evname = lang("ファングプラント", "Fang Plant")
+            evname = lang3("ファングプラント", "Fang Plant", "獠牙植物")
             cdata(CDATA_PIC, tc@PE) = xy2pic(4, 17) + COLOR_BLACK * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MAN_EATER_FLOWER ) {
-                evold = lang("人食い花", "man eater flower")
+                evold = lang3("人食い花", "man eater flower", "食人花")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_FLOWER ) {
-                evold = lang("カオスフラワー", "chaos flower")
+                evold = lang3("カオスフラワー", "chaos flower", "混沌花")
             }
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_DEX, tc@PE, 20000
@@ -695,13 +695,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GOKIBURI | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MURDER_COCKROACH ) {
         if ( p@PE == 0 ) {
-            evname = lang("セセラギ", "King Cockroach")
+            evname = lang3("セセラギ", "King Cockroach", "塞塞拉吉")
             cdata(CDATA_PIC, tc@PE) = xy2pic(19, 16) + COLOR_BLACK * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GOKIBURI ) {
-                evold = lang("茶色い悪魔", "gokiburi")
+                evold = lang3("茶色い悪魔", "gokiburi", "褐色恶魔")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MURDER_COCKROACH ) {
-                evold = lang("殺人ゴキブリ", "murder cockroach")
+                evold = lang3("殺人ゴキブリ", "murder cockroach", "杀人蟑螂")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 40000
             skillmod SKILL_ATTR_DEX, tc@PE, 20000
@@ -712,20 +712,20 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIVING_ARMOR | cdata(CDATA_ID, tc@PE) == CREATURE_ID_STEEL_MASS ) {
         if ( p@PE == 0 ) {
-            evname = lang("デュラハン", "Durahan")
+            evname = lang3("デュラハン", "Durahan", "杜拉汉")
             cdata(CDATA_PIC, tc@PE) = xy2pic(11, 10) + COLOR_BLACK * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIVING_ARMOR ) {
-                evold = lang("リビングアーマー", "living armor")
+                evold = lang3("リビングアーマー", "living armor", "活铠甲")
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_STEEL_MASS ) {
-                evold = lang("鉄塊", "steel mass")
+                evold = lang3("鉄塊", "steel mass", "铁块")
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("ロードアーマー", "Lord Armor")
-                evold = lang("デュラハン", "durahan")
+                evname = lang3("ロードアーマー", "Lord Armor", "领主铠甲")
+                evold = lang3("デュラハン", "durahan", "杜拉汉")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIVING_ARMOR ) {
                     cdata(CDATA_PIC, tc@PE) = xy2pic(18, 28)
                 }
@@ -740,15 +740,15 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_OLDER_DOG_SISTER ) {
         if ( p@PE == 0 ) {
-            evname = lang("姉狼", "Wolf Sister")
-            evold = lang("姉犬", "older dog sister")
+            evname = lang3("姉狼", "Wolf Sister", "狼姐")
+            evold = lang3("姉犬", "older dog sister", "犬姐")
             cdata(CDATA_PIC, tc@PE) = xy2pic(26, 26)
             skillmod SKILL_ATTR_LIFE, tc@PE, 30000
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("アネビス", "Anubis")
-                evold = lang("姉狼", "Wolf Sister")
+                evname = lang3("アネビス", "Anubis", "阿内比斯")
+                evold = lang3("姉狼", "Wolf Sister", "狼姐")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(11, 17)
                 skillmod SKILL_ATTR_SPD, tc@PE, 50000
                 skillmod SKILL_ATTR_PER, tc@PE, 10000
@@ -759,7 +759,7 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LITTLE_GIRL ) {
         if ( p@PE == 0 ) {
-            evname = lang("戦乙女", "Valkyrie")
+            evname = lang3("戦乙女", "Valkyrie", "女武神")
             evold = lang("少女", "little girl")
             cdata(CDATA_PIC, tc@PE) = xy2pic(15, 18)
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -789,15 +789,15 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YOUNG_LADY ) {
         if ( p@PE == 0 ) {
-            evname = lang("白お嬢様", "White Princess")
-            evold = lang("嬢", "young lady")
+            evname = lang3("白お嬢様", "White Princess", "白大小姐")
+            evold = lang3("嬢", "young lady", "大小姐")
             cdata(CDATA_PIC, tc@PE) = xy2pic(27, 2)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_MAG, tc@PE, 20000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("吸血嬢", "Miss Vampire")
-                evold = lang("白お嬢様", "White Princess")
+                evname = lang3("吸血嬢", "Miss Vampire", "吸血娘")
+                evold = lang3("白お嬢様", "White Princess", "白大小姐")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(13, 17)
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -809,8 +809,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YERLES_COMBAT_PLANE ) {
         if ( p@PE == 0 ) {
-            evname = lang("量産型メルガスト", "Melugast typeM")
-            evold = lang("イェルス自律型飛行ユニット", "Yerles combat plane")
+            evname = lang3("量産型メルガスト", "Melugast typeM", "量产型梅尔加斯特")
+            evold = lang3("イェルス自律型飛行ユニット", "Yerles combat plane", "耶尔斯自律飞行单元")
             cdata(CDATA_PIC, tc@PE) = xy2pic(19, 17)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_PER, tc@PE, 40000
@@ -819,8 +819,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_XEREN_AUTO_TANK ) {
         if ( p@PE == 0 ) {
-            evname = lang("ゼイレン人型戦車", "Xeren humanoid tank")
-            evold = lang("ゼイレン自動軽戦車", "Xeren auto tank")
+            evname = lang3("ゼイレン人型戦車", "Xeren humanoid tank", "泽伦人型战车")
+            evold = lang3("ゼイレン自動軽戦車", "Xeren auto tank", "泽伦自动轻战车")
             cdata(CDATA_PIC, tc@PE) = xy2pic(19, 10) + COLOR_SKY_BLUE * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_PER, tc@PE, 20000
@@ -833,8 +833,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GRYFFON_CHILD ) {
         if ( p@PE == 0 ) {
-            evname = lang("グリフォン", "Griffon")
-            evold = lang("仔グリフォン", "gryffon child")
+            evname = lang3("グリフォン", "Griffon", "狮鹫")
+            evold = lang3("仔グリフォン", "gryffon child", "幼狮鹫")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 17)
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -846,7 +846,7 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_INFECTED_YERLES_SOLDIER ) {
         if ( p@PE == 0 ) {
-            evname = lang("メシェーラ・ソルダード", "Meshera Soldado")
+            evname = lang3("メシェーラ・ソルダード", "Meshera Soldado", "梅谢拉·索尔达多")
             evold = lang("同化兵", "infected yerles soldier")
             cdata(CDATA_PIC, tc@PE) = xy2pic(31, 13) + COLOR_BLACK * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -859,8 +859,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUDDING_SPIRIT ) {
         if ( p@PE == 0 ) {
-            evname = lang("コーヒープリンの精霊", "Spirit of the Coffee Pudding")
-            evold = lang("プリンの精霊", "pudding spirit")
+            evname = lang3("コーヒープリンの精霊", "Spirit of the Coffee Pudding", "咖啡布丁精灵")
+            evold = lang3("プリンの精霊", "pudding spirit", "布丁精灵")
             cdata(CDATA_PIC, tc@PE) = xy2pic(5, 14) + COLOR_BLACK * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_LIFE, tc@PE, 20000
@@ -870,8 +870,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WAR_SPIRIT | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MAGIC_SPIRIT | cdata(CDATA_ID, tc@PE) == CREATURE_ID_GUN_SPIRIT ) {
         if ( p@PE == 0 ) {
-            evname = lang("ハイスピリット", "High Spirit")
-            evold = lang("スピリット", "spirit")
+            evname = lang3("ハイスピリット", "High Spirit", "高阶精灵")
+            evold = lang3("スピリット", "spirit", "精灵")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WAR_SPIRIT ) {
                 if ( evoismale(tc@PE) ) {
                     cdata(CDATA_PIC, tc@PE) = xy2pic(6, 9) + COLOR_LIGHT_BLUE * COLOR_TINT_MULT
@@ -905,20 +905,20 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MEDUSA | cdata(CDATA_ID, tc@PE) == CREATURE_ID_EURYALE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_STHENO ) {
         if ( p@PE == 0 ) {
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MEDUSA ) {
-                evname = lang("メデューサ・アンカースド", "Uncursed Medusa")
-                evold = lang("メデューサ", "medusa")
+                evname = lang3("メデューサ・アンカースド", "Uncursed Medusa", "美杜莎·受咒")
+                evold = lang3("メデューサ", "medusa", "美杜莎")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 18)
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_EURYALE ) {
-                evname = lang("エウリュアレ・アンカースド", "Uncursed Euryale")
-                evold = lang("エウリュアレ", "euryale")
+                evname = lang3("エウリュアレ・アンカースド", "Uncursed Euryale", "欧律阿勒·受咒")
+                evold = lang3("エウリュアレ", "euryale", "欧律阿勒")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 18) + COLOR_YELLOW * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_STHENO ) {
-                evname = lang("ステンノ・アンカースド", "Uncursed Stheno")
-                evold = lang("ステンノ", "stheno")
+                evname = lang3("ステンノ・アンカースド", "Uncursed Stheno", "斯忒诺·受咒")
+                evold = lang3("ステンノ", "stheno", "斯忒诺")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 18) + COLOR_LIGHT_RED * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
@@ -928,8 +928,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIZARD_MAN ) {
         if ( p@PE == 0 ) {
-            evname = lang("撃龍人", "Fierce Dragonewt")
-            evold = lang("リザードマン", "lizard man")
+            evname = lang3("撃龍人", "Fierce Dragonewt", "击龙人")
+            evold = lang3("リザードマン", "lizard man", "蜥蜴人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(27, 17) + COLOR_GREEN * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_PER, tc@PE, 20000
@@ -938,8 +938,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GIANT_SQUIRREL | cdata(CDATA_ID, tc@PE) == CREATURE_ID_KILLER_SQUIRREL ) {
         if ( p@PE == 0 ) {
-            evname = lang("撃龍人", "Fierce Dragonewt")
-            evold = lang("リザードマン", "lizard man")
+            evname = lang3("撃龍人", "Fierce Dragonewt", "击龙人")
+            evold = lang3("リザードマン", "lizard man", "蜥蜴人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(27, 17) + COLOR_GREEN * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_PER, tc@PE, 20000
@@ -948,14 +948,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CYCLOPS | cdata(CDATA_ID, tc@PE) == CREATURE_ID_TITAN ) {
         if ( p@PE == 0 ) {
-            evname = lang("凍気の巨人", "Frozen Giant")
+            evname = lang3("凍気の巨人", "Frozen Giant", "冻气巨人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(21, 10) + COLOR_BLUE * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CYCLOPS ) {
-                evold = lang("サイクロプス", "cyclops")
+                evold = lang3("サイクロプス", "cyclops", "独眼巨人")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_TITAN ) {
-                evold = lang("タイタン", "titan")
+                evold = lang3("タイタン", "titan", "泰坦")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             skillmod SKILL_ATTR_CON, tc@PE, 30000
@@ -964,16 +964,16 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LESSER_PHANTOM ) {
         if ( p@PE == 0 ) {
-            evname = lang("黒ファントム", "Black Phantom")
-            evold = lang("レッサーファントム", "lesser phantom")
+            evname = lang3("黒ファントム", "Black Phantom", "黑幽灵")
+            evold = lang3("レッサーファントム", "lesser phantom", "次级幽灵")
             cdata(CDATA_PIC, tc@PE) = xy2pic(28, 6) + COLOR_BLACK * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_MAG, tc@PE, 10000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("ダークネス", "Darkness")
-                evold = lang("黒ファントム", "Black Phantom")
+                evname = lang3("ダークネス", "Darkness", "黑暗")
+                evold = lang3("黒ファントム", "Black Phantom", "黑幽灵")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(21, 19) + COLOR_BLACK * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_LIFE, tc@PE, 20000
@@ -984,8 +984,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LITTLE_SISTER ) {
         if ( p@PE == 0 ) {
-            evname = lang("『ビッグシスター』", "<Big Sister>")
-            evold = lang("『リトルシスター』", "<Little Sister>")
+            evname = lang3("『ビッグシスター』", "<Big Sister>", "『大姐姐』")
+            evold = lang3("『リトルシスター』", "<Little Sister>", "『小妹妹』")
             cdata(CDATA_PIC, tc@PE) = xy2pic(18, 9)
             skillmod SKILL_ATTR_SPD, tc@PE, 60000
             cdata(CDATA_HEIGHT, tc@PE) = rnd(30) + 140
@@ -995,8 +995,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ELECTRIC_SHEEP ) {
         if ( p@PE == 0 ) {
-            evname = lang("電気竜", "Electric Drake")
-            evold = lang("電気羊", "electric sheep")
+            evname = lang3("電気竜", "Electric Drake", "电气龙")
+            evold = lang3("電気羊", "electric sheep", "电气羊")
             cdata(CDATA_PIC, tc@PE) = xy2pic(2, 7) + COLOR_YELLOW * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_MAG, tc@PE, 30000
@@ -1007,7 +1007,7 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WILD_SHEEP ) {
         if ( p@PE == 0 ) {
-            evname = lang("バフォメット", "Baphomet")
+            evname = lang3("バフォメット", "Baphomet", "巴风特")
             evold = lang("羊", "wild sheep")
             cdata(CDATA_PIC, tc@PE) = xy2pic(31, 17)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -1020,8 +1020,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CUPID_OF_LOVE ) {
         if ( p@PE == 0 ) {
-            evname = lang("ロードキューピッド", "Lord Cupid")
-            evold = lang("恋のキューピッド", "cupid of love")
+            evname = lang3("ロードキューピッド", "Lord Cupid", "丘比特领主")
+            evold = lang3("恋のキューピッド", "cupid of love", "恋爱丘比特")
             cdata(CDATA_PIC, tc@PE) = xy2pic(5, 26)
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_PER, tc@PE, 30000
@@ -1030,8 +1030,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_APPRENTICE_ANGEL ) {
         if ( p@PE == 0 ) {
-            evname = lang("はぐれ天使", "Angel Sstray")
-            evold = lang("見習い天使", "apprentice angel")
+            evname = lang3("はぐれ天使", "Angel Sstray", "落单天使")
+            evold = lang3("見習い天使", "apprentice angel", "见习天使")
             cdata(CDATA_PIC, tc@PE) = xy2pic(4, 26) + COLOR_BROWN * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_MAG, tc@PE, 30000
@@ -1043,8 +1043,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BOMB_ROCK ) {
         if ( p@PE == 0 ) {
-            evname = lang("爆弾黒水晶", "Black Crystal Bomb")
-            evold = lang("爆弾岩", "bomb rock")
+            evname = lang3("爆弾黒水晶", "Black Crystal Bomb", "炸弹黑水晶")
+            evold = lang3("爆弾岩", "bomb rock", "炸弹岩")
             cdata(CDATA_PIC, tc@PE) = xy2pic(29, 15) + COLOR_BLACK * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_CON, tc@PE, 40000
@@ -1053,26 +1053,26 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YEEK | cdata(CDATA_ID, tc@PE) == CREATURE_ID_YEEK_WARRIOR | cdata(CDATA_ID, tc@PE) == CREATURE_ID_YEEK_ARCHER | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MASTER_YEEK | cdata(CDATA_ID, tc@PE) == CREATURE_ID_KAMIKAZE_YEEK ) {
         if ( p@PE == 0 ) {
-            evname = lang("イークインペリアル", "Imperial Yeek")
+            evname = lang3("イークインペリアル", "Imperial Yeek", "伊克帝国兵")
             cdata(CDATA_PIC, tc@PE) = xy2pic(18, 11) + COLOR_YELLOW * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YEEK ) {
-                evold = lang("イーク", "yeek")
+                evold = lang3("イーク", "yeek", "伊克")
                 skillmod SKILL_ATTR_LIFE, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YEEK_WARRIOR ) {
-                evold = lang("イークの戦士", "yeek warrior")
+                evold = lang3("イークの戦士", "yeek warrior", "伊克战士")
                 skillmod SKILL_ATTR_STR, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_YEEK_ARCHER ) {
-                evold = lang("イークの射手", "yeek archer")
+                evold = lang3("イークの射手", "yeek archer", "伊克射手")
                 skillmod SKILL_ATTR_PER, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MASTER_YEEK ) {
-                evold = lang("マスター・イーク", "master yeek")
+                evold = lang3("マスター・イーク", "master yeek", "伊克首领")
                 skillmod SKILL_ATTR_MAG, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KAMIKAZE_YEEK ) {
-                evold = lang("カミカゼ・イーク", "kamikaze yeek")
+                evold = lang3("カミカゼ・イーク", "kamikaze yeek", "神风伊克")
                 skillmod SKILL_ATTR_CON, tc@PE, 30000
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
@@ -1082,10 +1082,10 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_RAT ) {
         if ( p@PE == 0 ) {
-            evname = lang("エレクトリカルマウス", "Electrical Mouse")
+            evname = lang3("エレクトリカルマウス", "Electrical Mouse", "电击鼠")
             cdata(CDATA_CHARA_PIC, tc@PE) = xy2pic(1, 0)
             cdata(CDATA_PIC, tc@PE) = xy2pic(28, 34) + COLOR_YELLOW * COLOR_TINT_MULT
-            evold = lang("ネズミ", "rat")
+            evold = lang3("ネズミ", "rat", "老鼠")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_MAG, tc@PE, 30000
             cdata(CDATA_EVOLUTION_STAGE, tc@PE)++
@@ -1094,7 +1094,7 @@
         if ( p@PE == 1 ) {
             evname = lang("火鼠", "Fire Rat")
             cdata(CDATA_PIC, tc@PE) = xy2pic(7, 22)
-            evold = lang("ネズミ", "rat")
+            evold = lang3("ネズミ", "rat", "老鼠")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_CON, tc@PE, 20000
             resistmod tc@PE, SKILL_RES_FIRE, 50 * 10
@@ -1104,14 +1104,14 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SLIME | cdata(CDATA_ID, tc@PE) == CREATURE_ID_ACID_SLIME ) {
         if ( p@PE == 0 ) {
             if ( evoismale(tc@PE) ) {
-                evname = lang("スライムローパー", "Slime Roper")
+                evname = lang3("スライムローパー", "Slime Roper", "史莱姆罗帕")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SLIME ) {
-                    evold = lang("スライム", "slime")
+                    evold = lang3("スライム", "slime", "史莱姆")
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                     cdata(CDATA_PIC, tc@PE) = xy2pic(19, 18) + COLOR_BLUE * COLOR_TINT_MULT
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ACID_SLIME ) {
-                    evold = lang("弱酸性スライム", "acid slime")
+                    evold = lang3("弱酸性スライム", "acid slime", "弱酸性史莱姆")
                     skillmod SKILL_ATTR_SPD, tc@PE, 10000
                     cdata(CDATA_PIC, tc@PE) = xy2pic(19, 18) + COLOR_GREEN * COLOR_TINT_MULT
                 }
@@ -1122,14 +1122,14 @@
                 gosub *custom_enemy_evolution_finish
             }
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("スライムノイド", "Slimeoid")
+                evname = lang3("スライムノイド", "Slimeoid", "史莱姆人")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SLIME ) {
-                    evold = lang("スライム", "slime")
+                    evold = lang3("スライム", "slime", "史莱姆")
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                     cdata(CDATA_PIC, tc@PE) = xy2pic(17, 18) + COLOR_BLUE * COLOR_TINT_MULT
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ACID_SLIME ) {
-                    evold = lang("弱酸性スライム", "acid slime")
+                    evold = lang3("弱酸性スライム", "acid slime", "弱酸性史莱姆")
                     skillmod SKILL_ATTR_SPD, tc@PE, 10000
                     cdata(CDATA_PIC, tc@PE) = xy2pic(17, 18) + COLOR_GREEN * COLOR_TINT_MULT
                 }
@@ -1144,8 +1144,8 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ALIEN ) {
         if ( p@PE == 0 ) {
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("女王エイリアン", "Alien Queen")
-                evold = lang("エイリアン", "alien")
+                evname = lang3("女王エイリアン", "Alien Queen", "异形女王")
+                evold = lang3("エイリアン", "alien", "异形")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
                 cdata(CDATA_PIC, tc@PE) = xy2pic(16, 19) + COLOR_LIGHT_BLUE * COLOR_TINT_MULT
                 cdata(CDATA_ELEMENT, tc@PE) += 200
@@ -1157,9 +1157,9 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHICKEN ) {
         if ( p@PE == 0 ) {
-            evname = lang("究極ひよこ", "Mega Ultra Chicken")
+            evname = lang3("究極ひよこ", "Mega Ultra Chicken", "究极小鸡")
             cdata(CDATA_PIC, tc@PE) = xy2pic(20, 18)
-            evold = lang("鶏", "chicken")
+            evold = lang3("鶏", "chicken", "鸡")
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_DEX, tc@PE, 10000
             skillmod SKILL_ATTR_WIL, tc@PE, 10000
@@ -1171,8 +1171,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KOBOLD ) {
         if ( p@PE == 0 ) {
-            evname = lang("トゥーンコボルト", "Toon Kobold")
-            evold = lang("コボルト", "kobold")
+            evname = lang3("トゥーンコボルト", "Toon Kobold", "卡通狗头人")
+            evold = lang3("コボルト", "kobold", "狗头人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(20, 10)
             skillmod SKILL_ATTR_SPD, tc@PE, 15000
             skillmod SKILL_ATTR_CON, tc@PE, 20000
@@ -1181,8 +1181,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
-            evname = lang("オーボルト", "king kobold")
-            evold = lang("コボルト", "kobold")
+            evname = lang3("オーボルト", "king kobold", "奥波尔特")
+            evold = lang3("コボルト", "kobold", "狗头人")
             cdata(CDATA_PIC, tc@PE) = xy2pic(27, 28)
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1192,19 +1192,19 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLADE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLADE_ALPHA ) {
         if ( p@PE == 0 ) {
-            evname = lang("デンジャラスブレイド", "Dangerous Blade")
+            evname = lang3("デンジャラスブレイド", "Dangerous Blade", "危险之刃")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLADE ) {
-                evold = lang("ブレイド", "blade")
+                evold = lang3("ブレイド", "blade", "利刃")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 18)
                 cdata(CDATA_ELEMENT, tc@PE) += 300
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLADE_ALPHA ) {
-                evold = lang("ブレイドβ", "blade alpha")
+                evold = lang3("ブレイドβ", "blade alpha", "利刃β")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 18) + COLOR_LIGHT_BLUE * COLOR_TINT_MULT
                 cdata(CDATA_ELEMENT, tc@PE) += 250
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLADE_OMEGA ) {
-                evold = lang("ブレイドΩ", "blade omega")
+                evold = lang3("ブレイドΩ", "blade omega", "利刃Ω")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 18) + COLOR_RED * COLOR_TINT_MULT
                 cdata(CDATA_ELEMENT, tc@PE) += 200
             }
@@ -1215,26 +1215,26 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ELECTRIC_CLOUD | cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_CLOUD | cdata(CDATA_ID, tc@PE) == CREATURE_ID_WISP ) {
         if ( p@PE == 0 ) {
-            evname = lang("ダークソウル", "Dark Soul")
+            evname = lang3("ダークソウル", "Dark Soul", "暗魂")
             cdata(CDATA_PIC, tc@PE) = xy2pic(8, 8) + COLOR_BLACK * COLOR_TINT_MULT
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ELECTRIC_CLOUD ) {
-                evold = lang("放電雲", "electric cloud")
+                evold = lang3("放電雲", "electric cloud", "放电云")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_CLOUD ) {
-                evold = lang("混沌の塊", "chaos cloud")
+                evold = lang3("混沌の塊", "chaos cloud", "混沌之块")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WISP ) {
-                evold = lang("ウィスプ", "wisp")
+                evold = lang3("ウィスプ", "wisp", "鬼火")
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
             }
             skillmod SKILL_ATTR_MAG, tc@PE, 30000
             resistmod tc@PE, SKILL_RES_DARKNESS, 50 * 10
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("混沌の雷雲龍", "Chaos Stormcloud Dragon")
-                evold = lang("ダークソウル", "Dark Soul")
+                evname = lang3("混沌の雷雲龍", "Chaos Stormcloud Dragon", "混沌雷云龙")
+                evold = lang3("ダークソウル", "Dark Soul", "暗魂")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ELECTRIC_CLOUD ) {
                     resistmod tc@PE, SKILL_RES_CHAOS, 50 * 10
                 }
@@ -1249,8 +1249,8 @@
                 gosub *custom_enemy_evolution_finish
             }
             if ( p@PE(1) == 1 ) {
-                evname = lang("ウィルオーガ", "Will-Ogre")
-                evold = lang("ダークソウル", "Dark Soul")
+                evname = lang3("ウィルオーガ", "Will-Ogre", "威尔食人魔")
+                evold = lang3("ダークソウル", "Dark Soul", "暗魂")
                 skillmod SKILL_ATTR_SPD, tc@PE, 15000
                 skillmod SKILL_ATTR_MAG, tc@PE, 30000
                 cbitmod CHARA_BIT_UPLIFTED_WHILE_CASTING, tc@PE, TRUE
@@ -1284,9 +1284,9 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HERMIT_CRAB ) {
         if ( p@PE == 0 ) {
-            evname = lang("ヤドナシ", "Homeless Crab")
+            evname = lang3("ヤドナシ", "Homeless Crab", "无壳寄居蟹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(11, 19) + COLOR_RED * COLOR_TINT_MULT
-            evold = lang("やどかり", "hermit crab")
+            evold = lang3("やどかり", "hermit crab", "寄居蟹")
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_DEX, tc@PE, 30000
@@ -1294,8 +1294,8 @@
             cdata(CDATA_WEIGHT, tc@PE) += rnd(5000) + 5000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("マイホーマー", "Landlord Crab")
-                evold = lang("ヤドナシ", "homeless crab")
+                evname = lang3("マイホーマー", "Landlord Crab", "迈霍默")
+                evold = lang3("ヤドナシ", "homeless crab", "无壳寄居蟹")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(25, 7) + COLOR_YELLOW2 * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1307,8 +1307,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GWEN_THE_INNOCENT ) {
         if ( p@PE == 0 ) {
-            evname = lang("無邪気な戦士", "The Innocent Warrior")
-            evold = lang("無邪気な少女", "the innocent girl")
+            evname = lang3("無邪気な戦士", "The Innocent Warrior", "天真的战士")
+            evold = lang3("無邪気な少女", "the innocent girl", "天真的少女")
             cdata(CDATA_PIC, tc@PE) = xy2pic(18, 15)
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -1319,8 +1319,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WARRIOR_OF_ELEA ) {
         if ( p@PE == 0 ) {
-            evname = lang("翻弄するエレアの戦士", "Merciful Warrior of Elea")
-            evold = lang("エレアの戦士", "warrior of Elea")
+            evname = lang3("翻弄するエレアの戦士", "Merciful Warrior of Elea", "玩弄的艾蕾亚战士")
+            evold = lang3("エレアの戦士", "warrior of Elea", "艾蕾亚的战士")
             if ( evoismale(tc@PE) ) {
                 cdata(CDATA_PIC, tc@PE) = xy2pic(4, 19)
             }
@@ -1334,8 +1334,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WIZARD_OF_ELEA ) {
         if ( p@PE == 0 ) {
-            evname = lang("エレアの魔法学者", "Magus of Elea")
-            evold = lang("エレアの魔術士", "wizard of Elea")
+            evname = lang3("エレアの魔法学者", "Magus of Elea", "艾蕾亚的魔法学者")
+            evold = lang3("エレアの魔術士", "wizard of Elea", "艾蕾亚的魔术师")
             if ( evoismale(tc@PE) ) {
                 cdata(CDATA_PIC, tc@PE) = xy2pic(6, 19)
             }
@@ -1350,13 +1350,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GRUDGE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_HUNGRY_DEMON ) {
         if ( p@PE == 0 ) {
-            evname = lang("ハロウィン・ナイトヘッド", "Halloween Night Head")
+            evname = lang3("ハロウィン・ナイトヘッド", "Halloween Night Head", "万圣节·无头骑士")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GRUDGE ) {
                 evold = lang("怨念", "grudge")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(6, 22) + COLOR_RED * COLOR_TINT_MULT
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HUNGRY_DEMON ) {
-                evold = lang("餓鬼", "hungry demon")
+                evold = lang3("餓鬼", "hungry demon", "饿鬼")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(6, 22) + COLOR_GREEN * COLOR_TINT_MULT
             }
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
@@ -1367,19 +1367,19 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WASP | cdata(CDATA_ID, tc@PE) == CREATURE_ID_RED_WASP | cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLACK_HORNET ) {
         if ( p@PE == 0 ) {
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("ソウルビー", "Soulbee")
+                evname = lang3("ソウルビー", "Soulbee", "灵魂蜂")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WASP ) {
-                    evold = lang("ワスプ", "wasp")
+                    evold = lang3("ワスプ", "wasp", "黄蜂")
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                     cdata(CDATA_PIC, tc@PE) = xy2pic(10, 22)
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_RED_WASP ) {
-                    evold = lang("レッドワスプ", "red wasp")
+                    evold = lang3("レッドワスプ", "red wasp", "红黄蜂")
                     skillmod SKILL_ATTR_SPD, tc@PE, 15000
                     cdata(CDATA_PIC, tc@PE) = xy2pic(10, 22) + COLOR_RED * COLOR_TINT_MULT
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLACK_HORNET ) {
-                    evold = lang("ブラックホーネット", "black hornet")
+                    evold = lang3("ブラックホーネット", "black hornet", "黑大黄蜂")
                     cdata(CDATA_PIC, tc@PE) = xy2pic(10, 22) + COLOR_BLACK * COLOR_TINT_MULT
                 }
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1392,16 +1392,16 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MUSHROOM | cdata(CDATA_ID, tc@PE) == CREATURE_ID_SPORE_MUSHROOM | cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_MUSHROOM ) {
         if ( p@PE == 0 ) {
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("マッシュルーマン", "Mushrooman")
+                evname = lang3("マッシュルーマン", "Mushrooman", "蘑菇人")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(11, 22)
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MUSHROOM ) {
-                    evold = lang("きのこ", "mushroom")
+                    evold = lang3("きのこ", "mushroom", "蘑菇")
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SPORE_MUSHROOM ) {
-                    evold = lang("胞子きのこ", "spore mushroom")
+                    evold = lang3("胞子きのこ", "spore mushroom", "孢子蘑菇")
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_MUSHROOM ) {
-                    evold = lang("混沌きのこ", "chaos mushroom")
+                    evold = lang3("混沌きのこ", "chaos mushroom", "混沌蘑菇")
                 }
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -1412,14 +1412,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WYVERN | cdata(CDATA_ID, tc@PE) == CREATURE_ID_VALIANT_WYVERN ) {
         if ( p@PE == 0 ) {
-            evname = lang("スプレッド・ワイバーン", "Spread Wyvern")
+            evname = lang3("スプレッド・ワイバーン", "Spread Wyvern", "扩散飞龙")
             cdata(CDATA_PIC, tc@PE) = xy2pic(13, 19)
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WYVERN ) {
-                evold = lang("ワイバーン", "wyvern")
+                evold = lang3("ワイバーン", "wyvern", "飞龙")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_VALIANT_WYVERN ) {
-                evold = lang("バリアント・ワイバーン", "valiant wyvern")
+                evold = lang3("バリアント・ワイバーン", "valiant wyvern", "变异飞龙")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1429,7 +1429,7 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FIRE_CRAB ) {
         if ( p@PE == 0 ) {
-            evname = lang("決闘蟹", "Duel Crab")
+            evname = lang3("決闘蟹", "Duel Crab", "决斗蟹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(6, 7) + COLOR_BLUE * COLOR_TINT_MULT
             evold = lang("火蟹", "fire crab")
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -1439,13 +1439,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_JUERE_INFANTRY | cdata(CDATA_ID, tc@PE) == CREATURE_ID_JUERE_SWORDMAN ) {
         if ( p@PE == 0 ) {
-            evname = lang("ジューア魔鎧戦士", "Juere Magical Warrior")
+            evname = lang3("ジューア魔鎧戦士", "Juere Magical Warrior", "朱亚魔铠战士")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_JUERE_INFANTRY ) {
-                evold = lang("ジューア歩兵", "juere infantry")
+                evold = lang3("ジューア歩兵", "juere infantry", "朱亚步兵")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(14, 22)
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_JUERE_SWORDMAN ) {
-                evold = lang("ジューア剣闘士", "juere swordman")
+                evold = lang3("ジューア剣闘士", "juere swordman", "朱亚剑斗士")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(14, 22) + COLOR_BLUE * COLOR_TINT_MULT
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -1456,9 +1456,9 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CUB ) {
         if ( p@PE == 0 ) {
-            evname = lang("カブ=トライズ", "Cub Toraizu")
+            evname = lang3("カブ=トライズ", "Cub Toraizu", "卡布=特莱兹")
             cdata(CDATA_PIC, tc@PE) = xy2pic(15, 22)
-            evold = lang("カブ", "cub")
+            evold = lang3("カブ", "cub", "卡布")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_DEX, tc@PE, 10000
             skillmod SKILL_ATTR_LIFE, tc@PE, 20000
@@ -1469,8 +1469,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAMSTER ) {
         if ( p@PE == 0 ) {
-            evname = lang("モーニングスター", "Morningstar")
-            evold = lang("ハムスター", "hamster")
+            evname = lang3("モーニングスター", "Morningstar", "晨星")
+            evold = lang3("ハムスター", "hamster", "仓鼠")
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_WEAPON_BLUNT, tc@PE, 20000
             gosub *custom_enemy_evolution_finish
@@ -1486,29 +1486,29 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WOODEN_GOLEM | cdata(CDATA_ID, tc@PE) == CREATURE_ID_STONE_GOLEM | cdata(CDATA_ID, tc@PE) == CREATURE_ID_STEEL_GOLEM | cdata(CDATA_ID, tc@PE) == CREATURE_ID_SMALL_WOODEN_GOLEM | cdata(CDATA_ID, tc@PE) == CREATURE_ID_SMALL_STONE_GOLEM ) {
         if ( p@PE == 0 ) {
-            evname = lang("キャッスルゴーレム", "Castle Golem")
+            evname = lang3("キャッスルゴーレム", "Castle Golem", "城堡魔像")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SMALL_WOODEN_GOLEM ) {
-                evold = lang("ちびウッドゴーレム", "small wooden golem")
+                evold = lang3("ちびウッドゴーレム", "small wooden golem", "小木魔像")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 19) + COLOR_BROWN * COLOR_TINT_MULT
                 cdata(CDATA_HEIGHT, tc@PE) += rnd(500) + 1000
                 cdata(CDATA_WEIGHT, tc@PE) += rnd(5000) + 15000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SMALL_STONE_GOLEM ) {
-                evold = lang("ちびストーンゴーレム", "small stone golem")
+                evold = lang3("ちびストーンゴーレム", "small stone golem", "小石魔像")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 19)
                 cdata(CDATA_HEIGHT, tc@PE) += rnd(500) + 1000
                 cdata(CDATA_WEIGHT, tc@PE) += rnd(5000) + 15000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WOODEN_GOLEM ) {
-                evold = lang("ウッドゴーレム", "wooden golem")
+                evold = lang3("ウッドゴーレム", "wooden golem", "木魔像")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 19) + COLOR_BROWN * COLOR_TINT_MULT
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_STONE_GOLEM ) {
-                evold = lang("ストーンゴーレム", "stone golem")
+                evold = lang3("ストーンゴーレム", "stone golem", "石魔像")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 19)
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_STEEL_GOLEM ) {
-                evold = lang("スティールゴーレム", "steel golem")
+                evold = lang3("スティールゴーレム", "steel golem", "钢魔像")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 19) + COLOR_BLACK * COLOR_TINT_MULT
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 5000
@@ -1517,8 +1517,8 @@
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("究極キャッスルゴーレム", "Ultimate Castle Golem")
-                evold = lang("キャッスルゴーレム", "Castle Golem")
+                evname = lang3("究極キャッスルゴーレム", "Ultimate Castle Golem", "究极城堡魔像")
+                evold = lang3("キャッスルゴーレム", "Castle Golem", "城堡魔像")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(24, 19) + COLOR_BLUE * COLOR_TINT_MULT
                 cdata(CDATA_HEIGHT, tc@PE) += rnd(100) + 500
                 cdata(CDATA_WEIGHT, tc@PE) += rnd(2000) + 10000
@@ -1530,21 +1530,21 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SPIDER | cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLACK_WIDOW | cdata(CDATA_ID, tc@PE) == CREATURE_ID_PARALYZER | cdata(CDATA_ID, tc@PE) == CREATURE_ID_TARANTULA | cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLOOD_SPIDER ) {
         if ( p@PE == 0 ) {
-            evname = lang("灼銅大蜘蛛", "Giant Burning Spider")
+            evname = lang3("灼銅大蜘蛛", "Giant Burning Spider", "灼铜大蜘蛛")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SPIDER ) {
-                evold = lang("まだら蜘蛛", "spider")
+                evold = lang3("まだら蜘蛛", "spider", "斑纹蜘蛛")
                 skillmod SKILL_ATTR_SPD, tc@PE, 35000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLACK_WIDOW ) {
-                evold = lang("ブラックウィドウ", "black widow")
+                evold = lang3("ブラックウィドウ", "black widow", "黑寡妇")
                 skillmod SKILL_ATTR_SPD, tc@PE, 25000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PARALYZER ) {
-                evold = lang("パラライザー", "paralyzer")
+                evold = lang3("パラライザー", "paralyzer", "麻痹蜘蛛")
                 skillmod SKILL_ATTR_SPD, tc@PE, 15000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_TARANTULA ) {
-                evold = lang("タランチュラ", "tarantula")
+                evold = lang3("タランチュラ", "tarantula", "塔兰图拉")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLOOD_SPIDER ) {
@@ -1557,8 +1557,8 @@
             skillmod SKILL_ATTR_CON, tc@PE, 20000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("灼銅のアラクニーダ", "Burning Arachnid")
-                evold = lang("灼銅大蜘蛛", "Giant Burning Spider")
+                evname = lang3("灼銅のアラクニーダ", "Burning Arachnid", "灼铜阿拉克尼达")
+                evold = lang3("灼銅大蜘蛛", "Giant Burning Spider", "灼铜大蜘蛛")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(31, 23) + COLOR_PINK * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_CHA, tc@PE, 20000
                 skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -1570,8 +1570,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_TYRANNOSAURUS ) {
         if ( p@PE == 0 ) {
-            evname = lang("赤の守護獣", "Red Guardian Beast")
-            evold = lang("ティラノサウルス", "Tyrannosaurus")
+            evname = lang3("赤の守護獣", "Red Guardian Beast", "红之守护兽")
+            evold = lang3("ティラノサウルス", "Tyrannosaurus", "暴龙")
             cdata(CDATA_PIC, tc@PE) = xy2pic(25, 19) + COLOR_RED * COLOR_TINT_MULT
             cdata(CDATA_HEIGHT, tc@PE) += rnd(100) + 500
             cdata(CDATA_WEIGHT, tc@PE) += rnd(2000) + 10000
@@ -1582,8 +1582,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
-            evname = lang("暗黒ティラノ", "Dark Tyranno")
-            evold = lang("ティラノサウルス", "Tyrannosaurus")
+            evname = lang3("暗黒ティラノ", "Dark Tyranno", "暗黑暴龙")
+            evold = lang3("ティラノサウルス", "Tyrannosaurus", "暴龙")
             cdata(CDATA_PIC, tc@PE) = xy2pic(26, 11) + COLOR_BLACK * COLOR_TINT_MULT
             cdata(CDATA_HEIGHT, tc@PE) += rnd(100) + 500
             cdata(CDATA_WEIGHT, tc@PE) += rnd(2000) + 10000
@@ -1596,13 +1596,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SCORPION | cdata(CDATA_ID, tc@PE) == CREATURE_ID_KING_SCORPION ) {
         if ( p@PE == 0 ) {
-            evname = lang("凄銅大蠍", "Giant Dreadful Scorpion")
+            evname = lang3("凄銅大蠍", "Giant Dreadful Scorpion", "凄铜大蝎")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SCORPION ) {
-                evold = lang("サソリ", "scorpion")
+                evold = lang3("サソリ", "scorpion", "蝎子")
                 skillmod SKILL_ATTR_SPD, tc@PE, 35000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KING_SCORPION ) {
-                evold = lang("ダイオウサソリ", "king scorpion")
+                evold = lang3("ダイオウサソリ", "king scorpion", "帝王蝎")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(2, 19) + COLOR_LIGHT_GREEN * COLOR_TINT_MULT
@@ -1611,8 +1611,8 @@
             cdata(CDATA_WEIGHT, tc@PE) += rnd(30) + 100
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("凄銅のアラクニーダ", "Dreadful Arachnid")
-                evold = lang("凄銅大蠍", "Giant Dreadful Scorpion")
+                evname = lang3("凄銅のアラクニーダ", "Dreadful Arachnid", "凄铜阿拉克尼达")
+                evold = lang3("凄銅大蠍", "Giant Dreadful Scorpion", "凄铜大蝎")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(31, 23) + COLOR_SKY_BLUE * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_CHA, tc@PE, 10000
                 skillmod SKILL_ATTR_STR, tc@PE, 30000
@@ -1624,8 +1624,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WANDERING_PENGUIN ) {
         if ( p@PE == 0 ) {
-            evname = lang("大王ペンギン", "Great King Penguin")
-            evold = lang("放浪ペンギン", "wandering penguin")
+            evname = lang3("大王ペンギン", "Great King Penguin", "大王企鹅")
+            evold = lang3("放浪ペンギン", "wandering penguin", "流浪企鹅")
             cdata(CDATA_PIC, tc@PE) = xy2pic(8, 25)
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1636,16 +1636,16 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ZOMBIE_GIRL ) {
         if ( p@PE == 0 ) {
-            evname = lang("ステーシー", "Stacy")
-            evold = lang("ゾンビ少女", "zombie girl")
+            evname = lang3("ステーシー", "Stacy", "斯泰西")
+            evold = lang3("ゾンビ少女", "zombie girl", "僵尸少女")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 25) + COLOR_FRESH * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 15000
             skillmod SKILL_ATTR_LIFE, tc@PE, 15000
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 1 ) {
-            evname = lang("ロマネスク", "Romanesque")
-            evold = lang("ゾンビ少女", "zombie girl")
+            evname = lang3("ロマネスク", "Romanesque", "罗马内斯克")
+            evold = lang3("ゾンビ少女", "zombie girl", "僵尸少女")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 25)
             cdata(CDATA_EVOLUTION_STAGE, tc@PE)++
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -1653,8 +1653,8 @@
             gosub *custom_enemy_evolution_finish
         }
         if ( p@PE == 2 ) {
-            evname = lang("タナトス", "Thanatos")
-            evold = lang("ゾンビ少女", "zombie girl")
+            evname = lang3("タナトス", "Thanatos", "塔纳托斯")
+            evold = lang3("ゾンビ少女", "zombie girl", "僵尸少女")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 25) + COLOR_PINK * COLOR_TINT_MULT
             cdata(CDATA_EVOLUTION_STAGE, tc@PE) += 2
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -1665,14 +1665,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_SNAIL ) {
         if ( p@PE == 0 ) {
-            evname = lang("なめくじ", "Slug")
-            evold = lang("かたつむり", "snail")
+            evname = lang3("なめくじ", "Slug", "蛞蝓")
+            evold = lang3("かたつむり", "snail", "蜗牛")
             cdata(CDATA_PIC, tc@PE) = xy2pic(12, 25) + COLOR_BROWN * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 5000
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("メタルスラッグ", "Metalslug")
-                evold = lang("なめくじ", "Slug")
+                evname = lang3("メタルスラッグ", "Metalslug", "金属蛞蝓")
+                evold = lang3("なめくじ", "Slug", "蛞蝓")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(13, 25)
                 skillmod SKILL_ATTR_SPD, tc@PE, 5000
                 skillmod SKILL_ATTR_STR, tc@PE, 10000
@@ -1687,8 +1687,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MOAI ) {
         if ( p@PE == 0 ) {
-            evname = lang("クロスモアイ", "Cross Moai")
-            evold = lang("モアイ", "moai")
+            evname = lang3("クロスモアイ", "Cross Moai", "十字摩艾")
+            evold = lang3("モアイ", "moai", "摩艾")
             skillmod SKILL_ATTR_SPD, tc@PE, 15000
             skillmod SKILL_ATTR_CON, tc@PE, 15000
             skillmod SKILL_ATTR_PER, tc@PE, 20000
@@ -1700,33 +1700,33 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ZOMBIE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_EXECUTIONER | cdata(CDATA_ID, tc@PE) == CREATURE_ID_LICH | cdata(CDATA_ID, tc@PE) == CREATURE_ID_LESSER_MUMMY | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MUMMY | cdata(CDATA_ID, tc@PE) == CREATURE_ID_GREATER_MUMMY | cdata(CDATA_ID, tc@PE) == CREATURE_ID_ANCIENT_COFFIN ) {
         if ( p@PE == 5 ) {
-            evname = lang("ネクロキマイラ", "Necro Chimera")
+            evname = lang3("ネクロキマイラ", "Necro Chimera", "死灵奇美拉")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ZOMBIE ) {
-                evold = lang("ゾンビ", "zombie")
+                evold = lang3("ゾンビ", "zombie", "僵尸")
                 skillmod SKILL_ATTR_STR, tc@PE, 25000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_EXECUTIONER ) {
-                evold = lang("死刑執行人", "executioner")
+                evold = lang3("死刑執行人", "executioner", "刽子手")
                 skillmod SKILL_ATTR_MAG, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LICH ) {
-                evold = lang("リッチ", "lich")
+                evold = lang3("リッチ", "lich", "巫妖")
                 skillmod SKILL_ATTR_MAG, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LESSER_MUMMY ) {
-                evold = lang("レッサーマミー", "lesser mummy")
+                evold = lang3("レッサーマミー", "lesser mummy", "次级木乃伊")
                 skillmod SKILL_ATTR_WIL, tc@PE, 25000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MUMMY ) {
-                evold = lang("マミー", "mummy")
+                evold = lang3("マミー", "mummy", "木乃伊")
                 skillmod SKILL_ATTR_WIL, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GREATER_MUMMY ) {
-                evold = lang("グレイターマミー", "greater mummy")
+                evold = lang3("グレイターマミー", "greater mummy", "灰白木乃伊")
                 skillmod SKILL_ATTR_WIL, tc@PE, 15000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ANCIENT_COFFIN ) {
-                evold = lang("古代の棺", "ancient coffin")
+                evold = lang3("古代の棺", "ancient coffin", "古代棺木")
                 skillmod SKILL_ATTR_DEX, tc@PE, 20000
             }
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -1737,8 +1737,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_KENTAURS ) {
         if ( p@PE == 0 ) {
-            evname = lang("疾風の銀騎", "Silver Kentaurs")
-            evold = lang("ケンタウロス", "kentaurs")
+            evname = lang3("疾風の銀騎", "Silver Kentaurs", "疾风银骑")
+            evold = lang3("ケンタウロス", "kentaurs", "半人马")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             cdata(CDATA_PIC, tc@PE) = xy2pic(21, 25)
@@ -1760,16 +1760,16 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHILD_BOAR ) {
         if ( p@PE == 0 ) {
-            evname = lang("イノブタ", "Pig Boar")
-            evold = lang("うりぼう", "child boar")
+            evname = lang3("イノブタ", "Pig Boar", "野猪")
+            evold = lang3("うりぼう", "child boar", "瓜坊")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             cdata(CDATA_PIC, tc@PE) = xy2pic(22, 25) + COLOR_DARK_GRAY * COLOR_TINT_MULT
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("ビッグピッグ", "Big Pig")
-                evold = lang("イノブタ", "Pig boar")
+                evname = lang3("ビッグピッグ", "Big Pig", "巨猪")
+                evold = lang3("イノブタ", "Pig boar", "野猪")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_CON, tc@PE, 15000
                 skillmod SKILL_ATTR_DEX, tc@PE, 15000
@@ -1781,8 +1781,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_WILD_RABBIT ) {
         if ( p@PE == 0 ) {
-            evname = lang("真紅眼の白兎", "Red-eyes W. Rabbit")
-            evold = lang("野うさぎ", "rabbit")
+            evname = lang3("真紅眼の白兎", "Red-eyes W. Rabbit", "真红眼白兔")
+            evold = lang3("野うさぎ", "rabbit", "野兔")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 10000
             skillmod SKILL_ATTR_LIFE, tc@PE, 20000
@@ -1791,8 +1791,8 @@
         }
         if ( p@PE == 1 ) {
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("シルバニー", "Sylbunny")
-                evold = lang("野うさぎ", "rabbit")
+                evname = lang3("シルバニー", "Sylbunny", "银兔")
+                evold = lang3("野うさぎ", "rabbit", "野兔")
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
                 skillmod SKILL_ATTR_CHA, tc@PE, 10000
                 cdata(CDATA_PIC, tc@PE) = xy2pic(32, 23)
@@ -1803,8 +1803,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GHOST ) {
         if ( p@PE == 0 ) {
-            evname = lang("亡霊姫", "Ghost Princess")
-            evold = lang("亡霊", "ghost")
+            evname = lang3("亡霊姫", "Ghost Princess", "亡灵公主")
+            evold = lang3("亡霊", "ghost", "亡灵")
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_CHA, tc@PE, 20000
             skillmod SKILL_ATTR_LIFE, tc@PE, 20000
@@ -1814,8 +1814,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_NYMPH ) {
         if ( p@PE == 0 ) {
-            evname = lang("ローレライ", "Lorelei")
-            evold = lang("ニンフ", "nymph")
+            evname = lang3("ローレライ", "Lorelei", "罗蕾莱")
+            evold = lang3("ニンフ", "nymph", "宁芙")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_CHA, tc@PE, 10000
             skillmod SKILL_ATTR_MAG, tc@PE, 30000
@@ -1825,13 +1825,13 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FLYING_FROG | cdata(CDATA_ID, tc@PE) == CREATURE_ID_POISON_ARROW_FROG ) {
         if ( p@PE == 0 ) {
-            evname = lang("フロッグンローラー", "Frognrolla")
+            evname = lang3("フロッグンローラー", "Frognrolla", "翻滚蛙")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FLYING_FROG ) {
-                evold = lang("飛び蛙", "flying frog")
+                evold = lang3("飛び蛙", "flying frog", "跳蛙")
                 skillmod SKILL_ATTR_SPD, tc@PE, 35000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_POISON_ARROW_FROG ) {
-                evold = lang("毒矢蛙", "poison arrow frog")
+                evold = lang3("毒矢蛙", "poison arrow frog", "毒箭蛙")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(1, 26)
@@ -1842,8 +1842,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_AMBYSTOMA ) {
         if ( p@PE == 0 ) {
-            evname = lang("メガサラマンダー", "Salamander")
-            evold = lang("メルカサラマンダー", "ambystoma")
+            evname = lang3("メガサラマンダー", "Salamander", "巨型火蜥蜴")
+            evold = lang3("メルカサラマンダー", "ambystoma", "梅尔卡火蜥蜴")
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
             skillmod SKILL_ATTR_LIFE, tc@PE, 30000
             skillmod SKILL_ATTR_STR, tc@PE, 30000
@@ -1855,7 +1855,7 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FAIRY ) {
         if ( p@PE == 0 ) {
-            evname = lang("マグナ・フェアリ", "Magna Fairy")
+            evname = lang3("マグナ・フェアリ", "Magna Fairy", "大妖精")
             evold = lang("妖精", "fairy")
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_LIFE, tc@PE, 30000
@@ -1868,13 +1868,13 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIZARD_MAN | cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIZARD_MAGE ) {
         if ( p@PE == 1 ) {
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIZARD_MAN ) {
-                evname = lang("リザードマジェスティ", "Lizard Majesty")
-                evold = lang("リザードマン", "lizard man")
+                evname = lang3("リザードマジェスティ", "Lizard Majesty", "蜥蜴陛下")
+                evold = lang3("リザードマン", "lizard man", "蜥蜴人")
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LIZARD_MAGE ) {
-                evname = lang("リザードマジェスティ", "Lizard Majesty")
-                evold = lang("リザードメイジ", "lizard mage")
+                evname = lang3("リザードマジェスティ", "Lizard Majesty", "蜥蜴陛下")
+                evold = lang3("リザードメイジ", "lizard mage", "蜥蜴法师")
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1885,8 +1885,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HARPY ) {
         if ( p@PE == 0 ) {
-            evname = lang("フレアチック", "Flare Chick")
-            evold = lang("ハーピー", "harpy")
+            evname = lang3("フレアチック", "Flare Chick", "弗蕾亚蒂克")
+            evold = lang3("ハーピー", "harpy", "哈比")
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             skillmod SKILL_ATTR_CON, tc@PE, 10000
@@ -1895,8 +1895,8 @@
             cdata(CDATA_PIC, tc@PE) = xy2pic(14, 26)
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("フェニキシアン", "Phoenixian")
-                evold = lang("フレアチック", "Flare chick")
+                evname = lang3("フェニキシアン", "Phoenixian", "菲尼基西安")
+                evold = lang3("フレアチック", "Flare chick", "弗蕾亚蒂克")
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
                 skillmod SKILL_ATTR_LIFE, tc@PE, 25000
                 skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1910,24 +1910,24 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HALLOWEEN_NIGHTMARE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUMPKIN | cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUPPY | cdata(CDATA_ID, tc@PE) == CREATURE_ID_GREATER_PUMPKIN ) {
         if ( p@PE == 0 ) {
-            evname = lang("ジャック王", "Jack-King")
+            evname = lang3("ジャック王", "Jack-King", "杰克王")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUPPY ) {
-                evold = lang("パピー", "puppy")
+                evold = lang3("パピー", "puppy", "帕皮")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 27) + COLOR_YELLOW * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 35000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUMPKIN ) {
-                evold = lang("パンプキン", "pumpkin")
+                evold = lang3("パンプキン", "pumpkin", "南瓜")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 27)
                 skillmod SKILL_ATTR_SPD, tc@PE, 30000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GREATER_PUMPKIN ) {
-                evold = lang("南瓜の怪物", "greater pumpkin")
+                evold = lang3("南瓜の怪物", "greater pumpkin", "南瓜怪物")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 27) + COLOR_BLUE * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HALLOWEEN_NIGHTMARE ) {
-                evold = lang("ハロウィンナイトメア", "halloween nightmare")
+                evold = lang3("ハロウィンナイトメア", "halloween nightmare", "万圣夜噩梦")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 27) + COLOR_RED * COLOR_TINT_MULT
             }
             skillmod SKILL_ATTR_LIFE, tc@PE, 30000
@@ -1940,8 +1940,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MANDRAKE ) {
         if ( p@PE == 0 ) {
-            evname = lang("ソードマンドレイク", "Swordmandrake")
-            evold = lang("マンドレイク", "mandrake")
+            evname = lang3("ソードマンドレイク", "Swordmandrake", "剑曼德拉草")
+            evold = lang3("マンドレイク", "mandrake", "曼德拉草")
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_MANA, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -1951,17 +1951,17 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_IMP | cdata(CDATA_ID, tc@PE) == CREATURE_ID_NETHER_IMP | cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_IMP ) {
         if ( p@PE == 0 ) {
-            evname = lang("グレートインプ", "Great Imp")
+            evname = lang3("グレートインプ", "Great Imp", "大恶魔")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_IMP ) {
-                evold = lang("インプ", "imp")
+                evold = lang3("インプ", "imp", "小恶魔")
                 skillmod SKILL_ATTR_SPD, tc@PE, 35000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_NETHER_IMP ) {
-                evold = lang("冥界の使い", "nether imp")
+                evold = lang3("冥界の使い", "nether imp", "冥界使者")
                 skillmod SKILL_ATTR_SPD, tc@PE, 25000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_IMP ) {
-                evold = lang("カオスインプ", "chaos imp")
+                evold = lang3("カオスインプ", "chaos imp", "混沌小恶魔")
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             cdata(CDATA_PIC, tc@PE) = xy2pic(14, 6) + COLOR_YELLOW * COLOR_TINT_MULT
@@ -1973,8 +1973,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_GUNFISH ) {
         if ( p@PE == 0 ) {
-            evname = lang("スペースガンマンボウ", "Zap Gunfish")
-            evold = lang("ガンマンボウ", "gunfish")
+            evname = lang3("スペースガンマンボウ", "Zap Gunfish", "太空枪曼波")
+            evold = lang3("ガンマンボウ", "gunfish", "枪曼波")
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
             skillmod SKILL_ATTR_PER, tc@PE, 30000
             skillmod SKILL_ATTR_DEX, tc@PE, 20000
@@ -1984,8 +1984,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LARGE_BIKE ) {
         if ( p@PE == 0 ) {
-            evname = lang("マシンストーム", "Machine Storm")
-            evold = lang("大型バイク", "large bike")
+            evname = lang3("マシンストーム", "Machine Storm", "机械风暴")
+            evold = lang3("大型バイク", "large bike", "大型摩托")
             cdata(CDATA_PIC, tc@PE) = xy2pic(32, 26) + COLOR_GREEN * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 75000
             gosub *custom_enemy_evolution_finish
@@ -1993,8 +1993,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FIRE_ENT ) {
         if ( p@PE == 0 ) {
-            evname = lang("紅葉竜樹", "Maple Dragon Tree")
-            evold = lang("火炎樹", "fire ent")
+            evname = lang3("紅葉竜樹", "Maple Dragon Tree", "红叶龙树")
+            evold = lang3("火炎樹", "fire ent", "火焰树")
             cdata(CDATA_PIC, tc@PE) = xy2pic(4, 28) + COLOR_RED * COLOR_TINT_MULT
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -2006,8 +2006,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ICE_ENT ) {
         if ( p@PE == 0 ) {
-            evname = lang("雪葉竜樹", "Snow Dragon Tree")
-            evold = lang("氷結樹", "ice ent")
+            evname = lang3("雪葉竜樹", "Snow Dragon Tree", "雪叶龙树")
+            evold = lang3("氷結樹", "ice ent", "冰结树")
             cdata(CDATA_PIC, tc@PE) = xy2pic(4, 28)
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -2019,8 +2019,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_SEED ) {
         if ( p@PE == 0 ) {
-            evname = lang("カオス・スプラウト", "Chaos Sprout")
-            evold = lang("カオス・シード", "chaos seed")
+            evname = lang3("カオス・スプラウト", "Chaos Sprout", "混沌幼苗")
+            evold = lang3("カオス・シード", "chaos seed", "混沌种子")
             if ( evoismale(tc@PE) ) {
                 cdata(CDATA_PIC, tc@PE) = xy2pic(22, 15)
             }
@@ -2034,8 +2034,8 @@
             cdata(CDATA_WEIGHT, tc@PE) += rnd(10) + 30
             gosub *custom_enemy_evolution_finish
             if ( p@PE(1) == 0 ) {
-                evname = lang("カオス・プラント", "Chaos Plant")
-                evold = lang("カオス・スプラウト", "Chaos Sprout")
+                evname = lang3("カオス・プラント", "Chaos Plant", "混沌植物")
+                evold = lang3("カオス・スプラウト", "Chaos Sprout", "混沌幼苗")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(6, 28)
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 skillmod SKILL_ATTR_STR, tc@PE, 15000
@@ -2050,7 +2050,7 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CATERPILLAR_SNIPER ) {
         if ( p@PE == 0 ) {
             evname = lang("天虫", "God Moth")
-            evold = lang("芋虫スナイパー", "caterpillar sniper")
+            evold = lang3("芋虫スナイパー", "caterpillar sniper", "芋虫狙击手")
             cdata(CDATA_PIC, tc@PE) = xy2pic(14, 30)
             skillmod SKILL_ATTR_LIFE, tc@PE, 20000
             skillmod SKILL_ATTR_SPD, tc@PE, 30000
@@ -2062,14 +2062,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLUE_BUBBLE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_BUBBLE ) {
         if ( p@PE == 0 ) {
-            evname = lang("ボブルバブル", "Bobble Bubble")
+            evname = lang3("ボブルバブル", "Bobble Bubble", "波布泡泡")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BLUE_BUBBLE ) {
-                evold = lang("ブルーバブル", "blue bubble")
+                evold = lang3("ブルーバブル", "blue bubble", "蓝泡泡")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(6, 10) + COLOR_BLUE * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BUBBLE ) {
-                evold = lang("バブル", "bubble")
+                evold = lang3("バブル", "bubble", "泡泡")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(6, 10)
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
@@ -2083,8 +2083,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PUPPET ) {
         if ( p@PE == 0 ) {
-            evname = lang("魔闘人形", "Battle Puppet")
-            evold = lang("パペット", "puppet")
+            evname = lang3("魔闘人形", "Battle Puppet", "魔斗人偶")
+            evold = lang3("パペット", "puppet", "木偶")
             cdata(CDATA_PIC, tc@PE) = xy2pic(13, 28)
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -2095,14 +2095,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_THIEF | cdata(CDATA_ID, tc@PE) == CREATURE_ID_ROBBER ) {
         if ( p@PE == 0 ) {
-            evname = lang("義賊", "Gizoku")
+            evname = lang3("義賊", "Gizoku", "义贼")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_THIEF ) {
-                evold = lang("見習い盗賊", "thief")
+                evold = lang3("見習い盗賊", "thief", "见习盗贼")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 10)
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ROBBER ) {
-                evold = lang("強盗", "robber")
+                evold = lang3("強盗", "robber", "强盗")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(5, 10) + COLOR_RED * COLOR_TINT_MULT
                 skillmod SKILL_ATTR_SPD, tc@PE, 15000
             }
@@ -2114,8 +2114,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_NURSE ) {
         if ( p@PE == 0 ) {
-            evname = lang("白衣のレッドクロス", "Red Cross")
-            evold = lang("白衣のナース", "nurse")
+            evname = lang3("白衣のレッドクロス", "Red Cross", "白衣红十字")
+            evold = lang3("白衣のナース", "nurse", "白衣护士")
             cdata(CDATA_PIC, tc@PE) = xy2pic(24, 4)
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -2126,8 +2126,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FALLEN_SOLDIER ) {
         if ( p@PE == 0 ) {
-            evname = lang("不屈の闘将", "Indomitable General")
-            evold = lang("敗残兵", "fallen soldier")
+            evname = lang3("不屈の闘将", "Indomitable General", "不屈斗将")
+            evold = lang3("敗残兵", "fallen soldier", "残兵")
             cdata(CDATA_PIC, tc@PE) = xy2pic(13, 29)
             skillmod SKILL_ATTR_LIFE, tc@PE, 25000
             skillmod SKILL_ATTR_SPD, tc@PE, 15000
@@ -2137,7 +2137,7 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_LITTLE_BOY ) {
         if ( p@PE == 0 ) {
-            evname = lang("少年スカウト", "boy scout")
+            evname = lang3("少年スカウト", "boy scout", "少年斥候")
             evold = lang("少年", "little boy")
             cdata(CDATA_PIC, tc@PE) = xy2pic(7, 33)
             skillmod SKILL_ATTR_SPD, tc@PE, 10000
@@ -2146,8 +2146,8 @@
             skillmod SKILL_NORMAL_CARPENTRY, tc@PE, 10000
             gosub *custom_enemy_evolution_finish
             if ( p@PE == 0 ) {
-                evname = lang("闘拳男士", "battle boy")
-                evold = lang("少年スカウト", "boy scout")
+                evname = lang3("闘拳男士", "battle boy", "斗拳男士")
+                evold = lang3("少年スカウト", "boy scout", "少年斥候")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(8, 33)
                 skillmod SKILL_ATTR_SPD, tc@PE, 15000
                 skillmod SKILL_ATTR_STR, tc@PE, 15000
@@ -2158,8 +2158,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BUTLER ) {
         if ( p@PE == 0 ) {
-            evname = lang("執事羊", "sheep butler")
-            evold = lang("執事", "butler")
+            evname = lang3("執事羊", "sheep butler", "执事羊")
+            evold = lang3("執事", "butler", "执事")
             cdata(CDATA_PIC, tc@PE) = xy2pic(9, 33)
             skillmod SKILL_ATTR_LIFE, tc@PE, 10000
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -2169,8 +2169,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_BISQUE_DOLL ) {
         if ( p@PE == 0 ) {
-            evname = lang("ビスクドールズ", "bisque dolls")
-            evold = lang("ビスクドール", "bisque doll")
+            evname = lang3("ビスクドールズ", "bisque dolls", "比斯克玩偶群")
+            evold = lang3("ビスクドール", "bisque doll", "比斯克玩偶")
             cdata(CDATA_PIC, tc@PE) = xy2pic(10, 33)
             skillmod SKILL_ATTR_MAG, tc@PE, 20000
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -2181,12 +2181,12 @@
         if ( p@PE == 0 ) {
             evname = lang("王躯", "king orc")
             if ( cdata(CDATA_ID, tc@PE) == 17 ) {
-                evold = lang("オーク", "orc")
+                evold = lang3("オーク", "orc", "兽人")
                 cdata(CDATA_PIC, tc@PE) = 953 + 17 * 1000
                 skillmod SKILL_ATTR_SPD, tc@PE, 15000
             }
             if ( cdata(CDATA_ID, tc@PE) == 20 ) {
-                evold = lang("オークの戦士", "orc warrior")
+                evold = lang3("オークの戦士", "orc warrior", "兽人战士")
                 cdata(CDATA_PIC, tc@PE) = 953
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
@@ -2199,8 +2199,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_PORC ) {
         if ( p@PE == 0 ) {
-            evname = lang("バーニングポーク", "burning pork")
-            evold = lang("ポーク", "porc")
+            evname = lang3("バーニングポーク", "burning pork", "燃烧猪排")
+            evold = lang3("ポーク", "porc", "猪排")
             cdata(CDATA_PIC, tc@PE) = 847
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -2210,8 +2210,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CTHULHICK ) {
         if ( p@PE == 0 ) {
-            evname = lang("九頭竜姫", "cthulhime")
-            evold = lang("クトゥルヒナ", "cthulhick")
+            evname = lang3("九頭竜姫", "cthulhime", "九头龙姬")
+            evold = lang3("クトゥルヒナ", "cthulhick", "克苏鲁希娜")
             cdata(CDATA_PIC, tc@PE) = xy2pic(16, 33)
             cdata(CDATA_HEIGHT, tc@PE) = rnd(30) + 110
             cdata(CDATA_WEIGHT, tc@PE) = rnd(10) + 25
@@ -2224,8 +2224,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_ASURA ) {
         if ( p@PE == 0 ) {
-            evname = lang("阿修羅王", "asura king")
-            evold = lang("阿修羅", "asura")
+            evname = lang3("阿修羅王", "asura king", "阿修罗王")
+            evold = lang3("阿修羅", "asura", "阿修罗")
             cdata(CDATA_PIC, tc@PE) = xy2pic(30, 28)
             skillmod SKILL_ATTR_STR, tc@PE, 30000
             skillmod SKILL_ATTR_SPD, tc@PE, 20000
@@ -2235,8 +2235,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MITRA ) {
         if ( p@PE == 0 ) {
-            evname = lang("ミスラ", "misra")
-            evold = lang("ミトラ", "mitra")
+            evname = lang3("ミスラ", "misra", "密斯拉")
+            evold = lang3("ミトラ", "mitra", "密特拉")
             cdata(CDATA_PIC, tc@PE) = 954 + 2 * 1000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_PER, tc@PE, 20000
@@ -2246,8 +2246,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_VARUNA ) {
         if ( p@PE == 0 ) {
-            evname = lang("水天のヴァルナ", "suiten")
-            evold = lang("ヴァルナ", "varuna")
+            evname = lang3("水天のヴァルナ", "suiten", "水天伐楼那")
+            evold = lang3("ヴァルナ", "varuna", "伐楼那")
             cdata(CDATA_PIC, tc@PE) = 954 + 3 * 1000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
             skillmod SKILL_ATTR_DEX, tc@PE, 10000
@@ -2257,14 +2257,14 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEFORMED_EYE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_IMPURE_EYE ) {
         if ( p@PE == 0 ) {
-            evname = lang("メニーアイズ", "many eyes")
+            evname = lang3("メニーアイズ", "many eyes", "多眼怪")
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEFORMED_EYE ) {
-                evold = lang("異形の目", "deformed eye")
+                evold = lang3("異形の目", "deformed eye", "异形之眼")
                 cdata(CDATA_PIC, tc@PE) = xy2pic(17, 31)
                 skillmod SKILL_ATTR_SPD, tc@PE, 20000
             }
             if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_IMPURE_EYE ) {
-                evold = lang("不浄なる瞳", "impure eye")
+                evold = lang3("不浄なる瞳", "impure eye", "不净之瞳")
                 cdata(CDATA_PIC, tc@PE) = 1040 + 3 * 1000
                 skillmod SKILL_ATTR_SPD, tc@PE, 10000
             }
@@ -2279,24 +2279,24 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FLOATING_EYE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_EYE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_MAD_GAZE | cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEATH_GAZE ) {
         if ( p@PE == 0 ) {
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("邪視女子", "evil eye girl")
+                evname = lang3("邪視女子", "evil eye girl", "邪视女")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FLOATING_EYE ) {
-                    evold = lang("フローティングアイ", "floating eye")
+                    evold = lang3("フローティングアイ", "floating eye", "浮游眼")
                     cdata(CDATA_PIC, tc@PE) = xy2pic(17, 33)
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_CHAOS_EYE ) {
-                    evold = lang("カオスアイ", "chaos eye")
+                    evold = lang3("カオスアイ", "chaos eye", "混沌眼")
                     cdata(CDATA_PIC, tc@PE) = 1106 + 8 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 15000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_MAD_GAZE ) {
-                    evold = lang("マッドゲイズ", "mad gaze")
+                    evold = lang3("マッドゲイズ", "mad gaze", "疯狂凝视")
                     cdata(CDATA_PIC, tc@PE) = 1106 + 4 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_DEATH_GAZE ) {
-                    evold = lang("デスゲイズ", "death gaze")
+                    evold = lang3("デスゲイズ", "death gaze", "死亡凝视")
                     cdata(CDATA_PIC, tc@PE) = 1106 + 3 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 10000
                 }
@@ -2312,8 +2312,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_TALON_SOLDIER ) {
         if ( p@PE == 0 ) {
-            evname = lang("神獣爪兵", "god talon soldier")
-            evold = lang("獣爪兵", "talon soldier")
+            evname = lang3("神獣爪兵", "god talon soldier", "神兽爪兵")
+            evold = lang3("獣爪兵", "talon soldier", "兽爪兵")
             cdata(CDATA_PIC, tc@PE) = xy2pic(18, 31)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 20000
@@ -2324,8 +2324,8 @@
     }
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_FIN_CROCODILE ) {
         if ( p@PE == 0 ) {
-            evname = lang("シピルトントリ", "cipiltontli")
-            evold = lang("白鰐", "fin crocodile")
+            evname = lang3("シピルトントリ", "cipiltontli", "西皮尔顿鸟")
+            evold = lang3("白鰐", "fin crocodile", "白鳄")
             cdata(CDATA_PIC, tc@PE) = xy2pic(18, 33)
             skillmod SKILL_ATTR_SPD, tc@PE, 50000
             skillmod SKILL_ATTR_STR, tc@PE, 30000
@@ -2337,19 +2337,19 @@
     if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_DEAD | cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_CHAOS | cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_MURDERER ) {
         if ( p@PE == 0 ) {
             if ( evoismale(tc@PE) ) {
-                evname = lang("決まり手", "hands of the winner")
+                evname = lang3("決まり手", "hands of the winner", "决胜技")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_DEAD ) {
-                    evold = lang("亡者の手", "hand of the dead")
+                    evold = lang3("亡者の手", "hand of the dead", "亡者之手")
                     cdata(CDATA_PIC, tc@PE) = xy2pic(19, 31)
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_CHAOS ) {
-                    evold = lang("混沌の手", "hand of the chaos")
+                    evold = lang3("混沌の手", "hand of the chaos", "混沌之手")
                     cdata(CDATA_PIC, tc@PE) = 1042 + 18 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 15000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_MURDERER ) {
-                    evold = lang("殺人鬼の手", "hand of the murderer")
+                    evold = lang3("殺人鬼の手", "hand of the murderer", "杀人鬼之手")
                     cdata(CDATA_PIC, tc@PE) = 1042 + 16 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 10000
                 }
@@ -2362,19 +2362,19 @@
                 gosub *custom_enemy_evolution_finish
             }
             if ( evoisfemale(tc@PE) ) {
-                evname = lang("姫オオテグチ", "hime ooteguchi")
+                evname = lang3("姫オオテグチ", "hime ooteguchi", "公主大嘴")
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_DEAD ) {
-                    evold = lang("亡者の手", "hand of the dead")
+                    evold = lang3("亡者の手", "hand of the dead", "亡者之手")
                     cdata(CDATA_PIC, tc@PE) = xy2pic(21, 33)
                     skillmod SKILL_ATTR_SPD, tc@PE, 20000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_CHAOS ) {
-                    evold = lang("混沌の手", "hand of the chaos")
+                    evold = lang3("混沌の手", "hand of the chaos", "混沌之手")
                     cdata(CDATA_PIC, tc@PE) = 1110 + 18 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 15000
                 }
                 if ( cdata(CDATA_ID, tc@PE) == CREATURE_ID_HAND_OF_THE_MURDERER ) {
-                    evold = lang("殺人鬼の手", "hand of the murderer")
+                    evold = lang3("殺人鬼の手", "hand of the murderer", "杀人鬼之手")
                     cdata(CDATA_PIC, tc@PE) = 1110 + 16 * 1000
                     skillmod SKILL_ATTR_SPD, tc@PE, 10000
                 }

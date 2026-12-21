@@ -123,28 +123,28 @@
 
 	}
 	else {
-		locvar_matgetmain_s = "マテリアル:" + matname(matgetmain_arg1) + "を" + locvar_matgetmain_n + "個"
+		locvar_matgetmain_s = localText("マテリアル:", "材料:") + matname(matgetmain_arg1) + localText("を", "把") + locvar_matgetmain_n + localText("個", "个")
 		snd SOUNDLIST_ALERT1
 		if ( matgetmain_arg3 == 1 ) {
-			locvar_matgetmain_s += "掘り当てた。"
+			locvar_matgetmain_s += localText("掘り当てた。", "挖到了。")
 		}
 		if ( matgetmain_arg3 == 2 ) {
-			locvar_matgetmain_s += "釣り上げた。"
+			locvar_matgetmain_s += localText("釣り上げた。", "钓上来了。")
 		}
 		if ( matgetmain_arg3 == 3 ) {
-			locvar_matgetmain_s += "採取した。"
+			locvar_matgetmain_s += localText("採取した。", "采集了。")
 		}
 		if ( matgetmain_arg3 == 4 ) {
-			locvar_matgetmain_s += "回収した。"
+			locvar_matgetmain_s += localText("回収した。", "回收了。")
 		}
 		if ( matgetmain_arg3 == 5 ) {
-			locvar_matgetmain_s += "見つけた。"
+			locvar_matgetmain_s += localText("見つけた。", "发现了。")
 		}
 		if ( matgetmain_arg3 == 6 ) {
-			locvar_matgetmain_s += "受け取った。"
+			locvar_matgetmain_s += localText("受け取った。", "收到了。")
 		}
 		if ( matgetmain_arg3 == 0 ) {
-			locvar_matgetmain_s += "入手した。"
+			locvar_matgetmain_s += localText("入手した。", "获得了。")
 		}
 	}
 	txtef COLOR_BLUE
@@ -157,9 +157,9 @@
 		locvar_matgetmain_n = 1
 	}
 	mat(matdelmain_arg1) -= locvar_matgetmain_n
-	locvar_matgetmain_s = lang("マテリアル:" + matname(matdelmain_arg1) + "を" + locvar_matgetmain_n + "個失った", "" + locvar_matgetmain_n + " " + matname(matdelmain_arg1) + " was consumed.")
+	locvar_matgetmain_s = lang(localText("マテリアル:", "材料:") + matname(matdelmain_arg1) + localText("を", "把") + locvar_matgetmain_n + localText("個失った", "个丢失了"), "" + locvar_matgetmain_n + " " + matname(matdelmain_arg1) + " was consumed.")
 	txtef COLOR_BLUE
-	txt lang(locvar_matgetmain_s + "(残り " + mat(matdelmain_arg1) + "個) ", locvar_matgetmain_s + " (" + mat(matdelmain_arg1) + " remaining.)")
+	txt lang(locvar_matgetmain_s + localText("(残り ", "(剩余 ") + mat(matdelmain_arg1) + localText("個) ", "个) "), locvar_matgetmain_s + " (" + mat(matdelmain_arg1) + " remaining.)")
 	return
 
 *com_product
@@ -216,12 +216,12 @@
 *com_product_loop
 	redraw 0
 	page_check
-	s = lang("生産品の選択", "Production"), strhint2 + strhint3b
+	s = lang3("生産品の選択", "Production", "选择产品"), strhint2 + strhint3b
 	display_window (windoww - 640) / 2 + inf_screenx, winposy(448), 640, 448
-	display_topic lang("生産品", "Product"), wx + 28, wy + 36
-	display_topic lang("説明", "Detail"), wx + 296, wy + 36
-	display_topic lang("詳細", "Requirement"), wx + 28, wy + 258
-	display_topic lang("必要素材", "Material"), wx + 28, wy + 304
+	display_topic lang3("生産品", "Product", "产品"), wx + 28, wy + 36
+	display_topic lang3("説明", "Detail", "说明"), wx + 296, wy + 36
+	display_topic lang3("詳細", "Requirement", "详细"), wx + 28, wy + 258
+	display_topic lang3("必要素材", "Material", "所需素材"), wx + 28, wy + 304
 	keyrange = 0
 	repeat pagesize
 		p = pagesize * page + cnt
@@ -250,18 +250,18 @@
 			if ( invctrl == 0 ) {
 				gosub *recipe_ref
 				font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
-				s = lang("必要スキル: ", "Skill needed: ")
+				s = lang3("必要スキル: ", "Skill needed: ", "所需技能: ")
 				if ( matval == SKILL_NORMAL_ALCHEMY ) {
-					s += lang("錬金術", "Alchemy")
+					s += lang3("錬金術", "Alchemy", "炼金术")
 				}
 				if ( matval == SKILL_NORMAL_CARPENTRY ) {
 					s += lang("工作", "Carpentry")
 				}
 				if ( matval == SKILL_NORMAL_JEWELER ) {
-					s += lang("宝石細工", "Jeweler")
+					s += lang3("宝石細工", "Jeweler", "宝石加工")
 				}
 				if ( matval == SKILL_NORMAL_TAILORING ) {
-					s += lang("裁縫", "Tailoring")
+					s += lang3("裁縫", "Tailoring", "裁缝")
 				}
 				s += " " + matval(1) + "(" + sdata(matval, CHARA_PLAYER) + ")"
 				if ( matval(1) <= sdata(matval, CHARA_PLAYER) ) {
@@ -295,7 +295,7 @@
 
 	    preparePicItem p(1), 0
 
-		s(1) = lang("アイテム[" + s + "]", "Make [" + s + "]")
+		s(1) = lang(localText("アイテム[", "物品[") + s + "]", "Make [" + s + "]")
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		if ( int(listn(0, p)) == (-1) ) {
 			p(2) = 3
@@ -337,7 +337,7 @@
 		s = ioriginalnameref(matid)
 		if ( prodcheck() == (-1) ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("生産の条件を満たしてない。", "You don't meet the requirements to create the item.")
+			txt lang3("生産の条件を満たしてない。", "You don't meet the requirements to create the item.", "未满足生产条件。")
 			goto *com_product_loop
 		}
 		if ( inv_getspace() == 0 ) {
@@ -366,7 +366,7 @@
 		itemcreate 0, p, -1, -1, 0
 		inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_NORMAL
 		item_identify ci, ITEM_KNOWN_FULL
-		txt lang(itemname(ci, 1) + "を製造した。", "You produced " + itemname(ci, 1) + ".")
+		txt lang(itemname(ci, 1) + localText("を製造した。", "制造了。"), "You produced " + itemname(ci, 1) + ".")
 		item_stack CHARA_PLAYER, ci, 1
 		if ( matval == SKILL_NORMAL_ALCHEMY ) {
 			gdata(GDATA_FLAG_CREATED_BY_ALCHEMY)++
@@ -430,8 +430,8 @@
 	redraw 0
 	s = strhint2 + strhint3b
 	showscroll wx, wy, ww, wh
-	display_topic lang("所持マテリアル", "Name"), wx + 38, wy + 36
-	display_topic lang("説明", "Detail"), wx + 296, wy + 36
+	display_topic lang3("所持マテリアル", "Name", "持有素材"), wx + 38, wy + 36
+	display_topic lang3("説明", "Detail", "说明"), wx + 296, wy + 36
 	keyrange = 0
 	repeat pagesize
 		p = pagesize * page + cnt

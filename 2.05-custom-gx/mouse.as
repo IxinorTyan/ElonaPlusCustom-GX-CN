@@ -54,7 +54,7 @@
 	return
 
 #deffunc gxChoice str gxJPLabel, str gxENLabel, str gxCNLabel, str gxCommand, int gxAim
-	gxLabels(gxRows) = gxLoc(lang(gxJPLabel, gxENLabel), gxCNLabel)
+	gxLabels(gxRows) = lang3(gxJPLabel, gxENLabel, gxCNLabel)
 	gxKeys(gxRows) = gxCommand
 	gxDirect(gxRows) = gxAim
 	gxRows++
@@ -148,7 +148,7 @@
 					color 255, 246, 209
 				}
 				pos gxMenuX + 21, gxRowY + 4
-				gxMes gxLabels(cnt)
+				mes gxLabels(cnt)
 			loop
 			redraw 1
 			gxLast = gxHover

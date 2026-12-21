@@ -40,11 +40,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("戦士", "Warrior")
+			classname = lang3("戦士", "Warrior", "战士")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("戦士", "Warrior")
-			buff = lang("戦士は己の肉体を武器に、立ちはだかるものを破壊し突き進みます。魔法の扱いには向いていませんが、その高い戦闘能力には目を見張るものがあります。＊[猛攻] 追加打撃の発生率上昇。", "The Warrior. With working knowledge of all things stabby, bashy, choppy, and shooty, anything in a Warrior's hands is bad news for their enemies. No mere thug, they have knowledge of tactics to bring even the strongest down, and are trained early on to be comfortable in all kinds of armor and shields. Warriors are personifications of the adage \"If violence isn't working, you are obviously not using enough of it.\" *[Onslaught] Increased chance for an additional melee attack.")
+			classname = lang3("戦士", "Warrior", "战士")
+			buff = lang3("戦士は己の肉体を武器に、立ちはだかるものを破壊し突き進みます。魔法の扱いには向いていませんが、その高い戦闘能力には目を見張るものがあります。＊[猛攻] 追加打撃の発生率上昇。", "The Warrior. With working knowledge of all things stabby, bashy, choppy, and shooty, anything in a Warrior's hands is bad news for their enemies. No mere thug, they have knowledge of tactics to bring even the strongest down, and are trained early on to be comfortable in all kinds of armor and shields. Warriors are personifications of the adage \"If violence isn't working, you are obviously not using enough of it.\" *[Onslaught] Increased chance for an additional melee attack.", "战士以自身肉体为武器，破坏阻挡之物并突进。虽不擅长魔法，但其高战斗能力令人瞩目。＊[猛攻] 追加打击发生率上升。")
 			p(0) = 10
 			p(1) = 10
 			p(2) = 2
@@ -98,11 +98,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("遺跡荒らし", "Thief")
+			classname = lang3("遺跡荒らし", "Thief", "遗迹破坏者")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("遺跡荒らし", "Thief")
-			buff = lang("遺跡荒らしは、財宝を目当てに墓や遺跡から貴重品を持ち出すことで生計をたてています。彼らにはそこそこの戦闘能力と、商人と駆け引きをするために必要な才能があります。＊[奇襲] 戦闘態勢を取っていない敵対キャラクターへの攻撃が確実にクリティカル。", "The Thief. Good with swords and bows, though not a believer of a fair fight. Prefers to avoid taking hits if possible. Can dual wield if the weapons aren't too heavy. Years of dealing with fences have given the Thief skills with negotiating a better deal. A firm believer in the adage \"What's yours is mine, and what's mine is mine. See that guy over there, his stuff? Mine too.\" *[Ambush] Guaranteed criticals against enemies that aren't aware of your presence.")
+			classname = lang3("遺跡荒らし", "Thief", "遗迹破坏者")
+			buff = lang3("遺跡荒らしは、財宝を目当てに墓や遺跡から貴重品を持ち出すことで生計をたてています。彼らにはそこそこの戦闘能力と、商人と駆け引きをするために必要な才能があります。＊[奇襲] 戦闘態勢を取っていない敵対キャラクターへの攻撃が確実にクリティカル。", "The Thief. Good with swords and bows, though not a believer of a fair fight. Prefers to avoid taking hits if possible. Can dual wield if the weapons aren't too heavy. Years of dealing with fences have given the Thief skills with negotiating a better deal. A firm believer in the adage \"What's yours is mine, and what's mine is mine. See that guy over there, his stuff? Mine too.\" *[Ambush] Guaranteed criticals against enemies that aren't aware of your presence.", "遗迹掠夺者以从坟墓和遗迹中取出贵重品换取财宝为生。他们具备相当的战斗能力，以及和商人讨价还价所需的才能。＊[奇袭] 对未进入战斗态势的敌对角色攻击必定暴击。")
 			p(0) = 4
 			p(1) = 4
 			p(2) = 8
@@ -153,11 +153,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("魔法使い", "Wizard")
+			classname = lang3("魔法使い", "Wizard", "魔法师")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("魔法使い", "Wizard")
-			buff = lang("魔法使いは、その名のとおり魔法の知識に長けています。魔法使いの生死は、魔法書の取得と管理にかかっています。＊[魔力循環] 魔法の消費ＭＰを減少。", "The Wizard. Master of the Arcane, the Eldritch, and the Esoteric. A pity all those years have left little time to build muscles or quick reflexes. Still, they do have some small skill with staff and short sword. And while they start out so feeble putits scare them, with a few books under their belt, and a little practice, a Wizard will soon decimate legions. Their motto: \"If it's not on fire now, it will be soon\". *[Magic Circulation] The MP cost of spells is reduced.")
+			classname = lang3("魔法使い", "Wizard", "魔法师")
+			buff = lang3("魔法使いは、その名のとおり魔法の知識に長けています。魔法使いの生死は、魔法書の取得と管理にかかっています。＊[魔力循環] 魔法の消費ＭＰを減少。", "The Wizard. Master of the Arcane, the Eldritch, and the Esoteric. A pity all those years have left little time to build muscles or quick reflexes. Still, they do have some small skill with staff and short sword. And while they start out so feeble putits scare them, with a few books under their belt, and a little practice, a Wizard will soon decimate legions. Their motto: \"If it's not on fire now, it will be soon\". *[Magic Circulation] The MP cost of spells is reduced.", "魔法师正如其名，精通魔法知识。魔法师的生死取决于魔法书的获取与管理。＊[魔力循环] 减少魔法消耗MP。")
 			p(0) = 0
 			p(1) = 0
 			p(2) = 0
@@ -207,11 +207,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("農民", "Farmer")
+			classname = lang3("農民", "Farmer", "农民")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("農民", "Farmer")
-			buff = lang("農民は生産を得意とする職業です。彼らは我慢強く、またある程度の身体能力を持っています。＊[ハーヴェスト] 首狩りが発動しやすい。", "The Farmer. While not a steely-thewed Warrior or or well read Mage, the farmer is a Jack-of All-Trades. Good with a polearm from threshing grain, and good bargainers with their deals with merchants, they have working knowledge of just about every trade there is. As such, they never go hungry, as there's always something someone will pay dearly to get done. Their motto: \"Anything worth doing is best done yourself\". *[Harvest] Heightened chance to invoke decapitation.")
+			classname = lang3("農民", "Farmer", "农民")
+			buff = lang3("農民は生産を得意とする職業です。彼らは我慢強く、またある程度の身体能力を持っています。＊[ハーヴェスト] 首狩りが発動しやすい。", "The Farmer. While not a steely-thewed Warrior or or well read Mage, the farmer is a Jack-of All-Trades. Good with a polearm from threshing grain, and good bargainers with their deals with merchants, they have working knowledge of just about every trade there is. As such, they never go hungry, as there's always something someone will pay dearly to get done. Their motto: \"Anything worth doing is best done yourself\". *[Harvest] Heightened chance to invoke decapitation.", "农民是擅长生产的职业。他们忍耐力强，并具备一定的身体素质。＊[收割] 斩首容易发动。")
 			p(0) = 5
 			p(1) = 5
 			p(2) = 2
@@ -260,11 +260,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("プレデター", "Predator")
+			classname = lang3("プレデター", "Predator", "掠食者")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("プレデター", "Predator")
-			buff = lang("プレデターは基本的に装備品を身に付けず、格闘のみで戦う職業です。その洗練された動きから高い近接戦闘能力を誇ります。＊[強襲] クリティカル率上昇。", "The Predator is a fighter that relies on the strength of their own body rather than equipment. They boast exceptionally high melee combat abilities. *[Assault] Increased rate of critical strikes.")
+			classname = lang3("プレデター", "Predator", "掠食者")
+			buff = lang3("プレデターは基本的に装備品を身に付けず、格闘のみで戦う職業です。その洗練された動きから高い近接戦闘能力を誇ります。＊[強襲] クリティカル率上昇。", "The Predator is a fighter that relies on the strength of their own body rather than equipment. They boast exceptionally high melee combat abilities. *[Assault] Increased rate of critical strikes.", "掠夺者基本不穿戴装备，仅凭格斗战斗。凭借精炼的动作，拥有高近战能力。＊[强袭] 暴击率提升。")
 			p(0) = 8
 			p(1) = 11
 			p(2) = 8
@@ -312,11 +312,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("狩人", "Archer")
+			classname = lang3("狩人", "Archer", "猎人")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("狩人", "Archer")
-			buff = lang("狩人は遠隔攻撃のスペシャリストです。多少の打撃能力もありますが、大抵は敵の接近を許さずに倒すことができるでしょう。＊[鷹の眼] 命中率上昇。", "The Archer. Skilled in the ways of the forest and hunting, they are master marksmen, and don't see why one should hunt monster any different than a deer. Skilled with the Short Sword, the axe, and of course all types of bows, plus a few skills they picked up on their long trips in the woods. Firm believers that \"Anything dead over THERE will not be bothering me HERE\". *[Hawk Eye] Increases hit chance.")
+			classname = lang3("狩人", "Archer", "猎人")
+			buff = lang3("狩人は遠隔攻撃のスペシャリストです。多少の打撃能力もありますが、大抵は敵の接近を許さずに倒すことができるでしょう。＊[鷹の眼] 命中率上昇。", "The Archer. Skilled in the ways of the forest and hunting, they are master marksmen, and don't see why one should hunt monster any different than a deer. Skilled with the Short Sword, the axe, and of course all types of bows, plus a few skills they picked up on their long trips in the woods. Firm believers that \"Anything dead over THERE will not be bothering me HERE\". *[Hawk Eye] Increases hit chance.", "猎人是远程攻击专家。虽有一定打击能力，但大多能不让敌人接近就将其击倒。＊[鹰眼] 命中率提升。")
 			p(0) = 6
 			p(1) = 4
 			p(2) = 8
@@ -367,11 +367,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("魔法戦士", "Warmage")
+			classname = lang3("魔法戦士", "Warmage", "魔法战士")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("魔法戦士", "Warmage")
-			buff = lang("魔法戦士は戦士と魔法使いの中間的な職業で、より打撃に重点を置いています。魔法を使いこなすためにも、バランスをとり成長させることが必要でしょう。＊[精神統一] 詠唱ペナルティ緩和。", "The Warmage. Not really a Wizard, not really a Warrior, the Warmage is a believer that stabbing things that are on fire is better than just stabbing them or setting them on fire. Good with swords, armor, books and casting. Their only weakness is that without specialization, they won't truly excel in a field. Still when your motto is: \"Everything worth doing is worth overdoing\", you don't really care. *[Unified Mind] Increased chance to successfully cast spells.")
+			classname = lang3("魔法戦士", "Warmage", "魔法战士")
+			buff = lang3("魔法戦士は戦士と魔法使いの中間的な職業で、より打撃に重点を置いています。魔法を使いこなすためにも、バランスをとり成長させることが必要でしょう。＊[精神統一] 詠唱ペナルティ緩和。", "The Warmage. Not really a Wizard, not really a Warrior, the Warmage is a believer that stabbing things that are on fire is better than just stabbing them or setting them on fire. Good with swords, armor, books and casting. Their only weakness is that without specialization, they won't truly excel in a field. Still when your motto is: \"Everything worth doing is worth overdoing\", you don't really care. *[Unified Mind] Increased chance to successfully cast spells.", "魔法战士是战士与魔法师的中间职业，更侧重打击。为精通魔法，需平衡成长。＊[精神统一] 咏唱惩罚减轻。")
 			p(0) = 6
 			p(1) = 6
 			p(2) = 2
@@ -422,11 +422,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("観光客", "Tourist")
+			classname = lang3("観光客", "Tourist", "观光客")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("観光客", "Tourist")
-			buff = lang("観光客はこの世界における伝統的な職業で、予想を裏切らないほど軟弱です。＊[不用心] スリに奪われる金額が多い。", "The Tourist. They have no strengths, they have no weaknesses. They don't have anything really. Oh they can fish, I'll give you that, but if you want a real challenge to build something from the ground up, this is the way to go. After all, you have to teach them everything. Only for those who have a good amount of time to spare. You can even write your own motto if you want. *[Careless] More gold lost from being pickpocketed.")
+			classname = lang3("観光客", "Tourist", "观光客")
+			buff = lang3("観光客はこの世界における伝統的な職業で、予想を裏切らないほど軟弱です。＊[不用心] スリに奪われる金額が多い。", "The Tourist. They have no strengths, they have no weaknesses. They don't have anything really. Oh they can fish, I'll give you that, but if you want a real challenge to build something from the ground up, this is the way to go. After all, you have to teach them everything. Only for those who have a good amount of time to spare. You can even write your own motto if you want. *[Careless] More gold lost from being pickpocketed.", "观光客是这个世界传统职业，软弱得不出所料。＊[不小心] 被扒窃损失金额更多。")
 			p(0) = 0
 			p(1) = 0
 			p(2) = 0
@@ -468,11 +468,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("ピアニスト", "Pianist")
+			classname = lang3("ピアニスト", "Pianist", "钢琴家")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("ピアニスト", "Pianist")
-			buff = lang("ピアニストは演奏を生業とする孤高の職業です。彼らは常にピアノを背負っているため、重荷に耐える能力があります。＊[音楽干渉] 音属性の被ダメージを中確率で無効化。", "The Pianist. Where the Farmer has all the practical skills, the Pianist has all the impractical ones. Still, they can read a book, play a tune, make jewelry, and since they are expected to haul a piano around, they get real good with weight lifting. Their Motto: \"The whole world is my stage!\" And they believe it too. *[Musical Interference] Decent chance to nullify sound damage.")
+			classname = lang3("ピアニスト", "Pianist", "钢琴家")
+			buff = lang3("ピアニストは演奏を生業とする孤高の職業です。彼らは常にピアノを背負っているため、重荷に耐える能力があります。＊[音楽干渉] 音属性の被ダメージを中確率で無効化。", "The Pianist. Where the Farmer has all the practical skills, the Pianist has all the impractical ones. Still, they can read a book, play a tune, make jewelry, and since they are expected to haul a piano around, they get real good with weight lifting. Their Motto: \"The whole world is my stage!\" And they believe it too. *[Musical Interference] Decent chance to nullify sound damage.", "钢琴家是以演奏为生的孤高职业。因常背钢琴，能承受重负。＊[音乐干涉] 中概率无效化音属性伤害。")
 			p(0) = 6
 			p(1) = 0
 			p(2) = 4
@@ -521,11 +521,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("機工兵", "Gunner")
+			classname = lang3("機工兵", "Gunner", "机工兵")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("機工兵", "Gunner")
-			buff = lang("機工兵は機械兵装の扱いに習熟した職業です。主に銃器を用いた遠隔戦闘を得意とします。＊[弾幕] 追加射撃の発動率上昇。", "The Gunner is a master of all machine-based weaponry. They primarily fight from range using firearms. *[Barrage] Increased chance for an additional ranged attack.")
+			classname = lang3("機工兵", "Gunner", "机工兵")
+			buff = lang3("機工兵は機械兵装の扱いに習熟した職業です。主に銃器を用いた遠隔戦闘を得意とします。＊[弾幕] 追加射撃の発動率上昇。", "The Gunner is a master of all machine-based weaponry. They primarily fight from range using firearms. *[Barrage] Increased chance for an additional ranged attack.", "机工兵是精通机械兵装的职业。擅长以枪械为主的远程战斗。＊[弹幕] 追加射击发动率提升。")
 			p(0) = 0
 			p(1) = 2
 			p(2) = 5
@@ -575,11 +575,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("プリースト", "Priest")
+			classname = lang3("プリースト", "Priest", "祭司")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("プリースト", "Priest")
-			buff = lang("プリーストは魔法の能力と供に、若干の肉弾戦への適正を持っています。彼らは信仰する神から、最大限の恩恵を受けることができるでしょう。＊[慈愛] ＨＰの回復効果上昇。", "The Priest. The Faithful, the devout. They bring the words of their god to the world, one battered heretic at a time. Good with all armors, shields, divine magic, blunt weapons, and reading. The Priest is a handful, though depending on their god, they may have hidden pratfalls as well. If the motto: \"A hymn a day, will keep me away, Sinner!\" appeals to you, choose this. *[Compassion] Increases the potency of HP recovery effects.")
+			classname = lang3("プリースト", "Priest", "祭司")
+			buff = lang3("プリーストは魔法の能力と供に、若干の肉弾戦への適正を持っています。彼らは信仰する神から、最大限の恩恵を受けることができるでしょう。＊[慈愛] ＨＰの回復効果上昇。", "The Priest. The Faithful, the devout. They bring the words of their god to the world, one battered heretic at a time. Good with all armors, shields, divine magic, blunt weapons, and reading. The Priest is a handful, though depending on their god, they may have hidden pratfalls as well. If the motto: \"A hymn a day, will keep me away, Sinner!\" appeals to you, choose this. *[Compassion] Increases the potency of HP recovery effects.", "牧师兼具魔法能力与些许肉搏适性。能从信仰之神获得最大恩惠。＊[慈爱] HP回复效果提升。")
 			p(0) = 2
 			p(1) = 2
 			p(2) = 0
@@ -630,11 +630,11 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			classname = lang("クレイモア", "Claymore")
+			classname = lang3("クレイモア", "Claymore", "克莱莫")
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			classname = lang("クレイモア", "Claymore")
-			buff = lang("クレイモアは半人半妖の血が流れる俊敏な剣士です。銀眼の斬殺者と呼ばれる彼女達は、身の丈ほどの長さの大剣を自在に扱います。耐久力は低めですが、軽いみのこなしと敏感な目で、相手の攻撃を軽々とかわすことができます。＊[旋空剣] 稀に完全貫通攻撃を発動。", "The Claymore. Half-human, with silver eyes and inhuman evasive capabilities, the Claymores are a mostly female class, as the males have... problems. Their weapon of choice is the Claymore, hence their name, and they prefer light armor, relying on their great speed and skills of evasion to protect them. They heal fast, but the healing comes at a price. Their bodies are unstable, their motto unknown. *[Drill Sword] Small chance of throwing an absolute piercing attack.")
+			classname = lang3("クレイモア", "Claymore", "克莱莫")
+			buff = lang3("クレイモアは半人半妖の血が流れる俊敏な剣士です。銀眼の斬殺者と呼ばれる彼女達は、身の丈ほどの長さの大剣を自在に扱います。耐久力は低めですが、軽いみのこなしと敏感な目で、相手の攻撃を軽々とかわすことができます。＊[旋空剣] 稀に完全貫通攻撃を発動。", "The Claymore. Half-human, with silver eyes and inhuman evasive capabilities, the Claymores are a mostly female class, as the males have... problems. Their weapon of choice is the Claymore, hence their name, and they prefer light armor, relying on their great speed and skills of evasion to protect them. They heal fast, but the healing comes at a price. Their bodies are unstable, their motto unknown. *[Drill Sword] Small chance of throwing an absolute piercing attack.", "克莱莫是流淌半人半妖之血的敏捷剑士。被称为银眼斩杀者的她们，能自如操纵身长般的大剑。耐久较低，但轻盈身法与敏锐目光能轻松闪避对手攻击。＊[旋空剑] 稀有发动完全贯通攻击。")
 			p(0) = 9
 			p(1) = 3
 			p(2) = 7

@@ -311,8 +311,8 @@
 	else {
 		stick a@tcg
 		if ( a@tcg ) {
-			promptAdd lang("降参する", "Escape?"), "a"
-			promptAdd lang("降参する", "No"), "b"
+			promptAdd lang3("降参する", "Escape?", "投降"), "a"
+			promptAdd lang3("降参する", "No", "投降"), "b"
 			val = basex@tcg + 420, basey@tcg + 230, 200, 1
 			gosub *prompt_key@
 			if ( rtval == 0 ) {

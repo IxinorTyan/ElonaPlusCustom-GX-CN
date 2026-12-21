@@ -502,7 +502,7 @@
 				}
 				if ( voidboss@NT(0, target@NT) == CREATURE_ID_ORPHE_THE_PRINCE_OF_LOST_KINGDOM ) {
 					cdata(CDATA_PIC, rc) = rnd(xy2pic(0, 1)) * 2 + 1 + cdata(CDATA_SEX, rc)
-					cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, rc) + "の" + randomname(), "<" + randomname() + ">, " + random_title())
+					cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, rc) + localText("の", "的") + randomname(), "<" + randomname() + ">, " + random_title())
 				}
 				cdata(CDATA_RELATION, rc) = -3
 				cdata(CDATA_RELATION_ORG, rc) = -3
@@ -513,7 +513,7 @@
 	adata(ADATA_BOSS, gdata(GDATA_AREA)) = bossrc@NT
 	txtef COLOR_RED
 	txtmore
-	txt lang("気をつけろ！この階は" + mapname(gdata(GDATA_AREA)) + "の守護者、" + cdatan(CDATAN_NAME, bossrc@NT) + "によって守られている。", "Be aware! This level is guarded by the lord of " + mapname(gdata(GDATA_AREA)) + ", " + cdatan(CDATAN_NAME, bossrc@NT) + ".")
+	txt lang(localText("気をつけろ！この階は", "小心！这层由") + mapname(gdata(GDATA_AREA)) + localText("の守護者、", "的守护者，") + cdatan(CDATAN_NAME, bossrc@NT) + localText("によって守られている。", "守护着。"), "Be aware! This level is guarded by the lord of " + mapname(gdata(GDATA_AREA)) + ", " + cdatan(CDATAN_NAME, bossrc@NT) + ".")
 	return
 
 *custom_void_boss_init

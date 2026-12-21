@@ -1,7 +1,7 @@
 /*
 List of current tweaks with corresponding TweakData entries:
 
-TweakData(x, 0) = "UI Tweaks"
+TweakData(x, 0) = localText("UI Tweaks", "界面显示")
 TweakData(0, 0) = "Show Enchant Strength With Objet of Heart."
 TweakData(1, 0) = "Allow Spell Tracking."
 TweakData(2, 0) = "Add Potentials To Skill Tracker."
@@ -10,49 +10,49 @@ TweakData(4, 0) = "Show Spell Stock In Tracker."
 TweakData(50, 0) = "Display Pickpocket shortcut."
 TweakData(51, 0) = "Report museum duplicates."
 
-TweakData(x, 1) = "Convenience Tweaks"
+TweakData(x, 1) = localText("Convenience Tweaks", "便利功能")
 TweakData(0, 1) = "Add Feed Option For Pets."
 TweakData(1, 1) = "Can Change Item Sprites In Home."
 TweakData(2, 1) = "Highlight/Filter Items."
 TweakData(3, 1) = "Re-parse ItemList.txt values."
 TweakData(50,1) = "Throw potion at self with [t]."
 TweakData(51,1) = "Allow running in world map."
-TweakData(52,1) = "Option to reload last save after death."
+TweakData(52,1) = localText("Option to reload last save after death.", "死亡时可读取上次存档")
 TweakData(53,1) = "Skip skill training confirmation."
 TweakData(54,1) = "Auto-drop opened chests."
 TweakData(55, 1) = "Remove spell over-cast confirmation."
 TweakData(56, 1) = "Auto Hand-in quests."
 TweakData(57, 1) = "Sort spells by thier type."
 
-TweakData(x, 2) = "Gameplay Tweaks"
+TweakData(x, 2) = localText("Gameplay Tweaks", "玩法设置")
 TweakData(0, 2) = "Gather Items At End Of Party Time."
 TweakData(1, 2) = "Pets Heal Other Pets."
 TweakData(2, 2) = "Share Gold For Group Performance."
 TweakData(3, 2) = "Pets die permanently in Loss Mode."
-TweakData(4, 2) = "Re-enable save-scumming."
+TweakData(4, 2) = localText("Re-enable save-scumming.", "自由存读档（F1 保存，F2 读取）")
 TweakData(5, 2) = "Bash all fruit."
 TweakData(6, 2) = "Organize ranch produce."
 TweakData(50, 2) = "Everything must go!"
 TweakData(51, 2) = "Disable Deep-Sea Castle persistance."
-TweakData(52, 2) = "Sandbag training."
+TweakData(52, 2) = localText("Sandbag training.", "允许用沙袋训练")
 TweakData(53, 2) = "No naps while traveling."
 TweakData(54, 2) = "Harvest Moon Mode for ranches."
 TweakData(55, 2) = "Revert post-1.90 experience formula changes."
 TweakData(56, 2) = "Disable study days."
 TweakData(57, 2) = "Disable DESTINY."
-TweakData(58, 2) = "(Custom-G) Disable thirst."
+TweakData(58, 2) = localText("(Custom-G) Disable thirst.", "关闭口渴")
 TweakData(59, 2) = "(Custom-G) Disable Curtain Call."
-TweakData(60, 2) = "(Custom-G) Disable chain attacks."
+TweakData(60, 2) = localText("(Custom-G) Disable chain attacks.", "关闭连锁攻击")
 TweakData(61, 2) = "(Custom-G) Disable sleep prevention."
 TweakData(62, 2) = "(Custom-G) Apply skill buffs."
 TweakData(63, 2) = "(Custom-G) Apply damage calculation buffs."
-TweakData(64, 2) = "Summoned monster training."
+TweakData(64, 2) = localText("Summoned monster training.", "允许用召唤兽训练")
 TweakData(65, 2) = "No stamina depletion when using stairs in Your Home."
 TweakData(66, 2) = "Increased limit to daily pet arena match attempts."
 TweakData(67, 2) = "Increased variety of hireable home servants."
-TweakData(68, 2) = "Disable stamina depletion when attacking."
+TweakData(68, 2) = localText("Disable stamina depletion when attacking.", "攻击和施法不消耗体力")
 TweakData(69, 2) = "Revert post-2.13 experience formula changes."
-TweakData(70, 2) = "Disable urination from fear."
+TweakData(70, 2) = localText("Disable urination from fear.", "关闭恐惧导致的失禁")
 TweakData(71, 2) = "Use CGX Map Layouts in Random Nefia."
 TweakData(72, 2) = "Use CGX Job Quests."
 TweakData(73, 2) = "Disable Random CNPC spawn."
@@ -61,21 +61,21 @@ TweakData(75, 2) = "Revert post-2.17 skill exp formula changes."
 TweakData(76, 2) = "Make necromancy minions actively seek out enemies like pets do."
 TweakData(77, 2) = "Spawn evolved enemies in: "
 TweakData(78, 2) = "Collect kits instead of socks in Urcaguary quest."
-TweakData(79, 2) = "Revert post-2.17 cooking result changes."
-TweakData(80, 2) = "Revert post-2.17 boss out-of-sight healing."
+TweakData(79, 2) = localText("Revert post-2.17 cooking result changes.", "恢复 2.17 前的烹饪结果")
+TweakData(80, 2) = localText("Revert post-2.17 boss out-of-sight healing.", "还原 2.17 对视野外首领回血的改动")
 TweakData(81, 2) = "Increase Dojo EXP gained."
 TweakData(82, 2) = "Child, you must go!"
 TweakData(82, 2) = "Enable moongate/rune loot."
 TweakData(83, 2) = "Revert post-2.20 ranged damage formula."
 
-TweakData(x, 3) = "AI Tweaks"
+TweakData(x, 3) = localText("AI Tweaks", "角色行为")
 TweakData(0, 3) = "Change Zeome's AI."
 TweakData(1, 3) = "Increased drinking/brawling chance during parties."
 
-TweakData(x, 4) = "Miscellaneous Tweaks"
+TweakData(x, 4) = localText("Miscellaneous Tweaks", "其他设置")
 TweakData(0, 4) = "Enable Random Start For MP3."
 TweakData(1, 4) = "Display Weather Everywhere."
-TweakData(2, 4) = "Confirm Reload With F2."
+TweakData(2, 4) = localText("Confirm Reload With F2.", "按 F2 读档前确认")
 TweakData(3, 4) = "Prevent home stayers from moving."
 TweakData(50, 4) = "Fist of the North Star Mode."
 TweakData(51, 4) = "Disable cicada noises."
@@ -96,19 +96,19 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
     pagemax = 0
     page = pagebk
 	redraw 0
-	s = "Tweak Setup", strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
-	listn(0, 0) = "UI Tweaks"
-	listn(0, 1) = "Convenience Tweaks"
-	listn(0, 2) = "AI Tweaks"
-	listn(0, 3) = "Gameplay Tweaks"
-	listn(0, 4) = "Extra Gameplay Tweaks"
-	listn(0, 5) = "Challenge Tweaks"
-	listn(0, 6) = "Miscellaneous Tweaks"
-	listn(0, 7) = "Exit"
+	listn(0, 0) = localText("UI Tweaks", "界面显示")
+	listn(0, 1) = localText("Convenience Tweaks", "便利功能")
+	listn(0, 2) = localText("AI Tweaks", "角色行为")
+	listn(0, 3) = localText("Gameplay Tweaks", "玩法设置")
+	listn(0, 4) = localText("Extra Gameplay Tweaks", "额外玩法")
+	listn(0, 5) = localText("Challenge Tweaks", "挑战选项")
+	listn(0, 6) = localText("Miscellaneous Tweaks", "其他设置")
+	listn(0, 7) = localText("Exit", "退出")
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 
 	repeat listmax
@@ -124,28 +124,28 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	repeat listmax
 		if ( listn(0, cs) == listn(0, cnt) ) {
 			if ( cnt == 0 ) {
-				s = "Toggle tweaks that target UI functions."
+				s = localText("Toggle tweaks that target UI functions.", "调整界面显示。")
 			}
 			if ( cnt == 1 ) {
-				s = "Toggle tweaks that make things more convenient."
+				s = localText("Toggle tweaks that make things more convenient.", "调整日常操作和快捷功能。")
 			}
 			if ( cnt == 2 ) {
-				s = "Toggle tweaks that modify the AI of NPCs."
+				s = localText("Toggle tweaks that modify the AI of NPCs.", "调整非玩家角色的行为。")
 			}
 			if ( cnt == 3 ) {
-				s = "Toggle tweaks that reverts some of the gameplay mechanics."
+				s = localText("Toggle tweaks that reverts some of the gameplay mechanics.", "调整自由存读档、口渴、体力消耗和经验等规则。")
 			}
 			if ( cnt == 4 ) {
-				s = "Toggle tweaks that introduces extra game options."
+				s = localText("Toggle tweaks that introduces extra game options.", "启用额外的游戏规则。")
 			}
 			if ( cnt == 5 ) {
-				s = "Toggle tweaks that makes your life harder."
+				s = localText("Toggle tweaks that makes your life harder.", "提高挑战难度。")
 			}
 			if ( cnt == 6 ) {
-				s = "Toggle tweaks that don't fall into any other category."
+				s = localText("Toggle tweaks that don't fall into any other category.", "其他未分类的调整。")
 			}
 			if ( cnt == 7 ) {
-				s = "Exit the menu."
+				s = localText("Exit the menu.", "退出调整菜单。")
 			}
 			pos wx + 38, wy + 343
 			mes s
@@ -244,9 +244,9 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *UITweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
 	listn(0, 0) = "Show Enchant Strength With Objet of Heart. (Currently: " + TweakData(TWEAK_UI_SHOW_ENCHANT_STRENGTH, TWEAK_CATEGORY_UI) + ")"
@@ -416,7 +416,7 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 
 #defcfunc GetTStatus int TweakCategory, int TweakNumber
 	if ( TweakData(TweakNumber, TweakCategory) == 0 ) {
-		return " (Currently: Off)"
+		return localText(" (Currently: Off)", "（关）")
 	}
 	if ( TweakCategory == TWEAK_CATEGORY_MISC ) & ( TweakNumber == 50 ) {
 		if ( TweakData(TweakNumber, TweakCategory) == 1 ) {
@@ -492,7 +492,7 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 		}
 	}
 	if ( TweakData(TweakNumber, TweakCategory) == 1 ) {
-		return " (Currently: On)"
+		return localText(" (Currently: On)", "（开）")
 	}
 	if ( TweakData(TweakNumber, TweakCategory) > 1 ) {
 		return " (Currently: " + TweakData(TweakNumber, TweakCategory) + ")"
@@ -501,10 +501,10 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 
 #defcfunc GetTStatusProgress int TweakCategory, int TweakNumber, str TweakDesc
 	if ( TweakData(TweakNumber, TweakCategory) == 0 ) {
-		return " (Currently: Off)"
+		return localText(" (Currently: Off)", "（关）")
 	}
 	if ( TweakData(TweakNumber, TweakCategory) == 1 ) {
-		return " (Currently: On)"
+		return localText(" (Currently: On)", "（开）")
 	}
 	if ( TweakData(TweakNumber, TweakCategory) > 1 ) {
 		return " (Currently: " + (TweakData(TweakNumber, TweakCategory) - 1) + " " + TweakDesc + ")"
@@ -559,9 +559,9 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *ConvenienceTweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
 	listn(0, 0) = "Add Feed Option For Pets." + GetTStatus(TWEAK_CATEGORY_CONVENIENCE, TWEAK_CONVENIENCE_FEED_OPTION_PETS)
@@ -795,45 +795,45 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *GameplayTweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint2 + strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint2 + strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
-	listn(0, 0) = "Re-enable save-scumming." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_ENABLE_SAVE_SCUMMING)
-	listn(0, 1) = "Enable rare-loot trigger permanently." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_RARE_LOOT_TRIGGER)
-	listn(0, 2) = "Confirm Reload With F2." + GetTStatus(TWEAK_CATEGORY_MISC, TWEAK_MISC_CONFIRM_RELOAD_F2)
-	listn(0, 3) = "Option to reload last save after death." + GetTStatus(TWEAK_CATEGORY_CONVENIENCE, TWEAK_CONVENIENCE_RELOAD_AFTER_DEATH_OPTION)
+	listn(0, 0) = localText("Re-enable save-scumming.", "自由存读档（F1 保存，F2 读取）") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_ENABLE_SAVE_SCUMMING)
+	listn(0, 1) = localText("Enable rare-loot trigger permanently.", "始终允许稀有掉落") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_RARE_LOOT_TRIGGER)
+	listn(0, 2) = localText("Confirm Reload With F2.", "按 F2 读档前确认") + GetTStatus(TWEAK_CATEGORY_MISC, TWEAK_MISC_CONFIRM_RELOAD_F2)
+	listn(0, 3) = localText("Option to reload last save after death.", "死亡时可读取上次存档") + GetTStatus(TWEAK_CATEGORY_CONVENIENCE, TWEAK_CONVENIENCE_RELOAD_AFTER_DEATH_OPTION)
 
-	listn(0, 4) = "=== Gameplay Mechanics changes ==="
-	listn(0, 5) = "Disable Harvest Moon Mode for ranches." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_HARVEST_MOON_RANCH)
-	listn(0, 6) = "(Custom-G) Disable chain attacks." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_CG_DISABLE_CHAIN_ATTACKS)
-	listn(0, 7) = "(Custom-G) Disable thirst." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_CG_DISABLE_THIRST)
-	listn(0, 8) = "Disable urination from fear." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_URINATION_FROM_FEAR)
-	listn(0, 9) = "Disable stamina depletion when attacking." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_ATTACK_STAMINA_DEPLETION)
-	listn(0, 10) = "Disable depletion when using stairs in Your Home." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_HOME_STAIRS_NO_STAMINA_USAGE)
-	listn(0, 11) = "Revert post-2.17 cooking result changes." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_217_COOKING_CHANGES)
-	listn(0, 12) = "Revert post-2.17 boss out-of-sight healing." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_217_BOSS_HEALING)
-	listn(0, 13) = "Revert post-2.08 elemental mechanics changes." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_208_ELEMENT_CHANGE)
-	listn(0, 14) = "Revert post-2.22 ranged ammo nerf." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_AMMO_NERF)
-	listn(0, 15) = "Go back."
+	listn(0, 4) = localText("=== Gameplay Mechanics changes ===", "=== 游戏机制 ===")
+	listn(0, 5) = localText("Disable Harvest Moon Mode for ranches.", "关闭牧场物语模式") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_HARVEST_MOON_RANCH)
+	listn(0, 6) = localText("(Custom-G) Disable chain attacks.", "关闭连锁攻击") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_CG_DISABLE_CHAIN_ATTACKS)
+	listn(0, 7) = localText("(Custom-G) Disable thirst.", "关闭口渴") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_CG_DISABLE_THIRST)
+	listn(0, 8) = localText("Disable urination from fear.", "关闭恐惧导致的失禁") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_URINATION_FROM_FEAR)
+	listn(0, 9) = localText("Disable stamina depletion when attacking.", "攻击和施法不消耗体力") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_ATTACK_STAMINA_DEPLETION)
+	listn(0, 10) = localText("Disable depletion when using stairs in Your Home.", "在家上下楼不消耗体力") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_HOME_STAIRS_NO_STAMINA_USAGE)
+	listn(0, 11) = localText("Revert post-2.17 cooking result changes.", "恢复 2.17 前的烹饪结果") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_217_COOKING_CHANGES)
+	listn(0, 12) = localText("Revert post-2.17 boss out-of-sight healing.", "还原 2.17 对视野外首领回血的改动") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_217_BOSS_HEALING)
+	listn(0, 13) = localText("Revert post-2.08 elemental mechanics changes.", "恢复 2.08 前的元素机制") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_208_ELEMENT_CHANGE)
+	listn(0, 14) = localText("Revert post-2.22 ranged ammo nerf.", "撤销 2.22 后的远程弹药削弱") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_AMMO_NERF)
+	listn(0, 15) = localText("Go back.", "返回")
 	
 	listn(0, 16) = "Revert Gauge-Release Toggle post-2.24." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_GAUGE_MECHANICS)
-	listn(0, 17) = "Disable Mob begging-for-life System post-2.27." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_CLEMENTIA)
-	listn(0, 18) = "Disable Pet disobedience mechanics post-2.32." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_232_PET_CHANGES)
+	listn(0, 17) = localText("Disable Mob begging-for-life System post-2.27.", "关闭怪物求饶") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_CLEMENTIA)
+	listn(0, 18) = localText("Disable Pet disobedience mechanics post-2.32.", "关闭 2.32 新增的宠物不服从机制") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_232_PET_CHANGES)
 	listn(0, 19) = "" 
 	listn(0, 20) = "" 
-	listn(0, 21) = "=== EXP/Progression related changes ==="
-	listn(0, 22) = "Sandbag training." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_SANDBAG_TRAINING)
-	listn(0, 23) = "Summoned monster training." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_SUMMONED_MONSTER_TRAINING)
-	listn(0, 24) = "Increase Dojo EXP gain: " + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_INCREASED_DOJO_EXP) + "% increase."
+	listn(0, 21) = localText("=== EXP/Progression related changes ===", "=== 经验与成长 ===")
+	listn(0, 22) = localText("Sandbag training.", "允许用沙袋训练") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_SANDBAG_TRAINING)
+	listn(0, 23) = localText("Summoned monster training.", "允许用召唤兽训练") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_SUMMONED_MONSTER_TRAINING)
+	listn(0, 24) = localText("Increase Dojo EXP gain: ", "道场经验加成：") + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_INCREASED_DOJO_EXP) + "% increase."
 	listn(0, 25) = "Revert post-1.90 weapon skill exp formula changes." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_190_EXP_CHANGES)
 	listn(0, 26) = "Disable study days (triple skill exp)" + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_STUDY_DAYS)
 	listn(0, 27) = "Disable DESTINY." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_DISABLE_DESTINY)
 	listn(0, 28) = "Revert post-2.13 combat exp formula changes." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_213_EXP_CHANGES)
 	listn(0, 29) = "Revert post-2.17 skill exp formula changes." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_217_EXP_CHANGES)
 	listn(0, 30) = "Revert post-2.31 4x exp bonus on low-level skills." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_REVERT_POST_231_DEEPEST_EXP)
-	listn(0, 31) = "Go back."
+	listn(0, 31) = localText("Go back.", "返回")
 	
 	listn(0, 32) = "=== Anti-powergaming/Misc changes ==="
 	listn(0, 33) = "(Custom-G) Disable Curtain Call." + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_CG_DISABLE_CURTAIN_CALL)
@@ -852,7 +852,7 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	listn(0, 46) = "" 
 	listn(0, 47) = "" 
 
-	listn(0, listmax - 1) = "Go back."
+	listn(0, listmax - 1) = localText("Go back.", "返回")
 
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 
@@ -878,16 +878,16 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 		if ( cs == cnt ) {
 			s = ""
 			if ( p == 0 ) {
-				s = "Disables autosaving, re-enables F2 save reloading.\nThis also disables rare loot trigger."
+				s = localText("Disables autosaving, re-enables F2 save reloading.\nThis also disables rare loot trigger.", "关闭自动存档，按 F1 手动保存、F2 读取。\n此项也会影响稀有掉落，可在下一项单独调整。")
 			}
 			if ( p == 1 ) {
-				s = "Disables rare loot trigger system (Enable the trigger permanently).\nThis allow rare items obtainable during first 10 minute of gameplay."
+				s = localText("Disables rare loot trigger system (Enable the trigger permanently).\nThis allow rare items obtainable during first 10 minute of gameplay.", "取消稀有掉落的等待时间，游戏开始后的前十分钟也能获得稀有物品。")
 			}
 			if ( p == 2 ) {
-				s = "Causes a popup to appear when pressing the F2 key."
+				s = localText("Causes a popup to appear when pressing the F2 key.", "按 F2 时先弹出确认框。")
 			}
 			if ( p == 3 ) {
-				s = "Adds an option to the death menu for reloading from the previous save.\nIf \"Confirm Reload With F2\" is enabled, you will be warned when playing in a mode\nwith a save penalty."
+				s = localText("Adds an option to the death menu for reloading from the previous save.\nIf \"Confirm Reload With F2\" is enabled, you will be warned when playing in a mode\nwith a save penalty.", "在死亡菜单中加入读档选项。若启用了 F2 确认，\n在有存档惩罚的模式下会先提醒你。")
 			}
 			
 			if ( p == 5 ) {
@@ -1239,15 +1239,15 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 		sdataref(SKILL_DATAREF_COST, SKILL_SPACT_VIOLENT_GARDEN) = 18
 	}
 	if ( TweakData(TWEAK_GAMEPLAY_REVERT_POST_208_ELEMENT_CHANGE, TWEAK_CATEGORY_GAMEPLAY) != FALSE ) {
-		skilldesc(SKILL_RES_LIGHTNING) = lang("電撃攻撃の抵抗", "Resist Lightning damage.")
-		skilldesc(SKILL_RES_MIND) = lang("幻惑攻撃や麻痺/恐怖への抵抗", "Resist Mind/Fear/Confuse.")
-		skilldesc(SKILL_RES_NERVE) = lang("神経攻撃や混乱/睡眠への抵抗", "Resist Nerve/Sleep/Paralyse.")
-		skilldesc(SKILL_RES_CHAOS) = lang("混沌攻撃の抵抗", "Resist Chaos damage.")
+		skilldesc(SKILL_RES_LIGHTNING) = lang3("電撃攻撃の抵抗", "Resist Lightning damage.", "电击攻击抗性")
+		skilldesc(SKILL_RES_MIND) = lang3("幻惑攻撃や麻痺/恐怖への抵抗", "Resist Mind/Fear/Confuse.", "幻惑攻击及麻痹/恐惧抗性")
+		skilldesc(SKILL_RES_NERVE) = lang3("神経攻撃や混乱/睡眠への抵抗", "Resist Nerve/Sleep/Paralyse.", "神经攻击及混乱/睡眠抗性")
+		skilldesc(SKILL_RES_CHAOS) = lang3("混沌攻撃の抵抗", "Resist Chaos damage.", "混沌攻击抗性")
 	} else {
-		skilldesc(SKILL_RES_LIGHTNING) = lang("電撃攻撃や麻痺への抵抗", "Resist Lightning/Paralyse.")
-		skilldesc(SKILL_RES_MIND) = lang("幻惑攻撃や恐怖への抵抗", "Resist Mind/Fear.")
-		skilldesc(SKILL_RES_NERVE) = lang("神経攻撃や睡眠への抵抗", "Resist Nerve/Sleep.")
-		skilldesc(SKILL_RES_CHAOS) = lang("混沌攻撃や混乱への抵抗", "Resist Chaos/Confuse.")
+		skilldesc(SKILL_RES_LIGHTNING) = lang3("電撃攻撃や麻痺への抵抗", "Resist Lightning/Paralyse.", "电击攻击及麻痹抗性")
+		skilldesc(SKILL_RES_MIND) = lang3("幻惑攻撃や恐怖への抵抗", "Resist Mind/Fear.", "幻惑攻击及恐惧抗性")
+		skilldesc(SKILL_RES_NERVE) = lang3("神経攻撃や睡眠への抵抗", "Resist Nerve/Sleep.", "神经攻击及睡眠抗性")
+		skilldesc(SKILL_RES_CHAOS) = lang3("混沌攻撃や混乱への抵抗", "Resist Chaos/Confuse.", "混沌攻击及混乱抗性")
 	}
 	if ( TweakData(TWEAK_GAMEPLAY_DISABLE_DESTINY, TWEAK_CATEGORY_GAMEPLAY) & gdata(GDATA_FLAG_DESTINY_LETTERS) > 0 ) {
 		gdata(GDATA_FLAG_DESTINY_LETTERS) = 0
@@ -1260,13 +1260,13 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 		gdata(GDATA_FLAG_DESTINY_TIMES_SLEPT) = 0
 	}
 	if ( TweakData(TWEAK_GAMEPLAY_REVERT_GAUGE_MECHANICS, TWEAK_CATEGORY_GAMEPLAY) != FALSE ) {
-		skillname(SKILL_SPACT_GAUGE_RELEASE) = lang("【力の解放】", "<Gauge Release>")
-		skilldesc(SKILL_SPACT_GAUGE_RELEASE) = lang("次の攻撃時にゲージ技で追加攻撃", "Use gauge skill on the next attack")
+		skillname(SKILL_SPACT_GAUGE_RELEASE) = lang3("【力の解放】", "<Gauge Release>", "【力量解放】")
+		skilldesc(SKILL_SPACT_GAUGE_RELEASE) = lang3("次の攻撃時にゲージ技で追加攻撃", "Use gauge skill on the next attack", "下次攻击时以充能技追加攻击")
 		cdata(CDATA_DIRECTIVE_MODE, CHARA_PLAYER) = DIRECTIVE_MODE_OFFENSIVE
 		cdata(CDATA_EVOLUTION_STAGE, CHARA_PLAYER) = 0
 	} else {
-		skillname(SKILL_SPACT_GAUGE_RELEASE) = lang("【力の温存/解放】", "<Gauge Save/Release>")
-		skilldesc(SKILL_SPACT_GAUGE_RELEASE) = lang("ゲージ技の使用を切替", "Enable/Disable the use of power gauge")
+		skillname(SKILL_SPACT_GAUGE_RELEASE) = lang3("【力の温存/解放】", "<Gauge Save/Release>", "【力量保存/解放】")
+		skilldesc(SKILL_SPACT_GAUGE_RELEASE) = lang3("ゲージ技の使用を切替", "Enable/Disable the use of power gauge", "切换充能技的使用")
 		cdata(CDATA_EVOLUTION_STAGE, CHARA_PLAYER) = 0
 	}
 	return
@@ -1281,9 +1281,9 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *GameplayExtraTweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint2 + strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint2 + strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
 	listn(0, 0) = "Increased daily Pet Arena attempts. " + GetTStatus(TWEAK_CATEGORY_GAMEPLAY, TWEAK_GAMEPLAY_PET_ARENA_INCREASED_MATCH_LIMIT)
@@ -1492,9 +1492,9 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *AITweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
 	listn(0, 0) = "Change Zeome's AI." + GetTStatus(TWEAK_CATEGORY_AI, TWEAK_AI_ZEOME)
@@ -1631,9 +1631,9 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *MiscTweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
 	listn(0, 0) = "Enable Random Start For MP3." + GetTStatus(TWEAK_CATEGORY_MISC, TWEAK_MISC_RANDOM_START_MP3)
@@ -1845,9 +1845,9 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	page_check
 *ChallengeTweakMenu_loop
 	redraw 0
-	s = "Tweak Setup", strhint3b
+	s = localText("Tweak Setup", "玩法调整"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(448), 640, 448
-	s = "Configure Tweaks"
+	s = localText("Configure Tweaks", "调整选项")
 	gosub *screen_drawMsg2
 
 	// Challenge tweak uses the dataspace of TWEAK_CATEGORY_AI.
@@ -1859,7 +1859,7 @@ TweakData(54, 4) = "Display Day/Night Cycle Everywhere."
 	listn(0, 5) = "Split Monsters split (like in Vanilla)." + GetTStatusProgress(TWEAK_CATEGORY_CHALLENGE, TWEAK_CHALLENGE_VANILLA_MONSTER_SPLIT, "Copies Summoned")
 	listn(0, 6) = "Powerful ambush spawns (like during Etherwind)." + GetTStatusProgress(TWEAK_CATEGORY_CHALLENGE, TWEAK_CHALLENGE_SUPERAMBUSH, "Godly Encounters")
 
-	listn(0, listmax - 1) = "Go back."
+	listn(0, listmax - 1) = localText("Go back.", "返回")
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	repeat pagesize
 		p = pagesize * page + cnt

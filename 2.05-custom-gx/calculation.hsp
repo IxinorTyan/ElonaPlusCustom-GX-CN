@@ -1508,13 +1508,13 @@
 		return 1
 	}
 	if ( ens2 != 0 ) {
-		txt lang("「危ない！」魔力の渦の発生に気がついた仲間が、読書を中断させた。", "\"Look out!\" An ally notices a magical vortex and interrupts your reading.")
+		txt lang3("「危ない！」魔力の渦の発生に気がついた仲間が、読書を中断させた。", "\"Look out!\" An ally notices a magical vortex and interrupts your reading.", "“危险！”察觉到魔力漩涡的伙伴中断了读书。")
 		ens2 = 0
 		return 0
 	}
 	if ( rnd(4) == 0 ) {
 		if ( synccheck(cc, -1) ) {
-			txt lang(name(cc) + "はマナを吸い取られた！", name(cc) + your(cc) + " mana is absorbed.")
+			txt lang(name(cc) + localText("はマナを吸い取られた！", "被吸走了魔力！"), name(cc) + your(cc) + " mana is absorbed.")
 		}
 		if ( cc == CHARA_PLAYER ) {
 			dmgmp cc, cdata(CDATA_MAX_MP, cc)
@@ -1527,10 +1527,10 @@
 	if ( rnd(4) == 0 ) {
 		if ( synccheck(cc, -1) ) {
 			if ( cdata(CDATA_CONDITION_CONFUSE, cc) != 0 ) {
-				txt lang(name(cc) + "は余計に混乱した。", name(cc) + " " + is(cc) + " even more confused now.")
+				txt lang(name(cc) + localText("は余計に混乱した。", "更加混乱了。"), name(cc) + " " + is(cc) + " even more confused now.")
 			}
 			else {
-				txt lang("難解だ！", "It's too difficult!")
+				txt lang3("難解だ！", "It's too difficult!", "好难懂！")
 			}
 		}
 		dmgcon cc, CONDITION_CONFUSE, 100
@@ -1539,7 +1539,7 @@
 	if ( rnd(4) == 0 ) {
 		if ( cc == CHARA_PLAYER ) {
 			if ( synccheck(cc, -1) ) {
-				txt lang("魔力の渦が何かを召喚した！", "Several creatures are summoned from a magical vortex.")
+				txt lang3("魔力の渦が何かを召喚した！", "Several creatures are summoned from a magical vortex.", "魔力漩涡召唤出了什么东西！")
 			}
 			repeat 2 + rnd(3)
 				flt calcobjlv(cdata(CDATA_LEVEL, CHARA_PLAYER) * 3 / 2 + 3), calcfixlv(FIX_QUALITY_GOOD)
@@ -1559,7 +1559,7 @@
 		return 0
 	}
 	if ( synccheck(cc, -1) ) {
-		txt lang(name(cc) + "は奇妙な力に捻じ曲げられた！", "A dimensional door opens in front of you.")
+		txt lang(name(cc) + localText("は奇妙な力に捻じ曲げられた！", "被奇怪的力量扭曲了！"), "A dimensional door opens in front of you.")
 	}
 	tc = cc
 	efid = SKILL_SPELL_TELEPORT
@@ -1692,15 +1692,15 @@
 				if ( cdata(CDATA_THIRST, r1) / 1000 != p ) {
 					if ( p == 1000 / 1000 ) {
 						msgalert = 1
-						txt lang("このままだと脱水症状で倒れてしまう！", "You are dehydrated!"), lang("水分不足で干物になりそうだ。", "You are almost a mummy.")
+						txt lang3("このままだと脱水症状で倒れてしまう！", "You are dehydrated!", "再这样下去会因脱水倒下！"), lang3("水分不足で干物になりそうだ。", "You are almost a mummy.", "水分不足快变成干尸了。")
 					}
 					if ( p == 2000 / 1000 ) {
 						msgalert = 1
-						txt lang("水分不足で目が回りだした…", "Your thirst makes you dizzy."), lang("すぐに何かを飲まなくては…", "You have to drink something NOW.")
+						txt lang3("水分不足で目が回りだした…", "Your thirst makes you dizzy.", "因缺水开始头晕目眩…"), lang3("すぐに何かを飲まなくては…", "You have to drink something NOW.", "得赶紧喝点什么…")
 					}
 					if ( p == 5000 / 1000 ) {
 						msgalert = 1
-						txt lang("喉がカラカラだ。", "You are getting thirsty."), lang("喉が渇いた。", "You feel thirsty."), lang("さて何を飲もうか。", "Now what shall I drink?")
+						txt lang3("喉がカラカラだ。", "You are getting thirsty.", "喉咙干透了。"), lang3("喉が渇いた。", "You feel thirsty.", "口渴了。"), lang3("さて何を飲もうか。", "Now what shall I drink?", "那么喝点什么呢。")
 					}
 					refreshspeed r1
 				}
@@ -1735,15 +1735,15 @@
 			if ( cdata(CDATA_HUNGER, r1) / 1000 != p ) {
 				if ( p == 1000 / 1000 ) {
 					msgalert = 1
-					txt lang("このままだと餓死してしまう！", "You are starving!"), lang("腹が減ってほとんど死にかけている。", "You are almost dead from hunger.")
+					txt lang3("このままだと餓死してしまう！", "You are starving!", "再这样下去会饿死的！"), lang3("腹が減ってほとんど死にかけている。", "You are almost dead from hunger.", "饿得几乎要死了。")
 				}
 				if ( p == 2000 / 1000 ) {
 					msgalert = 1
-					txt lang("空腹で目が回りだした…", "Your hunger makes you dizzy."), lang("すぐに何かを食べなくては…", "You have to eat something NOW.")
+					txt lang3("空腹で目が回りだした…", "Your hunger makes you dizzy.", "因空腹开始头晕目眩…"), lang3("すぐに何かを食べなくては…", "You have to eat something NOW.", "得赶紧吃点什么…")
 				}
 				if ( p == 5000 / 1000 ) {
 					msgalert = 1
-					txt lang("腹がすいてきた。", "You are getting hungry."), lang("空腹になった。", "You feel hungry."), lang("さて何を食べようか。", "Now what shall I eat?")
+					txt lang3("腹がすいてきた。", "You are getting hungry.", "肚子饿了。"), lang3("空腹になった。", "You feel hungry.", "空腹了。"), lang3("さて何を食べようか。", "Now what shall I eat?", "那么吃点什么好呢。")
 				}
 				refreshspeed r1
 			}
@@ -1767,7 +1767,7 @@
 			if ( cdata(CDATA_CONDITION_SLEEP, cnt) >= 0 ) {
 				continue
 			}
-			txt lang(name(cnt) + "は爆風に巻き込まれた。", name(cnt) + " " + was(cnt) + " hurt by the blast.")
+			txt lang(name(cnt) + localText("は爆風に巻き込まれた。", "被卷入爆炸。"), name(cnt) + " " + was(cnt) + " hurt by the blast.")
 			dmghp cnt, -cdata(CDATA_CONDITION_SLEEP, cnt), DAMAGE_FROM_TRAP, SKILL_RESDMG_CRUSH, 1000
 			cdata(CDATA_CONDITION_SLEEP, cnt) = 0
 		loop
@@ -1824,7 +1824,7 @@
 				if ( synccheck(r1, -1) ) {
 					txtmore
 					txtef COLOR_LIGHT_GREEN
-					txt lang(name(r1) + "は瘴気の毒で弱くなった。", name(r1) + " " + is(r1) + " weakened.")
+					txt lang(name(r1) + localText("は瘴気の毒で弱くなった。", "因瘴气之毒变弱了。"), name(r1) + " " + is(r1) + " weakened.")
 				}
 				r1 = r1
 				gosub *charaRefresh
@@ -1857,7 +1857,7 @@
 				if ( synccheck(r1, -1) ) {
 					txtmore
 					txtef COLOR_BLUE
-					txt lang(name(r1) + "は瘴気に蝕まれて弱くなった。", name(r1) + " " + is(r1) + " weakened.")
+					txt lang(name(r1) + localText("は瘴気に蝕まれて弱くなった。", "被瘴气侵蚀变弱了。"), name(r1) + " " + is(r1) + " weakened.")
 				}
 				r1 = r1
 				gosub *charaRefresh
@@ -1876,13 +1876,13 @@
 		if ( cdata(CDATA_CONDITION_SUFFOCATION, r1) \ 3 == 0 ) {
 			if ( synccheck(r1, -1) ) {
 				chatc@DP = r1
-				txt lang("「うぐぐ…！」", cnvtalk("Ughh...!"))
+				txt lang(localText("「うぐぐ…！」", "「唔咕咕…！」"), cnvtalk("Ughh...!"))
 			}
 		}
 		cdata(CDATA_CONDITION_SUFFOCATION, r1) -= rnd(3)
 		if ( cdata(CDATA_CONDITION_SUFFOCATION, r1) <= 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は気道を確保した。「げほっげほっ！」", name(r1) + " stopped choking.")
+				txt lang(name(r1) + localText("は気道を確保した。「げほっげほっ！」", "确保了气道。「咳咳咳！」"), name(r1) + " stopped choking.")
 			}
 			cdata(CDATA_CONDITION_SUFFOCATION, r1) = 0
 		}
@@ -1898,7 +1898,7 @@
 		cdata(CDATA_CONDITION_GRAVITY, r1)--
 		if ( cdata(CDATA_CONDITION_GRAVITY, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は重力から抜け出した。", name(r1) + " break" + _s(r1) + " away from gravity.")
+				txt lang(name(r1) + localText("は重力から抜け出した。", "摆脱了重力。"), name(r1) + " break" + _s(r1) + " away from gravity.")
 			}
 		}
 	}
@@ -1909,7 +1909,7 @@
 		cdata(CDATA_CONDITION_ANGRY, r1)--
 		if ( cdata(CDATA_CONDITION_ANGRY, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "はやや落ち着いた。", name(r1) + " calm" + _s(r1) + " down.")
+				txt lang(name(r1) + localText("はやや落ち着いた。", "稍微冷静了。"), name(r1) + " calm" + _s(r1) + " down.")
 			}
 		}
 	}
@@ -1920,7 +1920,7 @@
 		cdata(CDATA_CONDITION_INVERT, r1)--
 		if ( cdata(CDATA_CONDITION_INVERT, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は体勢を立て直した。", name(r1) + " stand" + _s(r1) + " up.")
+				txt lang(name(r1) + localText("は体勢を立て直した。", "重整了架势。"), name(r1) + " stand" + _s(r1) + " up.")
 			}
 		}
 	}
@@ -1932,7 +1932,7 @@
 		dmgsp r1, 1
 		if ( cdata(CDATA_CONDITION_BIND, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は束縛から解放された。", name(r1) + " released from bind.")
+				txt lang(name(r1) + localText("は束縛から解放された。", "从束缚中解放了。"), name(r1) + " released from bind.")
 			}
 		}
 	}
@@ -1951,7 +1951,7 @@
 		cdata(CDATA_CONDITION_BRAINWASH, r1)--
 		if ( cdata(CDATA_CONDITION_BRAINWASH, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は正気に戻った。", name(r1) + " recovered from brainwash.")
+				txt lang(name(r1) + localText("は正気に戻った。", "恢复了理智。"), name(r1) + " recovered from brainwash.")
 			}
 			cdata(CDATA_TARGET, r1) = 0
 			cdata(CDATA_AI_AGGRO, r1) = 0
@@ -1967,7 +1967,7 @@
 		cdata(CDATA_CONDITION_ATROPHY, r1)--
 		if ( cdata(CDATA_CONDITION_ATROPHY, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は戦意を取り戻した。", name(r1) + " recovered from atrophy.")
+				txt lang(name(r1) + localText("は戦意を取り戻した。", "重拾了战意。"), name(r1) + " recovered from atrophy.")
 			}
 		}
 	}
@@ -1975,7 +1975,7 @@
 		cdata(CDATA_CONDITION_METAL, r1)--
 		if ( cdata(CDATA_CONDITION_METAL, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "の防御は緩んだ。", name(r1) + "'s protection vanishes.")
+				txt lang(name(r1) + localText("の防御は緩んだ。", "的防御松懈了。"), name(r1) + "'s protection vanishes.")
 			}
 		}
 	}
@@ -2084,7 +2084,7 @@
 			else {
 				dmghp CHARA_PLAYER, 1, DAMAGE_FROM_JALDABAOTH
 			}
-			txt lang("身体が少しずつ崩れていく…。", "Your body is gradually falling apart...")
+			txt lang3("身体が少しずつ崩れていく…。", "Your body is gradually falling apart...", "身体在一点点崩坏…")
 			regen = 0
 		}
 	}
@@ -2102,7 +2102,7 @@
 		cdata(CDATA_INCAPACITATED, r1)++
 		if ( cdata(CDATA_INCAPACITATED, r1) == 0 ) {
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は行動不能から回復した。", name(r1) + " recovered from incapacity.")
+				txt lang(name(r1) + localText("は行動不能から回復した。", "从无法行动状态恢复了。"), name(r1) + " recovered from incapacity.")
 			}
 		}
 	}
@@ -2114,7 +2114,7 @@
 				cdata(CDATA_INCAPACITATED, r1) = -3
 			}
 			if ( synccheck(r1, -1) ) {
-				txt lang(name(r1) + "は行動不能になった。", name(r1) + " became incapacitated.")
+				txt lang(name(r1) + localText("は行動不能になった。", "陷入了无法行动状态。"), name(r1) + " became incapacitated.")
 			}
 		}
 	}
@@ -2264,7 +2264,7 @@
 	if ( cdata(CDATA_SHIFT_FORM, r1) > SHIFT_FORM_NONE ) {
 		if ( findbuff(r1, BUFF_FORM_SHIFT_ALPHA) == (-1) & findbuff(r1, BUFF_FORM_SHIFT_BETA) == (-1) & findbuff(r1, BUFF_FORM_SHIFT_GAMMA) == (-1) & findbuff(r1, BUFF_FORM_SHIFT_DELTA) == (-1) & findbuff(r1, BUFF_FORM_SHIFT_OMEGA) == (-1) ) {
 			txtef COLOR_SKY_BLUE
-			txt lang(name(r1) + "は元の姿に戻った。", name(r1) + " returned to their original form.")
+			txt lang(name(r1) + localText("は元の姿に戻った。", "恢复了原本的形态。"), name(r1) + " returned to their original form.")
 
 			hikae = cdatan(CDATAN_NAME, r1)
 			cdatan(CDATAN_NAME, r1) = cdatan(CDATAN_FORM_SHIFT_NAME, r1)
@@ -2337,19 +2337,19 @@
 				if ( jp ) {
 					r2 = rnd(5)
 					if ( r2 == 0 ) {
-						txt name(r1) + "「キョキョキョ」", name(r1) + "「クワッ」", name(r1) + "「シャアァァ」", name(r1) + "「ばぶっふ！」", name(r1) + "「煮殺せ！」", name(r1) + "「許しなさい許しなさい！！」"
+						txt name(r1) + localText("「キョキョキョ」", "「咯咯咯」"), name(r1) + localText("「クワッ」", "「呱」"), name(r1) + localText("「シャアァァ」", "「沙啊啊啊」"), name(r1) + localText("「ばぶっふ！」", "「吧噗！」"), name(r1) + localText("「煮殺せ！」", "「煮死他！」"), name(r1) + localText("「許しなさい許しなさい！！」", "「饶了我饶了我！！」")
 					}
 					if ( r2 == 1 ) {
-						txt name(r1) + "「フゥハハハー！」", name(r1) + "「あ、あ、あ、あ」", name(r1) + "「ぴ…ぴ…ぴか…」", name(r1) + "「お兄ちゃん！」", name(r1) + "「うみみやぁ」"
+						txt name(r1) + localText("「フゥハハハー！」", "「呼哈哈哈哈！」"), name(r1) + localText("「あ、あ、あ、あ」", "「啊、啊、啊、啊」"), name(r1) + localText("「ぴ…ぴ…ぴか…」", "「皮…皮…皮卡…」"), name(r1) + localText("「お兄ちゃん！」", "「哥哥！」"), name(r1) + localText("「うみみやぁ」", "「呜咪咪呀」")
 					}
 					if ( r2 == 2 ) {
-						txt name(r1) + "は突然踊りだした。", name(r1) + "は着ていたものを脱ぎだした。", name(r1) + "はぐるぐる回りだした。", name(r1) + "は奇声を発した。", name(r1) + "「ねうねう♪ねうねう♪」"
+						txt name(r1) + localText("は突然踊りだした。", "突然跳起舞来。"), name(r1) + localText("は着ていたものを脱ぎだした。", "开始脱掉身上的衣服。"), name(r1) + localText("はぐるぐる回りだした。", "开始转起圈来。"), name(r1) + localText("は奇声を発した。", "发出了怪叫声。"), name(r1) + localText("「ねうねう♪ねうねう♪」", "「喵呜喵呜♪喵呜喵呜♪」")
 					}
 					if ( r2 == 3 ) {
-						txt name(r1) + "「ウージッムシ♪ウージッムシ♪」", name(r1) + "「じゃあ殺さなきゃ。うん♪」", name(r1) + "「このナメクジがっ」", name(r1) + "「おすわり！」", name(r1) + "「フーーーーン フーーーーン･･･ フーーーンフ」"
+						txt name(r1) + localText("「ウージッムシ♪ウージッムシ♪」", "「呜叽虫♪呜叽虫♪」"), name(r1) + localText("「じゃあ殺さなきゃ。うん♪」", "「那就必须杀掉了。嗯♪」"), name(r1) + localText("「このナメクジがっ」", "「你这蛞蝓」"), name(r1) + localText("「おすわり！」", "「坐下！」"), name(r1) + localText("「フーーーーン フーーーーン･･･ フーーーンフ」", "「呼——— 呼———… 呼——呼」")
 					}
 					if ( r2 == 4 ) {
-						txt name(r1) + "「このかたつむり野郎がっ」", name(r1) + "「うにゅみゅあ！」", name(r1) + "「ごめんなさいごめんなさい！」", name(r1) + "「もうすぐ生まれるよ♪」", name(r1) + "「フーーーーン フー…クワッ！」"
+						txt name(r1) + localText("「このかたつむり野郎がっ」", "「你这蜗牛混蛋」"), name(r1) + localText("「うにゅみゅあ！」", "“呜喵喵！”"), name(r1) + localText("「ごめんなさいごめんなさい！」", "“对不起对不起！”"), name(r1) + localText("「もうすぐ生まれるよ♪」", "“马上就要出生了哦♪”"), name(r1) + localText("「フーーーーン フー…クワッ！」", "“呼——嗯 呼…呱！”")
 					}
 				}
 				else {
@@ -2397,16 +2397,16 @@
 				kaiwa = rnd(4)
 				txtef COLOR_RED
 				if ( kaiwa == 0 ) {
-					txt lang(name(r1) + "は猛烈にそわそわしている…。", name(r1) + " is extremely restless and fidgety...")
+					txt lang(name(r1) + localText("は猛烈にそわそわしている…。", "正猛烈地坐立不安…。"), name(r1) + " is extremely restless and fidgety...")
 				}
 				if ( kaiwa == 1 ) {
-					txt lang(name(r1) + "は身をよじって悶えている…。", name(r1) + " is squirming and writhing in discomfort...")
+					txt lang(name(r1) + localText("は身をよじって悶えている…。", "正扭动身体痛苦挣扎…。"), name(r1) + " is squirming and writhing in discomfort...")
 				}
 				if ( kaiwa == 2 ) {
-					txt lang(name(r1) + "は必死におしっこを我慢している…。", name(r1) + " is desperately holding back urine, trying not to go...")
+					txt lang(name(r1) + localText("は必死におしっこを我慢している…。", "正拼命忍着尿意…。"), name(r1) + " is desperately holding back urine, trying not to go...")
 				}
 				if ( kaiwa == 3 ) {
-					txt lang(name(r1) + "は微かに震えながら尿意に耐えている…。", name(r1) + " is trembling slightly, barely managing to endure the urge to urinate...")
+					txt lang(name(r1) + localText("は微かに震えながら尿意に耐えている…。", "正微微颤抖着忍耐尿意…。"), name(r1) + " is trembling slightly, barely managing to endure the urge to urinate...")
 				}
 			}
 		}
@@ -2415,7 +2415,7 @@
 				if ( TweakData(TWEAK_GAMEPLAY_DISABLE_URINATION_FROM_FEAR, TWEAK_CATEGORY_GAMEPLAY) == FALSE ) {
 					if ( synccheck(r1, -1) ) {
 						snd SOUNDLIST_WATERM
-						txt lang(name(r1) + "は漏らした。", name(r1) + " wet" + _s(r1) + " " + yourself(r1) + ".")
+						txt lang(name(r1) + localText("は漏らした。", "漏出来了。"), name(r1) + " wet" + _s(r1) + " " + yourself(r1) + ".")
 					}
 					if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
 						if ( cfg_dust_select == 0 ) {
@@ -2480,7 +2480,7 @@
 
 		if ( gdata(GDATA_SLEEP) >= 30 ) {
 			if ( gdata(GDATA_TURN) \ 100 == 0 ) {
-				txt lang("あなたは眠りを必要としている。", "You need to sleep.")
+				txt lang3("あなたは眠りを必要としている。", "You need to sleep.", "你需要睡眠。")
 			}
 			if ( rnd(2) ) {
 				regen = 0
@@ -2661,12 +2661,12 @@
 		if ( cdata(CDATA_IMPRESSION, cnt) >= 53 ) {
 			if ( cdata(CDATA_QUALITY, cnt) >= FIX_QUALITY_MIRACLE ) {
 				ptp += 20 + cdata(CDATA_LEVEL, cnt) / 3
-				txt lang(cdatan(CDATAN_NAME, cnt) + "は満足した。", cdatan(CDATAN_NAME, cnt) + " " + is(cnt) + " satisfied.")
+				txt lang(cdatan(CDATAN_NAME, cnt) + localText("は満足した。", "满足了。"), cdatan(CDATAN_NAME, cnt) + " " + is(cnt) + " satisfied.")
 			}
 		}
 	loop
 	if ( ptp != 0 ) {
-		txt lang("(合計ボーナス:" + ptp + "%) ", "(Total Bonus:" + ptp + "%)")
+		txt lang(localText("(合計ボーナス:", "(合计奖励：") + ptp + "%) ", "(Total Bonus:" + ptp + "%)")
 	}
 	qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) = qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) * (100 + ptp) / 100
 	return

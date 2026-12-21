@@ -39,14 +39,14 @@
 	if ( stat ) {
 		locvar_net_send_err = stat
 		sockclose
-		txt "[" + locvar_net_send_err + "]" + lang("ネットに繋がっていない。", "You need an internet connection.")
+		txt "[" + locvar_net_send_err + "]" + lang3("ネットに繋がっていない。", "You need an internet connection.", "未连接到网络。")
 		return 0
 	}
 	sockput "GET " + locvar_net_send_url + locvar_net_send_msg + " HTTP/1.0\nHost:www.nifty.com???\nUser-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; Win 9x 4.90)\n\n"
 	if ( stat ) {
 		locvar_net_send_err = stat
 		sockclose
-		txt "[" + locvar_net_send_err + "]" + lang("送信に失敗した。", "Failed to send a message.")
+		txt "[" + locvar_net_send_err + "]" + lang3("送信に失敗した。", "Failed to send a message.", "发送失败。")
 		return 0
 	}
 	sockclose
@@ -342,7 +342,7 @@
 			chatdeny = 0
 		}
 		else {
-			txt lang("もう少し待った方がいい気がする。", "You think you should wait a little more.")
+			txt lang3("もう少し待った方がいい気がする。", "You think you should wait a little more.", "感觉再等一会儿比较好。")
 			return
 		}
 	}
@@ -372,7 +372,7 @@
 *com_vote_new
 	if ( mdata(MDATA_WEREWOLF_STAGE) == 0 ) {
 		snd SOUNDLIST_FAIL1
-		txt lang("現在、処刑投票は行われていない。", "You need to wait before submitting a new vote.")
+		txt lang3("現在、処刑投票は行われていない。", "You need to wait before submitting a new vote.", "当前未进行处刑投票。")
 		return -1
 	}
 	autosave = 1 * (gdata(GDATA_AREA) != AREA_SHOW_HOUSE)
@@ -462,7 +462,7 @@
 	mdata(MDATA_WEREWOLF_STAGE) = 2
 	if ( gdata(GDATA_NEXT_VOTE) > gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 ) {
 		comctrl = 0
-		txt lang("あなたの投票権はまだ復活していない(" + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + "まで)", "You can't vote until " + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + ".")
+		txt lang(localText("あなたの投票権はまだ復活していない(", "你的投票权尚未恢复(") + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + localText("まで)", "）"), "You can't vote until " + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + ".")
 		repeat listmax
 			list(1, cnt) = 1000000 - list(1, cnt)
 		loop
@@ -470,7 +470,7 @@
 	}
 	else {
 		comctrl = 1
-		txt lang("どの候補に投票する？", "Who do you want to vote for?")
+		txt lang3("どの候補に投票する？", "Who do you want to vote for?", "要投票给哪位候选人？")
 		repeat listmax
 			list(1, cnt) = cdata(CDATA_VOTES_RECEIVED, cnt)
 		loop
@@ -482,7 +482,7 @@
 	page_check
 *com_vote_new_loop
 	redraw 0
-	s = lang("投票箱", "Voting Box"), lang("決定 [投票する項目を選択]  ", "Enter [Vote] ") + strhint2 + strhint3
+	s = lang("投票箱", "Voting Box"), lang3("決定 [投票する項目を選択]  ", "Enter [Vote] ", "决定 [选择投票项目]  ") + strhint2 + strhint3
 	display_window (windoww - 640) / 2 + inf_screenx, winposy(448), 640, 448
 	x = ww / 5 * 3
 	y = wh - 80
@@ -490,7 +490,7 @@
 	pos wx + ww / 3 * 2, wy + wh / 2
 	grotate 4, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 	gmode 2
-	s = lang("NPCの名前", "Name"), "", lang("票数", "Vote")
+	s = lang3("NPCの名前", "Name", "NPC的名字"), "", lang("票数", "Vote")
 	display_topic s, wx + 58, wy + 36
 	display_topic s(2), wx + 340, wy + 36
 	keyrange = 0
@@ -526,7 +526,7 @@
 			s = lang("第" + zyuni + "位　", cnvrank(zyuni))
 		}
 		else {
-			s = lang("候補　", "")
+			s = lang3("候補　", "", "候选人　")
 		}
 		s += cdatan(CDATAN_NAME, i)
 		cutname s, 36
@@ -562,14 +562,14 @@
 	if ( p != (-1) ) {
 		if ( gdata(GDATA_NEXT_VOTE) > gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("まだ投票権が復活していない。", "You need to wait before submitting a new vote.")
+			txt lang3("まだ投票権が復活していない。", "You need to wait before submitting a new vote.", "投票权尚未恢复。")
 			goto *com_vote_new_loop_pgchk
 		}
 		cdata(CDATA_VOTES_RECEIVED, p)++
 		snd SOUNDLIST_CARD1
 		gdata(GDATA_NEXT_VOTE) = gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 + 24
 		txtmore
-		txt lang("投票した。", "You vote.")
+		txt lang3("投票した。", "You vote.", "已投票。")
 		modrank 6, 100, 5
 		promptOk
 		goto *com_vote_new
@@ -601,12 +601,12 @@
 	txt lang(listn(0, 1), listn(0, 2))
 	listmax = 0
 	list(0, listmax) = -999, 0
-	listn(0, listmax) = lang("あなたの異名を登録する", "Submit your alias.")
+	listn(0, listmax) = lang3("あなたの異名を登録する", "Submit your alias.", "登记你的别名")
 	listmax++
 	net_read 1
 	if ( gdata(GDATA_NEXT_VOTE) > gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 ) {
 		comctrl = 0
-		txt lang("あなたの投票権はまだ復活していない(" + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + "まで)", "You can't vote until " + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + ".")
+		txt lang(localText("あなたの投票権はまだ復活していない(", "你的投票权尚未恢复(") + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + localText("まで)", "）"), "You can't vote until " + cnvdate(gdata(GDATA_NEXT_VOTE), 1) + ".")
 		repeat listmax
 			if ( cnt == 0 ) {
 				continue
@@ -617,7 +617,7 @@
 	}
 	else {
 		comctrl = 1
-		txt lang("どの候補に投票する？", "Who do you want to vote for?")
+		txt lang3("どの候補に投票する？", "Who do you want to vote for?", "要投票给哪位候选人？")
 		repeat listmax
 			if ( cnt == 0 ) {
 				continue
@@ -635,7 +635,7 @@
 	page_check
 *com_vote_loop
 	redraw 0
-	s = lang("投票箱", "Voting Box"), lang("決定 [投票する項目を選択]  ", "Enter [Vote] ") + strhint2 + strhint3
+	s = lang("投票箱", "Voting Box"), lang3("決定 [投票する項目を選択]  ", "Enter [Vote] ", "决定 [选择投票项目]  ") + strhint2 + strhint3
 	display_window (windoww - 640) / 2 + inf_screenx, winposy(448), 640, 448
 	x = ww / 5 * 3
 	y = wh - 80
@@ -643,7 +643,7 @@
 	pos wx + ww / 3 * 2, wy + wh / 2
 	grotate 4, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 	gmode 2
-	s = lang("投票項目", "Choice"), "", lang("備考", "Vote")
+	s = lang3("投票項目", "Choice", "投票项目"), "", lang3("備考", "Vote", "备注")
 	display_topic s, wx + 28, wy + 36
 	display_topic s(2), wx + 440, wy + 36
 	keyrange = 0
@@ -677,7 +677,7 @@
 				mes lang("第" + p + "位", cnvrank(p))
 			}
 			else {
-				mes lang("候補", "")
+				mes lang3("候補", "", "候选人")
 			}
 		}
 		cs_list s, wx + 138, wy + 66 + cnt * 19 - 1, 19
@@ -714,13 +714,13 @@
 		}
 		if ( develop == FALSE & gdata(GDATA_NEXT_VOTE) > gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("まだ投票権が復活していない。", "You need to wait before submitting a new vote.")
+			txt lang3("まだ投票権が復活していない。", "You need to wait before submitting a new vote.", "投票权尚未恢复。")
 			goto *com_vote_loop_pgchk
 		}
 		gdata(GDATA_NEXT_VOTE) = gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 + 24 * 7
-		txt lang("「" + listn(0, cs + pagesize * page) + "は素敵！」", cnvtalk("I like " + listn(0, cs + pagesize * page) + "!"))
+		txt lang("「" + listn(0, cs + pagesize * page) + localText("は素敵！」", "真不错！"), cnvtalk("I like " + listn(0, cs + pagesize * page) + "!"))
 		txtmore
-		txt lang("投票した。", "You vote.")
+		txt lang3("投票した。", "You vote.", "已投票。")
 		net_send "" + p, 2
 		modrank 6, 100, 5
 		promptOk
@@ -746,9 +746,9 @@
 	font "", 12, 0
 	color 0, 0, 0
 	pos 140, 25
-	mes lang("Escキーで閉じます。", "Select a file and press the upload button.\nPress the Esc key to return.")
+	mes lang3("Escキーで閉じます。", "Select a file and press the upload button.\nPress the Esc key to return.", "按Esc键关闭。")
 	pos 120, 180
-	mes lang("参照ボタンを押して、elona/userフォルダの中のファイルを選択し\nアップロードしてください。", "Select a file and press the upload button.")
+	mes lang3("参照ボタンを押して、elona/userフォルダの中のファイルを選択し\nアップロードしてください。", "Select a file and press the upload button.", "请点击参照按钮，选择elona/user文件夹中的文件\n并上传。")
 	sdim url, 512
 	url = "http://" + "hpcgi3.nifty.com" + "/rfish/usercgi/clip.cgi?mode=simple&mes=あyhyhhhhfｓｆ&pas=" + userpassword + "&sb1=c&sb2=d"
 	uploadcount = 0
@@ -778,7 +778,7 @@
 		if ( p > 300 ) {
 			if ( iewarning == 0 ) {
 				iewarning = 1
-				txt lang("ブラウザ等を閉じるか、ゲームを再起動してみたらいいかもしれない…とあなたは感じた。", "Slow loading? Try exiting your internet browser or restart the game.")
+				txt lang3("ブラウザ等を閉じるか、ゲームを再起動してみたらいいかもしれない…とあなたは感じた。", "Slow loading? Try exiting your internet browser or restart the game.", "你感觉或许关掉浏览器等，或重启游戏比较好……")
 				goto *uploader_load
 			}
 		}
@@ -822,7 +822,7 @@
 	font "", 12, 0
 	color 0, 0, 0
 	pos 140, 25
-	mes lang("Escキーで閉じます。", "Press the Esc key to return.")
+	mes lang3("Escキーで閉じます。", "Press the Esc key to return.", "按Esc键关闭。")
 	sdim url, 512
 	url = "http://hpcgi3.nifty.com/rfish/vote/votec.cgi?no=" + usermapid + "&uname=" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER)
 	uploadcount = 0
@@ -853,7 +853,7 @@
 		if ( p > 300 ) {
 			if ( iewarning == 0 ) {
 				iewarning = 1
-				txt lang("ブラウザ等を閉じるか、ゲームを再起動してみたらいいかもしれない…とあなたは感じた。", "Slow loading? Try exiting your internet browser or restart the game.")
+				txt lang3("ブラウザ等を閉じるか、ゲームを再起動してみたらいいかもしれない…とあなたは感じた。", "Slow loading? Try exiting your internet browser or restart the game.", "你感觉或许关掉浏览器等，或重启游戏比较好……")
 				goto *browser_load
 			}
 		}

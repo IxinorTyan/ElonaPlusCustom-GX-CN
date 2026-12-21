@@ -1938,13 +1938,13 @@
 				placefail = 0
 				if ( chipm(CHIPM_ATTRIB, map(x, y, MAP_TILE_ID)) & CHIPM_ATTRIB_CANT_PASS ) {
 					map(x, y, MAP_TILE_ID) = tile_tunnel
-					txt lang(name(rc) + "は壁を破壊した！", name(rc) + " crush" + _s(rc, 1) + " the wall!")
+					txt lang(name(rc) + localText("は壁を破壊した！", "破坏了墙壁！"), name(rc) + " crush" + _s(rc, 1) + " the wall!")
 				}
 				if ( map(x, y, MAP_FEATS_ON_TILE) != 0 ) {
 					cell_featread x, y
 					if ( feat(1) == CELL_FEATURE_DOOR_CLOSED ) {
 						cell_featset x, y, 0, 0, 0, 0
-						txt lang(name(rc) + "は扉を破壊した！", name(rc) + " crush" + _s(rc, 1) + " the door!")
+						txt lang(name(rc) + localText("は扉を破壊した！", "破坏了门！"), name(rc) + " crush" + _s(rc, 1) + " the door!")
 					}
 				}
 			}
@@ -1953,13 +1953,13 @@
 	if ( placefail == 1 ) {
 		if ( rc < MAX_CHARA_FOLLOWER ) {
 			cdata(CDATA_EXIST, rc) = CHAR_STATE_SUSPEND
-			txt lang(name(rc) + "とはぐれた。", name(rc) + " loses " + his(rc) + " way.")
+			txt lang(name(rc) + localText("とはぐれた。", "走散了。"), name(rc) + " loses " + his(rc) + " way.")
 			if ( cdata(CDATA_IN_TAGTEAM, rc) != 0 ) {
 				cdata(CDATA_EXIST, cdata(CDATA_TAGTEAM_PARTNER, rc)) = CHAR_STATE_SUSPEND
 			}
 		}
 		else {
-			txt lang(name(rc) + "は何かに潰されて息絶えた。", name(rc) + " " + is(rc) + " killed.")
+			txt lang(name(rc) + localText("は何かに潰されて息絶えた。", "被什么东西压死了。"), name(rc) + " " + is(rc) + " killed.")
 			cdata(CDATA_EXIST, rc) = CHAR_STATE_DEAD
 		}
 		if ( cdata(CDATA_ROLE, rc) != ROLE_NONE ) {
@@ -2200,7 +2200,7 @@
 		gosub *db_creature
 	}
 	if ( cmshade ) {
-		cdatan(CDATAN_NAME, rc) = lang("シェイド", "shade")
+		cdatan(CDATAN_NAME, rc) = lang3("シェイド", "shade", "暗影")
 		cdata(CDATA_PIC, rc) = xy2pic(16, 8)
 	}
 	if ( cdata(CDATA_ID, rc) != CREATURE_ID_FLOWER_CORAL ) {
@@ -2589,7 +2589,7 @@
 		cbitmod CHARA_BIT_EXCLUSIVE_SKILL_CHARGE, rc, 1
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_WEREWOLF & mdata(MDATA_TYPE) == MAP_TYPE_TOWN & findchara(CREATURE_ID_GODWOLF) == 0 ) {
-		cdatan(CDATAN_NAME, rc) = lang("市民の" + randomname(), randomname() + " the citizen")
+		cdatan(CDATAN_NAME, rc) = lang(localText("市民の", "市民的") + randomname(), randomname() + " the citizen")
 		gosub *supplyEquip
 		repeat 2
 			if ( inv_sum(rc) < 8 ) {
@@ -2633,14 +2633,14 @@
 		}
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_WEREWOLF_DETECTIVE & mdata(MDATA_TYPE) == MAP_TYPE_TOWN & findchara(CREATURE_ID_GODWOLF) == 0 ) {
-		cdatan(CDATAN_NAME, rc) = lang("探偵の" + randomname(), randomname() + " the detective")
+		cdatan(CDATAN_NAME, rc) = lang(localText("探偵の", "侦探的") + randomname(), randomname() + " the detective")
 		gosub *supplyEquip
 		cdata(CDATA_RELATION_ORG, rc) = 0
 		cdata(CDATA_RELATION, rc) = 0
 		cdata(CDATA_PIC, rc) = xy2pic(22, 23)
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_FOX_SPIRIT & mdata(MDATA_TYPE) == MAP_TYPE_TOWN & findchara(CREATURE_ID_KYU_BI) == 0 ) {
-		cdatan(CDATAN_NAME, rc) = lang("市民の" + randomname(), randomname() + " the citizen")
+		cdatan(CDATAN_NAME, rc) = lang(localText("市民の", "市民的") + randomname(), randomname() + " the citizen")
 		gosub *supplyEquip
 		repeat 3
 			if ( inv_sum(rc) < 8 ) {
@@ -2674,7 +2674,7 @@
 		}
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_SUNBARARIAN & mdata(MDATA_TYPE) == MAP_TYPE_TOWN ) {
-		cdatan(CDATAN_NAME, rc) = lang("市民の" + randomname(), randomname() + " the citizen")
+		cdatan(CDATAN_NAME, rc) = lang(localText("市民の", "市民的") + randomname(), randomname() + " the citizen")
 		gosub *supplyEquip
 		repeat 2
 			if ( inv_sum(rc) < 8 ) {
@@ -2711,52 +2711,52 @@
 		cdatan(CDATAN_NEWSEX, rc) = lang("両性具有", "hermaphrodite")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_MILOS_OF_THE_FORGOTTEN_WORLD | cdata(CDATA_ID, rc) == CREATURE_ID_CARLA_OF_THE_FORGOTTEN_WORLD ) {
-		cdatan(CDATAN_CUSTOM_RACE, rc) = lang("エルシアの民", "elsia")
+		cdatan(CDATAN_CUSTOM_RACE, rc) = lang3("エルシアの民", "elsia", "艾露西亚之民")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_LOYTER_THE_CRIMSON_OF_DOLE | cdata(CDATA_ID, rc) == CREATURE_ID_NANCY_THE_WANDERLUST | cdata(CDATA_ID, rc) == CREATURE_ID_MANSON_THE_CAREFUL_ADVENTURER | cdata(CDATA_ID, rc) == CREATURE_ID_CRAY_THE_CURIOUS_ADVENTURER ) {
-		cdatan(CDATAN_CUSTOM_RACE, rc) = lang("ドール", "dole")
+		cdatan(CDATAN_CUSTOM_RACE, rc) = lang3("ドール", "dole", "玩偶")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_CARTER_THE_SKILLED_FOOT ) {
 		cdata(CDATA_MELEE_STYLE, rc) = 2
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_CARRIER_PIGEON ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("飛脚", "hikyaku")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("飛脚", "hikyaku", "信使")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_HERAUDSTERON ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("詐欺師", "fraudster")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("詐欺師", "fraudster", "骗子")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_THIEF_LIGHT_TRUCK ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("作物泥棒", "crop robber")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("作物泥棒", "crop robber", "作物小偷")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_RIANNA_THE_DAYDREAMER ) {
 		cdatan(CDATAN_FAKE_CLASS, rc) = lang("万事屋", "handyman")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_GRASS_DANCER | cdata(CDATA_ID, rc) == CREATURE_ID_NECRO_DANCER ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("ダンサー", "dancer")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("ダンサー", "dancer", "舞者")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_KARAVIKA ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("アーティスト", "performer")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("アーティスト", "performer", "艺术家")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_AIKAGE_THE_SHINOBI_MASK | cdata(CDATA_ID, rc) == CREATURE_ID_RED_NINJA | cdata(CDATA_ID, rc) == CREATURE_ID_EILA_THE_FUGITIVE_KUNOICHI | cdata(CDATA_ID, rc) == CREATURE_ID_GETUEI_THE_NINJA_MASTER | cdata(CDATA_ID, rc) == CREATURE_ID_NIN_NINZIN | cdata(CDATA_ID, rc) == CREATURE_ID_FASHIONABLE_KUNOICHI ) {
 		cdatan(CDATAN_FAKE_CLASS, rc) = lang("忍者", "ninja")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_ASSASSIN_LIZARD | cdata(CDATA_ID, rc) == CREATURE_ID_BUTTERSPY | cdata(CDATA_ID, rc) == CREATURE_ID_HELLSTLING | cdata(CDATA_ID, rc) == CREATURE_ID_ZANAN_ASSASSIN | cdata(CDATA_ID, rc) == CREATURE_ID_ALSAPIA_THE_MURDERER_MASK ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("暗殺者", "assassin")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("暗殺者", "assassin", "暗杀者")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_WANGNIN ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("風水師", "geomancer")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("風水師", "geomancer", "风水师")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_NEW_CITIZEN ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("元忍者", "tourist")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("元忍者", "tourist", "前忍者")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_IRMA_THE_INDOMITABLE_SMITH | cdata(CDATA_ID, rc) == CREATURE_ID_THALIA_THE_STAR_VIEWER | cdata(CDATA_ID, rc) == CREATURE_ID_DAIN_THE_ELDER_OF_HILL | cdata(CDATA_ID, rc) == CREATURE_ID_ALCHEMIST_NAPLUS ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("クリエイター", "creator")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("クリエイター", "creator", "创作者")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_AMURDAD ) {
 		cdatan(CDATAN_FAKE_CLASS, rc) = lang("管理者", "warden")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_TEACHER | cdata(CDATA_ID, rc) == CREATURE_ID_NAZUNA_THE_INSTRUCTOR | cdata(CDATA_ID, rc) == CREATURE_ID_MURDER_KNIGHT | cdata(CDATA_ID, rc) == CREATURE_ID_GOOSE | cdata(CDATA_ID, rc) == CREATURE_ID_BELPHAT_THE_COSMIC_SWORD ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("剣士", "fencer")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("剣士", "fencer", "剑士")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_MARY_THE_INSECT_MASTER | cdata(CDATA_ID, rc) == CREATURE_ID_ALICE_THE_BIG_ANT | cdata(CDATA_ID, rc) == CREATURE_ID_ERYSTIA_THE_SCHOLAR_OF_HISTORY ) {
 		cdatan(CDATAN_FAKE_CLASS, rc) = lang("学者", "scholar")
@@ -2768,16 +2768,16 @@
 		cdatan(CDATAN_FAKE_CLASS, rc) = lang("博士", "doctor")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_MINER ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("労働者", "worker")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("労働者", "worker", "劳动者")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_FISHERMAN ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("漁師", "fisherman")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("漁師", "fisherman", "渔夫")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_LUNE_THE_MAID_CHIEF | cdata(CDATA_ID, rc) == CREATURE_ID_MAIDSANN | cdata(CDATA_ID, rc) == CREATURE_ID_MAID | (cdata(CDATA_ID, rc) >= CREATURE_ID_PERFORMAID_BLOODRESS & cdata(CDATA_ID, rc) <= CREATURE_ID_PERFORMAID_BITCHIACK) ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("使用人", "employee")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("使用人", "employee", "佣人")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_SHENA_THE_DRAW ) {
-		cdatan(CDATAN_FAKE_CLASS, rc) = lang("給仕", "waitress")
+		cdatan(CDATAN_FAKE_CLASS, rc) = lang3("給仕", "waitress", "侍者")
 	}
 	if ( cdata(CDATA_ID, rc) == CREATURE_ID_STERSHA_THE_QUEEN_OF_PALMIA | cdata(CDATA_ID, rc) == CREATURE_ID_XABI_THE_KING_OF_PALMIA | cdata(CDATA_ID, rc) == CREATURE_ID_TUWEN_THE_MASTER_OF_THE_PYRAMID ) {
 		cdatan(CDATAN_FAKE_CLASS, rc) = lang("君主", "monarch")
@@ -2917,7 +2917,7 @@
 	cdata(CDATA_AREA, rc) = AREA_NONE
 	snd SOUNDLIST_PRAY1
 	txtef COLOR_YELLOW
-	txt cnven(cdatan(CDATAN_NAME, rc)) + lang("が現れた！", " " + have(rc) + " been resurrected!")
+	txt cnven(cdatan(CDATAN_NAME, rc)) + lang(localText("が現れた！", "出现了！"), " " + have(rc) + " been resurrected!")
 	return
 
 *resurrect
@@ -3026,7 +3026,7 @@
 		cmRace	="elea"
 		cmClass	="warrior"
 		cmName	="Noa"
-		cmAka	="デベロッパー"
+		cmAka	=localText("デベロッパー", "开发者")
 		repeat 8
 		cmStats(cnt)=18*1000000
 		loop
@@ -3065,7 +3065,7 @@
 		pos 0, 0
 		gcopy 4, 0, 0, windoww, windowh
 		gmode 2
-		s = lang("これ以上は冒険者を保存できない。", "Save slots are full. You have to delete some of your adventurers.")
+		s = lang3("これ以上は冒険者を保存できない。", "Save slots are full. You have to delete some of your adventurers.", "无法再保存更多冒险者。")
 		gosub *screen_drawMsg2
 		redraw 1
 		*cm_init_WHILE1
@@ -3094,15 +3094,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("まずは君の通り名を教えてくれるかい。", "Choose your Alias.")
+	s = lang3("まずは君の通り名を教えてくれるかい。", "Choose your Alias.", "首先，请告诉我你的别名。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	windowshadow = 1
 	cs = 0
@@ -3111,7 +3111,7 @@
 *cm_aka_WHILE1
 	redraw 0
 	if ( cs != cs_bk ) {
-		s = lang("異名の選択", "Alias Selection"), strhint3b
+		s = lang3("異名の選択", "Alias Selection", "别名选择"), strhint3b
 		display_window (windoww - 400) / 2 + inf_screenx, winposy(458, 1) + 20, 400, 458
 		cmbg++
 		x = ww / 3 * 2
@@ -3120,7 +3120,7 @@
 		pos wx + ww / 2, wy + wh / 2
 		grotate 2, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 		gmode 2
-		display_topic lang("異名の候補", "Alias List"), wx + 28, wy + 30
+		display_topic lang3("異名の候補", "Alias List", "别名候选"), wx + 28, wy + 30
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		color 0, 0, 0
 		repeat 17
@@ -3135,7 +3135,7 @@
 				}
 			}
 			if ( cnt == 0 ) {
-				listn(0, cnt) = lang("再抽選", "Reroll")
+				listn(0, cnt) = lang3("再抽選", "Reroll", "重新抽取")
 			}
 			pos wx + 38, wy + 66 + cnt * 19 - 2
 			gcopy 3, cnt * 24 + 72, 30, 24, 18
@@ -3199,36 +3199,36 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("君の経歴を教えてくれるかな。内緒にしてもいいけれど。", "Mind telling me your history? It's fine if you want to keep it a secret though.")
+	s = lang3("君の経歴を教えてくれるかな。内緒にしてもいいけれど。", "Mind telling me your history? It's fine if you want to keep it a secret though.", "能告诉我你的经历吗？不想说也可以。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	listmax = 0
 	list(0, 0) = 0
-	listn(0, 0) = lang("決定する", "Proceed")
+	listn(0, 0) = lang3("決定する", "Proceed", "决定")
 	listmax++
 	list(0, 1) = 0
-	listn(0, 1) = lang("内緒にする", "Keep it secret")
+	listn(0, 1) = lang3("内緒にする", "Keep it secret", "保密")
 	listmax++
 	list(0, 2) = 0
-	listn(0, 2) = lang("全て再抽選", "Reroll all")
+	listn(0, 2) = lang3("全て再抽選", "Reroll all", "全部重新抽取")
 	listmax++
 	list(0, 3) = 0
-	listn(0, 3) = lang("前半再抽選", "Reroll first half")
+	listn(0, 3) = lang3("前半再抽選", "Reroll first half", "前半重新抽取")
 	listmax++
 	list(0, 4) = 0
-	listn(0, 4) = lang("後半再抽選", "Reroll second half")
+	listn(0, 4) = lang3("後半再抽選", "Reroll second half", "后半重新抽取")
 	listmax++
 	windowshadow = 1
 *cm_past_loop
 	redraw 0
-	s = lang("経歴のロール", "Background Reroll"), strhint3b
+	s = lang3("経歴のロール", "Background Reroll", "经历角色"), strhint3b
 	display_window (windoww - 360) / 2 + inf_screenx, winposy(352, 1) - 20, 360, 352
 	x = 150
 	y = 240
@@ -3261,7 +3261,7 @@
 		pos wx + 75, wy + 200 + 4 * 15
 		mes s
 	}
-	display_topic lang("経歴", "Background"), wx + 28, wy + 30
+	display_topic lang3("経歴", "Background", "经历"), wx + 28, wy + 30
 	color 0, 0, 0
 	repeat 5
 		key_list(cnt) = key_select(cnt)
@@ -3349,15 +3349,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("種族によっては装備箇所に制限があったりするから注意だよ。", "Welcome traveler, I've been looking for you.")
+	s = lang3("種族によっては装備箇所に制限があったりするから注意だよ。", "Welcome traveler, I've been looking for you.", "根据种族不同，装备部位可能有限制，请注意。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	listmax = 0
 	val = 0
@@ -3383,7 +3383,7 @@
 *cm_race_loop
 	redraw 0
 	if ( cs != cs_bk ) {
-		s = lang("種族の選択", "Race Selection"), strhint3b
+		s = lang3("種族の選択", "Race Selection", "种族选择"), strhint3b
 		display_window (windoww - 680) / 2 + inf_screenx, winposy(500, 1) + 20, 680, 500
 		cmbg++
 		x = ww / 5 * 2
@@ -3392,8 +3392,8 @@
 		pos wx + ww / 4, wy + wh / 2
 		grotate 2, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 		gmode 2
-		display_topic lang("選択できる種族", "Race"), wx + 28, wy + 30
-		display_topic lang("種族の説明", "Detail"), wx + 188, wy + 30
+		display_topic lang3("選択できる種族", "Race", "可选种族"), wx + 28, wy + 30
+		display_topic lang3("種族の説明", "Detail", "种族说明"), wx + 188, wy + 30
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		color 0, 0, 0
 		repeat pagesize
@@ -3477,10 +3477,10 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("種族名を変更する？", "Will you change name of race?")
+	s = lang3("種族名を変更する？", "Will you change name of race?", "要更改种族名吗？")
 	gosub *screen_drawMsg2
-	promptAdd lang("はい", "Yes"), "a"
-	promptAdd lang("いいえ", "No"), "b"
+	promptAdd lang3("はい", "Yes", "是"), "a"
+	promptAdd lang3("いいえ", "No", "否"), "b"
 	val = promptx, 240, 160, 1
 	gosub *prompt_key
 	snd SOUNDLIST_OK1
@@ -3503,15 +3503,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("新しい種族は？", "What's a new name of race?")
+	s = lang3("新しい種族は？", "What's a new name of race?", "新的种族是？")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	val = (windoww - 220) / 2 + inf_screenx, winposy(90), 12, 1, 0
 	inputlog = ""
@@ -3531,20 +3531,20 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("性別による能力の違いはない。", "What's your gender?")
+	s = lang3("性別による能力の違いはない。", "What's your gender?", "性别不会影响能力。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	windowshadow = 1
 *cm_sex_WHILE1
 	redraw 0
-	s = lang("性別の選択", "Gender Selection"), strhint3b
+	s = lang3("性別の選択", "Gender Selection", "性别选择"), strhint3b
 	display_window (windoww - 370) / 2 + inf_screenx, winposy(168, 1) - 20, 370, 268
 	x = ww / 2
 	y = wh - 60
@@ -3552,13 +3552,13 @@
 	pos wx + ww / 2, wy + wh / 2
 	grotate 2, 0, 0, 0, x, y
 	gmode 2
-	display_topic lang("性別の候補", "Gender"), wx + 28, wy + 30
+	display_topic lang3("性別の候補", "Gender", "性别候选"), wx + 28, wy + 30
 	listn(0, 0) = cnven(strmale)
 	listn(0, 1) = cnven(strfemale)
 	listn(0, 2) = cnven(lang("自称男性", "male?"))
 	listn(0, 3) = cnven(lang("自称女性", "female?"))
 	listn(0, 4) = cnven(lang("両性具有", "hermaphrodite"))
-	listn(0, 5) = cnven(lang("性別不明", "unknown"))
+	listn(0, 5) = cnven(lang3("性別不明", "unknown", "性别不明"))
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	repeat 6
 		key_list(cnt) = key_select(cnt)
@@ -3604,7 +3604,7 @@
 	}
 	if ( key == key_select(5) ) {
 		cmsex = SEX_MALE
-        zisyousex = lang("性別不明", "unknown")
+        zisyousex = lang3("性別不明", "unknown", "性别不明")
  		goto *cm_sex_WEND1
 	}
 	if ( key == key_cancel ) {
@@ -3632,10 +3632,10 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("性別名を変更する？", "Will you change name of gender?")
+	s = lang3("性別名を変更する？", "Will you change name of gender?", "要更改性别名吗？")
 	gosub *screen_drawMsg2
-	promptAdd lang("はい", "Yes"), "a"
-	promptAdd lang("いいえ", "No"), "b"
+	promptAdd lang3("はい", "Yes", "是"), "a"
+	promptAdd lang3("いいえ", "No", "否"), "b"
 	val = promptx, 240, 160, 1
 	gosub *prompt_key
 	snd SOUNDLIST_OK1
@@ -3657,15 +3657,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("新しい性別は？", "What's a new name of gender?")
+	s = lang3("新しい性別は？", "What's a new name of gender?", "新性别是？")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	val = (windoww - 220) / 2 + inf_screenx, winposy(90), 12, 1, 0
 	inputlog = ""
@@ -3686,15 +3686,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("職業や種族は、初期の能力だけでなく、成長の方向性に影響するんだ。", "Your class and race determine growth rate of your skills and attributes.")
+	s = lang3("職業や種族は、初期の能力だけでなく、成長の方向性に影響するんだ。", "Your class and race determine growth rate of your skills and attributes.", "职业和种族不仅影响初始能力，还会影响成长方向。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	dbmode = DBMODE_FIND
 	gosub *db_class
@@ -3708,7 +3708,7 @@
 *cm_class_WHILE1
 	if ( cs != cs_bk ) {
 		redraw 0
-		s = lang("職業の選択", "Class Selection"), strhint3b
+		s = lang3("職業の選択", "Class Selection", "职业选择"), strhint3b
 		display_window (windoww - 680) / 2 + inf_screenx, winposy(500, 1) + 20, 680, 500
 		cmbg++
 		x = ww / 5 * 2
@@ -3717,8 +3717,8 @@
 		pos wx + ww / 4, wy + wh / 2
 		grotate 2, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 		gmode 2
-		display_topic lang("選択できる職業", "Class"), wx + 28, wy + 30
-		display_topic lang("職業の説明", "Detail"), wx + 188, wy + 30
+		display_topic lang3("選択できる職業", "Class", "可选择的职业"), wx + 28, wy + 30
+		display_topic lang3("職業の説明", "Detail", "职业说明"), wx + 188, wy + 30
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		color 0, 0, 0
 		repeat listmax
@@ -3790,10 +3790,10 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("職業名を変更する？", "Will you change name of class?")
+	s = lang3("職業名を変更する？", "Will you change name of class?", "要更改职业名吗？")
 	gosub *screen_drawMsg2
-	promptAdd lang("はい", "Yes"), "a"
-	promptAdd lang("いいえ", "No"), "b"
+	promptAdd lang3("はい", "Yes", "是"), "a"
+	promptAdd lang3("いいえ", "No", "否"), "b"
 	val = promptx, 240, 160, 1
 	gosub *prompt_key
 	snd SOUNDLIST_OK1
@@ -3817,15 +3817,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("新しい職業は？", "What's a new name of class?")
+	s = lang3("新しい職業は？", "What's a new name of class?", "新职业是？")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	val = (windoww - 220) / 2 + inf_screenx, winposy(90), 12, 1, 0
 	inputlog = ""
@@ -3845,15 +3845,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("君の特筆すべき才能を1つ、教えてほしいな。印がついているのは種族・職業と被っているものだね。", "Tell me one of your notable skills. The ones with a mark overlap with your class or race.")
+	s = lang3("君の特筆すべき才能を1つ、教えてほしいな。印がついているのは種族・職業と被っているものだね。", "Tell me one of your notable skills. The ones with a mark overlap with your class or race.", "请告诉我你的一项特别才能。带标记的与种族·职业重复。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	del_chara 0
 	dbidn = cmrace
@@ -3886,15 +3886,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("死にたくないなら、ある程度の能力は必要だね。", "You should prepare well, if you want to survive long enough in Irva.")
+	s = lang3("死にたくないなら、ある程度の能力は必要だね。", "You should prepare well, if you want to survive long enough in Irva.", "若不想死，一定程度的能力是必要的。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	del_chara 0
 	dbidn = cmrace
@@ -3912,10 +3912,10 @@
 	loop
 	listmax = 0
 	list(0, 0) = 0
-	listn(0, 0) = lang("決定する", "Proceed")
+	listn(0, 0) = lang3("決定する", "Proceed", "决定")
 	listmax++
 	list(0, 1) = 0
-	listn(0, 1) = lang("再抽選", "Reroll")
+	listn(0, 1) = lang3("再抽選", "Reroll", "重新抽取")
 	listmax++
 	repeat MAX_SKILL_ATTR_BASIC, STARTING_SKILL_ATTR
 		chatList cmstats(cnt - STARTING_SKILL_ATTR), skillname(cnt)
@@ -3923,7 +3923,7 @@
 	windowshadow = 1
 *cm_stats_WHILE1
 	redraw 0
-	s = lang("能力のロール", "Attribute Reroll"), strhint3b
+	s = lang3("能力のロール", "Attribute Reroll", "能力随机"), strhint3b
 	display_window (windoww - 360) / 2 + inf_screenx, winposy(352, 1) - 20, 360, 352
 	x = 150
 	y = 240
@@ -3935,10 +3935,10 @@
 	color 0, 0, 0
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 0
 	pos wx + 175, wy + 52
-	mes lang("ロックされた能力は\n変化しません", "Locked items will\nnot change.")
+	mes lang3("ロックされた能力は\n変化しません", "Locked items will\nnot change.", "锁定的能力\n不会变化")
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos wx + 180, wy + 84
-	mes lang("残りロック: ", "Locks left: ") + cmlock(8)
+	mes lang3("残りロック: ", "Locks left: ", "剩余锁定：") + cmlock(8)
 	repeat 10
 		key_list(cnt) = key_select(cnt)
 		keyrange = cnt + 1
@@ -4021,15 +4021,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("フィートとは、君の持っている有益な特徴だ。3つまで選べるよ。", "Choose your feats wisely.")
+	s = lang3("フィートとは、君の持っている有益な特徴だ。3つまで選べるよ。", "Choose your feats wisely.", "专长是你拥有的有益特征，最多可选3个。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	gosub *com_trait
 	gosub *cm_bg
@@ -4047,15 +4047,15 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("君の見た目を知っておきたいな。まあ、後からいつでも変えられるけどね。", "What do you look like? Don't worry, you can change it later.")
+	s = lang3("君の見た目を知っておきたいな。まあ、後からいつでも変えられるけどね。", "What do you look like? Don't worry, you can change it later.", "我想了解你的外貌。不过之后随时可以更改。")
 	gosub *screen_drawMsg2
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	cbitmod CHARA_BIT_PCC, 0, 1
 	gosub *com_portrait
@@ -4084,20 +4084,20 @@
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 1
 	pos 20, windowh - 20
 	color 0, 0, 0
-	mes "Press F1 to show help."
+	mes localText("Press F1 to show help.", "按 F1 查看帮助。")
 	if ( geneuse != "" ) {
 		pos 20, windowh - 36
-		mes "Gene from " + geneuse
+		mes localText("Gene from ", "继承自：") + geneuse
 	}
 	windowshadow = 1
 
 *cm_gamemode
 	redraw 0
-	s = lang("モードの選択", "Balance Selection"), strhint3b
+	s = lang3("モードの選択", "Balance Selection", "模式选择"), strhint3b
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(500, 1) + 20, 680, 500
-	display_topic lang("モードの候補", "Mode"), wx + 28, wy + 30
-	display_topic lang("各モードの説明", "Detail"), wx + 178, wy + 30
-	s = lang("あえて険しい道を行くのも君の自由だ。", "You can choose any way.")
+	display_topic lang3("モードの候補", "Mode", "模式候选"), wx + 28, wy + 30
+	display_topic lang3("各モードの説明", "Detail", "各模式说明"), wx + 178, wy + 30
+	s = lang3("あえて険しい道を行くのも君の自由だ。", "You can choose any way.", "执意选择险路也是你的自由。")
 	gosub *screen_drawMsg2
 	listn(0, 0) = lang("Essential", "Essential")
 	listn(0, 1) = lang("Loss", "Loss")
@@ -4115,96 +4115,96 @@
 	loop
 	font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
 	if ( listn(0, cs) == listn(0, 0) ) {
-		s = lang("★Essentialモードはこのソフトの本質的なモードで、", "Essential is the primary mode of the game, which all other modes")
+		s = lang3("★Essentialモードはこのソフトの本質的なモードで、", "Essential is the primary mode of the game, which all other modes", "★Essential模式是本软件的本质模式，")
 		pos wx + 165, wy + 66
 		mes s
-		s = lang("他のゲームモードは全てこれがベースになっています。", "are based on. Balances changes are constantly made based on this mode")
+		s = lang3("他のゲームモードは全てこれがベースになっています。", "are based on. Balances changes are constantly made based on this mode", "其他游戏模式均以此为基础。")
 		pos wx + 165, wy + 81
 		mes s
-		s = lang("システム面の穴を埋め同格要素の差を縮める方向で調整が常に行われており、", "in order to bring various gameplay elements in line with each other.")
+		s = lang3("システム面の穴を埋め同格要素の差を縮める方向で調整が常に行われており、", "in order to bring various gameplay elements in line with each other.", "系统层面常以填补漏洞、缩小同格要素差距为方向调整，")
 		pos wx + 165, wy + 96
 		mes s
-		s = lang("バランス変動が多い反面、ロールプレイとある程度の実益を両立したい人、", "Despite balance changes, this mode is good for those who wish to")
+		s = lang3("バランス変動が多い反面、ロールプレイとある程度の実益を両立したい人、", "Despite balance changes, this mode is good for those who wish to", "平衡变动较多，但适合想兼顾角色扮演与一定实益的人、")
 		pos wx + 165, wy + 111
 		mes s
-		s = lang("育成に力を入れたい人におすすめです。", "roleplay while having a challenge and a sense of achievement.")
+		s = lang3("育成に力を入れたい人におすすめです。", "roleplay while having a challenge and a sense of achievement.", "以及想专注培养的人。")
 		pos wx + 165, wy + 126
 		mes s
 	}
 	if ( listn(0, cs) == listn(0, 1) ) {
-		s = lang("★Lossモードはデータ喪失の危険性が非常に高いモードです。", "Loss mode is a mode in which chance of data loss is very high.")
+		s = lang3("★Lossモードはデータ喪失の危険性が非常に高いモードです。", "Loss mode is a mode in which chance of data loss is very high.", "★Loss模式是数据丧失风险极高的模式。")
 		pos wx + 165, wy + 66
 		mes s
-		s = lang("一度死ねば、這い上がることはできずそこで終了。", "In loss mode, player death is permanent, and the save data")
+		s = lang3("一度死ねば、這い上がることはできずそこで終了。", "In loss mode, player death is permanent, and the save data", "一旦死亡便无法翻身，就此结束。")
 		pos wx + 165, wy + 81
 		mes s
-		s = lang("そのセーブデータを読み込めなくなるのが特徴です。", "will no longer be available. Exiting without using the save and")
+		s = lang3("そのセーブデータを読み込めなくなるのが特徴です。", "will no longer be available. Exiting without using the save and", "其特征是该存档数据将无法读取。")
 		pos wx + 165, wy + 96
 		mes s
-		s = lang("さらにEscキーかSでのセーブで終了しないとロード時にペナルティがあります。", "exit option from the ESC menu will result in a penalty at load time.")
+		s = lang3("さらにEscキーかSでのセーブで終了しないとロード時にペナルティがあります。", "exit option from the ESC menu will result in a penalty at load time.", "此外若不用Esc键或S保存并退出，读取时会有惩罚。")
 		pos wx + 165, wy + 111
 		mes s
-		s = lang("ローグライク本格派の人以外にはおすすめできません。", "This mode is for those who want the authentic roguelike experience.")
+		s = lang3("ローグライク本格派の人以外にはおすすめできません。", "This mode is for those who want the authentic roguelike experience.", "不推荐除硬核Roguelike玩家以外的人游玩。")
 		pos wx + 165, wy + 126
 		mes s
 	}
 	if ( listn(0, cs) == listn(0, 2) ) {
-		s = lang("★Overdoseモードは基本部分はEssentialそのままに、得られる", "Overdose is almost the same as Essential, but all experience gains")
+		s = lang3("★Overdoseモードは基本部分はEssentialそのままに、得られる", "Overdose is almost the same as Essential, but all experience gains", "★Overdose模式基本部分与Essential相同，但获得的")
 		pos wx + 165, wy + 66
 		mes s
-		s = lang("能力経験値、スキル経験値、魔法経験値が大幅増加する超低難度モードです。", "(skill, magic, level) can be increased. The default is 3x, and")
+		s = lang3("能力経験値、スキル経験値、魔法経験値が大幅増加する超低難度モードです。", "(skill, magic, level) can be increased. The default is 3x, and", "能力经验值、技能经验值、魔法经验值大幅增加的超低难度模式。")
 		pos wx + 165, wy + 81
 		mes s
-		s = lang("デフォルトの増加倍率は3倍ですが、とある場所で最大30倍にまで変更可能。", "it can be changed up to 30x at a certain place. In other words,")
+		s = lang3("デフォルトの増加倍率は3倍ですが、とある場所で最大30倍にまで変更可能。", "it can be changed up to 30x at a certain place. In other words,", "默认增加倍率为3倍，但在某处可最多改为30倍。")
 		pos wx + 165, wy + 96
 		mes s
-		s = lang("じっくり楽しまずにさっさとクリアしたい、とにかく楽をしたいなど、", "it's easy mode. This mode is best for those who just want to take it easy")
+		s = lang3("じっくり楽しまずにさっさとクリアしたい、とにかく楽をしたいなど、", "it's easy mode. This mode is best for those who just want to take it easy", "不想慢慢享受而是想尽快通关、总之想轻松游玩等，")
 		pos wx + 165, wy + 111
 		mes s
-		s = lang("飽きが早くなることを問題としない人にのみ、おすすめです。", "and clear the game, or those who quickly get bored. Be warned that after")
+		s = lang3("飽きが早くなることを問題としない人にのみ、おすすめです。", "and clear the game, or those who quickly get bored. Be warned that after", "仅推荐给不介意容易腻的人。")
 		pos wx + 165, wy + 126
 		mes s
-		s = lang("この成長速度に慣れると他では満足できなくなる恐れがあります。", "getting used to the experience rate in Overdose, it may be hard to go")
+		s = lang3("この成長速度に慣れると他では満足できなくなる恐れがあります。", "getting used to the experience rate in Overdose, it may be hard to go", "习惯这种成长速度后可能会无法满足于其他模式。")
 		pos wx + 165, wy + 141
 		mes s
-		s = lang("遺伝子を残すこと(アイテム引継ぎ2週目)ができず、スコアも0になります。", "back to another mode. Final score will be 0, and genes are disabled.")
+		s = lang3("遺伝子を残すこと(アイテム引継ぎ2週目)ができず、スコアも0になります。", "back to another mode. Final score will be 0, and genes are disabled.", "无法留下基因（道具继承二周目），分数也为0。")
 		pos wx + 165, wy + 155
 		mes s
 	}
 	if ( listn(0, cs) == listn(0, 3) ) {
-		s = lang("★Naturalモードは基本部分はEssentialですが、", "Natural is identical to Essential mode, except that exiting without")
+		s = lang3("★Naturalモードは基本部分はEssentialですが、", "Natural is identical to Essential mode, except that exiting without", "★Natural模式基本部分与Essential相同，")
 		pos wx + 165, wy + 66
 		mes s
-		s = lang("EscキーかSでのセーブで終了しないとロード時にペナルティがあります。", "using the save and exit option from the ESC menu will result in a")
+		s = lang3("EscキーかSでのセーブで終了しないとロード時にペナルティがあります。", "using the save and exit option from the ESC menu will result in a", "但不用Esc键或S保存退出的话，读取时会有惩罚。")
 		pos wx + 165, wy + 81
 		mes s
-		s = lang("それ以外の点ではEssentialと何も変わりません。", "penalty at load time. This is the only difference. Recommended for")
+		s = lang3("それ以外の点ではEssentialと何も変わりません。", "penalty at load time. This is the only difference. Recommended for", "除此之外与Essential没有任何区别。")
 		pos wx + 165, wy + 96
 		mes s
-		s = lang("悪い結果が出てもやり直しをせずそのまま受け止められる人、", "those who want a moderate difficulty and who can accept the results")
+		s = lang3("悪い結果が出てもやり直しをせずそのまま受け止められる人、", "those who want a moderate difficulty and who can accept the results", "推荐给即使出现坏结果也不重来、能坦然接受的人，")
 		pos wx + 165, wy + 111
 		mes s
-		s = lang("適度な難しさを求める人におすすめです。", "of less than ideal outcomes.")
+		s = lang3("適度な難しさを求める人におすすめです。", "of less than ideal outcomes.", "以及追求适度难度的人。")
 		pos wx + 165, wy + 126
 		mes s
 	}
 	if ( listn(0, cs) == listn(0, 4) ) {
-		s = lang("★Abnormalモードは死亡時のペナルティの増加やセーブロードの制限、", "Abnormal mode increases the penalty for death and places a restriction")
+		s = lang3("★Abnormalモードは死亡時のペナルティの増加やセーブロードの制限、", "Abnormal mode increases the penalty for death and places a restriction", "★Abnormal模式是死亡惩罚增加、存读档受限、")
 		pos wx + 165, wy + 66
 		mes s
-		s = lang("その他さまざまな危険要素が増えている異常なモードです。地道な積み重ねや", "on loading. There are also various other additional dangerous elements")
+		s = lang3("その他さまざまな危険要素が増えている異常なモードです。地道な積み重ねや", "on loading. There are also various other additional dangerous elements", "其他各种危险要素增多的异常模式。推荐给能享受踏实积累和")
 		pos wx + 165, wy + 81
 		mes s
-		s = lang("慎重なプレイングを楽しめる人、もしくは貴重品を失うスリルやショックすら", "added in Abnormal mode. This mode is best for those strange people who")
+		s = lang3("慎重なプレイングを楽しめる人、もしくは貴重品を失うスリルやショックすら", "added in Abnormal mode. This mode is best for those strange people who", "谨慎游玩的人，或是连失去贵重物品的刺激与冲击")
 		pos wx + 165, wy + 96
 		mes s
-		s = lang("楽しめる変態な人におすすめです。特にメリットはありませんが、", "enjoy careful, steady progress, and who like the thrill of the chance")
+		s = lang3("楽しめる変態な人におすすめです。特にメリットはありませんが、", "enjoy careful, steady progress, and who like the thrill of the chance", "都能享受的变态。虽然没有特别的好处，")
 		pos wx + 165, wy + 111
 		mes s
-		s = lang("クリア時のスコアが20倍になります。", "of losing their valuables. There are no special bonuses, but the final")
+		s = lang3("クリア時のスコアが20倍になります。", "of losing their valuables. There are no special bonuses, but the final", "但通关时分数为20倍。")
 		pos wx + 165, wy + 126
 		mes s
-		s = lang("EscキーかSでのセーブで終了しないとロード時にペナルティあり。", "score will be multiplied by 20. Exiting without using the save and exit")
+		s = lang3("EscキーかSでのセーブで終了しないとロード時にペナルティあり。", "score will be multiplied by 20. Exiting without using the save and exit", "不用Esc键或S保存退出的话，读取时会有惩罚。")
 		pos wx + 165, wy + 141
 		mes s
 		if ( en ) {
@@ -4214,31 +4214,31 @@
 		}
 	}
 	if ( listn(0, cs) == listn(0, 5) ) {
-		s = lang("★Purgeモードはバランス調整から切り離されたゲームモードです。", "Purge is an unbalanced game mode.")
+		s = lang3("★Purgeモードはバランス調整から切り離されたゲームモードです。", "Purge is an unbalanced game mode.", "★Purge模式是脱离平衡调整的游戏模式。")
 		pos wx + 165, wy + 66
 		mes s
-		s = lang("遺伝子を残すこと(アイテム引継ぎ2週目)ができず、スコアも0になります。", "- Can not make genes and your score is always 0.")
+		s = lang3("遺伝子を残すこと(アイテム引継ぎ2週目)ができず、スコアも0になります。", "- Can not make genes and your score is always 0.", "无法留下基因（道具继承二周目），分数也为0。")
 		pos wx + 165, wy + 81
 		mes s
-		s = lang("「都合のいい結果が出るまでひたすらやり直す作業こそが楽しい」", "- Reloading with F2 for save-scumming. Auto-save disabled.")
+		s = lang3("「都合のいい結果が出るまでひたすらやり直す作業こそが楽しい」", "- Reloading with F2 for save-scumming. Auto-save disabled.", "「不断重来直到出现有利结果的过程才有趣」")
 		pos wx + 165, wy + 96
 		mes s
-		s = lang("「ゲームとは放置で自動カンストするくらい楽なほうが没入できるもの」", "- AFK leveling as in idle games.")
+		s = lang3("「ゲームとは放置で自動カンストするくらい楽なほうが没入できるもの」", "- AFK leveling as in idle games.", "「游戏越是能放置自动满级才越有沉浸感」")
 		pos wx + 165, wy + 111
 		mes s
-		s = lang("「バランスブレイカーによって他の要素がゴミ同然になっていても、", "- Insta-kill things with purge-mode exclusive actions.")
+		s = lang3("「バランスブレイカーによって他の要素がゴミ同然になっていても、", "- Insta-kill things with purge-mode exclusive actions.", "「即使平衡破坏者让其他要素变得毫无价值，")
 		pos wx + 165, wy + 126
 		mes s
-		s = lang("オフラインゲームならそのままにしておくべき」", "- Extra bonus points and starting gold.")
+		s = lang3("オフラインゲームならそのままにしておくべき」", "- Extra bonus points and starting gold.", "离线游戏就应该保持原样」")
 		pos wx + 165, wy + 141
 		mes s
-		s = lang("「むしろバランスブレイカーがあって使うかどうかは選ばせるのが理想」", "- Rare loot trigger always on.")
+		s = lang3("「むしろバランスブレイカーがあって使うかどうかは選ばせるのが理想」", "- Rare loot trigger always on.", "「倒不如说有平衡破坏者、让玩家自己选择是否使用才是理想」")
 		pos wx + 165, wy + 156
 		mes s
-		s = lang("「強敵との死闘なんて楽しくない。ストレスフリーに蹴散らす戦闘が至高」", "- Potential and experience changes.")
+		s = lang3("「強敵との死闘なんて楽しくない。ストレスフリーに蹴散らす戦闘が至高」", "- Potential and experience changes.", "“与强敌死斗一点都不好玩。毫无压力地碾压敌人才是最棒的战斗。”")
 		pos wx + 165, wy + 171
 		mes s
-		s = lang("といった価値観の人は、絶対にこのモード以外を選ばないでください。", "- NPCs take 999999 damage when vomiting with negative satiety.")
+		s = lang3("といった価値観の人は、絶対にこのモード以外を選ばないでください。", "- NPCs take 999999 damage when vomiting with negative satiety.", "持有这种价值观的人，请绝对不要选择此模式以外的选项。")
 		pos wx + 165, wy + 186
 		mes s
 	}
@@ -4297,7 +4297,7 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("決定ｷｰを押すことで、年齢・体格を再抽選できる。", "Hit the enter key to reroll your background.")
+	s = lang3("決定ｷｰを押すことで、年齢・体格を再抽選できる。", "Hit the enter key to reroll your background.", "按决定键可重新随机年龄和体格。")
 	gosub *screen_drawMsg2
 	del_chara 0
 	dbidn = cmrace
@@ -4313,7 +4313,7 @@
 	if ( cmzisyou != "" ) {
 		cdatan(CDATAN_FAKE_CLASS, rc) = cmzisyou
 	}
-	if ( zisyousex == lang("性別不明", "unknown") ) {
+	if ( zisyousex == lang3("性別不明", "unknown", "性别不明") ) {
 		cdatan(CDATAN_NEWSEX, rc) = lang("なし", "none")
 	}
     else {
@@ -4349,11 +4349,11 @@
 	gcopy 0, 0, 100, windoww, windowh - 100
 	gsel 0
 	gosub *cm_bg
-	s = lang("満足できたかな？", "Are you satisfied now?")
+	s = lang3("満足できたかな？", "Are you satisfied now?", "满足了吗？")
 	gosub *screen_drawMsg2
-	promptAdd lang("はい", "Yes"), "a"
-	promptAdd lang("いいえ", "No"), "b"
-	promptAdd lang("最初から", "Restart"), "c"
+	promptAdd lang3("はい", "Yes", "是"), "a"
+	promptAdd lang3("いいえ", "No", "否"), "b"
+	promptAdd lang3("最初から", "Restart", "从头开始"), "c"
 	val = promptx, 240, 160, 1
 	gosub *prompt_key
 	snd SOUNDLIST_OK1
@@ -4371,7 +4371,7 @@
 	pos 0, 100
 	gcopy 2, 0, 0, windoww, windowh - 100
 	gmode 2
-	s = lang("最後の質問だ。君の名前は？", "Last question. What's your name?")
+	s = lang3("最後の質問だ。君の名前は？", "Last question. What's your name?", "最后一个问题。你的名字是？")
 	gosub *screen_drawMsg2
 *cm_name_loop
 	val = (windoww - 230) / 2 + inf_screenx, winposy(120), 10, 0, 0
@@ -4391,7 +4391,7 @@
 		gcopy 2, 0, 0, windoww, windowh - 100
 		gmode 2
 		msgconfirm = 1
-		s = lang("あいにく、その名前の冒険者はすでに存在する。", "Sorry, but the name is already taken.")
+		s = lang3("あいにく、その名前の冒険者はすでに存在する。", "Sorry, but the name is already taken.", "很遗憾，该名字的冒险者已存在。")
 		gosub *screen_drawMsg2
 		goto *cm_name_loop
 	}
@@ -4468,7 +4468,7 @@
 		pos wx + 350, wy - chipc(CHIPC_HEIGHT, ref1) + 60
 		gcopy 5, 0, 960, inf_tiles, chipc(CHIPC_HEIGHT, ref1)
 		pos wx + 460, wy + 38
-		mes lang("種族: ", "Race: ") + cmrace(1)
+		mes lang3("種族: ", "Race: ", "种族：") + cmrace(1)
 	}
 	else {
 		gmode 4, chipc(CHIPC_WIDTH, ref1), chipc(CHIPC_HEIGHT, ref1), 40
@@ -4492,10 +4492,10 @@
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	tx = wx + 200
 	ty = wy + 166
-	display_topic lang("能力ボーナス", "Attribute Bonus"), tx, ty
+	display_topic lang3("能力ボーナス", "Attribute Bonus", "能力加成"), tx, ty
 	ty += 34
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
-	s = lang("皆無", "None"), lang("最高", "Best"), lang("理想的", "Great"), lang("高い", "Good"), lang("やや高い", "Not bad"), lang("普通", "Normal"), lang("少し", "Little"), lang("微々", "Slight")
+	s = lang3("皆無", "None", "全无"), lang("最高", "Best"), lang3("理想的", "Great", "理想"), lang3("高い", "Good", "高"), lang3("やや高い", "Not bad", "稍高"), lang("普通", "Normal"), lang3("少し", "Little", "略有一点"), lang3("微々", "Slight", "微乎其微")
 	locvar_cm_refer_scale_attr = 0, 3, 5, 7, 9, 11, 13
 	locvar_cm_refer_scale_spd = 0, 25, 50, 75, 100, 125, 150
 	locvar_cm_refer_scale_spdadd = 0, 3, 6, 9, 12, 15, 18
@@ -4592,14 +4592,14 @@
 			pos cnt * 150 + tx + 32, ty
 			if ( cfg_cmPreciseStats ) {
 				if ( val == 0 ) { ; Races
-					mes strmid(skillname(r), 0, 4 - (jp == 0)) + ": " + sorg(r, CHARA_PLAYER)
+					mes textLeft(skillname(r), 4 - (jp == 0)) + ": " + sorg(r, CHARA_PLAYER)
 				}
 				else { ; Classes
-					mes strmid(skillname(r), 0, 4 - (jp == 0)) + ": " + cnvfix(sorg(r, CHARA_PLAYER))
+					mes textLeft(skillname(r), 4 - (jp == 0)) + ": " + cnvfix(sorg(r, CHARA_PLAYER))
 				}
 			}
 			else {
-				mes strmid(skillname(r), 0, 4 - (jp == 0)) + ": " + s(p)
+				mes textLeft(skillname(r), 4 - (jp == 0)) + ": " + s(p)
 			}
 		loop
 		ty += 16
@@ -4607,19 +4607,19 @@
 	ty = wy + 250
 	if ( val == 0 ) { ; Races
 		ty += 16 ; Extra row for life/mana
-		display_topic lang("獲得部位", "Body Parts"), tx, ty
+		display_topic lang3("獲得部位", "Body Parts", "获得部位"), tx, ty
 		ty += 34
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		pos tx + 32, ty
 		mes bodyparts2string()
 		ty += 18
 	}
-	display_topic lang("獲得技能", "Trained Skill"), tx, ty
+	display_topic lang3("獲得技能", "Trained Skill", "获得技能"), tx, ty
 	ty += 34
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	color 0, 0, 0
 	r = 0
-	s = lang("武器の専門  ", "Proficient in ")
+	s = lang3("武器の専門  ", "Proficient in ", "武器专精  ")
 	repeat STARTING_SKILL_NORMAL - STARTING_SKILL_WEAPON, STARTING_SKILL_WEAPON
 		if ( sorg(cnt, CHARA_PLAYER) != 0 ) {
 			if ( r != 0 ) {
@@ -4651,8 +4651,8 @@
 			grotate 1, (sdataref(SKILL_DATAREF_USE, cnt) - 10) * inf_tiles, 672, 0, inf_tiles, inf_tiles
 			s(1) = skilldesc(cnt)
 			if ( en ) {
-				if ( strlen(s(1)) > 45 ) {
-					s(1) = strmid(s(1), 0, 42) + "..."
+				if ( textWidth(s(1)) > 45 ) {
+					s(1) = textLeft(s(1), 42) + "..."
 				}
 			}
 			pos tx + 32, ty

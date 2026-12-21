@@ -76,7 +76,7 @@
 							cdata(CDATA_CONDITION_FEAR, cc) = rnd(20) + 50
 							txtmore
 							txtef COLOR_SKY_BLUE
-							txt lang(name(cc) + "は恐怖のあまり命乞いを始めた。話を聞いてやろうか？", name(cc) + " was frightened and began to ask for forgiveness. Maybe you could talk to " + name(cc) + " now.")
+							txt lang(name(cc) + localText("は恐怖のあまり命乞いを始めた。話を聞いてやろうか？", "因恐惧开始求饶。要听他说吗？"), name(cc) + " was frightened and began to ask for forgiveness. Maybe you could talk to " + name(cc) + " now.")
 							cbitmod CHARA_BIT_BEGGING_FOR_LIFE, cc, TRUE
 						}
 					}
@@ -143,8 +143,8 @@
 					cdata(CDATA_PIC, cc) = xy2pic(1, 23) + COLOR_BROWN * COLOR_TINT_MULT
 				}
 			}
-			evname = lang("人狼探偵", "werewolf detective")
-			evold = lang("探偵", "detective")
+			evname = lang3("人狼探偵", "werewolf detective", "人狼侦探")
+			evold = lang3("探偵", "detective", "侦探")
 			if ( strmid(cdatan(CDATAN_NAME, cc), 0, strlen(evold)) == evold ) {
 				cdatan(CDATAN_NAME, cc) = evname + strmid(cdatan(CDATAN_NAME, cc), strlen(evold), strlen(cdatan(CDATAN_NAME, cc)) - strlen(evold))
 			}
@@ -152,8 +152,8 @@
 				cdatan(CDATAN_NAME, cc) = strmid(cdatan(CDATAN_NAME, cc), 0, strlen(cdatan(CDATAN_NAME, cc)) - strlen(evold)) + evname
 			}
 		} else {
-			evold = lang("人狼探偵", "werewolf detective")
-			evname = lang("探偵", "detective")
+			evold = lang3("人狼探偵", "werewolf detective", "人狼侦探")
+			evname = lang3("探偵", "detective", "侦探")
 			if ( strmid(cdatan(CDATAN_NAME, cc), 0, strlen(evold)) == evold ) {
 				cdatan(CDATAN_NAME, cc) = evname + strmid(cdatan(CDATAN_NAME, cc), strlen(evold), strlen(cdatan(CDATAN_NAME, cc)) - strlen(evold))
 			}
@@ -204,7 +204,7 @@
 		if ( cc < MAX_CHARA_FOLLOWER | cdata(CDATA_ROLE, cc) == ROLE_SPECIAL | cdata(CDATA_ALLIED, cc) == 100 ) {
 			if ( cdata(CDATA_PIC, cc) == xy2pic(4, 4) | cdata(CDATA_PIC, cc) == xy2pic(21, 4) | cdata(CDATA_PIC, cc) == xy2pic(5, 4) | cdata(CDATA_PIC, cc) == xy2pic(23, 9) ) {
 				cdata(CDATA_PIC, cc) = xy2pic(6, 23)
-				evname = lang("スンバラリア星人", "sunbararian")
+				evname = lang3("スンバラリア星人", "sunbararian", "斯巴拉利亚星人")
 				evold = lang("市民", "citizen")
 				if ( strmid(cdatan(CDATAN_NAME, cc), 0, strlen(evold)) == evold ) {
 					cdatan(CDATAN_NAME, cc) = evname + strmid(cdatan(CDATAN_NAME, cc), strlen(evold), strlen(cdatan(CDATAN_NAME, cc)) - strlen(evold))
@@ -214,7 +214,7 @@
 				}
 			}
 		} else {
-			evold = lang("スンバラリア星人", "sunbararian")
+			evold = lang3("スンバラリア星人", "sunbararian", "斯巴拉利亚星人")
 			evname = lang("市民", "citizen")
 			if ( strmid(cdatan(CDATAN_NAME, cc), 0, strlen(evold)) == evold ) {
 				cdatan(CDATAN_NAME, cc) = evname + strmid(cdatan(CDATAN_NAME, cc), strlen(evold), strlen(cdatan(CDATAN_NAME, cc)) - strlen(evold))
@@ -378,32 +378,32 @@
 						snd SOUNDLIST_CURSE2
 						animeload 8, cc
 						txtef COLOR_RED
-                        txt lang(name(cc) + "は戦っている理由を忘れた。", name(cc) + " forgot the reason why " + he(cc, 1) + " " + was(cc) + " fighting.")
+                        txt lang(name(cc) + localText("は戦っている理由を忘れた。", "忘记了战斗的理由。"), name(cc) + " forgot the reason why " + he(cc, 1) + " " + was(cc) + " fighting.")
 					}
 					if ( gdata(GDATA_FLAG_CHAOS_CHILD_FORGET) == 220 ) {
 						snd SOUNDLIST_CURSE2
 						animeload 8, cc
 						txtef COLOR_RED
-                        txt lang(name(cc) + "は歩き方を忘れた。", name(cc) + " forgot how to walk.")
+                        txt lang(name(cc) + localText("は歩き方を忘れた。", "忘记了走路的方法。"), name(cc) + " forgot how to walk.")
 					}
 					if ( gdata(GDATA_FLAG_CHAOS_CHILD_FORGET) == 230 ) {
 						snd SOUNDLIST_CURSE2
 						animeload 8, cc
 						txtef COLOR_RED
-                        txt lang(name(cc) + "は呼吸の仕方を忘れた。", name(cc) + " forgot how to breathe.")
+                        txt lang(name(cc) + localText("は呼吸の仕方を忘れた。", "忘记了呼吸的方法。"), name(cc) + " forgot how to breathe.")
 					}
 					if ( gdata(GDATA_FLAG_CHAOS_CHILD_FORGET) == 240 ) {
 						snd SOUNDLIST_CURSE2
 						animeload 8, cc
 						txtef COLOR_RED
-                        txt lang(name(cc) + "は闘争本能を忘れた。", name(cc) + " forgot " + his(cc) + " fighting instincts.")
+                        txt lang(name(cc) + localText("は闘争本能を忘れた。", "忘记了斗争本能。"), name(cc) + " forgot " + his(cc) + " fighting instincts.")
 					}
 					if ( gdata(GDATA_FLAG_CHAOS_CHILD_FORGET) >= 250 ) {
 						gdata(GDATA_FLAG_CHAOS_CHILD_FORGET) = 250
 						snd SOUNDLIST_CURSE2
 						animeload 8, cc
 						txtef COLOR_RED
-						txt lang(name(cc) + "は全てを忘れ、完全に動きを止めた…。", name(tc) + " forgot everything and completely stopped moving....")
+						txt lang(name(cc) + localText("は全てを忘れ、完全に動きを止めた…。", "忘记了一切，完全停止了动作……"), name(tc) + " forgot everything and completely stopped moving....")
 						gdata(GDATA_FLAG_MAIN) = 755
 						evadd EVENT_NAGAREW
 						goto *turn_end
@@ -469,7 +469,7 @@
 			if ( rnd(30) == 0 ) {
 				tc = cc
 				chatc@DP = cc
-				txt lang("「もっとぶって" + _yo(2) + "」", cnvtalk("Release me now.")), lang("「こんなことして、許さない" + _yo() + "」", cnvtalk("I won't forget this.")), lang("「何をする" + _nda(2) + "」", cnvtalk("Hit me!"))
+				txt lang(localText("「もっとぶって", "「再打我") + _yo(2) + "」", cnvtalk("Release me now.")), lang(localText("「こんなことして、許さない", "「做这种事，绝不原谅") + _yo() + "」", cnvtalk("I won't forget this.")), lang(localText("「何をする", "「你要做什么") + _nda(2) + "」", cnvtalk("Hit me!"))
 			}
 		}
 		cdata(CDATA_AI_AGGRO, cc) = 0
@@ -479,7 +479,7 @@
 		if ( synccheck(cc, -1) ) {
 			if ( rnd(30) == 0 ) {
 				tc = cc
-				txt lang("「ここから出せー！」", cnvtalk("Release me now!")), lang("「こんなことして、許さない" + _yo(2) + "」", cnvtalk("I won't forget this!")), lang("「どこに連れていく" + _nda(2) + "」", cnvtalk("Where are you taking me?"))
+				txt lang(localText("「ここから出せー！」", "“放我出去！”"), cnvtalk("Release me now!")), lang(localText("「こんなことして、許さない", "「做这种事，绝不原谅") + _yo(2) + "」", cnvtalk("I won't forget this!")), lang(localText("「どこに連れていく", "“你要带我去哪") + _nda(2) + "」", cnvtalk("Where are you taking me?"))
 			}
 		}
 		cdata(CDATA_AI_AGGRO, cc) = 0
@@ -519,13 +519,13 @@
 							else {
 								if ( rnd(2) ) {
 									chatc@DP = cc
-									txt lang("「痛っ！」", cnvtalk("Ouch!")), lang("「やめて！」", cnvtalk("Stop it!"))
+									txt lang(localText("「痛っ！」", "“好痛！”"), cnvtalk("Ouch!")), lang(localText("「やめて！」", "“住手！”"), cnvtalk("Stop it!"))
 									hostileaction CHARA_PLAYER, cc
 								}
 								if ( rnd(4) == 0 ) {
 									cbitmod CHARA_BIT_LEASHED, cc, 0
 									txtef COLOR_SKY_BLUE
-									txt lang(name(cc) + "は巻きついてたひもをほどいた。", name(cc) + " untangle" + _s(cc) + " the leash.")
+									txt lang(name(cc) + localText("は巻きついてたひもをほどいた。", "解开了缠绕的绳子。"), name(cc) + " untangle" + _s(cc) + " the leash.")
 								}
 							}
 							tc = CHARA_PLAYER
@@ -655,7 +655,7 @@
 					txtef COLOR_BLUE
 					txtmore
 					chatc@DP = cc
-					txt lang("「いいぞ！」", cnvtalk("Come on!")), lang("「もっとやれー」", cnvtalk("More blood!")), lang("「血をみせろー」", cnvtalk("Beat'em!")), lang("「頑張って！」", cnvtalk("Use your brain!")), lang("「うぉぉぉぉ！」", cnvtalk("Wooooo!")), lang("「行けぇ！」", cnvtalk("Go go!")), lang("「頭を使えよ」", cnvtalk("Good fighting.")), lang("「きゃー」", cnvtalk("Yeeee!"))
+					txt lang(localText("「いいぞ！」", "“干得好！”"), cnvtalk("Come on!")), lang(localText("「もっとやれー」", "“再狠一点！”"), cnvtalk("More blood!")), lang(localText("「血をみせろー」", "“让我见血！”"), cnvtalk("Beat'em!")), lang(localText("「頑張って！」", "“加油！”"), cnvtalk("Use your brain!")), lang(localText("「うぉぉぉぉ！」", "“呜哦哦哦哦！”"), cnvtalk("Wooooo!")), lang(localText("「行けぇ！」", "“上啊！”"), cnvtalk("Go go!")), lang(localText("「頭を使えよ」", "“动动脑子”"), cnvtalk("Good fighting.")), lang(localText("「きゃー」", "“呀啊”"), cnvtalk("Yeeee!"))
 				}
 				goto *ai_calmMove
 			}
@@ -667,7 +667,7 @@
 					txtef COLOR_BLUE
 					txtmore
 					chatc@DP = cc
-					txt lang("「面白そう！」", cnvtalk("Come on!")), lang("「どっちもがんばれー」", cnvtalk("More blood!"))
+					txt lang(localText("「面白そう！」", "“好像很有趣！”"), cnvtalk("Come on!")), lang(localText("「どっちもがんばれー」", "“两边都加油”"), cnvtalk("More blood!"))
 				}
 				goto *turn_end
 			}
@@ -802,7 +802,7 @@
 										kaiwa = rnd(3)
 										if ( kaiwa == 0 ) {
 											if ( jp ) {
-												txt "「カネなら渡すから、許して" + _kure(3) + "！」", "「か、カネが欲しいん" + _dana(3) + "！？」"
+												txt localText("「カネなら渡すから、許して", "“钱的话我给你，饶了我") + _kure(3) + "！」", localText("「か、カネが欲しいん", "“你、你想要钱") + _dana(3) + "！？」"
 											}
 											else {
 												txt cnvtalk("I'll give you my every penny! Please don't kill me....!"), cnvtalk("You.. want money, right? Please forgive me...")
@@ -810,7 +810,7 @@
 										}
 										if ( kaiwa == 1 ) {
 											if ( jp ) {
-												txt "「な、なんでもするから殺さないで" + _kure(3) + "」", "「" + _ore(3) + "の身体は好きにしていいから、見逃して" + _kure(3) + "…」"
+												txt localText("「な、なんでもするから殺さないで", "“我、我什么都做，别杀我") + _kure(3) + "」", "「" + _ore(3) + localText("の身体は好きにしていいから、見逃して", "我的身体随你处置，放我一马") + _kure(3) + "…」"
 											}
 											else {
 												txt cnvtalk("I'll do anything! Please don't kill me....!"), cnvtalk("You can do whatever you want to me, so please forgive me...")
@@ -818,7 +818,7 @@
 										}
 										if ( kaiwa == 2 ) {
 											if ( jp ) {
-												txt "「許してクレメンティア」", "「謝る" + _yo(3) + "！どうか、このとおり！」"
+												txt localText("「許してクレメンティア」", "“饶了我吧克雷门蒂亚”"), localText("「謝る", "“道歉") + _yo(3) + localText("！どうか、このとおり！」", "！求求您，就这样！”")
 											}
 											else {
 												txt cnvtalk("Forgive me...!"), cnvtalk("I am reflecting on my actions!")
@@ -862,7 +862,7 @@
 			ci = stat
 			if ( inv(INV_ITEM_NUM, ci) > 0 ) {
 				txtef COLOR_BLUE
-				txt lang("キットを使い" + name(cc) + "は応急手当を行った。", name(cc) + " used a first aid kit.")
+				txt lang(localText("キットを使い", "使用工具包") + name(cc) + localText("は応急手当を行った。", "进行了急救处理。"), name(cc) + " used a first aid kit.")
 				inv(INV_ITEM_NUM, ci)--
 				tc = cc
 				animeid = ANIMATION_HEAL
@@ -986,17 +986,17 @@
 				kaiwa = rnd(4)
 				txtef COLOR_PINK
 				if ( kaiwa == 0 ) {
-					txt lang(name(cc) + "は怠けている。", name(cc) + " is being lazy.")
+					txt lang(name(cc) + localText("は怠けている。", "在偷懒。"), name(cc) + " is being lazy.")
 				}
 				if ( kaiwa == 1 ) {
-					txt lang(name(cc) + "は言うことを聞かない。", name(cc) + " is not listening to your orders.")
+					txt lang(name(cc) + localText("は言うことを聞かない。", "不听话。"), name(cc) + " is not listening to your orders.")
 				}
 				if ( kaiwa == 2 ) {
-					txt lang(name(cc) + "は知らんぷりしている。", name(cc) + " is ignoring the fight.")
+					txt lang(name(cc) + localText("は知らんぷりしている。", "装作没看见。"), name(cc) + " is ignoring the fight.")
 				}
 				if ( kaiwa == 3 ) {
 					cdata(CDATA_CONDITION_SLEEP, cc) += 20
-					txt lang(name(cc) + "は居眠りを始めた。", name(cc) + " has begun napping.")
+					txt lang(name(cc) + localText("は居眠りを始めた。", "开始打瞌睡了。"), name(cc) + " has begun napping.")
 				}
 				goto *turn_end
 			}
@@ -1033,7 +1033,7 @@
 				customtalk cc, DBMODE_FLAVOR_DISCIPLINE_EAT
 				gosub *convert_word
 				if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
-					txt lang(name(cc) + "はあなたの顔色をうかがいながら恐る恐る食べ物を手に取った。", name(cc) + " consults your expression and cautiously touches the food.")
+					txt lang(name(cc) + localText("はあなたの顔色をうかがいながら恐る恐る食べ物を手に取った。", "战战兢兢地观察着你的脸色，小心翼翼地拿起了食物。"), name(cc) + " consults your expression and cautiously touches the food.")
 				}
 				goto *act_eat
 			}
@@ -1124,7 +1124,7 @@
 
 			if ( cdata(CDATA_HUNGER, cc) <= 5000 & rnd(1000) == 0 ) {
 				cdata(CDATA_EMO_ICON, cc) = 16 + 100 * 3
-				txt lang("" + name(cc) + "の所持品内に食料が存在しない。", "" + name(cc) + " searched " + him(cc) + " bag and find nothing to eat!")
+				txt lang("" + name(cc) + localText("の所持品内に食料が存在しない。", "的持有物品中没有食物。"), "" + name(cc) + " searched " + him(cc) + " bag and find nothing to eat!")
 			}
 		}
 	}
@@ -1153,7 +1153,7 @@
 
 			if ( cdata(CDATA_THIRST, cc) <= 5000 & rnd(1000) == 0 ) {
 				cdata(CDATA_EMO_ICON, cc) = 9 + 100 * 3
-				txt lang("" + name(cc) + "の喉がカラカラだ。", "" + name(cc) + " searched " + him(cc) + " bag and find nothing to drink!")
+				txt lang("" + name(cc) + localText("の喉がカラカラだ。", "的喉咙干渴难耐。"), "" + name(cc) + " searched " + him(cc) + " bag and find nothing to drink!")
 			}
 		}
 	}
@@ -1187,7 +1187,7 @@
 						p = refitem(inv(INV_ITEM_ID, ci), DBSPEC_TYPE)
 						if ( inv(INV_ITEM_ID, ci) == ITEM_ID_PUFF_PUFF_BREAD ) {
 							txtef COLOR_BLUE
-							txt lang(name(cc) + "は足元のふかふかパンに怯えている…。", name(cc) + " " + is(cc) + " frightned by the puff puff bread at " + his(cc) + " feet.")
+							txt lang(name(cc) + localText("は足元のふかふかパンに怯えている…。", "对脚下的松软面包感到害怕……"), name(cc) + " " + is(cc) + " frightned by the puff puff bread at " + his(cc) + " feet.")
 							dmgcon cc, CONDITION_FEAR, 500
 						}
 					}
@@ -1215,7 +1215,7 @@
 									if ( itemusingfind(ci) != (-1) & itemusingfind(ci) == cdata(CDATA_TAGTEAM_PARTNER, cc) ) {
 										if ( rnd(5) == 0 ) {
 											txtef COLOR_BLUE
-											txt lang(name(cc) + "はパートナーの食事を静かに見守っている…。", name(cc) + " silently watches " + his(cc) + " partner have a meal.")
+											txt lang(name(cc) + localText("はパートナーの食事を静かに見守っている…。", "静静地注视着伙伴进食……"), name(cc) + " silently watches " + his(cc) + " partner have a meal.")
 										}
 									}
 									else {
@@ -1231,7 +1231,7 @@
 																if ( cdata(CDATA_MASTER_SERVANT, cc) > 0 ) {
 																	if ( rnd(cdata(CDATA_MASTER_SERVANT, cc) + 1) == 0 ) {
 																		txtef COLOR_RED
-																		txt lang(name(cc) + "は我慢できず食べ物に近づいた。", name(cc) + " couldn't endure and approached the food.")
+																		txt lang(name(cc) + localText("は我慢できず食べ物に近づいた。", "忍不住靠近了食物。"), name(cc) + " couldn't endure and approached the food.")
 																		goto *act_eat
 																	}
 																}
@@ -1248,7 +1248,7 @@
 												if ( inv(INV_ITEM_STATUS, ci) >= ITEM_STATUS_NORMAL ) {
 													if ( rnd(5) == 0 ) {
 														txtef COLOR_BLUE
-														txt lang(name(cc) + "は切ない目で食べ物を見つめている…。", name(cc) + " " + is(cc) + " gazing at the food with a pained expression.")
+														txt lang(name(cc) + localText("は切ない目で食べ物を見つめている…。", "用难过的眼神凝视着食物……"), name(cc) + " " + is(cc) + " gazing at the food with a pained expression.")
 													}
 												}
 											}
@@ -1265,7 +1265,7 @@
 													if ( cbit(CHARA_BIT_PROHIBIT_EATING_FROM_GROUND, cc) == TRUE ) {
 														if ( rnd(5) == 0 ) {
 															txtef COLOR_BLUE
-															txt lang(name(cc) + "は喉を潤そうとしたが、何かを思い出してびくりと震えた。", name(cc) + " salivates to moisten " + his(cc) + " throat, but remembers something and jumps up trembling.")
+															txt lang(name(cc) + localText("は喉を潤そうとしたが、何かを思い出してびくりと震えた。", "想要润喉，却想起了什么而猛地一颤。"), name(cc) + " salivates to moisten " + his(cc) + " throat, but remembers something and jumps up trembling.")
 														}
 													}
 													if ( cbit(CHARA_BIT_PROHIBIT_EATING_FROM_GROUND, cc) != TRUE ) {
@@ -1276,7 +1276,7 @@
 															if ( cdata(CDATA_MASTER_SERVANT, cc) > 0 ) {
 																if ( rnd(cdata(CDATA_MASTER_SERVANT, cc) * 2 + 1) == 0 ) {
 																	txtef COLOR_RED
-																	txt lang(name(cc) + "は我慢できず水に近づいた。", name(cc) + " couldn't endure and approached the water.")
+																	txt lang(name(cc) + localText("は我慢できず水に近づいた。", "忍不住靠近了水。"), name(cc) + " couldn't endure and approached the water.")
 																	goto *act_drink
 																}
 															}
@@ -1350,7 +1350,7 @@
 					healsp cc, cdata(CDATA_MAX_SP, cc) / 50 + sqrt(sdata(SKILL_NORMAL_HEALING, cc)) + sqrt(sdata(SKILL_NORMAL_MEDITATION, cc))
 					healhp cc, cdata(CDATA_MAX_HP, cc) / 50 + sdata(SKILL_NORMAL_HEALING, cc) * sqrt(sdata(SKILL_NORMAL_HEALING, cc))
 					healmp cc, cdata(CDATA_MAX_MP, cc) / 50 + sdata(SKILL_NORMAL_MEDITATION, cc) * sqrt(sdata(SKILL_NORMAL_MEDITATION, cc))
-					txt lang(name(cc) + "は応急処置を行った。", name(cc) + " administered first aid.")
+					txt lang(name(cc) + localText("は応急処置を行った。", "进行了应急处理。"), name(cc) + " administered first aid.")
 					goto *turn_end
 				}
 			}
@@ -1476,15 +1476,15 @@
 				}
 				chatc@DP = cc
 				if ( rnd(3) == 0 ) {
-					txt lang("「米さ米種だろ♪」", cnvtalk("Vrei sa pleci dar♪")), lang("「飲ま飲まイェイ！！」", cnvtalk("Numa numa yay!!")), lang("「飲ま飲ま飲まイェイ！！」", cnvtalk("Numa numa numa yay!!"))
+					txt lang(localText("「米さ米種だろ♪」", "「米是米种吧♪」"), cnvtalk("Vrei sa pleci dar♪")), lang(localText("「飲ま飲まイェイ！！」", "「喝吧喝吧耶！！」"), cnvtalk("Numa numa yay!!")), lang(localText("「飲ま飲ま飲まイェイ！！」", "「喝吧喝吧喝吧耶！！」"), cnvtalk("Numa numa numa yay!!"))
 					goto *ai_calmMove_WEND1
 				}
 				if ( rnd(4) == 0 ) {
-					txt lang("「字ベロ♪指♪ラマ♪ｸﾏｰ!!して♪パンチラ♪」", cnvtalk("Vrei sa pleci dar♪")), lang("「アロー♪アーロン♪スゲェ♪ピカソ♪算段ビーフ♪」", cnvtalk("Numa numa yay!!")), lang("「キスすごい肉♪脱線してんの♪さらに肉♪」", cnvtalk("Numa numa numa yay!!"))
+					txt lang(localText("「字ベロ♪指♪ラマ♪ｸﾏｰ!!して♪パンチラ♪」", "「字舌♪指♪拉玛♪熊～！！做♪走光♪」"), cnvtalk("Vrei sa pleci dar♪")), lang(localText("「アロー♪アーロン♪スゲェ♪ピカソ♪算段ビーフ♪」", "「阿罗♪阿隆♪好厉害♪毕加索♪盘算牛肉♪」"), cnvtalk("Numa numa yay!!")), lang(localText("「キスすごい肉♪脱線してんの♪さらに肉♪」", "「接吻好厉害的肉♪跑偏了♪再来肉♪」"), cnvtalk("Numa numa numa yay!!"))
 					goto *ai_calmMove_WEND1
 				}
 				if ( rnd(4) == 0 ) {
-					txt lang("「キープダルシム♪アゴスタディーイェイ♪並フェイスで大きい筆入れ♪」", cnvtalk("Numa numa yay!!")), lang("「ハロー♪猿ー♪すげー♪うん入る♪」", cnvtalk("Numa numa numa yay!!"))
+					txt lang(localText("「キープダルシム♪アゴスタディーイェイ♪並フェイスで大きい筆入れ♪」", "「Keep达鲁西姆♪下巴Study耶♪普通脸配大笔袋♪」"), cnvtalk("Numa numa yay!!")), lang(localText("「ハロー♪猿ー♪すげー♪うん入る♪」", "「哈罗♪猴子♪好厉害♪嗯进去♪」"), cnvtalk("Numa numa numa yay!!"))
 					goto *ai_calmMove_WEND1
 				}
 				if ( rnd(4) == 0 ) {
@@ -1492,7 +1492,7 @@
 					txt lang(" *ﾋﾟﾛﾘ～ﾋﾟﾛﾘ～* ", " *whistle-whistle* ")
 					goto *ai_calmMove_WEND1
 				}
-				txt lang("「マイアヒー♪」", cnvtalk("Mai-Ya-Hi♪")), lang("「マイアフゥー♪」", cnvtalk("Mai-Ya-Hoo♪")), lang("「マイアホー♪」", cnvtalk("Mai-Ya-Ha Ma Mi A♪"))
+				txt lang(localText("「マイアヒー♪」", "「玛雅嘻♪」"), cnvtalk("Mai-Ya-Hi♪")), lang(localText("「マイアフゥー♪」", "「玛雅呼♪」"), cnvtalk("Mai-Ya-Hoo♪")), lang(localText("「マイアホー♪」", "「玛雅吼♪」"), cnvtalk("Mai-Ya-Ha Ma Mi A♪"))
 				goto *ai_calmMove_WEND1
 			}
 		}
@@ -1549,7 +1549,7 @@
 											tlocy = cdata(CDATA_Y, gdata(GDATA_FLAG_GIANT_ID))
 											txtef COLOR_SKY_BLUE
 											chatc@DP = cc
-											txt lang("「化け物め！」", cnvtalk("Filthy monster!")), lang("「くたばれっ」", cnvtalk("Go to hell!")), lang("「退治してやるぅ！」", cnvtalk("I'll get rid of you.")), lang("「くらえー！」", cnvtalk("Eat this!"))
+											txt lang(localText("「化け物め！」", "「怪物！」"), cnvtalk("Filthy monster!")), lang(localText("「くたばれっ」", "「去死吧」"), cnvtalk("Go to hell!")), lang(localText("「退治してやるぅ！」", "「我要消灭你！」"), cnvtalk("I'll get rid of you.")), lang(localText("「くらえー！」", "「接招吧！」"), cnvtalk("Eat this!"))
 											goto *act_throw
 										}
 									}
@@ -1581,7 +1581,7 @@
 									itemcreate -1, ITEM_ID_SNOW_MAN, cdata(CDATA_X, cc), cdata(CDATA_Y, cc), 0
 									if ( stat == 1 ) {
 										snd SOUNDLIST_SNOW
-										txt lang(name(cc) + "は" + itemname(ci) + "を作った！", name(cc) + " make" + _s(cc) + " " + itemname(ci) + "!")
+										txt lang(name(cc) + localText("は", "是") + itemname(ci) + localText("を作った！", "做好了！"), name(cc) + " make" + _s(cc) + " " + itemname(ci) + "!")
 										goto *turn_end
 									}
 								}
@@ -1594,7 +1594,7 @@
 									tlocy = cdata(CDATA_Y, CHARA_PLAYER)
 									txtef COLOR_SKY_BLUE
 									chatc@DP = cc
-									txt lang(" *クスクス* ", " *grin* "), lang("「えいっ」", cnvtalk("Fire in the hole!")), lang("「うりゃ」", cnvtalk("Tee-hee-hee!")), lang("「くらえー！」", cnvtalk("Eat this!")), lang("「危ないっ！」", cnvtalk("Watch out!")), lang("「避けてー」", cnvtalk("Scut!"))
+									txt lang3(" *クスクス* ", " *grin* ", " *窃笑* "), lang(localText("「えいっ」", "“嘿！”"), cnvtalk("Fire in the hole!")), lang(localText("「うりゃ」", "“喝呀！”"), cnvtalk("Tee-hee-hee!")), lang(localText("「くらえー！」", "「接招吧！」"), cnvtalk("Eat this!")), lang(localText("「危ないっ！」", "“危险！”"), cnvtalk("Watch out!")), lang(localText("「避けてー」", "“快躲开——”"), cnvtalk("Scut!"))
 									txtmore
 									goto *act_throw
 								}
@@ -1741,7 +1741,7 @@
 							txtef COLOR_SKY_BLUE
 							txtmore
 							chatc@DP = cc
-							txt lang("「なめくじだ！」", cnvtalk("Snail!")), lang("「殺す！」", cnvtalk("Kill!"))
+							txt lang(localText("「なめくじだ！」", "“是蛞蝓！”"), cnvtalk("Snail!")), lang(localText("「殺す！」", "“杀了它！”"), cnvtalk("Kill!"))
 						}
 						goto *act_throw
 					}
@@ -1779,7 +1779,7 @@
 					if ( cdata(CDATA_TARGET, cc) != 0 ) {
 						if ( synccheck(cc, -1) ) {
 							if ( synccheck(tc, -1) ) {
-								txt lang(cdatan(CDATAN_NAME, cc) + "は" + cdatan(CDATAN_NAME, tc) + "を狙っている…。", cdatan(CDATAN_NAME, cc) + " seems to be aiming at " + cdatan(CDATAN_NAME, tc) + "...")
+								txt lang(cdatan(CDATAN_NAME, cc) + localText("は", "是") + cdatan(CDATAN_NAME, tc) + localText("を狙っている…。", "正瞄准着…。"), cdatan(CDATAN_NAME, cc) + " seems to be aiming at " + cdatan(CDATAN_NAME, tc) + "...")
 							}
 						}
 					}
@@ -1854,11 +1854,11 @@
 					if ( a == FILTER_ORE ) {
 						if ( sdata(SKILL_NORMAL_JEWELER, cc) != 0 ) {
 							txtef COLOR_SKY_BLUE
-							txt lang(name(cc) + "は所持アイテムを加工した！", name(cc) + " processed the items in " + his(cc) + " possession!")
+							txt lang(name(cc) + localText("は所持アイテムを加工した！", "加工了持有的道具！"), name(cc) + " processed the items in " + his(cc) + " possession!")
 						}
 						if ( sdata(SKILL_NORMAL_NEGOTIATION, cc) != 0 ) {
 							txtef COLOR_SKY_BLUE
-							txt lang(name(cc) + "は店主と値段交渉している…。", name(cc) + " " + is(cc) + " negotiating prices with the shopkeeper...")
+							txt lang(name(cc) + localText("は店主と値段交渉している…。", "正在与店主讨价还价…。"), name(cc) + " " + is(cc) + " negotiating prices with the shopkeeper...")
 						}
 						p = (inv(INV_ITEM_VALUE, cnt) * 4 / 5 + 1 + sdata(SKILL_NORMAL_NEGOTIATION, cc) / 5) * inv(INV_ITEM_NUM, cnt) * limit(sdata(SKILL_NORMAL_JEWELER, cc) + 100, 100, 400) / 100 * (2 + tiep) / 2
 						sell += inv(INV_ITEM_NUM, cnt)
@@ -1884,13 +1884,13 @@
 				loop
 				if ( sell != 0 ) {
 					txtef COLOR_SKY_BLUE
-					txt lang(name(cc) + "は" + sell + "個のアイテムを売りさばき" + sell(1) + "goldを稼いだ。", name(cc) + " sells " + sell + " items and earns " + sell(1) + " gold pieces.")
+					txt lang(name(cc) + localText("は", "是") + sell + localText("個のアイテムを売りさばき", "卖掉了若干道具，") + sell(1) + localText("goldを稼いだ。", "赚到了gold。"), name(cc) + " sells " + sell + " items and earns " + sell(1) + " gold pieces.")
 				}
 				if ( sell != 0 ) {
 					if ( cdata(CDATA_ALLIED, cc) == 100 ) {
 						if ( cdata(CDATA_IN_TAGTEAM, cc) != 0 ) {
 							if ( cdata(CDATA_TAGTEAM_PARTNER, cc) != 0 ) {
-								txt lang(name(cc) + "はパートナーに稼ぎを分けてあげた。", name(cc) + " shared coins with partner.")
+								txt lang(name(cc) + localText("はパートナーに稼ぎを分けてあげた。", "把赚到的钱分给了伙伴。"), name(cc) + " shared coins with partner.")
 								cdata(CDATA_GOLD, cdata(CDATA_TAGTEAM_PARTNER, cc)) += sell(1) / 2
 								cdata(CDATA_GOLD, cc) -= sell(1) / 2
 							}
@@ -1917,7 +1917,7 @@
 						inv(INV_ITEM_NUM, pettrain)--
 						snd SOUNDLIST_DING3
 						txtef COLOR_SKY_BLUE
-						txt lang(cdatan(CDATAN_NAME, cc) + "は訓練券を使って訓練所に通い、潜在能力を伸ばした！", cdatan(CDATAN_NAME, cc) + " used a training ticket at a trainer and developed " + his(cc) + " potential!")
+						txt lang(cdatan(CDATAN_NAME, cc) + localText("は訓練券を使って訓練所に通い、潜在能力を伸ばした！", "使用训练券前往训练所，提升了潜能！"), cdatan(CDATAN_NAME, cc) + " used a training ticket at a trainer and developed " + his(cc) + " potential!")
 						modgrowth cc, SKILL_ATTR_STR, 15
 						modgrowth cc, SKILL_ATTR_CON, 15
 						modgrowth cc, SKILL_ATTR_DEX, 15
@@ -1963,7 +1963,7 @@
 							cdata(CDATA_GOLD, cc) -= hiyou
 							snd SOUNDLIST_DING3
 							txtef COLOR_SKY_BLUE
-							txt lang(cdatan(CDATAN_NAME, cc) + "は" + hiyou + "gp使って訓練所に通い、潜在能力を伸ばした！", cdatan(CDATAN_NAME, cc) + " spent " + hiyou + "gp to visit a trainer and develop " + his(cc) + " potential!")
+							txt lang(cdatan(CDATAN_NAME, cc) + localText("は", "是") + hiyou + localText("gp使って訓練所に通い、潜在能力を伸ばした！", "花费gp前往训练所，提升了潜能！"), cdatan(CDATAN_NAME, cc) + " spent " + hiyou + "gp to visit a trainer and develop " + his(cc) + " potential!")
 							modgrowth cc, SKILL_ATTR_STR, 15
 							modgrowth cc, SKILL_ATTR_CON, 15
 							modgrowth cc, SKILL_ATTR_DEX, 15
@@ -2063,11 +2063,11 @@
 			tc = cellchara
 			cell_swap cc, tc
 			snd SOUNDLIST_BASH1
-			txt lang(name(cc) + "は" + name(tc) + "を轢いた。", name(cc) + " ran over " + name(tc) + ".")
+			txt lang(name(cc) + localText("は", "是") + name(tc) + localText("を轢いた。", "碾过了。"), name(cc) + " ran over " + name(tc) + ".")
 			dmghp tc, (sdata(SKILL_ATTR_WIL, cc) / 5 + 5) * ((sdata(SKILL_ACTIVE_RIDING, cc) + 1) / 5 + 5) + rnd(sdata(SKILL_ATTR_SPD, cc) + 5) + calcLevelDmg(cc), cc, SKILL_RESDMG_CRUSH, 1000
 			if ( cdata(CDATA_CONDITION_WINCE, tc) <= 0 ) {
 				cdata(CDATA_CONDITION_WINCE, tc) = 10
-				txt lang(name(tc) + "は怯んだ。", name(tc) + " " + is(tc) + " faltered.")
+				txt lang(name(tc) + localText("は怯んだ。", "畏缩了。"), name(tc) + " " + is(tc) + " faltered.")
 			}
 			if ( charaGivesExp(tc) & tc != CHARA_PLAYER ) {
 				skillexp SKILL_ACTIVE_RIDING, cc, 30
@@ -2092,40 +2092,40 @@
 				if ( cdata(CDATA_TARGET, cc) != tc & cdata(CDATA_CONDITION_BIND, cc) < 20 ) {
 					cell_swap cc, tc
 					if ( synccheck(cc, -1) ) {
-						txt lang(name(cc) + "は" + name(tc) + "を押しのけた。", name(cc) + " displace" + _s(cc) + " " + name(tc) + ".")
+						txt lang(name(cc) + localText("は", "是") + name(tc) + localText("を押しのけた。", "推开了。"), name(cc) + " displace" + _s(cc) + " " + name(tc) + ".")
 					}
 					if ( cdata(CDATA_ROW_ACT, tc) == ACTION_EAT ) {
 						if ( cdata(CDATA_ACTION_PERIOD, tc) > 0 ) {
 							if ( cc != CHARA_PLAYER | cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) < 200 ) {
 								if ( synccheck(cc, -1) ) {
-									txt lang(name(tc) + "は" + name(cc) + "を睨み付けた。", name(tc) + " glare" + _s(tc) + " at " + name(cc) + ".")
+									txt lang(name(tc) + localText("は", "是") + name(cc) + localText("を睨み付けた。", "瞪视着。"), name(tc) + " glare" + _s(tc) + " at " + name(cc) + ".")
 								}
 							}
 							if ( cc == CHARA_PLAYER ) {
 								if ( cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) >= 200 & cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) < 250 ) {
 									if ( synccheck(cc, -1) ) {
-										txt lang(name(tc) + "は" + name(cc) + "を不満げに見つめた。", name(tc) + " looked at " + name(cc) + " with dissatisfaction.")
+										txt lang(name(tc) + localText("は", "是") + name(cc) + localText("を不満げに見つめた。", "不满地注视着。"), name(tc) + " looked at " + name(cc) + " with dissatisfaction.")
 									}
 								}
 							}
 							if ( cc == CHARA_PLAYER ) {
 								if ( cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) >= 250 & cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) < 300 ) {
 									if ( synccheck(cc, -1) ) {
-										txt lang(name(tc) + "は残念そうにうなだれた。", name(tc) + " looked disappointed.")
+										txt lang(name(tc) + localText("は残念そうにうなだれた。", "遗憾地低下了头。"), name(tc) + " looked disappointed.")
 									}
 								}
 							}
 							if ( cc == CHARA_PLAYER ) {
 								if ( cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) >= 300 & cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) < 350 ) {
 									if ( synccheck(cc, -1) ) {
-										txt lang(name(tc) + "は小さく頷いた。", name(tc) + " nodded slightly.")
+										txt lang(name(tc) + localText("は小さく頷いた。", "轻轻点了点头。"), name(tc) + " nodded slightly.")
 									}
 								}
 							}
 							if ( cc == CHARA_PLAYER ) {
 								if ( cdata(CDATA_IMPRESSION, tc) + cdata(CDATA_MASTER_SERVANT, tc) >= 350 ) {
 									if ( synccheck(cc, -1) ) {
-										txt lang(name(tc) + "は何も言わず一歩下がった。", name(tc) + " stepped back without a word.")
+										txt lang(name(tc) + localText("は何も言わず一歩下がった。", "一言不发地退后了一步。"), name(tc) + " stepped back without a word.")
 									}
 								}
 							}
@@ -2137,26 +2137,26 @@
 						if ( cdata(CDATA_ROW_ACT, ttc) == ACTION_EAT ) {
 							if ( cdata(CDATA_ACTION_PERIOD, ttc) > 0 ) {
 								if ( cc != CHARA_PLAYER | cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) < 200 ) {
-									txt lang(cdatan(CDATAN_NAME, ttc) + "は" + name(cc) + "を睨み付けた。", cdatan(CDATAN_NAME, ttc) + " glare" + _s(ttc) + " at " + name(cc) + ".")
+									txt lang(cdatan(CDATAN_NAME, ttc) + localText("は", "是") + name(cc) + localText("を睨み付けた。", "瞪视着。"), cdatan(CDATAN_NAME, ttc) + " glare" + _s(ttc) + " at " + name(cc) + ".")
 								}
 								if ( cc == CHARA_PLAYER ) {
 									if ( cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) >= 200 & cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) < 250 ) {
-										txt lang(cdatan(CDATAN_NAME, ttc) + "は" + name(cc) + "を不満げに見つめた。", cdatan(CDATAN_NAME, ttc) + " looked at " + name(cc) + " with dissatisfaction.")
+										txt lang(cdatan(CDATAN_NAME, ttc) + localText("は", "是") + name(cc) + localText("を不満げに見つめた。", "不满地注视着。"), cdatan(CDATAN_NAME, ttc) + " looked at " + name(cc) + " with dissatisfaction.")
 									}
 								}
 								if ( cc == CHARA_PLAYER ) {
 									if ( cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) >= 250 & cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) < 300 ) {
-										txt lang(cdatan(CDATAN_NAME, ttc) + "は残念そうにうなだれた。", cdatan(CDATAN_NAME, ttc) + " looked disappointed.")
+										txt lang(cdatan(CDATAN_NAME, ttc) + localText("は残念そうにうなだれた。", "遗憾地低下了头。"), cdatan(CDATAN_NAME, ttc) + " looked disappointed.")
 									}
 								}
 								if ( cc == CHARA_PLAYER ) {
 									if ( cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) >= 300 & cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) < 350 ) {
-										txt lang(cdatan(CDATAN_NAME, ttc) + "は小さく頷いた。", cdatan(CDATAN_NAME, ttc) + " nodded slightly.")
+										txt lang(cdatan(CDATAN_NAME, ttc) + localText("は小さく頷いた。", "轻轻点了点头。"), cdatan(CDATAN_NAME, ttc) + " nodded slightly.")
 									}
 								}
 								if ( cc == CHARA_PLAYER ) {
 									if ( cdata(CDATA_IMPRESSION, ttc) + cdata(CDATA_MASTER_SERVANT, ttc) >= 350 ) {
-										txt lang(cdatan(CDATAN_NAME, ttc) + "は何も言わず一歩下がった。", cdatan(CDATAN_NAME, ttc) + " stepped back without a word.")
+										txt lang(cdatan(CDATAN_NAME, ttc) + localText("は何も言わず一歩下がった。", "一言不发地退后了一步。"), cdatan(CDATAN_NAME, ttc) + " stepped back without a word.")
 									}
 								}
 								rowactend ttc
@@ -2181,7 +2181,7 @@
 									cell_featset x, y, 0, 0, 0, 0
 									spillfrag x, y, 2
 									if ( synccheck(cc, -1) ) {
-										txt lang(name(cc) + "は扉を破壊した！", name(cc) + " crush" + _s(cc, 1) + " the door!")
+										txt lang(name(cc) + localText("は扉を破壊した！", "破坏了门！"), name(cc) + " crush" + _s(cc, 1) + " the door!")
 									}
 								}
 							}
@@ -2192,7 +2192,7 @@
 								gosub *anime
 								spillfrag x, y, 2
 								if ( synccheck(cc, -1) ) {
-									txt lang(name(cc) + "は壁を破壊した！", name(cc) + " crush" + _s(cc, 1) + " the wall!")
+									txt lang(name(cc) + localText("は壁を破壊した！", "破坏了墙壁！"), name(cc) + " crush" + _s(cc, 1) + " the wall!")
 								}
 							}
 						}
@@ -2324,7 +2324,7 @@
 				if ( rnd(4) == 0 ) {
 					cdata(CDATA_CONDITION_DIM, cc) = 1000
 					txtef COLOR_RED
-					txt lang(name(cc) + "は激痛に耐え切れず気絶した。", name(cc) + " fainted after failing to endure the severe pain.")
+					txt lang(name(cc) + localText("は激痛に耐え切れず気絶した。", "因剧痛难忍而昏了过去。"), name(cc) + " fainted after failing to endure the severe pain.")
 				}
 			}
 		}
@@ -2341,31 +2341,31 @@
 	if ( cbit(CHARA_BIT_BIRTHED_CHILD, cc) == TRUE ) {
 		if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-5) ) {
 			if ( rnd(100) < 20 ) {
-				txt lang(cdatan(CDATAN_NAME, cc) + "は元気にはしゃいでいる！", cdatan(CDATAN_NAME, cc) + " " + is(cc) + " rolling fine!")
+				txt lang(cdatan(CDATAN_NAME, cc) + localText("は元気にはしゃいでいる！", "正精神十足地欢闹着！"), cdatan(CDATAN_NAME, cc) + " " + is(cc) + " rolling fine!")
 				goto *turn_end
 			}
 		}
 		if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-4) ) {
 			if ( rnd(100) < 15 ) {
-				txt lang(cdatan(CDATAN_NAME, cc) + "は飛び跳ねて遊んでいる！", cdatan(CDATAN_NAME, cc) + " " + is(cc) + " hopping and playing!")
+				txt lang(cdatan(CDATAN_NAME, cc) + localText("は飛び跳ねて遊んでいる！", "正蹦蹦跳跳地玩耍着！"), cdatan(CDATAN_NAME, cc) + " " + is(cc) + " hopping and playing!")
 				goto *turn_end
 			}
 		}
 		if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-3) ) {
 			if ( rnd(100) < 10 ) {
-				txt lang(cdatan(CDATAN_NAME, cc) + "は興味津々によそ見をしている！", cdatan(CDATAN_NAME, cc) + " " + is(cc) + " looking away with interest!")
+				txt lang(cdatan(CDATAN_NAME, cc) + localText("は興味津々によそ見をしている！", "正兴致勃勃地东张西望！"), cdatan(CDATAN_NAME, cc) + " " + is(cc) + " looking away with interest!")
 				goto *turn_end
 			}
 		}
 		if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-2) ) {
 			if ( rnd(100) < 5 ) {
-				txt lang(cdatan(CDATAN_NAME, cc) + "は真剣な顔で考え事をしている！", cdatan(CDATAN_NAME, cc) + " " + is(cc) + " thinking with a serious face!")
+				txt lang(cdatan(CDATAN_NAME, cc) + localText("は真剣な顔で考え事をしている！", "正一脸认真地思考着！"), cdatan(CDATAN_NAME, cc) + " " + is(cc) + " thinking with a serious face!")
 				goto *turn_end
 			}
 		}
 		if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-1) ) {
 			if ( limit(cdata(CDATA_MASTER_SERVANT, cc), 1, 150) / 10 + 80 <= rnd(100) ) {
-				txt lang(cdatan(CDATAN_NAME, cc) + "は自分の在り方について悩んでいる！", cdatan(CDATAN_NAME, cc) + " " + have(cc) + " doubts about how " + he(cc) + " live" + _s(cc) + "!")
+				txt lang(cdatan(CDATAN_NAME, cc) + localText("は自分の在り方について悩んでいる！", "正为自己的存在方式而苦恼！"), cdatan(CDATAN_NAME, cc) + " " + have(cc) + " doubts about how " + he(cc) + " live" + _s(cc) + "!")
 				goto *turn_end
 			}
 		}
@@ -4563,7 +4563,7 @@
 		cdatan(CDATAN_NAME, cc) = cdatan(CDATAN_FORM_SHIFT_NAME, cc)
 		cdatan(CDATAN_FORM_SHIFT_NAME, cc) = hikae
 		if ( cdatan(CDATAN_NAME, cc) == "" ) {
-			cdatan(CDATAN_NAME, cc) = cdatan(CDATAN_FORM_SHIFT_NAME, cc) + lang("／アルター", "-altered")
+			cdatan(CDATAN_NAME, cc) = cdatan(CDATAN_FORM_SHIFT_NAME, cc) + lang3("／アルター", "-altered", "／阿尔特")
 		}
 		if ( cc < MAX_CHARA_FOLLOWER ) {
 			hikae = cdata(CDATA_PORTRAIT, cc)
@@ -4614,7 +4614,7 @@
 		gosub *convert_word
 		if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 			chatc@DP = cc
-			txt lang("「変身！」", cnvtalk("Transform!")), lang("「フォームアップ！」", cnvtalk("Form Up!")), lang("「ドレスアップ！」", cnvtalk("Dress Up!")), lang("「トランスフォーム！」", cnvtalk("Transform!"))
+			txt lang(localText("「変身！」", "「变身！」"), cnvtalk("Transform!")), lang(localText("「フォームアップ！」", "「变身！」"), cnvtalk("Form Up!")), lang(localText("「ドレスアップ！」", "「换装！」"), cnvtalk("Dress Up!")), lang(localText("「トランスフォーム！」", "“变身！”"), cnvtalk("Transform!"))
 		}
 		if ( inv(INV_ITEM_ID, cic) == ITEM_ID_ALPHA_SHIFT_CORE ) {
 			addbuff cc, BUFF_FORM_SHIFT_ALPHA, 200, 200

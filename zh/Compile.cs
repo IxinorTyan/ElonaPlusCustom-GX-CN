@@ -34,7 +34,8 @@ class Compile {
         Init(0,"main.hsp",0,0);
         Obj(0,"start.ax",0,0);
         Common(0,sdk+@"common\",0,0);
-        Check(Build(0,4,0,0),"compile");
+        // Generate packfile (4) and read UTF-8 source (32).
+        Check(Build(0,36,0,0),"compile");
         Check(Pack(0,sdk,0,0),"pack");
     }
 }

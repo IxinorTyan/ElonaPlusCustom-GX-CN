@@ -1711,7 +1711,7 @@
 					txt "You got an ultra rare card!"
 					chatc@dp = (-1)
 					txtef COLOR_YELLOW
-					txt lang("「うみゃ～？たらばがに！」", "\"Mewmewmew? Coconut crab!\"")
+					txt lang3("「うみゃ～？たらばがに！」", "\"Mewmewmew? Coconut crab!\"", "“喵～？帝王蟹！”")
 					spawnCard CREATURE_ID_EHEKATL
 					if ( rnd(1) == 0 ) { cardno = CREATURE_ID_THE_ELEMENT }
 					if ( rnd(2) == 0 ) { cardno = CREATURE_ID_BUILDUP_OPATOS }
@@ -1726,7 +1726,7 @@
 					txt "You got a super rare card!"
 					chatc@dp = (-1)
 					txtef COLOR_YELLOW
-					txt lang("「うみゃ～？」", "\"Mew?\"")
+					txt lang3("「うみゃ～？」", "\"Mew?\"", "“喵～？”")
 				}
 				spawnCard cardno
 				continue
@@ -1900,7 +1900,7 @@
 	randomize
 	item_find ITEM_ID_DECK, 3, 1
 	if ( stat == (-1) ) {
-		chatMore lang("私たちは実物のカードを販売していません。カードの引き換えにはデッキが必要です。", "We aren't selling physical cards. You need to bring a Deck to redeem the card codes."), strbye
+		chatMore lang3("私たちは実物のカードを販売していません。カードの引き換えにはデッキが必要です。", "We aren't selling physical cards. You need to bring a Deck to redeem the card codes.", "我们不销售实体卡牌。兑换卡牌需要卡组。"), strbye
 		goto *chat_end
 	}
 	cardpage@tcg = 0
@@ -1910,7 +1910,7 @@
 	dim cardsetcontent@tcg, 10, 100
 	*chat_purchase_cards_WHILE
 	cpicurr@tcg = 0
-	buff = lang("以下は交換可能なカードセットのリストである。", "Here's a list of redeemable card sets.")
+	buff = lang3("以下は交換可能なカードセットのリストである。", "Here's a list of redeemable card sets.", "以下是可兑换的卡牌套装列表。")
 	repeat 5
 		if ( card(0, carddaily@tcg(cnt)) < 1 ) {
 			currentthing@tcg = 10 + cnt
@@ -1918,7 +1918,7 @@
 			cardsetcontent@tcg(0, currentthing@tcg) = carddaily@tcg(cnt)
 			cardsetdesc@tcg(currentthing@tcg) = carddailyd@tcg(cnt)
 			if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-				chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]"+carddailyt@tcg(cnt)+"のカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of "+carddailyt@tcg(cnt)+".")
+				chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+"枚]"+carddailyt@tcg(cnt)+localText("のカード", "的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of "+carddailyt@tcg(cnt)+".")
 			}
 			cpicurr@tcg++
 		}
@@ -1927,9 +1927,9 @@
 		currentthing@tcg = 21
 		cardprice@tcg(currentthing@tcg) = 100 * card(0, CREATURE_ID_NOVICE) + 10 * (card(0, CREATURE_ID_NOVICE) == 0)
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_NOVICE
-		cardsetdesc@tcg(currentthing@tcg) = lang("初心者冒険者のカードで、種族やクラスによって効果や見た目が毎ゲーム変わる。技術的に異なるカードだから、好きなだけデッキに入れられるし、30枚の幼女でデッキを組むより気持ち悪くないだろ？", "These cards, depicting a random 'Novice' Adventurer of varying race, class, stats, and abilities each game, can be stuffed into your deck to your heart's content. After all, what could possibly be more wholesome than amassing a collection of countless, indistinguishable, generic adventurers? Certainly not any alternative that might be even remotely unsettling, right?")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("初心者冒険者のカードで、種族やクラスによって効果や見た目が毎ゲーム変わる。技術的に異なるカードだから、好きなだけデッキに入れられるし、30枚の幼女でデッキを組むより気持ち悪くないだろ？", "These cards, depicting a random 'Novice' Adventurer of varying race, class, stats, and abilities each game, can be stuffed into your deck to your heart's content. After all, what could possibly be more wholesome than amassing a collection of countless, indistinguishable, generic adventurers? Certainly not any alternative that might be even remotely unsettling, right?", "新手冒险者卡牌，效果和外观每局随种族和职业变化。因为是技术上不同的卡牌，可以随意放入卡组，总比用30张幼女组卡组更不恶心吧？")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]初心者冒険家のカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a novice adventurer.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]初心者冒険家のカード", "张]新手冒险家的卡片"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a novice adventurer.")
 		}
 		cpicurr@tcg++
 	}
@@ -1937,9 +1937,9 @@
 		currentthing@tcg = 22
 		cardprice@tcg(currentthing@tcg) = 2000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_YONORNE_THE_ROOKIE_GUIDE
-		cardsetdesc@tcg(currentthing@tcg) = lang("ノルンの血の繋がらない妹。どこから生えてきたかも分からない妹にノルンは当初大変困惑したし、なんなら今でもちょっと距離を置いている。戦闘能力はからっきしだが、持ち前の明るさで一生懸命ガイドする。", "Card of Yonorne, she does her best to guide people with her natural cheerfulness...?")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("ノルンの血の繋がらない妹。どこから生えてきたかも分からない妹にノルンは当初大変困惑したし、なんなら今でもちょっと距離を置いている。戦闘能力はからっきしだが、持ち前の明るさで一生懸命ガイドする。", "Card of Yonorne, she does her best to guide people with her natural cheerfulness...?", "诺伦没有血缘关系的妹妹。诺伦当初对不知从哪冒出来的妹妹非常困惑，甚至现在也保持一点距离。战斗能力一塌糊涂，但以天生的开朗拼命做向导。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]新人ガイドの『ヨノルン』のカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of Yonorne, the Rookie Guide.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]新人ガイドの『ヨノルン』のカード", "枚]新人向导“约诺伦”的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of Yonorne, the Rookie Guide.")
 		}
 		cpicurr@tcg++
 	}
@@ -1947,9 +1947,9 @@
 		currentthing@tcg = 23
 		cardprice@tcg(currentthing@tcg) = 5000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_MYSTERIOUS_PRODUCER
-		cardsetdesc@tcg(currentthing@tcg) = lang("謎のプロデューサーのカード。彼の行いを憎む者もいるが、彼はあなたのデッキのローランの可能性を解き放つことができる。", "Card of some shady 'Mysterious Producer' guy, he's got the power to help those Roran folks in your deck reach their full potential, even if half the people out there can't stand his guts. Isn't that just peachy?\n[Targets the following cards:]\nLittle Girl\nYoung Lady\nYounger Sister\nOlder Sister\nGwen the Innocent.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("謎のプロデューサーのカード。彼の行いを憎む者もいるが、彼はあなたのデッキのローランの可能性を解き放つことができる。", "Card of some shady 'Mysterious Producer' guy, he's got the power to help those Roran folks in your deck reach their full potential, even if half the people out there can't stand his guts. Isn't that just peachy?\n[Targets the following cards:]\nLittle Girl\nYoung Lady\nYounger Sister\nOlder Sister\nGwen the Innocent.", "神秘制作人的卡牌。有人憎恨他的行为，但他能释放你卡组中罗兰的潜力。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]謎のプロデューサーのカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Mysterious Producer.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]謎のプロデューサーのカード", "枚]神秘制作人的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Mysterious Producer.")
 		}
 		cpicurr@tcg++
 	}
@@ -1957,9 +1957,9 @@
 		currentthing@tcg = 24
 		cardprice@tcg(currentthing@tcg) = 4000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_KYU_BI
-		cardsetdesc@tcg(currentthing@tcg) = lang("もふもふの九本の尻尾を持つ、妖狐の神様。それぞれの尻尾を別々に動かすのは難しいらしい。力を失って石になっていたが、人狼の儀式を乗っ取って復活できることが判明。子分の妖狐たちによって今日も人と狼を相手に騙しあいが行われている。", "Card of a Foxgod with nine fluffy tails. It is apparently difficult to move each tail separately. You ask me why the 'Golden Nine-Tail' is blue? Well, that's the issue of your beautify pack. \n\n Kyu-Bi:\n  Battlecry/OnKill: Kyu-bi gives you a Fried Tofu. \n\n Fried Tofu: \n  Battlecry: Feed the Fried Tofu to 1 of your Card, and give it the Tofu's stats.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("もふもふの九本の尻尾を持つ、妖狐の神様。それぞれの尻尾を別々に動かすのは難しいらしい。力を失って石になっていたが、人狼の儀式を乗っ取って復活できることが判明。子分の妖狐たちによって今日も人と狼を相手に騙しあいが行われている。", "Card of a Foxgod with nine fluffy tails. It is apparently difficult to move each tail separately. You ask me why the 'Golden Nine-Tail' is blue? Well, that's the issue of your beautify pack. \n\n Kyu-Bi:\n  Battlecry/OnKill: Kyu-bi gives you a Fried Tofu. \n\n Fried Tofu: \n  Battlecry: Feed the Fried Tofu to 1 of your Card, and give it the Tofu's stats.", "拥有毛茸茸九条尾巴的妖狐之神。似乎很难分别独立活动每条尾巴。曾失去力量化为石头，但已查明可夺取狼人仪式复活。手下妖狐们今天也仍在与人及狼互相欺骗。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]金毛九尾のカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Golden Nine-Tail.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]金毛九尾のカード", "枚]金毛九尾的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Golden Nine-Tail.")
 		}
 		cpicurr@tcg++
 	}
@@ -1967,9 +1967,9 @@
 		currentthing@tcg = 25
 		cardprice@tcg(currentthing@tcg) = 5500
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_KAMIKAKUSHI_THE_HIDDEN_SHIKIORIGAMI
-		cardsetdesc@tcg(currentthing@tcg) = lang("秘伝魔紙忍者のカード、その呼び名が長すぎて覚えにくく、あまり知られていない秘術で召喚される。", "Card of a spirit paper ninja summoned via an obscure papercraft curse technique, whose name is too cumbersome to recall, leaving it largely unknown.\n\n Kamikakushi:\n  Battlecry: Turn every Card in your Hand into kamikaze paper bombs. \n\n Paper Bomb: \n  Battlecry: Deal 3 Dmg to Target and Draw 1 Card.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("秘伝魔紙忍者のカード、その呼び名が長すぎて覚えにくく、あまり知られていない秘術で召喚される。", "Card of a spirit paper ninja summoned via an obscure papercraft curse technique, whose name is too cumbersome to recall, leaving it largely unknown.\n\n Kamikakushi:\n  Battlecry: Turn every Card in your Hand into kamikaze paper bombs. \n\n Paper Bomb: \n  Battlecry: Deal 3 Dmg to Target and Draw 1 Card.", "秘传魔纸忍者的卡牌，名字太长难记，通过鲜为人知的秘术召唤。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]秘伝魔紙", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of Super-Secret-Papercraft-Spirit-Familiar <KamiKakushi>.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]秘伝魔紙", "张]秘传魔纸"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of Super-Secret-Papercraft-Spirit-Familiar <KamiKakushi>.")
 		}
 		cpicurr@tcg++
 	}
@@ -1977,9 +1977,9 @@
 		currentthing@tcg = 26
 		cardprice@tcg(currentthing@tcg) = 300
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_AIME_THE_STORY_TELLER
-		cardsetdesc@tcg(currentthing@tcg) = lang("謎めいた語り手のカード。彼女は、子供向けのカードゲームを通して、様々な可能性の世界を繋げる能力を持っていると語っている。さて、彼女をデッキに入れると、決闘開始時にデッキ全体が他人のデッキと入れ替わってしまう。かなり厄介だが、そういうのが好きな人もいるかもしれない。", "Card of a mysterious narrator - Aime. She said that she possesses the ability to connect worlds of possibility through children's card games.\n\nWell, what happens is, if you put her in your deck, she replaces your entire deck with someone else's deck when the duel begins, pretty annoying, but some weird dudes might be into that kind of stuff.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("謎めいた語り手のカード。彼女は、子供向けのカードゲームを通して、様々な可能性の世界を繋げる能力を持っていると語っている。さて、彼女をデッキに入れると、決闘開始時にデッキ全体が他人のデッキと入れ替わってしまう。かなり厄介だが、そういうのが好きな人もいるかもしれない。", "Card of a mysterious narrator - Aime. She said that she possesses the ability to connect worlds of possibility through children's card games.\n\nWell, what happens is, if you put her in your deck, she replaces your entire deck with someone else's deck when the duel begins, pretty annoying, but some weird dudes might be into that kind of stuff.", "神秘讲述者的卡牌。她声称能通过儿童卡牌游戏连接各种可能性的世界。不过，将她放入卡组后，决斗开始时整个卡组会与别人的卡组交换。相当麻烦，但也许有人喜欢这样。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]ストーリーテラーのカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Mysterious Storyteller.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]ストーリーテラーのカード", "枚]说书人的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Mysterious Storyteller.")
 		}
 		cpicurr@tcg++
 	}
@@ -1987,9 +1987,9 @@
 		currentthing@tcg = 27
 		cardprice@tcg(currentthing@tcg) = 500
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_RIANNA_THE_DAYDREAMER
-		cardsetdesc@tcg(currentthing@tcg) = lang("リアナのカード、放浪中に誤って子供向けのカードゲームの賭博の裏の業界へ踏み入ってしまうが、記憶力と洞察力で賭博に逆転勝利し生き残った。", "Card of a legendary gambler - Rianna. While messing around with her life, she accidentally stumbles into the underground world of gambling on children's card games, but uses her memory and insight to turn the tables and win at gambling, thus surviving. \n\nWhen putted into your deck, she plays the game for you - for the first few turns, pretty neat, huh?")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("リアナのカード、放浪中に誤って子供向けのカードゲームの賭博の裏の業界へ踏み入ってしまうが、記憶力と洞察力で賭博に逆転勝利し生き残った。", "Card of a legendary gambler - Rianna. While messing around with her life, she accidentally stumbles into the underground world of gambling on children's card games, but uses her memory and insight to turn the tables and win at gambling, thus surviving. \n\nWhen putted into your deck, she plays the game for you - for the first few turns, pretty neat, huh?", "莉安娜的卡牌，流浪时误入儿童卡牌游戏赌博的暗黑业界，但凭借记忆力和洞察力逆转获胜幸存。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚]伝説のギャンブラーのカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Legendary Gambler.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚]伝説のギャンブラーのカード", "枚]传说赌徒的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets] Card of a Legendary Gambler.")
 		}
 		cpicurr@tcg++
 	}
@@ -1997,9 +1997,9 @@
 		currentthing@tcg = 28
 		cardprice@tcg(currentthing@tcg) = 1000 * (1 + limit(limit(limit(card(0, CREATURE_ID_HEART_WITCH), 0, card(0, CREATURE_ID_DIAMOND_EYES)), 0, card(0, CREATURE_ID_CLUB_FEATHER)), 0, card(0, CREATURE_ID_SPADE_WARRIOR)))
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_HEART_WITCH, CREATURE_ID_DIAMOND_EYES, CREATURE_ID_CLUB_FEATHER, CREATURE_ID_SPADE_WARRIOR
-		cardsetdesc@tcg(currentthing@tcg) = lang("最近「ポーカー」と呼ばれる52枚のカードが入ったデックを手に入れたんだ。僕はこのデッキをプレイするつもりはないんだけど、コレクターの間ではかなり人気があるみたいなんだ。そこで、このデッキのカードを1枚ずつバンドルして売るんだけど、買わない？", "I recently came into possession of a rather... unusual deck of 52 cards, called 'poker' apparently. I have no particular interest in playing this game myself, but it seems to be quite the collectors' item. So, in an effort to clear some space, I've decided to sell bundles containing a single copy of each suit from this deck. Fancy a set, perchance? \n[Contains]\n 1 Spade Warrior.\n 1 Club Feather.\n 1 Diamond Eyes.\n 1 Heart Witch.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("最近「ポーカー」と呼ばれる52枚のカードが入ったデックを手に入れたんだ。僕はこのデッキをプレイするつもりはないんだけど、コレクターの間ではかなり人気があるみたいなんだ。そこで、このデッキのカードを1枚ずつバンドルして売るんだけど、買わない？", "I recently came into possession of a rather... unusual deck of 52 cards, called 'poker' apparently. I have no particular interest in playing this game myself, but it seems to be quite the collectors' item. So, in an effort to clear some space, I've decided to sell bundles containing a single copy of each suit from this deck. Fancy a set, perchance? \n[Contains]\n 1 Spade Warrior.\n 1 Club Feather.\n 1 Diamond Eyes.\n 1 Heart Witch.", "最近我得到了一副叫“扑克”的52张卡牌。我不打算玩这副卡组，但它在收藏家中似乎很受欢迎。所以，我把这副卡组的卡牌一张张捆绑出售，买吗？")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]13等分のポーカー", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Card Set] 1/13 of a Poker Deck")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]13等分のポーカー", "枚][卡牌套装]十三等分扑克"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Card Set] 1/13 of a Poker Deck")
 		}
 		cpicurr@tcg++
 	}
@@ -2007,9 +2007,9 @@
 		currentthing@tcg = 29
 		cardprice@tcg(currentthing@tcg) = 3000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_CRIMSON_DARK_GUARDIAN, CREATURE_ID_BLUE_DARK_GUARDIAN, CREATURE_ID_GREEN_DARK_GUARDIAN
-		cardsetdesc@tcg(currentthing@tcg) = lang("レインボー・ダーク・ガーディアンのイルヴァ、悪人用スーパーヒーロー戦隊。イエロー・ダークガーディアン、ピンク・ダークガーディアンは付属しません。", "Oh, let me introduce you to the Rainbow Dark Guardians of Irva, the sentai team for all the lovely evil dudes out there. Now, I know what you're thinking: 'Hey, wait a second! Where are the Yellow and Pink Dark Guardians?' Well, apparently, those two just couldn't keep up with the rest of the team's... villainous fervor. It's a shame, really - I bet they had great color coordination. \n[Contains]\n 1 Crimson Dark Guardian\n 1 Blue Dark Guardian\n 1 Green Dark Guardian.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("レインボー・ダーク・ガーディアンのイルヴァ、悪人用スーパーヒーロー戦隊。イエロー・ダークガーディアン、ピンク・ダークガーディアンは付属しません。", "Oh, let me introduce you to the Rainbow Dark Guardians of Irva, the sentai team for all the lovely evil dudes out there. Now, I know what you're thinking: 'Hey, wait a second! Where are the Yellow and Pink Dark Guardians?' Well, apparently, those two just couldn't keep up with the rest of the team's... villainous fervor. It's a shame, really - I bet they had great color coordination. \n[Contains]\n 1 Crimson Dark Guardian\n 1 Blue Dark Guardian\n 1 Green Dark Guardian.", "彩虹暗黑守护者伊尔瓦，恶人用超级英雄战队。黄色暗黑守护者、粉色暗黑守护者不附带。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]レインボー魔神兵のカード", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Card Set] Rainbow Dark Guardians")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]レインボー魔神兵のカード", "枚][卡牌套装]彩虹魔神兵的卡牌"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Card Set] Rainbow Dark Guardians")
 		}
 		cpicurr@tcg++
 	}
@@ -2017,9 +2017,9 @@
 		currentthing@tcg = 31
 		cardprice@tcg(currentthing@tcg) = 2400
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_SP_CHAMPION, CREATURE_ID_ABYSS_ANIMAL, CREATURE_ID_FLIGHT_FISH, CREATURE_ID_FLIGHT_FISH, CREATURE_ID_NIGHTMARE_SHARK, CREATURE_ID_RAGING_SHARK, CREATURE_ID_CAPTAIN_SHARK, CREATURE_ID_ORCINUS_ORCA
-		cardsetdesc@tcg(currentthing@tcg) = lang("青以外のカードではブロックされない。彼らは現実のカードと同じようにヘルスをトレードする。", "Oh, these bad boys? Can't be stopped by any non-blue card, they can't. No, no, no - you see, they've got a special talent for trading health, almost as good as the real thing. Quite impressive, really.\n[Contains]\n 1 SP Champion. (800% Value!)\n 1 Abyss Animal\n 2 Flight Fish\n 1 Nightmare Shark\n 1 Raging Shark\n 1 Captain Shark\n 1 Orcinus Orca")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("青以外のカードではブロックされない。彼らは現実のカードと同じようにヘルスをトレードする。", "Oh, these bad boys? Can't be stopped by any non-blue card, they can't. No, no, no - you see, they've got a special talent for trading health, almost as good as the real thing. Quite impressive, really.\n[Contains]\n 1 SP Champion. (800% Value!)\n 1 Abyss Animal\n 2 Flight Fish\n 1 Nightmare Shark\n 1 Raging Shark\n 1 Captain Shark\n 1 Orcinus Orca", "非蓝色卡牌无法阻挡。他们像现实卡牌一样交换生命值。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]シャークトレード", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Blue Card Set] Shark Trade.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]シャークトレード", "枚][卡牌套装]鲨鱼交易"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Blue Card Set] Shark Trade.")
 		}
 		cpicurr@tcg++
 	}
@@ -2027,9 +2027,9 @@
 		currentthing@tcg = 32
 		cardprice@tcg(currentthing@tcg) = 1800
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_CLOUDRAGON, CREATURE_ID_CLOUD_BEAST, CREATURE_ID_ELECTRIC_CLOUD, CREATURE_ID_ELECTRIC_CLOUD, CREATURE_ID_CHAOS_CLOUD, CREATURE_ID_WISP, CREATURE_ID_DEMONS_SOUL, CREATURE_ID_KESALANPATHARAN
-		cardsetdesc@tcg(currentthing@tcg) = lang("この厄介なウィスプは相手をスタンロックする。しかも、盤面を埋めるために重複する。", "Oh joy, wisps. Those delightful little creatures that just love to stun lock your opponent into oblivion. And the best part? They replicate like there's no tomorrow, quickly flooding the board.\n[Contains]\n 1 Clouddragon. \n 1 Cloud Beast. \n 2 Electric Clouds.  1 Chaos Cloud.\n 1 Wisp.  1 Demon's Soul.\n 1 Kesalanpatharan.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("この厄介なウィスプは相手をスタンロックする。しかも、盤面を埋めるために重複する。", "Oh joy, wisps. Those delightful little creatures that just love to stun lock your opponent into oblivion. And the best part? They replicate like there's no tomorrow, quickly flooding the board.\n[Contains]\n 1 Clouddragon. \n 1 Cloud Beast. \n 2 Electric Clouds.  1 Chaos Cloud.\n 1 Wisp.  1 Demon's Soul.\n 1 Kesalanpatharan.", "这个麻烦的鬼火会眩晕锁定对手。而且会重复填充场面。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]雲魔物", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Blue Card Set] Eye of the Typhoon.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]雲魔物", "枚][卡牌套装]云魔物"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Blue Card Set] Eye of the Typhoon.")
 		}
 		cpicurr@tcg++
 	}
@@ -2037,9 +2037,9 @@
 		currentthing@tcg = 33
 		cardprice@tcg(currentthing@tcg) = 3200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_THE_KING_IN_YELLOW, CREATURE_ID_CTHULHICK, CREATURE_ID_SPIRAL_KING, CREATURE_ID_GREAT_RACE_OF_YITH, CREATURE_ID_SHUB_NIGGURATH, CREATURE_ID_SHUB_NIGGURATH, CREATURE_ID_SHOGGOTH, CREATURE_ID_MISSIONARY_OF_DARKNESS
-		cardsetdesc@tcg(currentthing@tcg) = lang("イスの偉大なる種族の狂乱した狂気を体験し、その現実を歪める力がデュエルを支配する - 具体的には、相手のモンスターが標的となる", "Experience the insanity from the Great Race of Yith, as their reality-warping power takes over the duels - take over your opponent's monsters, at least.\n[Contains]\n 1 King in Yellow.\n 1 Spiral King.\n 1 Great Race of Yith\n 2 Shub Niggurath.\n 1 Shoggoth.\n 1 Missionary of Darkness\n 1 Cthulhick (Cute).")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("イスの偉大なる種族の狂乱した狂気を体験し、その現実を歪める力がデュエルを支配する - 具体的には、相手のモンスターが標的となる", "Experience the insanity from the Great Race of Yith, as their reality-warping power takes over the duels - take over your opponent's monsters, at least.\n[Contains]\n 1 King in Yellow.\n 1 Spiral King.\n 1 Great Race of Yith\n 2 Shub Niggurath.\n 1 Shoggoth.\n 1 Missionary of Darkness\n 1 Cthulhick (Cute).", "体验伊斯伟大种族的疯狂狂气，其扭曲现实的力量支配决斗——具体来说，对手的怪物成为目标")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]禁忌の楽しみ", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Blue Card Set] Forbidden Fun.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]禁忌の楽しみ", "枚][卡牌套装]禁忌之乐"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Blue Card Set] Forbidden Fun.")
 		}
 		cpicurr@tcg++
 	}
@@ -2047,9 +2047,9 @@
 		currentthing@tcg = 41
 		cardprice@tcg(currentthing@tcg) = 1200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_SKOGSRA, CREATURE_ID_ALRAUNE, CREATURE_ID_FIRE_ENT, CREATURE_ID_FIRE_ENT, CREATURE_ID_ICE_ENT, CREATURE_ID_ICE_ENT, CREATURE_ID_GRAND_ENT, CREATURE_ID_HINOCCHIO
-		cardsetdesc@tcg(currentthing@tcg) = lang("森の心を動力源とする樹木。弾力性に富み、スコグスラスの力を借りれば信じられないほど凶暴になる。", "Treants, fueled by the very essence of the forest itself. They're resilient little things, I'll give them that. But goodness help you if they're powered by that Skogsras fellow - then they're absolutely ferocious. It's like giving a teddy bear a bunch of energy drinks and telling it to go wild.\n[Contains]\n 1 Skogsra (it's cute).\n 1 Alraune (also cute).\n 2 Fire Ents (not so cute).\n 2 Ice Ents. 1 Grand Ent.\n 1 Hinocchio.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("森の心を動力源とする樹木。弾力性に富み、スコグスラスの力を借りれば信じられないほど凶暴になる。", "Treants, fueled by the very essence of the forest itself. They're resilient little things, I'll give them that. But goodness help you if they're powered by that Skogsras fellow - then they're absolutely ferocious. It's like giving a teddy bear a bunch of energy drinks and telling it to go wild.\n[Contains]\n 1 Skogsra (it's cute).\n 1 Alraune (also cute).\n 2 Fire Ents (not so cute).\n 2 Ice Ents. 1 Grand Ent.\n 1 Hinocchio.", "以森林之心为动力的树木。富有弹性，借助斯科格斯拉的力量会变得难以置信地凶暴。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]スクーグスロー", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Green Card Set] Living Forest.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]スクーグスロー", "枚][卡牌套装]斯库格之投"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Green Card Set] Living Forest.")
 		}
 		cpicurr@tcg++
 	}
@@ -2057,9 +2057,9 @@
 		currentthing@tcg = 42
 		cardprice@tcg(currentthing@tcg) = 2400
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_DOBIEL, CREATURE_ID_ARKTOUROS, CREATURE_ID_RESTOROID_GIANT_PANDA, CREATURE_ID_DARK_KOALA, CREATURE_ID_BROWN_BEAR, CREATURE_ID_BROWN_BEAR, CREATURE_ID_GRIZZLY, CREATURE_ID_GRIZZLY
-		cardsetdesc@tcg(currentthing@tcg) = lang("クマ、みんなクマが大好き。私もティリスに来る前はペットの熊を飼っていた。穏やかだが強く、子熊が戦いで傷つけられると激しく報復する。", "Oh, bears! Everyone's favorite cuddly bruins. I used to have one as a pet, can you believe it? Gentle giants, until you go and threaten their little ones in battle. It's downright adorable... if you don't mind the potential mauling, that is.\n[Contains]\n 1 Dobiel.\n 1 Panda (very rare!).\n 1 Arktouros.\n 1 Dark Koala.\n 2 Brown Bears.\n 2 Grizzlies.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("クマ、みんなクマが大好き。私もティリスに来る前はペットの熊を飼っていた。穏やかだが強く、子熊が戦いで傷つけられると激しく報復する。", "Oh, bears! Everyone's favorite cuddly bruins. I used to have one as a pet, can you believe it? Gentle giants, until you go and threaten their little ones in battle. It's downright adorable... if you don't mind the potential mauling, that is.\n[Contains]\n 1 Dobiel.\n 1 Panda (very rare!).\n 1 Arktouros.\n 1 Dark Koala.\n 2 Brown Bears.\n 2 Grizzlies.", "熊，大家都爱熊。我来提里斯前也养过宠物熊。温和但强壮，小熊在战斗中受伤时会猛烈报复。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]熊", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Green Card Set] Bear with me.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]熊", "枚][卡牌套装]熊"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Green Card Set] Bear with me.")
 		}
 		cpicurr@tcg++
 	}
@@ -2067,9 +2067,9 @@
 		currentthing@tcg = 43
 		cardprice@tcg(currentthing@tcg) = 3200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_GANESA, CREATURE_ID_BIG_MOSQUITO, CREATURE_ID_KIRIN, CREATURE_ID_TYRANNOBREAKER, CREATURE_ID_ZILLA, CREATURE_ID_CERBERUS, CREATURE_ID_MAMMOTH, CREATURE_ID_MAMMOTH
-		cardsetdesc@tcg(currentthing@tcg) = lang("大規模な踏み潰しを起こしましょう！ガネーシャを先頭に、巨大なマンモスと凶暴な恐竜を率いて、どんな堅固な防衛も粉砕します。", "Unleash destruction with the 'Trample' cards! Lead the charge with Ganesa, pierce through even the toughest defenses.\n[Contains]\n 1 Ganesa.\n 1 Kirin.\n 1 Tyrannobreaker. \n 1 Cerberus. \n 1 Zilla. \n 2 Mammoths. \n 1 Big Mosquito.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("大規模な踏み潰しを起こしましょう！ガネーシャを先頭に、巨大なマンモスと凶暴な恐竜を率いて、どんな堅固な防衛も粉砕します。", "Unleash destruction with the 'Trample' cards! Lead the charge with Ganesa, pierce through even the toughest defenses.\n[Contains]\n 1 Ganesa.\n 1 Kirin.\n 1 Tyrannobreaker. \n 1 Cerberus. \n 1 Zilla. \n 2 Mammoths. \n 1 Big Mosquito.", "来场大规模践踏吧！以加内沙为首，率领巨大猛犸和凶暴恐龙，粉碎任何坚固防御。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]ガネーシャインパクト", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Green Card Set] Ganesa Impact.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]ガネーシャインパクト", "枚][卡牌套装]象头神冲击"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Green Card Set] Ganesa Impact.")
 		}
 		cpicurr@tcg++
 	}
@@ -2077,9 +2077,9 @@
 		currentthing@tcg = 51
 		cardprice@tcg(currentthing@tcg) = 800
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_MASTER_YEEK, CREATURE_ID_KAMIKAZE_YEEK, CREATURE_ID_YEEK_ARCHER, CREATURE_ID_YEEK_ARCHER, CREATURE_ID_YEEK_WARRIOR, CREATURE_ID_YEEK_WARRIOR, CREATURE_ID_YEEK, CREATURE_ID_YEEK
-		cardsetdesc@tcg(currentthing@tcg) = lang("ファイターズギルドの宿敵、イークス。このセットは800枚しかないのに、誰も引き換えようとしない。", "Ah, Yeeks - the bane of the Fighter's Guild's existence. These pests come in swarms, ruining everything in their path like a horde of tiny, destructive tornados. And the worst part? They're so common, you can hardly give away their card set, even at the bargain basement price of 800 tickets.\n[Contains]\n 1 Master Yeek. \n 2 Yeeks. \n 2 Yeek Warriors. \n 2 Yeek Archers. \n 1 Kamikaze Yeek.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("ファイターズギルドの宿敵、イークス。このセットは800枚しかないのに、誰も引き換えようとしない。", "Ah, Yeeks - the bane of the Fighter's Guild's existence. These pests come in swarms, ruining everything in their path like a horde of tiny, destructive tornados. And the worst part? They're so common, you can hardly give away their card set, even at the bargain basement price of 800 tickets.\n[Contains]\n 1 Master Yeek. \n 2 Yeeks. \n 2 Yeek Warriors. \n 2 Yeek Archers. \n 1 Kamikaze Yeek.", "斗士公会的宿敌，伊克斯。这套只有800张，却没人想兑换。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]イーク", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Gray Card Set] Yeeeeeeks!.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]イーク", "枚][卡牌套装]伊克"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Gray Card Set] Yeeeeeeks!.")
 		}
 		cpicurr@tcg++
 	}
@@ -2087,9 +2087,9 @@
 		currentthing@tcg = 52
 		cardprice@tcg(currentthing@tcg) = 1800
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_MINOTAUR_KING, CREATURE_ID_STEEL_MINOTAUR, CREATURE_ID_MINOTAUR_MAGICIAN, CREATURE_ID_MINOTAUR_BOXER, CREATURE_ID_MINOTAUR, CREATURE_ID_MINOTAUR, CREATURE_ID_CATTLE, CREATURE_ID_CATTLE
-		cardsetdesc@tcg(currentthing@tcg) = lang("迷宮のミノタウロス。攻撃力35以上のトランプル持ちのアステリアスに消し飛ばされたこともある......。そのカードはセットには入っていないけど、わかるよね。", "Minotaurs, the bull-headed terrors of the maze. Let me tell you, their hitting power is no joke - I once had the misfortune of facing an Asterious with Trample and 35+ attack... (That card is not in the set.)\n[Contains]\n 1 Minotaur King. \n 1 Steel Minotaur. \n 1 Minotaur Magician. \n 1 Minotaur Boxer. \n 2 Minotaurs. \n (Bonus) 2 Cattles.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("迷宮のミノタウロス。攻撃力35以上のトランプル持ちのアステリアスに消し飛ばされたこともある......。そのカードはセットには入っていないけど、わかるよね。", "Minotaurs, the bull-headed terrors of the maze. Let me tell you, their hitting power is no joke - I once had the misfortune of facing an Asterious with Trample and 35+ attack... (That card is not in the set.)\n[Contains]\n 1 Minotaur King. \n 1 Steel Minotaur. \n 1 Minotaur Magician. \n 1 Minotaur Boxer. \n 2 Minotaurs. \n (Bonus) 2 Cattles.", "迷宫的牛头怪。曾被攻击力35以上带践踏的阿斯忒里俄斯消灭过……那张卡不在套装里，你懂的吧。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]ミノタウロス", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Gray Card Set] Hazy Maze Days.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]ミノタウロス", "枚][卡牌套装]牛头人"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Gray Card Set] Hazy Maze Days.")
 		}
 		cpicurr@tcg++
 	}
@@ -2099,7 +2099,7 @@
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_BLACK_WING, CREATURE_ID_ALKONOST, CREATURE_ID_MAYU_SIBAYU, CREATURE_ID_SPACE_HORNED_OWL, CREATURE_ID_BIRD_ARCHER, CREATURE_ID_BIRD_ARCHER, CREATURE_ID_HARPY, CREATURE_ID_HARPY
 		cardsetdesc@tcg(currentthing@tcg) = lang("", "Ahoy, harpies, I got them, you love them. Bleed your foes dry with these feisty fowl! Watch as they strip your opponent's life points away - via Bleeding.\n[Contains]\n 1 Black Wing.\n 1 Alkonost.\n 1 Mayu Sibaru.\n 1 Space Horned Owl.\n 2 Bird Archers.\n 2 Harpies.")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]ブラックフェザー", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Gray Card Set] Black Feathers.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]ブラックフェザー", "枚][卡牌套装]黑羽"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Gray Card Set] Black Feathers.")
 		}
 		cpicurr@tcg++
 	}
@@ -2107,9 +2107,9 @@
 		currentthing@tcg = 61
 		cardprice@tcg(currentthing@tcg) = 4000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_PERFORMAID_PINCHIEF, CREATURE_ID_PERFORMAID_DESWEEPER, CREATURE_ID_PERFORMAID_COCRUEL, CREATURE_ID_PERFORMAID_BLOODRESS, CREATURE_ID_PERFORMAID_BITCHIACK
-		cardsetdesc@tcg(currentthing@tcg) = lang("屋敷のエンターテイナー、エンタメイドたち.残酷さと血でフィールドを支配するエンタメイドたち。彼女たちは需要が高いので、チケット代が少し高くなる。", "Performaids - the cruel, bloodthirsty entertainers of the Mansion. They'll have you dancing to their tune, quite literally, as they seize control of the field with an iron fist. And would you look at that, their high demand means they come at a premium price of 4000 tickets.\n[Contains]\n 1 Performaid Pinchief. \n 1 Performaid Desweeper. \n 1 Performaid Cocruel. \n 1 Performaid Bloodress. \n 1 Performaid Bitchiack.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("屋敷のエンターテイナー、エンタメイドたち.残酷さと血でフィールドを支配するエンタメイドたち。彼女たちは需要が高いので、チケット代が少し高くなる。", "Performaids - the cruel, bloodthirsty entertainers of the Mansion. They'll have you dancing to their tune, quite literally, as they seize control of the field with an iron fist. And would you look at that, their high demand means they come at a premium price of 4000 tickets.\n[Contains]\n 1 Performaid Pinchief. \n 1 Performaid Desweeper. \n 1 Performaid Cocruel. \n 1 Performaid Bloodress. \n 1 Performaid Bitchiack.", "宅邸的娱乐女仆们。用残酷和鲜血支配场地的娱乐女仆们。她们需求很高，所以票价稍贵。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]エンタメイド", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Red Card Set] Performaid Grand Theatre.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]エンタメイド", "枚][卡牌套装]娱乐女仆"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Red Card Set] Performaid Grand Theatre.")
 		}
 		cpicurr@tcg++
 	}
@@ -2117,9 +2117,9 @@
 		currentthing@tcg = 62
 		cardprice@tcg(currentthing@tcg) = 1200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_MAG_COUNT, CREATURE_ID_BLUE_MOAI, CREATURE_ID_MOAI, CREATURE_ID_CLUSTER_BOMB_ROCK, CREATURE_ID_GIGA_BOMB_ROCK, CREATURE_ID_GIGA_BOMB_ROCK, CREATURE_ID_BOMB_ROCK, CREATURE_ID_BOMB_ROCK
-		cardsetdesc@tcg(currentthing@tcg) = lang("爆発物は好きか？ドロー効果のある厄介な吟遊詩人は嫌いですか？この岩を場に叩きつければ、あの吟遊詩人はいなくなる。", "Oh, are you in the market for some explosive fun? Tired of those pesky bards with their annoying draw effects? Well, fear not! Just lob one of these rocks onto the field, and BAM! - no more bard to bother you. Trust me, you'll learn to love the sweet, sweet sound of destruction.\n[Contains]\n 1 Mag Count. \n 1 Blue Moai.  1 Moai. \n 1 Cluster Bomb Rock. \n 2 Giga Bomb Rocks. 2 Bomb Rocks.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("爆発物は好きか？ドロー効果のある厄介な吟遊詩人は嫌いですか？この岩を場に叩きつければ、あの吟遊詩人はいなくなる。", "Oh, are you in the market for some explosive fun? Tired of those pesky bards with their annoying draw effects? Well, fear not! Just lob one of these rocks onto the field, and BAM! - no more bard to bother you. Trust me, you'll learn to love the sweet, sweet sound of destruction.\n[Contains]\n 1 Mag Count. \n 1 Blue Moai.  1 Moai. \n 1 Cluster Bomb Rock. \n 2 Giga Bomb Rocks. 2 Bomb Rocks.", "喜欢爆炸物吗？讨厌有抽牌效果的麻烦吟游诗人吗？把这块岩石砸向场地，那个吟游诗人就没了。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]ロック・アンド・ロール", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Red Card Set] Rock and Roll.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]ロック・アンド・ロール", "枚][卡牌套装]摇滚"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Red Card Set] Rock and Roll.")
 		}
 		cpicurr@tcg++
 	}
@@ -2127,9 +2127,9 @@
 		currentthing@tcg = 63
 		cardprice@tcg(currentthing@tcg) = 2700
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_CHAOSHAPRINCESS_ZEHLS, CREATURE_ID_CHAOSHAPRINCESS_CHRDH, CREATURE_ID_CHAOSHAPRINCESS_FWBS, CREATURE_ID_CHAOSHAPRINCESS_MEM, CREATURE_ID_ETHERIAN, CREATURE_ID_BIG_SISTER, CREATURE_ID_MUTANT, CREATURE_ID_MUTANT
-		cardsetdesc@tcg(currentthing@tcg) = lang("新世代のX変異体、登場！これらの遺伝子の逸脱した存在は、バトルフィールドを新たなレベルの混乱に引きずり込みます。（エーテル病により、激しい感情的な痛みと肉体的な痛みを経験します。）", "Introducing the All New X-Mutants! These genetic marvels bring a whole new level of chaos to the battlefield. (They suffer extreme emotional and physical pain due to Ether Disease.)\n[Contains]\n 1 Chaoshaprincess ZEHLS\n 1 Chaoshaprincess CHRDH\n 1 Chaoshaprincess FWBS\n 1 Chaoshaprincess MEM\n 1 Etherian\n 1 Big Sister\n 2 Mutant.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("新世代のX変異体、登場！これらの遺伝子の逸脱した存在は、バトルフィールドを新たなレベルの混乱に引きずり込みます。（エーテル病により、激しい感情的な痛みと肉体的な痛みを経験します。）", "Introducing the All New X-Mutants! These genetic marvels bring a whole new level of chaos to the battlefield. (They suffer extreme emotional and physical pain due to Ether Disease.)\n[Contains]\n 1 Chaoshaprincess ZEHLS\n 1 Chaoshaprincess CHRDH\n 1 Chaoshaprincess FWBS\n 1 Chaoshaprincess MEM\n 1 Etherian\n 1 Big Sister\n 2 Mutant.", "新一代X变体，登场！这些基因偏离的存在，将战场拖入新层次的混乱。（因以太病，会经历剧烈的情绪痛苦和肉体痛苦。）")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]新世代のX変異体", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Red Card Set] All New X-Mutants.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]新世代のX変異体", "枚][卡牌套装]新一代X变体"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Red Card Set] All New X-Mutants.")
 		}
 		cpicurr@tcg++
 	}
@@ -2137,9 +2137,9 @@
 		currentthing@tcg = 71
 		cardprice@tcg(currentthing@tcg) = 1200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_HEL, CREATURE_ID_MASTER_LICH, CREATURE_ID_LICH, CREATURE_ID_ANCIENT_COFFIN, CREATURE_ID_MUMMY, CREATURE_ID_ZOMBIE, CREATURE_ID_SKELETON_WARRIOR, CREATURE_ID_LIVING_ARMOR
-		cardsetdesc@tcg(currentthing@tcg) = lang("死者の夜、ゾンビがやってくる！相手はすでに死んでいるものを殺すことはできない！", "It is the Night of the Dead! The zombies are rising, and they're hungry for... cards? \nYour opponent will have one heck of a time trying to eliminate these undead horrors. After all, how do you kill something that's already dead?\n[Contains]\n 1 Hel. \n 1 Master Lich. 1 Lich. \n 1 Coffin. \n 1 Mummy. 1 Zombie. \n 1 Skeleton.  1 Living Armor.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("死者の夜、ゾンビがやってくる！相手はすでに死んでいるものを殺すことはできない！", "It is the Night of the Dead! The zombies are rising, and they're hungry for... cards? \nYour opponent will have one heck of a time trying to eliminate these undead horrors. After all, how do you kill something that's already dead?\n[Contains]\n 1 Hel. \n 1 Master Lich. 1 Lich. \n 1 Coffin. \n 1 Mummy. 1 Zombie. \n 1 Skeleton.  1 Living Armor.", "死者之夜，僵尸来了！对手无法杀死已经死去的東西！")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]人間地獄", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Black Card Set] Hell on Earth")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]人間地獄", "枚][卡牌套装]人间地狱"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Black Card Set] Hell on Earth")
 		}
 		cpicurr@tcg++
 	}
@@ -2147,9 +2147,9 @@
 		currentthing@tcg = 72
 		cardprice@tcg(currentthing@tcg) = 1200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_MEGA_GORDIAN_WORM, CREATURE_ID_DRAGON_CENTIPEDE, CREATURE_ID_FIRE_CENTIPEDE, CREATURE_ID_CENTIPEDE, CREATURE_ID_CENTIPEDE, CREATURE_ID_SAND_WORM, CREATURE_ID_ROCK_WORM, CREATURE_ID_DHOLE
-		cardsetdesc@tcg(currentthing@tcg) = lang("このワームは自分のデッキが破壊されると召喚される！これで自分のデッキを破壊しながら相手を破壊できる！(デッキアウトしても負けます)", "Here's a fun little paradox for you - meet the Worm Cards! These devious critters pop up whenever you destroy them in your own deck! ...Just try not to mill too much and deck out yourself first, hmm?\n[Contains]\n 1 Mega Gordian Worm. \n 1 Dragon Centipede \n 1 Fire Centipede.  2 Centipedes. \n 1 Sand Worm.  1 Rock Worm. \n 1 Dhole.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("このワームは自分のデッキが破壊されると召喚される！これで自分のデッキを破壊しながら相手を破壊できる！(デッキアウトしても負けます)", "Here's a fun little paradox for you - meet the Worm Cards! These devious critters pop up whenever you destroy them in your own deck! ...Just try not to mill too much and deck out yourself first, hmm?\n[Contains]\n 1 Mega Gordian Worm. \n 1 Dragon Centipede \n 1 Fire Centipede.  2 Centipedes. \n 1 Sand Worm.  1 Rock Worm. \n 1 Dhole.", "这条虫在自己的卡组被破坏时召唤！这样就能一边破坏自己的卡组一边破坏对手！（卡组抽完也会输）")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]ワーム", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Black Card Set] Lightsworm")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]ワーム", "枚][卡牌套装]蠕虫"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Black Card Set] Lightsworm")
 		}
 		cpicurr@tcg++
 	}
@@ -2157,9 +2157,9 @@
 		currentthing@tcg = 73
 		cardprice@tcg(currentthing@tcg) = 2400
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_GRANDMASTER, CREATURE_ID_KING, CREATURE_ID_QUEEN, CREATURE_ID_BISHOP, CREATURE_ID_ROOK, CREATURE_ID_KNIGHT, CREATURE_ID_PAWN, CREATURE_ID_PAWN
-		cardsetdesc@tcg(currentthing@tcg) = lang("おい、兄さんよ。チェスなんてそんなに真剣にしなくてもよい。イルヴァでは、老人を除いて誰もチェスをしないのだ。だがな、ヴェルニスにいる赤毛の男がチェスをするぞ。彼の前で言うなよ。", "'Chess can't be that serious, nobody in Irva plays it anymore except for some old geezer.' But I'll tell ya, that red-haired fella in Vernis is into chess, and you better not let him hear you say that.\n[Contains]\n 1 Grandmaster.\n 1 <King>.  1 <Queen>.  \n 1 <Bishop>.  1 <Knight>.  \n 1 <Rook>.  2 <Pawn>s.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("おい、兄さんよ。チェスなんてそんなに真剣にしなくてもよい。イルヴァでは、老人を除いて誰もチェスをしないのだ。だがな、ヴェルニスにいる赤毛の男がチェスをするぞ。彼の前で言うなよ。", "'Chess can't be that serious, nobody in Irva plays it anymore except for some old geezer.' But I'll tell ya, that red-haired fella in Vernis is into chess, and you better not let him hear you say that.\n[Contains]\n 1 Grandmaster.\n 1 <King>.  1 <Queen>.  \n 1 <Bishop>.  1 <Knight>.  \n 1 <Rook>.  2 <Pawn>s.", "喂，兄弟。下棋不用那么认真。在伊尔瓦，除了老人没人下棋。不过，韦尔尼斯有个红发男子下棋。别在他面前说。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]チェックメイト", "["+cardprice@tcg(currentthing@tcg)+" Tickets][Black Card Set] Checkmate da!")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]チェックメイト", "枚][卡牌套装]将死"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][Black Card Set] Checkmate da!")
 		}
 		cpicurr@tcg++
 	}
@@ -2167,9 +2167,9 @@
 		currentthing@tcg = 81
 		cardprice@tcg(currentthing@tcg) = 2400
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_YERLES_LATEST_OUTFIT_SOLDIER, CREATURE_ID_YERLES_COMBAT_PLANE, CREATURE_ID_YERLES_COMBAT_PLANE, CREATURE_ID_YERLES_ELITE_MACHINE_INFANTRY, CREATURE_ID_YERLES_MACHINE_INFANTRY, CREATURE_ID_SECURITY_SYSTEM, CREATURE_ID_YERLES_SELF_PROPELLED_GUN, CREATURE_ID_PUTIT_TANK
-		cardsetdesc@tcg(currentthing@tcg) = lang("イェルス軍が作成した軍宣伝カード！ジュエールの前では使わないように。", "Ooh, Military Promotion Cards, courtesy of the Yerles Army. You know, those folks who just love churning out rank-and-file planes and tanks like it's nobody's business. \n[Contains]\n 1 Yerles Latest Outfit Soldier.\n 2 Yerles Combat Plane. \n 1 Yerles Infantry.  1 Yerles Elite Infantry. \n 1 Security System.  1 Yerles Self-Propelled Gun. \n 1 Putit Tank.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("イェルス軍が作成した軍宣伝カード！ジュエールの前では使わないように。", "Ooh, Military Promotion Cards, courtesy of the Yerles Army. You know, those folks who just love churning out rank-and-file planes and tanks like it's nobody's business. \n[Contains]\n 1 Yerles Latest Outfit Soldier.\n 2 Yerles Combat Plane. \n 1 Yerles Infantry.  1 Yerles Elite Infantry. \n 1 Security System.  1 Yerles Self-Propelled Gun. \n 1 Putit Tank.", "耶鲁斯军制作的军事宣传卡！不要在朱亚尔面前使用。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]イェルス軍", "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Machine Force")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]イェルス軍", "枚][卡牌套装]耶尔斯军"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Machine Force")
 		}
 		cpicurr@tcg++
 	}
@@ -2177,9 +2177,9 @@
 		currentthing@tcg = 82
 		cardprice@tcg(currentthing@tcg) = 1200
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_MOB_OF_ELEA, CREATURE_ID_AVENGER_OF_ELEA, CREATURE_ID_REFUGEE, CREATURE_ID_REFUGEE, CREATURE_ID_WARRIOR_OF_ELEA, CREATURE_ID_WIZARD_OF_ELEA, CREATURE_ID_KNIGHT_OF_ELEA, CREATURE_ID_SAGE_OF_ELEA
-		cardsetdesc@tcg(currentthing@tcg) = lang("私の母はこのエレアスのせいで死んだ。彼らのカードは買わないでください。", "I lost my mother due to those wretched Eleas, and I'll never forgive them for it. So do me a favor, would you? Save your tickets and steer clear of these overpriced, underperforming duds.\n[Contains]\n 1 Mob of Elea.  1 Avenger of Elea. \n 2 Refugees. \n 1 Warrior of Elea.  1 Wizard of Elea. \n 1 Knight of Elea.  1 Sage of Elea.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("私の母はこのエレアスのせいで死んだ。彼らのカードは買わないでください。", "I lost my mother due to those wretched Eleas, and I'll never forgive them for it. So do me a favor, would you? Save your tickets and steer clear of these overpriced, underperforming duds.\n[Contains]\n 1 Mob of Elea.  1 Avenger of Elea. \n 2 Refugees. \n 1 Warrior of Elea.  1 Wizard of Elea. \n 1 Knight of Elea.  1 Sage of Elea.", "我的母亲因这艾蕾亚而死。请不要买他们的卡。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]エレア軍", "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Elea Remnants")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]エレア軍", "枚][卡牌套装]艾蕾亚军"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Elea Remnants")
 		}
 		cpicurr@tcg++
 	}
@@ -2187,9 +2187,9 @@
 		currentthing@tcg = 83
 		cardprice@tcg(currentthing@tcg) = 3000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_EULDERNA_SUMMONKNIGHT, CREATURE_ID_SCHOLAR, CREATURE_ID_MAGIC_ARCHER, CREATURE_ID_HIGH_MAGICIAN, CREATURE_ID_HIGH_MAGICIAN, CREATURE_ID_NECRO_DOLL, CREATURE_ID_PUPPET, CREATURE_ID_PUPPET
-		cardsetdesc@tcg(currentthing@tcg) = lang("ウィザーズ・ギャザリング・マジックの王国オイデルナは、高度なカード・アドバンテージ理論を得意とする。彼らは召喚魔法で簡単に手札と盤面を埋める。", "Ah, the Euldernas - those wizards with their infamous Wizard's Gathering Magic. Their mastery over card advantage is nothing short of astounding. \n[Contains]\n 1 Eulderna Summonknight. \n 1 Scholar. \n 2 High Magicians. \n 1 Magic Archer. \n 1 Necro Doll.  2 Puppets.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("ウィザーズ・ギャザリング・マジックの王国オイデルナは、高度なカード・アドバンテージ理論を得意とする。彼らは召喚魔法で簡単に手札と盤面を埋める。", "Ah, the Euldernas - those wizards with their infamous Wizard's Gathering Magic. Their mastery over card advantage is nothing short of astounding. \n[Contains]\n 1 Eulderna Summonknight. \n 1 Scholar. \n 2 High Magicians. \n 1 Magic Archer. \n 1 Necro Doll.  2 Puppets.", "魔法风云会王国艾乌达纳擅长高级卡差理论。他们用召唤魔法轻松填满手牌和场面。")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]オイデルナ軍", "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Magic of Gathering")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]オイデルナ軍", "枚][卡牌套装]奥伊德尔纳军"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Magic of Gathering")
 		}
 		cpicurr@tcg++
 	}
@@ -2197,9 +2197,9 @@
 		currentthing@tcg = 84
 		cardprice@tcg(currentthing@tcg) = 1000
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_ROGUE_BOSS, CREATURE_ID_ROGUE_WARRIOR, CREATURE_ID_ROGUE_ARCHER, CREATURE_ID_ROGUE_WIZARD, CREATURE_ID_BARD, CREATURE_ID_THIEF, CREATURE_ID_JUERE_INFANTRY, CREATURE_ID_JUERE_SWORDMAN
-		cardsetdesc@tcg(currentthing@tcg) = lang("ならず者国家ジュール。彼らの革命やフリーダムに関することを耳にするかもしれない。ジュエールのカードの半分はならず者や盗賊だ。偶然か？", "Oh, the Jueres - that kingdom with their big talk of Revolution and Liberation. Personally, I find they're a tad over-obsessed with bandits and rogues. I mean, half their card pool? Rogues and bandits.\n[Contains]\n 1 Rogue Boss.  1 Rogue Warrior. \n 1 Rogue Wizard.  1 Rogue Archer. \n 1 Bard.  1 Thief. \n 1 Juere Infantry.  1 Juere Swordman.")
+		cardsetdesc@tcg(currentthing@tcg) = lang3("ならず者国家ジュール。彼らの革命やフリーダムに関することを耳にするかもしれない。ジュエールのカードの半分はならず者や盗賊だ。偶然か？", "Oh, the Jueres - that kingdom with their big talk of Revolution and Liberation. Personally, I find they're a tad over-obsessed with bandits and rogues. I mean, half their card pool? Rogues and bandits.\n[Contains]\n 1 Rogue Boss.  1 Rogue Warrior. \n 1 Rogue Wizard.  1 Rogue Archer. \n 1 Bard.  1 Thief. \n 1 Juere Infantry.  1 Juere Swordman.", "流氓国家朱亚。你可能会听到他们关于革命和自由的事。朱亚的卡有一半是流氓和盗贼。是巧合吗？")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]ジュール軍", "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Rogue Kingdom")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]ジュール軍", "[枚][卡牌套装]朱亚军"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Rogue Kingdom")
 		}
 		cpicurr@tcg++
 	}
@@ -2209,19 +2209,19 @@
 		cardsetcontent@tcg(0, currentthing@tcg) = CREATURE_ID_PIRATE_MUSKETEER, CREATURE_ID_ROUGH_PIRATE, CREATURE_ID_PIRATE
 		cardsetdesc@tcg(currentthing@tcg) = lang("", "Shiver me timbers with these swashbucklin' pirate cards! They generate 'bullet' cards with a variety of devastating effects. And why three pirates instead of three.. you know.. musketeers? Well, one of the three pirates in this pack just so happens to be a musketeer, if that counts.\n[Contains]\n 1 Pirate Musketeer. \n 1 Rough Pirate. \n 1 Pirate.")
 		if ( cpicurr@tcg >= cardpage@tcg * cpimax@tcg & cpicurr@tcg < (cardpage@tcg + 1) * cpimax@tcg) {
-			chatList currentthing@tcg, lang("[チケット"+cardprice@tcg(currentthing@tcg)+"枚][カードセット]海賊の略奪", "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Pirate's Plunder.")
+			chatList currentthing@tcg, lang(localText("[チケット", "[票")+cardprice@tcg(currentthing@tcg)+localText("枚][カードセット]海賊の略奪", "[枚][卡牌套装]海盗掠夺"), "["+cardprice@tcg(currentthing@tcg)+" Tickets][White Card Set] Pirate's Plunder.")
 		}
 		cpicurr@tcg++
 	}
 	cardpagemax@tcg = (cpicurr@tcg + (cpimax@tcg - 1)) / cpimax@tcg
 	cardpage@tcg = limit(cardpage@tcg, 0, cardpagemax@tcg)
 	if ( cardpage@tcg < cardpagemax@tcg - 1 ) {
-		chatList 1, lang("次のページ。", "Next Page.")
+		chatList 1, lang3("次のページ。", "Next Page.", "下一页。")
 	}
 	if ( cardpage@tcg > 0 ) {
-		chatList 2, lang("前のページ。", "Prev Page.")
+		chatList 2, lang3("前のページ。", "Prev Page.", "上一页。")
 	}
-	chatList 0, lang("こんなカードは欲しくない。", "I don't want these cards.")
+	chatList 0, lang3("こんなカードは欲しくない。", "I don't want these cards.", "我不想要这种卡。")
 	gosub *chat_select
 	if ( chatval >= 10 ) {
 		currentthing@tcg = chatval
@@ -2229,10 +2229,10 @@
 		if ( stat != (-1) ) {
 			ci = stat
 			if ( inv(INV_ITEM_NUM, ci) >= cardprice@tcg(currentthing@tcg) ) {
-				chatList 1, lang("チケット"+cardprice@tcg(currentthing@tcg)+"枚を交換する", "Here, take "+cardprice@tcg(currentthing@tcg)+" tickets.")
+				chatList 1, lang(localText("チケット", "票")+cardprice@tcg(currentthing@tcg)+localText("枚を交換する", "张进行交换"), "Here, take "+cardprice@tcg(currentthing@tcg)+" tickets.")
 			}
 		}
-		chatList 0, lang("交換できるほど持ってない", "You don't have enough for an exchange.")
+		chatList 0, lang3("交換できるほど持ってない", "You don't have enough for an exchange.", "不够兑换")
 		buff = cardsetdesc@tcg(currentthing@tcg)
 		gosub *chat_select
 		if ( chatval == 1 ) {
@@ -2243,9 +2243,9 @@
 					card(0, cardsetcontent@tcg(cnt, currentthing@tcg)) += 1
 				}
 			loop
-			chatMore lang("この交渉、成立だね！このカードパックをどうぞ！", "A successful negotiation! The cards are added to your deck!"), strbye
+			chatMore lang3("この交渉、成立だね！このカードパックをどうぞ！", "A successful negotiation! The cards are added to your deck!", "这笔交易成立！这个卡包给你！"), strbye
 			if ( currentthing@tcg > 30 ) {
-				chatMore lang("購入で、無料のカードパックをプレゼント!", "Oh, and a free Card Pack, as a bonus from purchasing a set."), strbye
+				chatMore lang3("購入で、無料のカードパックをプレゼント!", "Oh, and a free Card Pack, as a bonus from purchasing a set.", "购买即赠免费卡包！"), strbye
 				snd SOUNDLIST_PAYGOLD1
 				flt
 				itemcreate -1, ITEM_ID_CARD_PACK, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER), 0

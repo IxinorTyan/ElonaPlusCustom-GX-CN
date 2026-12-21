@@ -25,14 +25,15 @@ for archive in ('base.zip','gx.zip'):
             if entry.is_dir():
                 (target/name).mkdir(parents=True,exist_ok=True)
             else:
-                save(name,z.read(entry))
+                content = z.read(entry)
+                if name.parent == Path('data') and name.suffix in ('.txt', '.csv'):
+                    content = content.decode('cp932').encode('utf8')
+                save(name, content)
 
-patch = Path('game-i18n')
+patch = Path('native-game')
 for path in patch.rglob('*'):
     if path.is_file():
         save(path.relative_to(patch),path.read_bytes())
-with ZipFile(sys.argv[2]) as z:
-    save('credits-230.txt',z.read('原包说明.txt'))
 for path, digest in expected.items():
     assert sha256(path.read_bytes()).digest()==digest, path
 print(target, len(expected), 'files verified')

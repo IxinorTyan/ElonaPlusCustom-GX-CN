@@ -650,7 +650,7 @@
 					loop
 					snd SOUNDLIST_DING1
 					txtef COLOR_YELLOW2
-					txt lang("このフロアには運命を感じる…！", "You felt destiny on this floor...!")
+					txt lang3("このフロアには運命を感じる…！", "You felt destiny on this floor...!", "这层楼能感受到命运…！")
 					gdata(GDATA_FLAG_DESTINY_LETTERS) = 0
 					gdata(GDATA_FLAG_STUDY_BONUS_TRAINING_EXP) = 0
 					gdata(GDATA_FLAG_STUDY_BONUS_COMBAT_EXP) = 0
@@ -781,10 +781,10 @@
 		loop
 	loop
 	if ( qdata(QDATA_VAR, gdata(GDATA_QUEST_REF)) == 0 ) {
-		mdatan(MDATAN_NAME) = lang("街近郊", "Near town")
+		mdatan(MDATAN_NAME) = lang3("街近郊", "Near town", "城镇近郊")
 	}
 	if ( qdata(QDATA_VAR, gdata(GDATA_QUEST_REF)) != 0 ) {
-		mdatan(MDATAN_NAME) = lang("地雷原", "Mine area")
+		mdatan(MDATAN_NAME) = lang3("地雷原", "Mine area", "地雷区")
 	}
 	if ( gdata(GDATA_RETURN_AREA) == AREA_NOYEL ) {
 		if ( qdata(QDATA_VAR, gdata(GDATA_QUEST_REF)) == 0 ) {
@@ -935,7 +935,7 @@
 			map(cnt, p, MAP_TILE_ID) = tile_default + (rnd(tile_default(2)) == 0) * rnd(tile_default(1))
 		loop
 	loop
-	mdatan(MDATAN_NAME) = lang("街周辺の畑", "Farmland")
+	mdatan(MDATAN_NAME) = lang3("街周辺の畑", "Farmland", "城镇周边的农田")
 	if ( gdata(GDATA_RETURN_AREA) == AREA_NOYEL ) {
 		map_randomtile 46, 2
 		map_randomtile 47, 2
@@ -1284,7 +1284,7 @@
 	gdata(GDATA_TIME_LIMIT) = 60
 	gdata(GDATA_COUNT_NOTICE) = 9999
 	rdroomsizemin = 5
-	mdatan(MDATAN_NAME) = lang("パーティー場", "Party Room")
+	mdatan(MDATAN_NAME) = lang3("パーティー場", "Party Room", "派对场地")
 	mdata(MDATA_FIELD) = 1
 	mdata(MDATA_TILESET) = 11
 	mdata(MDATA_WIDTH) = 38
@@ -1767,7 +1767,7 @@
 	mdata(MDATA_MODERATE_CROWD) = 0
 	mdata(MDATA_FIELD) = 2
 	map_initcustom mapfile(gdata(GDATA_RETURN_AREA))
-	mdatan(MDATAN_NAME) = lang("市街地", "Urban Area")
+	mdatan(MDATAN_NAME) = lang3("市街地", "Urban Area", "市区")
 	randomize
 	gdata(GDATA_LEVEL_START_ON) = 5
 	map_placeplayer

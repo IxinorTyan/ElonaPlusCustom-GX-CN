@@ -830,9 +830,9 @@
 	lightdata(LIGHTDATA_PIC, LIGHT_TYPE_SAKURA) = 14, 5, 300, 20, 2, 80, 1
 
 	sdim tname, 16, MAX_MAP_CHIP_ROLE
-	tname(MAP_CHIP_ROLE_DRYROCK) = lang("日干し岩", "a dryrock")
-	tname(MAP_CHIP_ROLE_CROP) = lang("畑の土", "a field")
-	tname(MAP_CHIP_ROLE_COMPOST) = lang("コンポスト", "a compost")
+	tname(MAP_CHIP_ROLE_DRYROCK) = lang3("日干し岩", "a dryrock", "晒干岩")
+	tname(MAP_CHIP_ROLE_CROP) = lang3("畑の土", "a field", "农田土壤")
+	tname(MAP_CHIP_ROLE_COMPOST) = lang3("コンポスト", "a compost", "堆肥")
 
 	dim chipc, 6, SPRITE_SHEET_COLS_CHARA * SPRITE_SHEET_ROWS_CHARA + 240
 	dim chipi, 8, SPRITE_SHEET_COLS_ITEM * SPRITE_SHEET_ROWS_ITEM + 240// Some custom item support

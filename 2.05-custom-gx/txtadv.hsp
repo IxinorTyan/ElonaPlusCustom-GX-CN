@@ -92,7 +92,7 @@
 		goto *atx_RE
 	}
 	if ( atxid == 1 ) {
-		txt lang("ディーラーに話しかけた。", "You talk to the dealer.")
+		txt lang3("ディーラーに話しかけた。", "You talk to the dealer.", "你向商人搭话了。")
 		music = MUSICLIST_MCCASINO
 		gosub *music_play
 		goto *adv_casinoCard
@@ -328,7 +328,7 @@
 	loop
 	if ( f == 1 ) {
 		if ( cdata(CDATA_HP, CHARA_PLAYER) >= 0 ) {
-			txt lang("幾つかの戦利品がある。", "There're some items you can acquire.")
+			txt lang3("幾つかの戦利品がある。", "There're some items you can acquire.", "有一些战利品。")
 			screenupdate = -1
 			gosub *screen_draw
 			invsubroutine = 1
@@ -349,7 +349,7 @@
 	casino = 1
 	atxap = 10
 	atxspot = ATX_GENERAL1
-	atxinfon(0) = lang("ランダムサイト", "Random Site")
+	atxinfon(0) = lang3("ランダムサイト", "Random Site", "随机地点")
 	atxinit
 	atxthrough = 1
 	if ( atxid(1) == ATX_RANDOM ) {
@@ -389,25 +389,25 @@
 		atxbg = "bg21"
 		mattile = 0, 495, 3
 		atxspot = ATX_REMAIN1
-		noteadd lang("この辺りは残骸やら遺品やらでごちゃごちゃだ。", "You see a jumble of debris and remains left by the dead.")
+		noteadd lang3("この辺りは残骸やら遺品やらでごちゃごちゃだ。", "You see a jumble of debris and remains left by the dead.", "这附近散落着残骸和遗物。")
 	}
 	if ( atxid(1) == ATX_BUSH ) {
 		atxbg = "bg20"
 		mattile = 0, 495, 3
 		atxspot = ATX_BUSH1
-		noteadd lang("この辺りには見たこともない植物がたくさんある。", "You see many plants you have never seen before.")
+		noteadd lang3("この辺りには見たこともない植物がたくさんある。", "You see many plants you have never seen before.", "这附近有许多没见过的植物。")
 	}
 	if ( atxid(1) == ATX_MINE ) {
 		atxbg = "bg19"
 		mattile = 0, 495, 3
 		atxspot = ATX_MINE1
-		noteadd lang("天然の鉱石の宝庫だ。", "You see an abundance of natural ores.")
+		noteadd lang3("天然の鉱石の宝庫だ。", "You see an abundance of natural ores.", "天然矿石的宝库。")
 	}
 	if ( atxid(1) == ATX_WATER ) {
 		atxbg = "bg18"
 		mattile = 0, 495, 3
 		atxspot = ATX_WATER1
-		noteadd lang("綺麗な泉がある。", "You see a beautiful spring.")
+		noteadd lang3("綺麗な泉がある。", "You see a beautiful spring.", "有一处美丽的泉水。")
 	}
 	if ( atxid(1) == ATX_DUNGEON ) {
 		atxbg = "bg13"
@@ -434,12 +434,12 @@
 		goto *atx_RE_end
 	}
 	atxinit
-	noteadd lang("何をしよう？", "What will you do?")
+	noteadd lang3("何をしよう？", "What will you do?", "要做什么？")
 	chatList 1, lang("探索", "Search")
-	chatList 3, lang("去る", "Leave")
-	atxinfon(1) = lang("行動回数残り " + atxap + "回\n", "Remaining Actions: " + atxap + "\n")
+	chatList 3, lang3("去る", "Leave", "离开")
+	atxinfon(1) = lang(localText("行動回数残り ", "剩余行动次数 ") + atxap + "回\n", "Remaining Actions: " + atxap + "\n")
 	atxinfon(2) = ""
-	atxinfon(3) = lang(" 危険Lv" + atxlv + "　", " Danger-Lv: " + atxlv + "")
+	atxinfon(3) = lang(localText(" 危険Lv", " 危险Lv") + atxlv + "　", " Danger-Lv: " + atxlv + "")
 	chatesc = 3
 	txtadvmsgfix = 0
 	txtadvscreenupdate = 1
@@ -468,73 +468,73 @@
 			atxpic = 1, 171, 96, 96
 			atxskillcheck1 = SKILL_NORMAL_DETECTION
 			atxskillcheck2 = SKILL_NORMAL_GARDENING
-			noteadd lang("茂みを見つけた。", "You found a bush.")
-			chatList 1, lang("調べる", "Investigate ") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("採取する", "Harvest ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("茂みを見つけた。", "You found a bush.", "发现了草丛。")
+			chatList 1, lang3("調べる", "Investigate ", "调查") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("採取する", "Harvest ", "采集") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 3
 		}
 		if ( atxtype == ATX_MINE ) {
 			atxpic = 1, 219, 96, 96
 			atxskillcheck1 = SKILL_NORMAL_JEWELER
 			atxskillcheck2 = SKILL_NORMAL_MINING
-			noteadd lang("鉱石の岩がある。", "You see a vein of ore in the rocks.")
-			chatList 1, lang("調べる", "Investigate ") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("掘る", "Dig ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("鉱石の岩がある。", "You see a vein of ore in the rocks.", "有矿石岩。")
+			chatList 1, lang3("調べる", "Investigate ", "调查") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("掘る", "Dig ", "挖掘") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 1
 		}
 		if ( atxtype == ATX_WATER ) {
 			atxpic = 1, 439, 96, 96
 			atxskillcheck1 = SKILL_ATTR_LUC
 			atxskillcheck2 = SKILL_NORMAL_ANATOMY
-			noteadd lang("泉がある。", "You found a spring of water.")
-			chatList 1, lang("飲む", "Drink") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("釣る", "Fish ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("泉がある。", "You found a spring of water.", "有泉水。")
+			chatList 1, lang3("飲む", "Drink", "饮用") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("釣る", "Fish ", "钓鱼") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 2
 		}
 		if ( atxtype == ATX_REMAIN ) {
 			atxpic = 1, 199, 96, 96
 			atxskillcheck1 = SKILL_NORMAL_GENE_ENGINEER
 			atxskillcheck2 = SKILL_NORMAL_ANATOMY
-			noteadd lang("残骸を見つけた。", "You found some remains.")
-			chatList 1, lang("あさる", "Scavenge ") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("解剖する", "Dissect ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("残骸を見つけた。", "You found some remains.", "发现了残骸。")
+			chatList 1, lang3("あさる", "Scavenge ", "搜刮") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("解剖する", "Dissect ", "解剖") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 4
 		}
 		if ( atxtype == ATX_FOREST ) {
 			atxpic = 1, 239, 96, 96
 			atxskillcheck1 = SKILL_NORMAL_CARPENTRY
 			atxskillcheck2 = SKILL_NORMAL_WEIGHT_LIFTING
-			noteadd lang("残骸を見つけた。", "You found heavy wood blocking the path.")
-			chatList 1, lang("あさる", "Chop ") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("解剖する", "Lift ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("残骸を見つけた。", "You found heavy wood blocking the path.", "发现了残骸。")
+			chatList 1, lang3("あさる", "Chop ", "搜刮") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("解剖する", "Lift ", "解剖") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 5
 		}
 		if ( atxtype == ATX_DUNGEON ) {
 			atxpic = 2, 378, 96, 96
 			atxskillcheck1 = SKILL_NORMAL_TACTICS
 			atxskillcheck2 = SKILL_NORMAL_STEALTH
-			noteadd lang("カミカゼを見つけたね。", "You found some kamikaze-yeeks ahead.")
+			noteadd lang3("カミカゼを見つけたね。", "You found some kamikaze-yeeks ahead.", "发现了神风。")
 			chatList 1, lang("接近", "Approach ") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("解剖する", "Sneak attack ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			chatList 2, lang3("解剖する", "Sneak attack ", "解剖") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 5
 		}
 		if ( atxtype == ATX_BUILDING ) {
 			atxpic = 1, 470, 96, 96
 			atxskillcheck1 = SKILL_NORMAL_LITERACY
 			atxskillcheck2 = SKILL_NORMAL_MEMORIZATION
-			noteadd lang("残骸を見つけた。", "You found some familiar magical inscriptions.")
-			chatList 1, lang("あさる", "Just read it ") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("解剖する", "Try to recall ") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("残骸を見つけた。", "You found some familiar magical inscriptions.", "发现了残骸。")
+			chatList 1, lang3("あさる", "Just read it ", "搜刮") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("解剖する", "Try to recall ", "解剖") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 5
 		}
 		if ( atxrefval1 == (-1) ) {
-			noteadd lang("壁に何やら怪しいひび割れがある…", "There is some kind of suspicious crack on the wall...")
-			chatList 1, lang("叩く", "Whack") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
-			chatList 2, lang("調べる", "Investigate") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
+			noteadd lang3("壁に何やら怪しいひび割れがある…", "There is some kind of suspicious crack on the wall...", "墙壁上似乎有可疑的裂缝…")
+			chatList 1, lang3("叩く", "Whack", "敲击") + "(" + skillname(atxskillcheck1) + ": " + sdata(atxskillcheck1, CHARA_PLAYER) + ")"
+			chatList 2, lang3("調べる", "Investigate", "调查") + "(" + skillname(atxskillcheck2) + ": " + sdata(atxskillcheck2, CHARA_PLAYER) + ")"
 			atxrefval1 = 1 + rnd(5)
 		}
-		chatList 3, lang("去る", "Leave")
-		atxinfon(1) = lang("行動回数残り " + atxap + "回\n", "Remaining Actions: " + atxap + "\n")
+		chatList 3, lang3("去る", "Leave", "离开")
+		atxinfon(1) = lang(localText("行動回数残り ", "剩余行动次数 ") + atxap + "回\n", "Remaining Actions: " + atxap + "\n")
 		chatesc = 1
 		txtadvmsgfix = 0
 		txtadvscreenupdate = 1
@@ -547,7 +547,7 @@
 		if ( rtval == 1 ) {
 			if ( rnd(limit(atxlv, 1, 2000)) > rnd(limit(sdata(atxskillcheck1, CHARA_PLAYER), 1, 2000) * 2 + 5) & rnd(10) != 0 ) {
 				skillexp atxskillcheck1, CHARA_PLAYER, 100
-				noteadd lang("うっ！その過程で自分を傷つけた。", "Ugh! You hurt yourself during the process.")
+				noteadd lang3("うっ！その過程で自分を傷つけた。", "Ugh! You hurt yourself during the process.", "呃！过程中伤到了自己。")
 				snd SOUNDLIST_ATK1
 				dmghp CHARA_PLAYER, cdata(CDATA_MAX_HP, CHARA_PLAYER) * 5 / 100, DAMAGE_FROM_ATX
 				atxthrough = 1
@@ -577,15 +577,15 @@
 	}
 	if ( rnd(8) == 0 ) {
 		if ( rnd(4) == 0 ) {
-			noteadd lang("あれ…？", "Wait.. what?")
-			noteadd lang("道に迷った！ (行動回数-2)", "You got lost! (Actions -2)")
+			noteadd lang3("あれ…？", "Wait.. what?", "咦…？")
+			noteadd lang3("道に迷った！ (行動回数-2)", "You got lost! (Actions -2)", "迷路了！(行动次数-2)")
 			atxap -= 2
 			atxthrough = 1
 			goto *atx_RE_main
 		}
 		if ( rnd(2) == 0 ) {
 			atxpic = 2, 205, 96, 96
-			noteadd lang("幽霊に脅かされた！ (行動回数-1)", "You got spooked by a ghost! (Actions -1)")
+			noteadd lang3("幽霊に脅かされた！ (行動回数-1)", "You got spooked by a ghost! (Actions -1)", "被幽灵吓到了！(行动次数-1)")
 			snd SOUNDLIST_TRAP1
 			atxap -= 1
 			atxthrough = 1
@@ -593,7 +593,7 @@
 		}
 		if ( rnd(2) == 0 ) {
 			atxpic = 1, 424, 96, 96
-			noteadd lang("小石につまづいてころんでしまった！ (行動回数-1)", "You tripped and fell on a pebble! (Actions -1)")
+			noteadd lang3("小石につまづいてころんでしまった！ (行動回数-1)", "You tripped and fell on a pebble! (Actions -1)", "被小石子绊倒了！(行动次数-1)")
 			snd SOUNDLIST_TRAP1
 			atxap -= 1
 			atxthrough = 1
@@ -603,24 +603,24 @@
 	if ( rnd(8) == 0 ) {
 		if ( rnd(4) == 0 ) {
 			atxpic = 1, 200, 96, 96
-			noteadd lang("ふかふかの藁を見つけた。", "I found a pile of fluffy straw.")
-			noteadd lang("ふかふかして気持ちいい。（行動回数+3)", "Fluffy, mmmm, fluffy. (Actions +3)")
+			noteadd lang3("ふかふかの藁を見つけた。", "I found a pile of fluffy straw.", "发现了松软的稻草。")
+			noteadd lang3("ふかふかして気持ちいい。（行動回数+3)", "Fluffy, mmmm, fluffy. (Actions +3)", "软绵绵的很舒服。(行动次数+3)")
 			atxap += 2
 			atxthrough = 1
 			goto *atx_RE_main
 		}
 		if ( rnd(2) == 0 ) {
 			atxpic = 1, 294, 96, 96
-			noteadd lang("切り株がある。", "You found a stump.")
-			noteadd lang("腰を下ろして疲れを癒した。（行動回数+2)", "You sat back and relaxed from the fatigue. (Actions +2)")
+			noteadd lang3("切り株がある。", "You found a stump.", "有个树桩。")
+			noteadd lang3("腰を下ろして疲れを癒した。（行動回数+2)", "You sat back and relaxed from the fatigue. (Actions +2)", "坐下歇息缓解了疲劳。(行动次数+2)")
 			atxap += 2
 			atxthrough = 1
 			goto *atx_RE_main
 		}
 		if ( rnd(2) == 0 ) {
 			atxpic = 1, 127, 96, 96
-			noteadd lang("綺麗な花を見つけた。", "You found a beautiful flower.")
-			noteadd lang("心がなごんだ…（行動回数+2)", "Your heart is comforted. (Actions +2)")
+			noteadd lang3("綺麗な花を見つけた。", "You found a beautiful flower.", "发现了美丽的花朵。")
+			noteadd lang3("心がなごんだ…（行動回数+2)", "Your heart is comforted. (Actions +2)", "内心感到安宁…(行动次数+2)")
 			atxap += 2
 			atxthrough = 1
 			goto *atx_RE_main
@@ -629,13 +629,13 @@
 	if ( rnd(7) == 0 & cdata(CDATA_MAX_HP, CHARA_PLAYER) > cdata(CDATA_HP, CHARA_PLAYER) ) {
 		if ( rnd(3) ) {
 			atxpic = 1, 185, 96, 96
-			noteadd lang("ああ、癒しのハーブだ。", "Aha! Some healing herbs.")
+			noteadd lang3("ああ、癒しのハーブだ。", "Aha! Some healing herbs.", "啊，是治愈药草。")
 			snd SOUNDLIST_ATK1
 			healhp CHARA_PLAYER, cdata(CDATA_MAX_HP, CHARA_PLAYER) * 5 / 100, 0
 		}
 		else {
 			atxpic = 1, 171, 96, 96
-			noteadd lang("あっ！包帯用のつるだ。", "Oh! Vines for bandaging.")
+			noteadd lang3("あっ！包帯用のつるだ。", "Oh! Vines for bandaging.", "啊！是包扎用的藤蔓。")
 			snd SOUNDLIST_ATK1
 			healhp CHARA_PLAYER, cdata(CDATA_MAX_HP, CHARA_PLAYER) * 10 / 100, 0
 		}
@@ -645,13 +645,13 @@
 	if ( rnd(3) == 0 ) {
 		if ( rnd(3) ) {
 			atxpic = 2, 210, 96, 96
-			noteadd lang("痛っ！蚊に刺された。", "Ouch! Mosquito bites.")
+			noteadd lang3("痛っ！蚊に刺された。", "Ouch! Mosquito bites.", "痛！被蚊子咬了。")
 			snd SOUNDLIST_ATK1
 			dmghp CHARA_PLAYER, cdata(CDATA_MAX_HP, CHARA_PLAYER) * 5 / 100, DAMAGE_FROM_ATX
 		}
 		else {
 			atxpic = 2, 216, 96, 96
-			noteadd lang("うっ！ヘビに噛まれた。", "Ugh! Snake bite.")
+			noteadd lang3("うっ！ヘビに噛まれた。", "Ugh! Snake bite.", "呃！被蛇咬了。")
 			snd SOUNDLIST_ATK1
 			dmghp CHARA_PLAYER, cdata(CDATA_MAX_HP, CHARA_PLAYER) * 10 / 100, DAMAGE_FROM_ATX
 		}
@@ -660,14 +660,14 @@
 	}
 	if ( rnd(2) == 0 ) {
 		atxpic = 1, 220, 96, 96
-		noteadd lang("宝箱がある。", "You found a chest!")
-		chatList 1, lang("錠を解体する", "Dismantle the lock. ") + "(" + skillname(SKILL_NORMAL_LOCK_PICKING) + ": " + sdata(SKILL_NORMAL_LOCK_PICKING, CHARA_PLAYER) + ")"
-		chatList 2, lang("叩き割る(筋力: ", "Smash it. ") + "(" + skillname(SKILL_ATTR_STR) + ": " + sdata(SKILL_ATTR_STR, CHARA_PLAYER) + ")"
-		chatList 3, lang("去る", "Leave")
-		atxinfon(1) = lang("行動回数残り " + atxap + "回\n", "Remaining actions: " + atxap + "\n")
+		noteadd lang3("宝箱がある。", "You found a chest!", "有个宝箱。")
+		chatList 1, lang3("錠を解体する", "Dismantle the lock. ", "撬锁") + "(" + skillname(SKILL_NORMAL_LOCK_PICKING) + ": " + sdata(SKILL_NORMAL_LOCK_PICKING, CHARA_PLAYER) + ")"
+		chatList 2, lang3("叩き割る(筋力: ", "Smash it. ", "砸开(力量: ") + "(" + skillname(SKILL_ATTR_STR) + ": " + sdata(SKILL_ATTR_STR, CHARA_PLAYER) + ")"
+		chatList 3, lang3("去る", "Leave", "离开")
+		atxinfon(1) = lang(localText("行動回数残り ", "剩余行动次数 ") + atxap + "回\n", "Remaining actions: " + atxap + "\n")
 		keihin = rnd(30) + 2
 		nannido = keihin * keihin
-		atxinfon(3) = lang(" 景品Lv" + keihin + "　", " Chest-Rank: " + keihin + "")
+		atxinfon(3) = lang(localText(" 景品Lv", " 奖品Lv") + keihin + "　", " Chest-Rank: " + keihin + "")
 		chatesc = 1
 		txtadvmsgfix = 0
 		txtadvscreenupdate = 1
@@ -676,12 +676,12 @@
 		if ( rtval == 1 ) {
 			item_find ITEM_ID_LOCKPICK, 3
 			if ( stat == (-1) ) {
-				noteadd lang("ロックピックを所持していない。", "You don't have lockpicks.")
+				noteadd lang3("ロックピックを所持していない。", "You don't have lockpicks.", "没有开锁工具。")
 				atxthrough = 1
 				goto *atx_RE_main
 			}
 			if ( rnd(nannido) > rnd(limit(sdata(SKILL_NORMAL_LOCK_PICKING, CHARA_PLAYER), 1, 2000)) ) {
-				noteadd lang("開錠に失敗した。", "You fail to unlock it.")
+				noteadd lang3("開錠に失敗した。", "You fail to unlock it.", "开锁失败了。")
 				atxthrough = 1
 				goto *atx_RE_main
 			}
@@ -700,20 +700,20 @@
 				}
 			loop
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
-			noteadd lang("開錠に成功した。", "You successfully unlock it.")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang3("開錠に成功した。", "You successfully unlock it.", "开锁成功。")
 			atxthrough = 1
 			goto *atx_RE_main
 		}
 		if ( rtval == 2 ) {
 			if ( rnd(nannido) > rnd(limit(sdata(SKILL_ATTR_STR, CHARA_PLAYER), 1, 2000)) ) {
-				noteadd lang("筋肉を痛めた。", "You hurt your muscles.")
+				noteadd lang3("筋肉を痛めた。", "You hurt your muscles.", "肌肉拉伤了。")
 				atxthrough = 1
 				goto *atx_RE_main
 			}
 			skillexp SKILL_ATTR_STR, CHARA_PLAYER, nannido
 			if ( rnd(2) == 0 ) {
-				noteadd lang("体当たりして破壊した。", "You bash up chest. The content is destroyed.")
+				noteadd lang3("体当たりして破壊した。", "You bash up chest. The content is destroyed.", "用身体撞破了。")
 				atxthrough = 1
 				goto *atx_RE_main
 			}
@@ -731,8 +731,8 @@
 				}
 			loop
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
-			noteadd lang("開錠に成功した。", "You successfully unlock it.")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang3("開錠に成功した。", "You successfully unlock it.", "开锁成功。")
 			atxthrough = 1
 			goto *atx_RE_main
 		}
@@ -743,30 +743,30 @@
 		atxpic = 1, matref(MATREF_PIC, p), 96, 96
 		snd SOUNDLIST_GET3
 		mat(p) += 1
-		noteadd lang("@BL" + matname(p) + "を" + 1 + "個手に入れた！(所持数:" + mat(p) + "個)", "@BLYou get " + 1 + " " + matname(p) + "(s)! (Total:" + mat(p) + ")")
+		noteadd lang("@BL" + matname(p) + localText("を", "把") + 1 + localText("個手に入れた！(所持数:", "获得了！(持有数:") + mat(p) + localText("個)", "个)"), "@BLYou get " + 1 + " " + matname(p) + "(s)! (Total:" + mat(p) + ")")
 		atxthrough = 1
 		goto *atx_RE_main
 	}
 	if ( rnd(3) == 0 ) {
-		noteadd lang("何も見つからなかった…", "You found nothing...")
+		noteadd lang3("何も見つからなかった…", "You found nothing...", "什么都没找到…")
 		atxthrough = 1
 		goto *atx_RE_main
 	}
-	noteadd lang("何も見つからなかった…", "You found nothing...")
+	noteadd lang3("何も見つからなかった…", "You found nothing...", "什么都没找到…")
 	atxthrough = 1
 	goto *atx_RE_main
 
 *atx_RE_end
 	atxinit
 	if ( cdata(CDATA_HP, CHARA_PLAYER) >= 0 ) {
-		noteadd lang("探索を終えた。", "Finished searching.")
-		chatList 0, lang("戻る", "Return")
+		noteadd lang3("探索を終えた。", "Finished searching.", "探索结束。")
+		chatList 0, lang3("戻る", "Return", "返回")
 	}
 	else {
-		noteadd lang("ぐふ…", "Aieeeeeeeee...")
-		chatList 0, lang("(断末魔の叫び)", "(Death Cry)")
+		noteadd lang3("ぐふ…", "Aieeeeeeeee...", "咕呼…")
+		chatList 0, lang3("(断末魔の叫び)", "(Death Cry)", "（临终的惨叫）")
 	}
-	atxinfon(1) = lang("行動回数残り " + atxap + "回\n", "Remaining actions: " + atxap + "\n")
+	atxinfon(1) = lang(localText("行動回数残り ", "剩余行动次数 ") + atxap + "回\n", "Remaining actions: " + atxap + "\n")
 	chatesc = 0
 	txtadvmsgfix = 0
 	txtadvscreenupdate = 1
@@ -777,26 +777,26 @@
 	casino = 1
 	atxbg = "bg14"
 	mattile = -1
-	atxinfon(0) = lang("カジノ《フォーチュンクッキー》", "Casino <<Fortune Cookie>>")
+	atxinfon(0) = lang3("カジノ《フォーチュンクッキー》", "Casino <<Fortune Cookie>>", "赌场《幸运饼干》")
 	atxinit
-	noteadd lang("カジノ《フォーチュンクッキー》へようこそ。", "Welcome to the casino, Fortune cookie!")
-	noteadd lang("チップマテリアルと引き換えにゲームをすることができます。", "You can bet the casino chips you have and play some games.")
-	noteadd lang("ごゆっくりお楽しみ下さい。", "Enjoy your stay.")
+	noteadd lang3("カジノ《フォーチュンクッキー》へようこそ。", "Welcome to the casino, Fortune cookie!", "欢迎来到赌场《幸运饼干》。")
+	noteadd lang3("チップマテリアルと引き換えにゲームをすることができます。", "You can bet the casino chips you have and play some games.", "可以用筹码素材兑换游戏。")
+	noteadd lang3("ごゆっくりお楽しみ下さい。", "Enjoy your stay.", "请慢慢享受。")
 	if ( gdata(GDATA_FLAG_CASINO) == 0 ) {
 		noteadd ""
-		noteadd lang("お客様は初めてのご利用のようですね。", "Looks like you play for the first time, sir.")
-		noteadd lang("当店からチップマテリアルを10枚進呈します。", "We're offering you 10 free casino chips to try our games.")
+		noteadd lang3("お客様は初めてのご利用のようですね。", "Looks like you play for the first time, sir.", "客人似乎是第一次使用呢。")
+		noteadd lang3("当店からチップマテリアルを10枚進呈します。", "We're offering you 10 free casino chips to try our games.", "本店赠送10枚筹码素材。")
 		gdata(GDATA_FLAG_CASINO) = 1
 		snd SOUNDLIST_GET3
 		mat(1) += 10
-		noteadd lang("@BL" + matname(1) + "を" + 10 + "個手に入れた！(所持数:" + mat(1) + "個)", "@BLYou get " + 10 + " " + matname(1) + "(s)! (Total:" + mat(1) + ")")
+		noteadd lang("@BL" + matname(1) + localText("を", "把") + 10 + localText("個手に入れた！(所持数:", "获得了！(持有数:") + mat(1) + localText("個)", "个)"), "@BLYou get " + 10 + " " + matname(1) + "(s)! (Total:" + mat(1) + ")")
 	}
-	atxinfon(1) = lang("カジノチップ残り " + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
+	atxinfon(1) = lang(localText("カジノチップ残り ", "剩余筹码 ") + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
 	atxinfon(2) = ""
-	chatList 0, lang("店を出る", "Later.")
-	chatList 1, lang("ブラックジャック", "I want to play Blackjack.")
+	chatList 0, lang3("店を出る", "Later.", "离开店铺")
+	chatList 1, lang3("ブラックジャック", "I want to play Blackjack.", "21点")
 	/********** JAMES CUSTOM - SLOTS - BEGINNING **********/
-	chatList 12345, lang("ブラックジャック", "I want to play Slots.")
+	chatList 12345, lang3("ブラックジャック", "I want to play Slots.", "21点")
 	/********** JAMES CUSTOM - SLOTS - ENDING **********/
 	chatesc = 0
 	txtadvmsgfix = 0
@@ -820,29 +820,29 @@
 	keihin = 0
 	ikasamalv = 0
 	atxinit
-	noteadd lang("ブラックジャックは、カードの合計を21に近づけるゲームです。", "In Blackjack, the hand with the highest total wins as long as it")
-	noteadd lang("J,Q,Kは10に、Aは1または11に数えられます。21を越えると負けです。", "doesn't exceed 21. J,Q,K are counted as 10 and A is counted as 1 or 11.")
-	noteadd lang("では、賭けるチップを宣言してください。", "More bets means better rewards.")
-	noteadd lang("チップが多いほど、景品の質があがります。", "How many tips would you like to bet?")
-	atxinfon(1) = lang("カジノチップ残り " + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
+	noteadd lang3("ブラックジャックは、カードの合計を21に近づけるゲームです。", "In Blackjack, the hand with the highest total wins as long as it", "21点是让卡牌合计接近21的游戏。")
+	noteadd lang3("J,Q,Kは10に、Aは1または11に数えられます。21を越えると負けです。", "doesn't exceed 21. J,Q,K are counted as 10 and A is counted as 1 or 11.", "J、Q、K算作10，A算作1或11。超过21则输。")
+	noteadd lang3("では、賭けるチップを宣言してください。", "More bets means better rewards.", "那么，请声明下注的筹码。")
+	noteadd lang3("チップが多いほど、景品の質があがります。", "How many tips would you like to bet?", "筹码越多，奖品品质越高。")
+	atxinfon(1) = lang(localText("カジノチップ残り ", "剩余筹码 ") + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
 	atxinfon(2) = ""
 	atxinfon(3) = ""
 	if ( mat(1) <= 0 ) {
 		noteadd ""
-		noteadd lang("お客様はチップをもっていません。", "Sorry sir, you don't seem to have casino chips.")
+		noteadd lang3("お客様はチップをもっていません。", "Sorry sir, you don't seem to have casino chips.", "客人没有筹码。")
 	}
-	chatList 0, lang("やめる", "I quit.")
+	chatList 0, lang3("やめる", "I quit.", "取消")
 	if ( mat(1) >= 1 ) {
-		chatList 1, lang("" + 1 + "枚賭ける", "Bet " + 1 + " chips.")
+		chatList 1, lang("" + 1 + localText("枚賭ける", "枚下注"), "Bet " + 1 + " chips.")
 	}
 	if ( mat(1) >= 5 ) {
-		chatList 5, lang("" + 5 + "枚賭ける", "Bet " + 5 + " chips.")
+		chatList 5, lang("" + 5 + localText("枚賭ける", "枚下注"), "Bet " + 5 + " chips.")
 	}
 	if ( mat(1) >= 10 ) {
-		chatList 10, lang("" + 10 + "枚賭ける", "Bet " + 10 + " chips.")
+		chatList 10, lang("" + 10 + localText("枚賭ける", "枚下注"), "Bet " + 10 + " chips.")
 	}
 	if ( mat(1) >= 20 ) {
-		chatList 20, lang("" + 20 + "枚賭ける", "Bet " + 20 + " chips.")
+		chatList 20, lang("" + 20 + localText("枚賭ける", "枚下注"), "Bet " + 20 + " chips.")
 	}
 	chatesc = 0
 	txtadvmsgfix = 0
@@ -861,7 +861,7 @@
 		atxinit
 		if ( cnt == 0 ) {
 			mat(1) -= stake
-			txt lang(matname(1) + "を" + stake + "個失った(残り:" + mat(1) + "個)", "You lose " + stake + " " + matname(1) + "(s). (Total:" + mat(1) + ")")
+			txt lang(matname(1) + localText("を", "把") + stake + localText("個失った(残り:", "个丢失(剩余:") + mat(1) + localText("個)", "个)"), "You lose " + stake + " " + matname(1) + "(s). (Total:" + mat(1) + ")")
 		}
 		if ( cardround == 0 ) {
 			nojoker = 1
@@ -873,9 +873,9 @@
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 1
 		color 255, 255, 255
 		pos 152, 154
-		mes lang("　親", "Dealer")
+		mes lang3("　親", "Dealer", "　庄家")
 		pos 152, 270
-		mes lang("あなた", "   You")
+		mes lang3("あなた", "   You", "你")
 		showcardpile
 		showcardholder
 		showcard
@@ -897,9 +897,9 @@
 				}
 			loop
 		}
-		noteadd lang("あなたの合計は" + cpscore(1) + "です。", "Your hand is " + cpscore(1) + ".")
+		noteadd lang(localText("あなたの合計は", "你的合计是") + cpscore(1) + localText("です。", "。"), "Your hand is " + cpscore(1) + ".")
 		if ( cardround == (-1) ) {
-			noteadd lang("親の合計は" + cpscore(0) + "です。", "The dealer's hand is " + cpscore(0) + ".")
+			noteadd lang(localText("親の合計は", "庄家合计是") + cpscore(0) + localText("です。", "。"), "The dealer's hand is " + cpscore(0) + ".")
 			winner = -1
 			if ( cpscore(0) <= 21 ) {
 				if ( cpscore(1) > 21 | cpscore(0) > cpscore(1) ) {
@@ -912,29 +912,29 @@
 				}
 			}
 			if ( winner == (-1) ) {
-				noteadd lang("勝負は引き分けです。", "The match is a draw.")
+				noteadd lang3("勝負は引き分けです。", "The match is a draw.", "比试平局。")
 			}
 			if ( winner == 0 ) {
-				noteadd lang("あなたの負けです。", "You lose.")
+				noteadd lang3("あなたの負けです。", "You lose.", "您输了。")
 			}
 			if ( winner == 1 ) {
-				noteadd lang("おめでとうございます。あなたの勝ちです。", "Congratulations, you win.")
+				noteadd lang3("おめでとうございます。あなたの勝ちです。", "Congratulations, you win.", "恭喜。您赢了。")
 			}
 		}
 		ikasama = rnd(39) + 1 + ikasamalv * ikasamalv * 5
 		keihin = stake + winrow * 2
-		atxinfon(1) = lang("カジノチップ残り " + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
-		atxinfon(2) = lang("賭けチップ " + stake + "枚 現在" + winrow + "連勝中", "Bets: " + stake + " Wins: " + winrow + "")
-		atxinfon(3) = lang("イカサマ警戒Lv" + ikasama + " 景品Lv" + keihin + "　", "Alert-Lv: " + ikasama + " Rewards-Lv: " + keihin + "")
+		atxinfon(1) = lang(localText("カジノチップ残り ", "剩余筹码 ") + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
+		atxinfon(2) = lang(localText("賭けチップ ", "下注筹码 ") + stake + localText("枚 現在", "枚 现在") + winrow + localText("連勝中", "连胜中"), "Bets: " + stake + " Wins: " + winrow + "")
+		atxinfon(3) = lang(localText("イカサマ警戒Lv", "作弊警戒Lv") + ikasama + localText(" 景品Lv", " 奖品Lv") + keihin + "　", "Alert-Lv: " + ikasama + " Rewards-Lv: " + keihin + "")
 		if ( cardround == (-1) ) {
 			if ( winner == 1 ) {
 				winrow++
 			}
 			if ( winner != 0 ) {
-				chatList 0, lang("次の勝負へ", "To the next round.")
+				chatList 0, lang3("次の勝負へ", "To the next round.", "下一场比试")
 			}
 			if ( winner == 0 ) {
-				chatList 0, lang("戻る", "Bah...!")
+				chatList 0, lang3("戻る", "Bah...!", "返回")
 			}
 			chatesc = -1
 			txtadvmsgfix = 240
@@ -946,14 +946,14 @@
 			cardround = 0
 			continue
 		}
-		chatList 0, lang("これに決める", "Stay.")
+		chatList 0, lang3("これに決める", "Stay.", "就选这个")
 		if ( pileremain() > 10 ) {
 			if ( cpcardnum(1) < 5 ) {
-				chatList 1, lang("もう一枚引く(運)", "Hit me. (Luck)")
+				chatList 1, lang3("もう一枚引く(運)", "Hit me. (Luck)", "再抽一张（运气）")
 			}
-			chatList 2, lang("イカサマ(器用", "Cheat. (Dex:") + sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + ")"
+			chatList 2, lang3("イカサマ(器用", "Cheat. (Dex:", "作弊（灵巧") + sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + ")"
 			if ( stake >= 2 ) {
-				chatList 3, lang("降りる(賭けチップ1枚減少)", "I'm out. (costs 1 chip)")
+				chatList 3, lang3("降りる(賭けチップ1枚減少)", "I'm out. (costs 1 chip)", "放弃（赌注筹码减少1枚）")
 			}
 		}
 		chatesc = -1
@@ -972,7 +972,7 @@
 				if ( cpscore(1) >= 22 ) {
 					if ( pileremain() > 10 ) {
 						if ( rnd(sdata(SKILL_ATTR_LUC, CHARA_PLAYER)) > 40 ) {
-							txt lang("このカードは悪い予感がする…", "I have a bad feeling about this card...")
+							txt lang3("このカードは悪い予感がする…", "I have a bad feeling about this card...", "这张卡有不好的预感…")
 							trashcard p
 							servecard 1
 							p = stat
@@ -990,14 +990,14 @@
 			ikasamalv++
 			if ( rnd(sdata(SKILL_ATTR_DEX, CHARA_PLAYER)) < rnd(p) ) {
 				atxinit
-				noteadd lang("イカサマだ！", "Cheater!")
-				atxinfon(1) = lang("カジノチップ残り " + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
-				atxinfon(2) = lang("賭けチップ " + stake + "枚 現在" + winrow + "連勝中", "Bets: " + stake + " Wins: " + winrow + "")
-				atxinfon(3) = lang("イカサマ警戒Lv" + ikasama + " 景品Lv" + keihin + "　", "Alert-Lv: " + ikasama + " Rewards-Lv: " + keihin + "")
+				noteadd lang3("イカサマだ！", "Cheater!", "出老千！")
+				atxinfon(1) = lang(localText("カジノチップ残り ", "剩余筹码 ") + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
+				atxinfon(2) = lang(localText("賭けチップ ", "下注筹码 ") + stake + localText("枚 現在", "枚 现在") + winrow + localText("連勝中", "连胜中"), "Bets: " + stake + " Wins: " + winrow + "")
+				atxinfon(3) = lang(localText("イカサマ警戒Lv", "作弊警戒Lv") + ikasama + localText(" 景品Lv", " 奖品Lv") + keihin + "　", "Alert-Lv: " + ikasama + " Rewards-Lv: " + keihin + "")
 				winrow = 0
-				txt lang("イカサマが見つかってしまった…", "You are caught cheating...")
+				txt lang3("イカサマが見つかってしまった…", "You are caught cheating...", "出老千被发现了…")
 				modkarma CHARA_PLAYER, -5
-				chatList 0, lang("濡れ衣だ！", "I didn't do it!")
+				chatList 0, lang3("濡れ衣だ！", "I didn't do it!", "我是被冤枉的！")
 				chatesc = -1
 				txtadvmsgfix = 0
 				txtadvscreenupdate = 1
@@ -1014,7 +1014,7 @@
 	loop
 	if ( winrow > 0 ) {
 		atxinit
-		noteadd lang("おめでとうございます。景品Lvは" + keihin + "でした。", "Congratulations! Your Rewards-Lv was " + keihin + "!")
+		noteadd lang(localText("おめでとうございます。景品Lvは", "恭喜。奖品Lv是") + keihin + localText("でした。", "。"), "Congratulations! Your Rewards-Lv was " + keihin + "!")
 		repeat 1
 			i = 2
 			if ( keihin >= 7 ) {
@@ -1037,65 +1037,65 @@
 			}
 		loop
 		snd SOUNDLIST_GET3
-		noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+		noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 		if ( gdata(GDATA_FLAG_RARE_DROP) == 100 ) {
 			if ( keihin >= 5 ) {
 				flt
 				itemcreate -1, ITEM_ID_GIFT, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 9 ) {
 				flt
 				itemcreate -1, ITEM_ID_POTION_CURE_CORRUPTION, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 11 ) {
 				flt
 				itemcreate -1, ITEM_ID_UNICORN_HORN, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 13 ) {
 				flt
 				itemcreate -1, ITEM_ID_BLANK_BUSINESS_CARD, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 15 ) {
 				flt
 				itemcreate -1, ITEM_ID_SCROLL_FAITH, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 17 ) {
 				flt
 				itemcreate -1, ITEM_ID_POTION_WISDOM, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 19 ) {
 				flt
 				itemcreate -1, ITEM_ID_GOLDEN_MEAD, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 23 ) {
 				flt
 				itemcreate -1, ITEM_ID_POTION_POTENTIAL, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 25 ) {
 				flt
 				itemcreate -1, ITEM_ID_SURVIVABILITY_EXTENDER_X, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				flt
 				itemcreate -1, ITEM_ID_SURVIVABILITY_EXTENDER_Y, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 27 ) {
 				if ( gdata(GDATA_FLAG_CASINO) == 1 ) {
@@ -1103,38 +1103,38 @@
 					flt
 					itemcreate -1, ITEM_ID_MASTER_OF_DIAMOND, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 					flt
 					itemcreate -1, ITEM_ID_MASTER_OF_HEART, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 					flt
 					itemcreate -1, ITEM_ID_MASTER_OF_CLUB, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 					flt
 					itemcreate -1, ITEM_ID_MASTER_OF_SPADE, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				}
 				else {
 					flt
 					itemcreate -1, ITEM_ID_SLASH_JOKER, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				}
 			}
 			if ( keihin >= 29 ) {
 				flt
 				itemcreate -1, ITEM_ID_STARFIBER, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 31 ) {
 				flt
 				itemcreate -1, ITEM_ID_CRAFT_REPAIR_KIT, -1, -1, 0
 				snd SOUNDLIST_GET3
-				noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+				noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			}
 			if ( keihin >= 33 ) {
 				if ( gdata(GDATA_FLAG_CASINO) == 2 ) {
@@ -1142,13 +1142,13 @@
 					flt
 					itemcreate -1, ITEM_ID_SUPER_LURE, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				}
 				else {
 					flt
 					itemcreate -1, ITEM_ID_POTION_SOMA, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				}
 			}
 			if ( keihin >= 35 ) {
@@ -1157,17 +1157,17 @@
 					flt
 					itemcreate -1, ITEM_ID_SKELETON_KEY, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				}
 				else {
 					flt
 					itemcreate -1, ITEM_ID_POTION_NEKTAR, -1, -1, 0
 					snd SOUNDLIST_GET3
-					noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+					noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 				}
 			}
 		}
-		chatList 0, lang("戻る", "Great.")
+		chatList 0, lang3("戻る", "Great.", "返回")
 		chatesc = 0
 		txtadvmsgfix = 0
 		txtadvscreenupdate = 1
@@ -1180,19 +1180,19 @@
 *adv_casinoSlots
 	ikasama = 0
 	atxinit
-	noteadd lang("ブラックジャックは、カードの合計を21に近づけるゲームです。", "In Slots, stop the spinning at right time to connect patterns.")
-	noteadd lang("チップが多いほど、景品の質があがります。", "How many tips would you like to bet?")
-	atxinfon(1) = lang("カジノチップ残り " + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
+	noteadd lang3("ブラックジャックは、カードの合計を21に近づけるゲームです。", "In Slots, stop the spinning at right time to connect patterns.", "21点是让卡牌合计接近21的游戏。")
+	noteadd lang3("チップが多いほど、景品の質があがります。", "How many tips would you like to bet?", "筹码越多，奖品品质越高。")
+	atxinfon(1) = lang(localText("カジノチップ残り ", "剩余筹码 ") + mat(1) + "枚\n", "Casino chips left: " + mat(1) + "\n")
 	atxinfon(2) = ""
 	atxinfon(3) = ""
 	if ( mat(1) <= 0 ) {
 		noteadd ""
-		noteadd lang("お客様はチップをもっていません。", "Sorry sir, you don't seem to have casino chips.")
+		noteadd lang3("お客様はチップをもっていません。", "Sorry sir, you don't seem to have casino chips.", "客人没有筹码。")
 	}
 	if ( mat(1) >= 1 ) {
-		chatList 1, lang("" + 1 + "枚賭ける", "Use " + 1 + " chips.")
+		chatList 1, lang("" + 1 + localText("枚賭ける", "枚下注"), "Use " + 1 + " chips.")
 	}
-	chatList 0, lang("やめる", "I quit.")
+	chatList 0, lang3("やめる", "I quit.", "取消")
 	chatesc = 0
 	txtadvmsgfix = 0
 	txtadvscreenupdate = 1
@@ -1250,7 +1250,7 @@
 	loop
 	if ( sandevistanci@txtadv >= MAX_INV_DATA ) { sandevistanci@txtadv = -1 }
 	// Init UI - draw the options but don't refresh them.
-	noteadd lang("何をしよう？", "Wheel of Fortune")
+	noteadd lang3("何をしよう？", "Wheel of Fortune", "要做什么？")
 	chatList 1, lang("探索", "Pull")
 	if ( sandevistanci@txtadv >= 0 ) {
 		chatList 2, lang("探索", "(Cheat) Slow time using " + itemname(sandevistanci@txtadv) + "!")
@@ -1316,10 +1316,10 @@
 		if ( ikasama >= 2 ) {
 			sandevistan@txtadv = 0
 			atxinit
-			noteadd lang("イカサマだ！", "Cheater!")
-			txt lang("イカサマが見つかってしまった…", "You are caught cheating...")
+			noteadd lang3("イカサマだ！", "Cheater!", "出老千！")
+			txt lang3("イカサマが見つかってしまった…", "You are caught cheating...", "出老千被发现了…")
 			modkarma CHARA_PLAYER, -5
-			chatList 0, lang("濡れ衣だ！", "I didn't do it!")
+			chatList 0, lang3("濡れ衣だ！", "I didn't do it!", "我是被冤枉的！")
 			chatesc = -1
 			txtadvmsgfix = 0
 			txtadvscreenupdate = 1
@@ -1344,7 +1344,7 @@
 	*adv_casinoSlots_WHILE_END
 	atxinit
 	checklanes@txtadv = 147, 159, 258, 357, 369
-	noteadd lang("チェックする", "Checking the wheel...")
+	noteadd lang3("チェックする", "Checking the wheel...", "检查")
 	nothing@txtadv = 0
 	repeat 5
 		keihin = rnd(15)
@@ -1366,7 +1366,7 @@
 				}
 			loop
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 2 ) { // 3 dogs, gives you a FURNITURE!
@@ -1382,7 +1382,7 @@
 				}
 			loop
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 3 ) { // 3 breads, give a herb.
@@ -1398,7 +1398,7 @@
 			flt
 			itemcreate -1, p@txtadv, -1, -1, 0
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 4 ) { // 3 cats, minor gift
@@ -1406,7 +1406,7 @@
 			flt
 			itemcreate -1, isetgiftminor(rnd(length(isetgiftminor))), -1, -1, 1
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 7 ) { // 3 bethels, gives major gift
@@ -1414,7 +1414,7 @@
 			flt
 			itemcreate -1, isetgiftmajor(rnd(length(isetgiftmajor))), -1, -1, 1
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 5 ) { // 3 larnneires, gives grand gift
@@ -1422,7 +1422,7 @@
 			flt
 			itemcreate -1, isetgiftgrand(rnd(length(isetgiftgrand))), -1, -1, 1
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 6 ) { // 3 ehekatls, artifcat
@@ -1455,7 +1455,7 @@
 			itemcreate -1, id, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER), 0
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_NORMAL
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(6) == 8 ) { // 3 crimberries, gives 2 casino chip
@@ -1478,7 +1478,7 @@
 			flt
 			itemcreate -1, p@txtadv, -1, -1, 0
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(7) == 5 ) { // 2 larnneires, gives something blessed
@@ -1494,7 +1494,7 @@
 			loop
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_BLESSED
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(7) == 7 ) { // 2 bethels, gives something cursed.
@@ -1511,7 +1511,7 @@
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_CURSED
 			if (rnd(3) == 0) { inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_DOOMED }
 			snd SOUNDLIST_GET3
-			noteadd lang("@GRアイテム：" + itemname(ci, inv(INV_ITEM_NUM, ci)) + "を戦利品に加えた！", "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
+			noteadd lang(localText("@GRアイテム：", "@GR物品：") + itemname(ci, inv(INV_ITEM_NUM, ci)) + localText("を戦利品に加えた！", "已加入战利品！"), "@GR" + itemname(ci, inv(INV_ITEM_NUM, ci)) + " has been added to your loot list!")
 			continue
 		}
 		if ( checkresult@txtadv(7) == 8 ) { // 2 crimberries, give 1 casino chip
@@ -1524,9 +1524,9 @@
 		nothing@txtadv++
 	loop
 	if ( nothing@txtadv == 5 ) {
-		noteadd lang("何もない...", "Nothing... scut!")
+		noteadd lang3("何もない...", "Nothing... scut!", "什么都没有…")
 	}
-	chatList 0, lang("戻る", "Great.")
+	chatList 0, lang3("戻る", "Great.", "返回")
 	chatesc = 0
 	txtadvmsgfix = 0
 	txtadvscreenupdate = 1

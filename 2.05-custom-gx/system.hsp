@@ -103,7 +103,7 @@
 *fixSave
 	gosub *fixTweakData
 	if ( gdata(GDATA_VERSION) != VERSION_NUMBER ) {
-		dialog lang("Ver." + gdata(GDATA_VERSION) + "のセーブデータをアップデートします。", "Updating your save data from Ver." + gdata(GDATA_VERSION) + " now.")
+		dialog lang("Ver." + gdata(GDATA_VERSION) + localText("のセーブデータをアップデートします。", "将更新存档数据。"), "Updating your save data from Ver." + gdata(GDATA_VERSION) + " now.")
 	}
 	if ( gdata(GDATA_HEIR_DEED) < 0 ) {
 		gdata(GDATA_HEIR_DEED) = 1
@@ -170,7 +170,7 @@
 			deletewrapper file + "mdata_5_103.s2"
 		}
 		if ( gdata(GDATA_AREA) == AREA_VERNIS ) {
-			dialog "マップをアップデートするため、一度ヴェルニースに出入りしてください。"
+			dialog localText("マップをアップデートするため、一度ヴェルニースに出入りしてください。", "为更新地图，请先出入一次韦尔尼斯。")
 		}
 	}
 	if ( gdata(GDATA_VERSION) < 1010 ) {
@@ -209,7 +209,7 @@
 	}
 	if ( gdata(GDATA_VERSION) < 1111 ) {
 		gdata(GDATA_WORLD_RENEW) = 1
-		dialog lang("ユーザー物件の情報をアップデートするため、ゲーム開始後一度ワールドマップに出てください。", "Please exit the current area and enter the world map once to update game data.")
+		dialog lang3("ユーザー物件の情報をアップデートするため、ゲーム開始後一度ワールドマップに出てください。", "Please exit the current area and enter the world map once to update game data.", "为更新用户物件信息，请在游戏开始后先前往世界地图一次。")
 	}
 	if ( gdata(GDATA_VERSION) < 1130 ) {
 		cfg_net = 1
@@ -239,10 +239,10 @@
 	}
 	if ( gdata(GDATA_VERSION) < 1170 ) {
 		if ( adata(ADATA_TYPE, gdata(GDATA_AREA)) != MAP_TYPE_TOWN ) {
-			dialog lang("アップデートを行うには、街中でセーブしたセーブデータが必要です。", "To update your game, please save your game in a town in the previous version then retry.")
+			dialog lang3("アップデートを行うには、街中でセーブしたセーブデータが必要です。", "To update your game, please save your game in a town in the previous version then retry.", "进行更新需要城市中保存的存档数据。")
 			goto *exit_game
 		}
-		dialog lang("次のプロセスの完了までには、しばらく時間がかかることがあります。", "The next updating process may take a while to complete.")
+		dialog lang3("次のプロセスの完了までには、しばらく時間がかかることがあります。", "The next updating process may take a while to complete.", "以下处理完成可能需要一些时间。")
 		memcpy adata(ADATA_TYPE, STARTING_USER_AREA), adata(ADATA_TYPE, STARTING_USER_AREA_OLD), MAX_AREA_DATA * (STARTING_RANDOM_AREA_OLD - STARTING_USER_AREA_OLD) * 4
 		memcpy adata(ADATA_TYPE, STARTING_RANDOM_AREA), adata(ADATA_TYPE, STARTING_RANDOM_AREA_OLD), MAX_AREA_DATA * (MAX_AREA_OLD - STARTING_RANDOM_AREA_OLD) * 4
 		repeat MAX_AREA_OLD - STARTING_USER_AREA_OLD, STARTING_USER_AREA_OLD
@@ -286,7 +286,7 @@
 	if ( gdata(GDATA_VERSION) < 2130 ) {
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_THIEVES ) {
 			gdata(GDATA_QUEST) = QUEST_TYPE_NONE
-			dialog lang("盗賊団フラグ抹消。", "Death bug is corrected.")
+			dialog lang3("盗賊団フラグ抹消。", "Death bug is corrected.", "盗贼团标记已清除。")
 		}
 	}
 	if ( gdata(GDATA_VERSION) < 2160 ) {
@@ -433,7 +433,7 @@
 		loop
 	}
 	if ( gdata(GDATA_VERSION) == 2180 ) {
-		dialog lang("アップデートを行うには、1.1555以外のセーブデータが必要です。", "To update your game, please save not 1.1555 version then retry.")
+		dialog lang3("アップデートを行うには、1.1555以外のセーブデータが必要です。", "To update your game, please save not 1.1555 version then retry.", "进行更新需要1.1555以外的存档数据。")
 		goto *exit_game
 	}
 	if ( gdata(GDATA_VERSION) < 2210 ) {
@@ -442,7 +442,7 @@
 		loop
 	}
 	if ( gdata(GDATA_VERSION) == 2220 ) {
-		dialog lang("1.18fix以外のセーブデータは使えません。", "To update your game, please save not 1.18fix version then retry.")
+		dialog lang3("1.18fix以外のセーブデータは使えません。", "To update your game, please save not 1.18fix version then retry.", "无法使用1.18fix以外的存档数据。")
 		goto *exit_game
 	}
 	if ( gdata(GDATA_VERSION) < 2260 ) {
@@ -510,7 +510,7 @@
 		gdata(GDATA_FLAG_HIGHEST_NORMAL_DAMAGE) = 0
 	}
 	if ( gdata(GDATA_VERSION) == 2310 ) {
-		dialog lang("アップデートを行うには、1.25以外のセーブデータが必要です。", "To update your game, please save not 1.25 version then retry.")
+		dialog lang3("アップデートを行うには、1.25以外のセーブデータが必要です。", "To update your game, please save not 1.25 version then retry.", "进行更新需要1.25以外的存档数据。")
 		goto *exit_game
 	}
 	if ( gdata(GDATA_VERSION) <= 2390 ) {
@@ -528,7 +528,7 @@
 						cbitmod CHARA_BIT_BODYGUARD, cnt, 0
 						chatc@DP = tc
 						if ( cdata(CDATA_EXIST, tc) == CHAR_STATE_ALIVE ) {
-							s = lang("「おい、暗殺者が私の後ろにいるぞ」", cnvtalk("Hey, the assassins are killing me."))
+							s = lang(localText("「おい、暗殺者が私の後ろにいるぞ」", "「喂，刺客在我后面」"), cnvtalk("Hey, the assassins are killing me."))
 							p = DAMAGE_FROM_UNSEEN
 							txtef COLOR_SKY_BLUE
 							txtmore
@@ -571,7 +571,7 @@
 		loop
 	}
 	if ( gdata(GDATA_VERSION) == 2500 ) {
-		dialog lang("1.38のセーブデータはアップデートできません。", "To update your game, please save not 1.38 version then retry.")
+		dialog lang3("1.38のセーブデータはアップデートできません。", "To update your game, please save not 1.38 version then retry.", "1.38的存档数据无法更新。")
 		goto *exit_game
 	}
 	if ( gdata(GDATA_VERSION) < 2510 ) {
@@ -739,7 +739,7 @@
 		if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_PURGE ) {
 			gdata(GDATA_FLAG_SCROLL_OF_WITCHCRAFT_TOTAL_SPELL_BONUS) += 10000
 		}
-		txt lang("あなたはスペルボーナスを獲得した。", "You gain spell bonus points.")
+		txt lang3("あなたはスペルボーナスを獲得した。", "You gain spell bonus points.", "你获得了法术加成。")
 	}
 	if ( gdata(GDATA_VERSION) < 3990 ) {
 		repeat MAX_CHARA_TOTAL
@@ -748,7 +748,7 @@
 			}
 			if ( cdata(CDATA_ID, cnt) == CREATURE_ID_FLOATING_EYE | cdata(CDATA_ID, cnt) == CREATURE_ID_CHAOS_EYE | cdata(CDATA_ID, cnt) == CREATURE_ID_MAD_GAZE | cdata(CDATA_ID, cnt) == CREATURE_ID_DEATH_GAZE | cdata(CDATA_ID, cnt) == CREATURE_ID_DEFORMED_EYE | cdata(CDATA_ID, cnt) == CREATURE_ID_IMPURE_EYE ) {
 				cdata(CDATA_CHARA_PIC, cnt) = xy2pic(1, 0)
-				txt lang("目系進化体グラフィック修正。", "The graphic of the eye evolution character have been corrected.")
+				txt lang3("目系進化体グラフィック修正。", "The graphic of the eye evolution character have been corrected.", "眼部进化体图像修正。")
 			}
 		loop
 		gdata(GDATA_CARGO_LIMIT) = gdata(GDATA_CARGO_LIMIT) / 10000 * 10000
@@ -773,7 +773,7 @@
 
 		if ( gdata(GDATA_FLAG_SCROLL_OF_WITCHCRAFT_TOTAL_SPELL_BONUS) >= 100 | cdata(CDATA_SKILLPOINT, CHARA_PLAYER) >= 100 | cdata(CDATA_PLATINUM, CHARA_PLAYER) >= 100 ) {
 			if ( gdata(GDATA_FLAG_GAME_MODE) != 2 & gdata(GDATA_FLAG_GAME_MODE) != GAMEMODE_PURGE ) {
-				dialog lang("注意！スペルボーナス、スキルボーナス、プラチナ硬貨は100以上所持していると新たに獲得できない。", "Caution! While the spell bonus is 100 or more, you cannot get new.")
+				dialog lang3("注意！スペルボーナス、スキルボーナス、プラチナ硬貨は100以上所持していると新たに獲得できない。", "Caution! While the spell bonus is 100 or more, you cannot get new.", "注意！法术加成、技能加成、白金硬币持有100以上时无法再获得。")
 			}
 		}
 
@@ -1009,7 +1009,7 @@
 	}
 	if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_LOSS ) {
 		if ( gdata(GDATA_GAMEMODE_PENALTY) == 4 ) {
-			dialog lang("その冒険者は蘇らない…。", "This adventurer can not be revived...")
+			dialog lang3("その冒険者は蘇らない…。", "This adventurer can not be revived...", "那名冒险者不会复活……")
 			goto *exit_game
 		}
 	}
@@ -1060,7 +1060,7 @@
 
 	if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_ABNORMAL | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_LOSS | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_NATURAL ) {
 		if ( gdata(GDATA_GAMEMODE_PENALTY) == 0 ) {
-			dialog lang("Escキーでセーブ後自動終了せずに、強制終了したセーブデータにはペナルティが与えられます。", "It is a nosave penalty.")
+			dialog lang3("Escキーでセーブ後自動終了せずに、強制終了したセーブデータにはペナルティが与えられます。", "It is a nosave penalty.", "用Esc键保存后未自动退出而强制结束的存档数据将受到惩罚。")
 			modkarma CHARA_PLAYER, -100
 			skillmod SKILL_ATTR_LIFE, CHARA_PLAYER, -5000
 			skillmod SKILL_ATTR_MANA, CHARA_PLAYER, -5000
@@ -1438,7 +1438,7 @@
 		if ( instr(untaglistitem, 0, "/" + useritemdatan(0, tg) + "/") != (-1) ) {
 			useritemmax--
 			if ( instr(s, 0, "_tmp_") == (-1) ) {
-				msgtemp += lang("同名アイテムは読み込まれない。", "An item of the same name exists.") + "(skipped:" + useritemdatan(0, tg) + "," + s + ") "
+				msgtemp += lang3("同名アイテムは読み込まれない。", "An item of the same name exists.", "同名物品不会被读取。") + "(skipped:" + useritemdatan(0, tg) + "," + s + ") "
 			}
 			continue
 		}
@@ -1447,7 +1447,7 @@
 		useritemdatan(2, tg) = getnpctxt("ialphanameref.", "")
 		useritemdatan(3, tg) = getnpctxt("ifilterref.", "")
 		useritemdatan(4, tg) = getnpctxt(lang("iknownnameref.","iknownnameref_en."), useritemdatan(1, tg))
-		useritemdatan(5, tg) = getnpctxt(lang("author.","author_en."), lang("プレイヤー", "Player"))
+		useritemdatan(5, tg) = getnpctxt(lang("author.","author_en."), lang3("プレイヤー", "Player", "玩家"))
 		useritemdatan(7, tg) = getnpctxt("isnd.", "")
 		useritemdata(2, tg) = int(getnpctxt("iorgvalue.", "5000"))
 		useritemdata(3, tg) = int(getnpctxt("iorgweight.", "3000"))
@@ -1701,7 +1701,7 @@
 		if ( instr(untaglist, 0, "/" + userdatan(0, tg) + "/") != (-1) ) {
 			usernpcmax--
 			if ( instr(s, 0, "_tmp_") == (-1) ) {
-				msgtemp += lang("同名NPCは読み込まれない。", "A npc of the same name exists.") + "(skipped:" + userdatan(0, tg) + "," + s + ") "
+				msgtemp += lang3("同名NPCは読み込まれない。", "A npc of the same name exists.", "同名NPC不会被读取。") + "(skipped:" + userdatan(0, tg) + "," + s + ") "
 			}
 			continue
 		}
@@ -1864,7 +1864,7 @@
 *user_item
 	fread = 0
 	cun = useritemmax
-	txt lang("どのファイルからアイテムを作成する？", "Use which file to create item?")
+	txt lang3("どのファイルからアイテムを作成する？", "Use which file to create item?", "从哪个文件创建物品？")
 	redraw 1
 	fileext = "txt"
 	filedsc = "Custom Item Text"
@@ -1881,7 +1881,7 @@
 		txt "Invalid File. Aborting."
 		return 0
 	}
-	txt lang("どの画像を埋め込む？", "Embed which picture?")
+	txt lang3("どの画像を埋め込む？", "Embed which picture?", "嵌入哪张图片？")
 	redraw 1
 	fileext = "bmp"
 	filedsc = "Bit Map File"
@@ -1967,7 +1967,7 @@
 *user_npc
 	fread = 0
 	cun = usernpcmax
-	txt lang("どのファイルからNPCを作成する？", "Choose the original file.")
+	txt lang3("どのファイルからNPCを作成する？", "Choose the original file.", "从哪个文件创建NPC？")
 	redraw 1
 	fileext = "txt"
 	filedsc = "Custom Npc Text"
@@ -1984,7 +1984,7 @@
 		txt "Invalid File. Aborting."
 		return
 	}
-	txt lang("どの画像を埋め込む？", "Choose the graphic file.")
+	txt lang3("どの画像を埋め込む？", "Choose the graphic file.", "嵌入哪张图片？")
 	redraw 1
 	fileext = "bmp"
 	filedsc = "Bit Map File"
@@ -2003,9 +2003,9 @@
 	bload bmpfile, bmpbuff
 	/********** OOMSESTEPNC - EXTRA CNPC CONFIG - CNPC PORTRAIT - BEGINNING **********/
 	userdata(2, cun) = 0
-	dialog lang("ポートレートを埋め込む？", "Embed portrait?"), 2
+	dialog lang3("ポートレートを埋め込む？", "Embed portrait?", "嵌入头像？"), 2
 	if ( stat == 6 ) {
-		txt lang("どの画像を埋め込む？(jpg推奨)", "Embed which picture?(.jpg recommended)")
+		txt lang3("どの画像を埋め込む？(jpg推奨)", "Embed which picture?(.jpg recommended)", "嵌入哪张图片？(推荐jpg)")
 		redraw 1
 		dialog "bmp|jpg", 16, "BMP File|JPG File"
 		if ( stat != 0 ) {
@@ -2092,7 +2092,7 @@
 	q = s
 	gosub *userNpc_update
 	initunid = findunid(q)
-	txt lang("カスタムNPCを作成した！", "A custom NPC has been successfully generated!")
+	txt lang3("カスタムNPCを作成した！", "A custom NPC has been successfully generated!", "已创建自定义NPC！")
 	if ( cdata(CDATA_X, CHARA_PLAYER) > 1 ) {
 		sux = cdata(CDATA_X, CHARA_PLAYER) - 1
 	}
@@ -2104,7 +2104,7 @@
 		}
 	loop
 	cdata(CDATA_RELATION, rc) = -3
-	txt lang(name(rc) + "は興奮して襲い掛かってきた。", name(rc) + " " + is(rc) + " excited and attacks you.")
+	txt lang(name(rc) + localText("は興奮して襲い掛かってきた。", "兴奋地扑了过来。"), name(rc) + " " + is(rc) + " excited and attacks you.")
 	folder = exedir + "user\\"
 	gosub *del_userTemp
 	gosub *userNpc_update
@@ -2217,7 +2217,7 @@
 					exist file
 					if ( strsize == (-1) ) {
 						if ( cnt != 15 ) {
-							dialog lang("セーブファイル：" + file + "が存在しません。ファイル移植ミスの可能性があるので該当フォルダ内を確認してください。", "Save file: " + file + " does not exist. Please check the appropriate folder.")
+							dialog lang(localText("セーブファイル：", "存档文件：") + file + localText("が存在しません。ファイル移植ミスの可能性があるので該当フォルダ内を確認してください。", "不存在。可能文件移植出错，请检查对应文件夹。"), "Save file: " + file + " does not exist. Please check the appropriate folder.")
 							goto *exit_game
 						}
 					}
@@ -2245,7 +2245,7 @@
 					exist file
 					if ( strsize == (-1) ) {
 						if ( cnt != 15 ) {
-							dialog lang("セーブファイル：" + file + "が存在しません。ファイル移植ミスの可能性があるので該当フォルダ内を確認してください。", "Save file: " + file + " does not exist. Please check the appropriate folder.")
+							dialog lang(localText("セーブファイル：", "存档文件：") + file + localText("が存在しません。ファイル移植ミスの可能性があるので該当フォルダ内を確認してください。", "不存在。可能文件移植出错，请检查对应文件夹。"), "Save file: " + file + " does not exist. Please check the appropriate folder.")
 							goto *exit_game
 						}
 					}
@@ -2267,7 +2267,7 @@
 					zOpen hgz, file, 0
 					if ( stat != 0 ) {
 						if ( cnt != 15 ) {
-							dialog lang("セーブファイル：" + file + "が読み込めませんでした。該当のファイルが破損している可能性があります。", "Save file: " + file + " could not be read. There is a possibility that the file in question is corrupted.")
+							dialog lang(localText("セーブファイル：", "存档文件：") + file + localText("が読み込めませんでした。該当のファイルが破損している可能性があります。", "无法读取。对应文件可能已损坏。"), "Save file: " + file + " could not be read. There is a possibility that the file in question is corrupted.")
 							goto *exit_game
 						}
 					}
@@ -2512,7 +2512,7 @@
 			folder = exedir + "save\\" + geneuse + "\\"
 		}
 		if ( fmode == 14 ) {
-			playerheader = "" + cdatan(CDATAN_NAME, CHARA_PLAYER) + "(Lv" + cdata(CDATA_LEVEL, CHARA_PLAYER) + ")" + lang("の遺伝子", "'s Gene")
+			playerheader = "" + cdatan(CDATAN_NAME, CHARA_PLAYER) + "(Lv" + cdata(CDATA_LEVEL, CHARA_PLAYER) + ")" + lang3("の遺伝子", "'s Gene", "的基因")
 			file = folder + "gene_header.txt"
 			bsave file, playerheader
 			fileadd file
@@ -3279,16 +3279,16 @@
 	lensum = 1024
 	sdim filebuff, lensum
 	if ( usertitle != "" ) {
-		headtemp = lang("[＋製]【", "[Made by][") + usertitle + lang("】", "]") + "\n"
+		headtemp = lang3("[＋製]【", "[Made by][", "[＋制]【") + usertitle + lang("】", "]") + "\n"
 	}
 	else {
-		headtemp = lang("[＋製]【", "[Made by][") + mdatan(MDATAN_NAME) + lang("】", "]") + "\n"
+		headtemp = lang3("[＋製]【", "[Made by][", "[＋制]【") + mdatan(MDATAN_NAME) + lang("】", "]") + "\n"
 	}
 	headtemp += "" + cdatan(CDATAN_AKA, CHARA_PLAYER) + " " + cdatan(CDATAN_NAME, CHARA_PLAYER) + "\n"
 	headtemp += "\n"
 	headtemp += "" + VARIANT_NAME + "\n"
 	headtemp += "" + NET_VERSION + "\n"
-	headtemp += lang("[＋製]", "[Made by]") + usermsg + "\n"
+	headtemp += lang3("[＋製]", "[Made by]", "[＋制]") + usermsg + "\n"
 	headtemp += "" + userrelation + "\n"
 	memcpy filebuff, headtemp, 1024, 0
 	fmode = 20
@@ -3417,7 +3417,7 @@
 *game_save
 	if ( gdata(GDATA_AREA) == AREA_SHOW_HOUSE | (gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_LEVEL) == 179) | (gdata(GDATA_AREA) == AREA_AMUR_CAGE & gdata(GDATA_LEVEL) >= 10) ) {
 		txtef COLOR_RED
-		txt lang("ここではセーブされない。", "The game is not saved in this map.")
+		txt lang3("ここではセーブされない。", "The game is not saved in this map.", "此处不会保存。")
 		gosub *screen_draw
 		return
 	}
@@ -3430,7 +3430,7 @@
 	file = exedir + "save\\" + playerid
 	if ( gxPathExists(file + "\\header.txt") == 0 ) {
 		sdim gxSaveDirW, (strlen(file) + 1) * 2
-		gxWide 932, 0, file, -1, gxSaveDirW, strlen(file) + 1
+		gxWide 65001, 0, file, -1, gxSaveDirW, strlen(file) + 1
 		gxCreateDirectoryW gxSaveDirW, 0
 	}
 	file += "\\"
@@ -3468,9 +3468,6 @@
 	goto *map_exit
 
 *game_title
-	if ( cfg_titledialog ) {
-		dialog lang("＜利用規約＞\n\n elonaplusはフリーウェアであり、elonaの二次創作です。\n・本ソフトウェアは現在開発中です。不具合やバランスの急激な変動があります。\n・原作および他二次創作の作者・バランス・設定等を否定する意図はありません。\n・暴力的・性的・猟奇的な表現、描写が多数存在します。\n・本ソフトの利用によっていかなる不利益が発生した場合でも作者は一切の責任を負いません。自己責任で利用してください。\n・興味を持っていない人への過度の推薦や紹介は控え、wikiへの誘導程度に留めてください。\n・βテストプレイヤーとしてデバッグ義務なく普通に遊ぶことができますが、プレイ中にバグに遭遇した場合は報告していただけると助かります(任意)。\nただし、せっかく報告していただいても内容が不足しているとバグ修正に結びつかないため、テンプレートを用いた報告や検証にご協力ください。\n\n同梱の説明書(elona,elonaplus)にも目を通し、上記項目を含めて理解・承服できる方のみ利用できます。", "Elonaplus is a freeware, This is a secondary creation of elona. \n * This software is currently in development. There are defect and abrupt change of balance. \n * There is no intention to deny the author, balance, setting, of the other secondary creations and original creation. \n * There are many violent, sexual, bizarre, depictions. \n * Even if any disadvantage was caused by use of this software, the author does not take any responsibility. Please use at your own risk. \n * If you can comply the instructions and the above-mentioned items, you can use this software.")
-	}
 
 	/********** ANNA CUSTOM - BEGINNING **********/
 
@@ -3529,7 +3526,7 @@
 	else {
 		mes "Contributor f1r3fly, Sunstrike, Schmidt, Elvenspirit / View the credits for more"
 	}
-	s = lang("冒険の道標", "Starting Menu"), strhint1
+	s = lang3("冒険の道標", "Starting Menu", "冒险的道标"), strhint1
 	windowshadow = 1
 	display_window 80, winposy(308, 1), 320, 320
 	cmbg = 4
@@ -3539,8 +3536,11 @@
 	pos wx + 160, wy + wh / 2
 	grotate 2, cmbg / 2 * 180, cmbg \ 2 * 300, 0, x, y
 	gmode 2
-	if ( jp ) {
-		s = "Restore an adventurer", "冒険を再開する", "Generate an adventurer", "新しい冒険者を作成する", "Incarnate an adventurer", "冒険者の引継ぎ", "View the homepage", "本家Elonaホームページ", "Configure", "設定の変更", "Exit", "終了"
+    if cn {
+        s = "继续冒险", "创建冒险者", "继承冒险者", "访问 Elona 主页", "设置", "退出游戏"
+    }
+	if ( jp & (cn == 0) ) {
+		s = "Restore an adventurer", localText("冒険を再開する", "继续冒险"), "Generate an adventurer", localText("新しい冒険者を作成する", "创建新的冒险者"), "Incarnate an adventurer", localText("冒険者の引継ぎ", "继承冒险者"), "View the homepage", localText("本家Elonaホームページ", "本家Elona主页"), "Configure", localText("設定の変更", "更改设置"), "Exit", localText("終了", "结束")
 	}
 	if ( en ) {
 		s = "Restore an Adventurer", "Generate an Adventurer", "Incarnate an Adventurer", "View the Homepage", "Options", "Exit"
@@ -3595,7 +3595,7 @@
 		x = wx + 40
 		y = cnt * 35 + wy + 50
 		display_customkey key_list(cnt), x, y
-		if ( jp ) {
+		if ( jp & (cn == 0) ) {
 			font lang(cfg_font1, cfg_font2), 11 - en * 2, 0
 			pos x + 40, y - 4
 			mes s(cnt * 2)
@@ -3658,7 +3658,7 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("どの冒険を再開するんだい？", "Which save game do you want to continue?")
+	s = lang3("どの冒険を再開するんだい？", "Which save game do you want to continue?", "要继续哪段冒险？")
 	gosub *screen_drawMsg2
 	file = exedir + "save\\*"
 	dirlist buff, file, 5
@@ -3686,7 +3686,7 @@
 	windowshadow = 1
 *game_title_selectID_WHILE1
 	redraw 0
-	s = lang("冒険者の選択", "Game Selection"), lang("BackSpace [削除]  ", "BackSpace [Delete]  ") + strhint3b
+	s = lang3("冒険者の選択", "Game Selection", "冒险者选择"), lang3("BackSpace [削除]  ", "BackSpace [Delete]  ", "BackSpace [删除]  ") + strhint3b
 	display_window (windoww - 440) / 2 + inf_screenx, winposy(288, 1), 440, 288
 	cs_listbk
 	repeat noteinfo(0)
@@ -3704,7 +3704,7 @@
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		color 0, 0, 0
 		pos wx + 140, wy + 120
-		mes "No save files found"
+		mes localText("No save files found", "暂无存档")
 	}
 	redraw 1
 	await cfg_wait1
@@ -3736,13 +3736,13 @@
 			if ( a == 1 ) {
 				p = list(0, cs)
 				playerid = listn(0, p)
-				s = lang("本当に" + playerid + "を削除していいのかい？", "Do you really want to delete " + playerid + " ?")
+				s = lang(localText("本当に", "真的") + playerid + localText("を削除していいのかい？", "可以删除吗？"), "Do you really want to delete " + playerid + " ?")
 				gosub *screen_drawMsg2
 				promptYesNo 200
 				if ( rtval != 0 ) {
 					goto *game_title_selectID
 				}
-				s = lang("本当の本当に" + playerid + "を削除していいのかい？", "Are you sure you really want to delete " + playerid + " ?")
+				s = lang(localText("本当の本当に", "真的真的") + playerid + localText("を削除していいのかい？", "可以删除吗？"), "Are you sure you really want to delete " + playerid + " ?")
 				gosub *screen_drawMsg2
 				promptYesNo 200
 				if ( rtval == 0 ) {
@@ -3772,7 +3772,7 @@
 	pos 0, 0
 	gcopy 4, 0, 0, windoww, windowh
 	gmode 2
-	s = lang("どの遺伝子を引き継ぐ？", "Which gene do you want to incarnate?")
+	s = lang3("どの遺伝子を引き継ぐ？", "Which gene do you want to incarnate?", "要继承哪个基因？")
 	gosub *screen_drawMsg2
 	file = exedir + "save\\*"
 	dirlist buff, file, 5
@@ -3797,7 +3797,7 @@
 	windowshadow = 1
 *game_title_selectGen_WHILE1
 	redraw 0
-	s = lang("遺伝子の選択", "Gene Selection"), strhint3b
+	s = lang3("遺伝子の選択", "Gene Selection", "基因选择"), strhint3b
 	display_window (windoww - 440) / 2 + inf_screenx, winposy(288, 1), 440, 288
 	cs_listbk
 	repeat listmax
@@ -4053,15 +4053,10 @@
 			p(4) = 0
 			repeat p(2)
 				p(3) = peek(inputlog, p(4))
-				if ( p(3) >= 129 & p(3) <= 159 | (p(3) >= 224 & p(3) <= 252) ) {
-					p(4) += 2
-				}
-				else {
-					p(4) += 1
-				}
+				p(4) += utfBytes(p(3))
 			loop
 			gmode 4, , , p(1) / 2 + 50
-			pos x + 34 + p(4) * 8, y + 5
+			pos x + 34 + textWidth(strmid(inputlog, 0, p(4))) * 8, y + 5
 			color 0, 0, 0
 			gcopy 3, 0, 336, 12, 24
 			gmode 2
@@ -5139,7 +5134,7 @@
 #ifndef CUSTOM_GX_MOCK
 	_GetLastError
 	if ( stat == 183 ) {
-		dialog lang("二重起動のため終了します。", "The program is already running."), 1
+		dialog lang3("二重起動のため終了します。", "The program is already running.", "因重复启动而退出。"), 1
 		end
 	}
 #endif

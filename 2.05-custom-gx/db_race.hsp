@@ -704,7 +704,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("コボルト", cnven("kobolt"))
+			racename = lang(localText("コボルト", "狗头人"), cnven("kobolt"))
 			cpicref = xy2pic(6, 5)
 			return
 		}
@@ -772,7 +772,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("オーク", cnven("orc"))
+			racename = lang(localText("オーク", "兽人"), cnven("orc"))
 			cpicref = xy2pic(0, 5)
 			return
 		}
@@ -840,7 +840,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("巨獣", cnven("largeanimal"))
+			racename = lang(localText("巨獣", "巨兽"), cnven("largeanimal"))
 			cpicref = xy2pic(10, 13)
 			return
 		}
@@ -908,7 +908,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("竜人", cnven("lizardman"))
+			racename = lang(localText("竜人", "龙人"), cnven("lizardman"))
 			cpicref = xy2pic(1, 12)
 			return
 		}
@@ -976,7 +976,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ミノタウロス", cnven("minotaur"))
+			racename = lang(localText("ミノタウロス", "牛头人"), cnven("minotaur"))
 			cpicref = xy2pic(2, 12)
 			return
 		}
@@ -1044,12 +1044,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("イェルス", cnven("yerles"))
+			racename = lang(localText("イェルス", "耶尔斯"), cnven("yerles"))
 			cpicref = xy2pic(1, 0)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("シエラ・テール西方で急速に台頭してきた新王国の人間が、イェルスです。彼らは現実的な思考を好み、エイス・テールの文明を崇拝する一方で、それが例え自らの理解を超えていても、利益になるものであれば積極的にとりいれようとする柔軟性を持っています。彼らは高い学習能力を持ち、ほぼ全ての職業に適応することができます。イェルスは機械武装の扱いにたけ、追加の成長ボーナスを受け取ります。", "The young kingdom which worships the ancient scientific civilization called Eyth Terre has gained power in the west. While they are realists amd materialistic, they are also adaptable to things that are beyond their comprehension if it benefits the kingdom. Yerles fit well in every class with their outstanding learning ability. They receive extra skill points with every level that they gain.")
+			buff = lang3("シエラ・テール西方で急速に台頭してきた新王国の人間が、イェルスです。彼らは現実的な思考を好み、エイス・テールの文明を崇拝する一方で、それが例え自らの理解を超えていても、利益になるものであれば積極的にとりいれようとする柔軟性を持っています。彼らは高い学習能力を持ち、ほぼ全ての職業に適応することができます。イェルスは機械武装の扱いにたけ、追加の成長ボーナスを受け取ります。", "The young kingdom which worships the ancient scientific civilization called Eyth Terre has gained power in the west. While they are realists amd materialistic, they are also adaptable to things that are beyond their comprehension if it benefits the kingdom. Yerles fit well in every class with their outstanding learning ability. They receive extra skill points with every level that they gain.", "耶尔斯是近期在希艾拉·泰尔西部迅速崛起的新王国的人类。他们偏好务实的思维，崇拜艾斯·泰尔的文明，同时具备灵活性，即便超出自身理解，只要有利可图便积极吸收。他们拥有很高的学习能力，几乎能适应所有职业。耶尔斯擅长操作机械武装，可获得额外的成长加成。")
 			ref1 = 1
 			ref2 = 1
 			ref2 = 2
@@ -1117,7 +1117,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ノーランド", cnven("norland"))
+			racename = lang(localText("ノーランド", "诺兰德"), cnven("norland"))
 			cpicref = xy2pic(1, 0)
 			return
 		}
@@ -1190,12 +1190,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("エウダーナ", cnven("eulderna"))
+			racename = lang(localText("エウダーナ", "艾乌达纳"), cnven("eulderna"))
 			cpicref = xy2pic(5, 0)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("エウダーナは最も古い国の一つで、今もなお強力な大国です。彼らは、自分たちのみが世界を動かすに値すると考える選民意識の持ち主で、エリートであり、完ぺき主義者です。エウダーナは魔法や魔法道具の扱いにたけ、キャスターや中間的な職業に向いています。彼らは高い詠唱能力と魔法への耐性をもっています。", "Eulderna is one of the most ancient races in Sierre Terre. Egoism and elitism dominate every thought behind actions of these perfectionists. They, are suitable to caster or hybrid classes as they are adept at magic and using magical devices. Euldernas have resistance to magic.")
+			buff = lang3("エウダーナは最も古い国の一つで、今もなお強力な大国です。彼らは、自分たちのみが世界を動かすに値すると考える選民意識の持ち主で、エリートであり、完ぺき主義者です。エウダーナは魔法や魔法道具の扱いにたけ、キャスターや中間的な職業に向いています。彼らは高い詠唱能力と魔法への耐性をもっています。", "Eulderna is one of the most ancient races in Sierre Terre. Egoism and elitism dominate every thought behind actions of these perfectionists. They, are suitable to caster or hybrid classes as they are adept at magic and using magical devices. Euldernas have resistance to magic.", "艾乌达纳是最古老的国家之一，如今仍是强大的大国。他们抱有选民意识，认为只有自己才配推动世界，是精英主义者，也是完美主义者。艾乌达纳擅长魔法与魔法道具，适合法师及中间型职业。他们拥有很高的咏唱能力与魔法抗性。")
 			ref1 = 5
 			ref2 = 5
 			ref2 = 6
@@ -1268,7 +1268,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("妖精は可憐で非力で儚い生物です。彼女達は、人間族と比べて高い魔力と回避力、目にも止まらぬすばしっこさを持ち、ほぼ全ての耐性に高い抵抗力を持っています。反面、妖精は重さ2sを超える装備を身につけることができず、防御力をあげるのは困難です。その体力の低さからも、まともな物理攻撃を一度でもくらうと危機に陥るでしょう。", "Fairies are cute, mysterious, and fragile. Compared to the human race, they are gifted with superior skills of using magic and evading. In contrast, the lack of physical power makes it difficult for them to carry even the smallest of things, making it impossible for them to wear equipment weighing more than 1s. Fairies have outstanding resistances to all elements.")
+			buff = lang3("妖精は可憐で非力で儚い生物です。彼女達は、人間族と比べて高い魔力と回避力、目にも止まらぬすばしっこさを持ち、ほぼ全ての耐性に高い抵抗力を持っています。反面、妖精は重さ2sを超える装備を身につけることができず、防御力をあげるのは困難です。その体力の低さからも、まともな物理攻撃を一度でもくらうと危機に陥るでしょう。", "Fairies are cute, mysterious, and fragile. Compared to the human race, they are gifted with superior skills of using magic and evading. In contrast, the lack of physical power makes it difficult for them to carry even the smallest of things, making it impossible for them to wear equipment weighing more than 1s. Fairies have outstanding resistances to all elements.", "妖精是可怜、柔弱而虚幻的生物。相比人类，她们拥有更高的魔力与回避力、迅捷无比的身手，且对几乎所有耐性都有很高的抗性。但另一方面，妖精无法装备重量超过2s的装备，难以提升防御力。加之体力低下，一旦受到一次像样的物理攻击便会陷入危机。")
 			ref1 = 390
 			ref2 = 390
 			ref2 = 390
@@ -1343,7 +1343,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("阿修羅", cnven("asura"))
+			racename = lang(localText("阿修羅", "阿修罗"), cnven("asura"))
 			cpicref = xy2pic(9, 12)
 			return
 		}
@@ -1412,7 +1412,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("スライム", cnven("slime"))
+			racename = lang(localText("スライム", "史莱姆"), cnven("slime"))
 			cpicref = xy2pic(3, 5)
 			return
 		}
@@ -1480,7 +1480,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("犬の神", cnven("doggod"))
+			racename = lang(localText("犬の神", "犬之神"), cnven("doggod"))
 			cpicref = xy2pic(23, 7)
 			return
 		}
@@ -1547,12 +1547,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("丘の民", cnven("dwarf"))
+			racename = lang(localText("丘の民", "丘之民"), cnven("dwarf"))
 			cpicref = xy2pic(1, 2)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("丘の民、別名ドワーフは頑強で無骨な背の低い種族です。彼らは高い耐久力と力を持ち、幾つかの生産系の技術にも精通しています。彼らには暗黒と強い毒への耐性があります。", "A Dwarf is a child of the earth. As tough and unyielding as the mountains they love, most Dwarves will live their whole lives underground, mining, smelting, and smithing. Some few leave the depths to become adventurers, hoping to make enough coin to start their own clan. Good with technology, and tough against things dark and poisonous.")
+			buff = lang3("丘の民、別名ドワーフは頑強で無骨な背の低い種族です。彼らは高い耐久力と力を持ち、幾つかの生産系の技術にも精通しています。彼らには暗黒と強い毒への耐性があります。", "A Dwarf is a child of the earth. As tough and unyielding as the mountains they love, most Dwarves will live their whole lives underground, mining, smelting, and smithing. Some few leave the depths to become adventurers, hoping to make enough coin to start their own clan. Good with technology, and tough against things dark and poisonous.", "丘陵之民，又称矮人，是顽强而粗犷的矮小种族。他们拥有高耐久与力量，并精通数种生产系技术。他们对黑暗与强毒具有抗性。")
 			ref1 = 67
 			ref2 = 67
 		}
@@ -1616,12 +1616,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ジューア", cnven("juere"))
+			racename = lang(localText("ジューア", "朱亚"), cnven("juere"))
 			cpicref = xy2pic(9, 0)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("ジューアは、元は盗賊や悪人のあつまりであり、今もならず者国家として嫌われる国です。彼らは束縛されることを嫌い、自分の意思を尊重し、自由に生きることを好みます。ジューアは手先が器用で、鋭い感覚と高い学習能力を持ち、多彩な技術に精通しています。彼らはパフォーマンスをすることで生計をたてることができ、空腹に強く、採取スポットでより長い時間採取できます。", "The Juere are a people wild and free. Scorning the \"weaker\" laws of others, they quickly learn the tricks and technologies of others before ever moving onwards. Their pride makes them great performers, and are used to being hungry for long periods of time. Nimble of hand, and Bold of character, no two Juere are ever the same.")
+			buff = lang3("ジューアは、元は盗賊や悪人のあつまりであり、今もならず者国家として嫌われる国です。彼らは束縛されることを嫌い、自分の意思を尊重し、自由に生きることを好みます。ジューアは手先が器用で、鋭い感覚と高い学習能力を持ち、多彩な技術に精通しています。彼らはパフォーマンスをすることで生計をたてることができ、空腹に強く、採取スポットでより長い時間採取できます。", "The Juere are a people wild and free. Scorning the \"weaker\" laws of others, they quickly learn the tricks and technologies of others before ever moving onwards. Their pride makes them great performers, and are used to being hungry for long periods of time. Nimble of hand, and Bold of character, no two Juere are ever the same.", "朱亚原本是盗贼与恶人的聚集地，如今仍作为流氓国家而遭人厌恶。他们厌恶被束缚，尊重自我意志，喜好自由生活。朱亚人手巧，拥有敏锐的感觉与高学习能力，精通多种技术。他们能靠表演谋生，耐饿，在采集点能采集更长时间。")
 			ref1 = 9
 			ref2 = 9
 			ref2 = 10
@@ -1689,7 +1689,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ゾンビ", cnven("zombie"))
+			racename = lang(localText("ゾンビ", "僵尸"), cnven("zombie"))
 			cpicref = xy2pic(2, 5)
 			return
 		}
@@ -1761,12 +1761,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("エレア", cnven("elea"))
+			racename = lang(localText("エレア", "艾蕾亚"), cnven("elea"))
 			cpicref = xy2pic(3, 0)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("エレアは、幾つもの世代を生き抜いたエルフの末梢で、他の種族から姿を隠し、静かに生活しています。彼らこそが、レム・イドを滅ぼした災厄の元凶であるとするザナンの皇子のバッシングにより、彼らは他の種族から嫌われています。エレアはエーテルへの耐性と高い魔力を持ち、魔力の反動によるダメージを軽減することができます。", "Elea, known by the other peoples of the world as \"Elves\", live quietly in their forests, far from man. Nimble and graceful, their bows are of legend, and their wizards have forgotten more of magic than many will ever know. Still, the young ones from time to time leave and go on adventures, if only to fill their memories for their long lives.")
+			buff = lang3("エレアは、幾つもの世代を生き抜いたエルフの末梢で、他の種族から姿を隠し、静かに生活しています。彼らこそが、レム・イドを滅ぼした災厄の元凶であるとするザナンの皇子のバッシングにより、彼らは他の種族から嫌われています。エレアはエーテルへの耐性と高い魔力を持ち、魔力の反動によるダメージを軽減することができます。", "Elea, known by the other peoples of the world as \"Elves\", live quietly in their forests, far from man. Nimble and graceful, their bows are of legend, and their wizards have forgotten more of magic than many will ever know. Still, the young ones from time to time leave and go on adventures, if only to fill their memories for their long lives.", "艾蕾亚是历经数代存活的精灵末裔，避人耳目、静静生活。由于泽纳恩皇子抨击他们才是毁灭雷姆·伊德的灾厄元凶，他们遭到其他种族厌恶。艾蕾亚拥有以太抗性与高魔力，能减轻魔力反噬造成的伤害。")
 			ref1 = 3
 			ref2 = 3
 			ref2 = 4
@@ -1834,7 +1834,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ウサギ", cnven("rabbit"))
+			racename = lang(localText("ウサギ", "兔子"), cnven("rabbit"))
 			cpicref = xy2pic(4, 5)
 			return
 		}
@@ -2038,7 +2038,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ワーム", cnven("worm"))
+			racename = lang(localText("ワーム", "蠕虫"), cnven("worm"))
 			cpicref = xy2pic(8, 5)
 			return
 		}
@@ -2106,12 +2106,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("かたつむり", cnven("snail"))
+			racename = lang(localText("かたつむり", "蜗牛"), cnven("snail"))
 			cpicref = xy2pic(9, 5)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("カタツムリは非常に鈍い生き物です。彼らは脆く、非力で、不器用で、学習能力がなく、塩で溶けます。", "Despite the fears that one day the rats will inherit the World, thanks to the Etherwind it seems the snails have gotten a head start. Slow and dull, even the mightiest among them fears salt, garlic and butter. Still for those seeking a true challenge, one can hardly do worse than being a snail. Can you imagine the looks of others when you inch ever so slowly towards them?")
+			buff = lang3("カタツムリは非常に鈍い生き物です。彼らは脆く、非力で、不器用で、学習能力がなく、塩で溶けます。", "Despite the fears that one day the rats will inherit the World, thanks to the Etherwind it seems the snails have gotten a head start. Slow and dull, even the mightiest among them fears salt, garlic and butter. Still for those seeking a true challenge, one can hardly do worse than being a snail. Can you imagine the looks of others when you inch ever so slowly towards them?", "蜗牛是非常迟钝的生物。他们脆弱、无力、笨拙、没有学习能力，还会被盐溶化。")
 			ref1 = 174
 			ref2 = 174
 		}
@@ -2172,7 +2172,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("マンドレイク", cnven("mandrake"))
+			racename = lang(localText("マンドレイク", "曼德拉草"), cnven("mandrake"))
 			cpicref = xy2pic(10, 5)
 			return
 		}
@@ -2309,7 +2309,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("きのこ", cnven("mushroom"))
+			racename = lang(localText("きのこ", "蘑菇"), cnven("mushroom"))
 			cpicref = xy2pic(12, 5)
 			return
 		}
@@ -2377,7 +2377,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("コウモリ", cnven("bat"))
+			racename = lang(localText("コウモリ", "蝙蝠"), cnven("bat"))
 			cpicref = xy2pic(2, 6)
 			return
 		}
@@ -2446,7 +2446,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("エント", cnven("ent"))
+			racename = lang(localText("エント", "树精"), cnven("ent"))
 			cpicref = xy2pic(3, 6)
 			return
 		}
@@ -2514,12 +2514,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("リッチ", cnven("lich"))
+			racename = lang(localText("リッチ", "巫妖"), cnven("lich"))
 			cpicref = xy2pic(4, 6)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("リッチは高い知能と魔力を備えた不朽のアンデッドです。彼らは通常の種族よりも高いマナと瞑想の技術を得ますが、肉弾戦に耐え切れるほどの体力はありません。リッチは冷気と毒と強い暗黒への耐性を持っています。", "When a powerful magus grows near death, their desire to live on makes them attempt lichdom. Of the many who try every century, barely a handful succeed. Most fail and die, but some few partially make it, though the process robs them of much of their memories and skills. Their young \"age\" is their new \"life\" beginning anew, but they are patient. After all, they have all the time in the world now.")
+			buff = lang3("リッチは高い知能と魔力を備えた不朽のアンデッドです。彼らは通常の種族よりも高いマナと瞑想の技術を得ますが、肉弾戦に耐え切れるほどの体力はありません。リッチは冷気と毒と強い暗黒への耐性を持っています。", "When a powerful magus grows near death, their desire to live on makes them attempt lichdom. Of the many who try every century, barely a handful succeed. Most fail and die, but some few partially make it, though the process robs them of much of their memories and skills. Their young \"age\" is their new \"life\" beginning anew, but they are patient. After all, they have all the time in the world now.", "巫妖是拥有高智力与魔力的不朽不死者。他们能获得高于普通种族的法力与冥想技术，但没有足以承受肉搏战的体力。巫妖拥有冷气、毒与强暗黑抗性。")
 			ref1 = 202
 			ref2 = 202
 		}
@@ -2587,7 +2587,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("バクテリア", cnven("bacteria"))
+			racename = lang(localText("バクテリア", "细菌"), cnven("bacteria"))
 			cpicref = xy2pic(31, 13)
 			return
 		}
@@ -2656,7 +2656,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("幽霊", cnven("ghost"))
+			racename = lang(localText("幽霊", "幽灵"), cnven("ghost"))
 			cpicref = xy2pic(7, 6)
 			return
 		}
@@ -2729,7 +2729,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("精霊", cnven("spirit"))
+			racename = lang(localText("精霊", "精灵"), cnven("spirit"))
 			cpicref = xy2pic(8, 6)
 			return
 		}
@@ -2797,7 +2797,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("目", cnven("eye"))
+			racename = lang(localText("目", "眼"), cnven("eye"))
 			cpicref = xy2pic(9, 6)
 			return
 		}
@@ -2933,7 +2933,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ワスプ", cnven("wasp"))
+			racename = lang(localText("ワスプ", "黄蜂"), cnven("wasp"))
 			cpicref = xy2pic(12, 6)
 			return
 		}
@@ -3069,7 +3069,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("悪魔", cnven("imp"))
+			racename = lang(localText("悪魔", "恶魔"), cnven("imp"))
 			cpicref = xy2pic(14, 6)
 			return
 		}
@@ -3137,7 +3137,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("手", cnven("hand"))
+			racename = lang(localText("手", "手部"), cnven("hand"))
 			cpicref = xy2pic(15, 6)
 			return
 		}
@@ -3273,7 +3273,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("亜竜", cnven("drake"))
+			racename = lang(localText("亜竜", "亚龙"), cnven("drake"))
 			cpicref = xy2pic(2, 7)
 			return
 		}
@@ -3341,12 +3341,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ゴブリン", cnven("goblin"))
+			racename = lang(localText("ゴブリン", "哥布林"), cnven("goblin"))
 			cpicref = xy2pic(22, 6)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("ゴブリンは好戦的で獰猛な種族です。彼らは特筆するべき能力を持っておらず、またこれといった弱点もありません。ゴブリンははやや高い能力と、暗黒への耐性と、自然治癒の技術を持っています。また、採取スポットでより長く採取することができます。", "If Dwarves are the people of the earth, then the Goblins are the vermin. While clumsy and ugly, there are ever so many goblins about, and more every year. Their scrawny bodies heal quickly, and they love the taste of fish. Their beady little eyes miss little in the dark, and you never want to grapple with them, who knows what diseases you might get.")
+			buff = lang3("ゴブリンは好戦的で獰猛な種族です。彼らは特筆するべき能力を持っておらず、またこれといった弱点もありません。ゴブリンははやや高い能力と、暗黒への耐性と、自然治癒の技術を持っています。また、採取スポットでより長く採取することができます。", "If Dwarves are the people of the earth, then the Goblins are the vermin. While clumsy and ugly, there are ever so many goblins about, and more every year. Their scrawny bodies heal quickly, and they love the taste of fish. Their beady little eyes miss little in the dark, and you never want to grapple with them, who knows what diseases you might get.", "哥布林是好战而凶猛的种族。他们没有值得一提的能力，也没有特别明显的弱点。哥布林拥有略高的能力、暗黑抗性与自然治愈技术。此外，他们能在采集点采集更长时间。")
 			ref1 = 220
 			ref2 = 220
 		}
@@ -3478,7 +3478,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("鎧", cnven("armor"))
+			racename = lang(localText("鎧", "铠甲"), cnven("armor"))
 			cpicref = xy2pic(25, 6)
 			return
 		}
@@ -3547,7 +3547,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("メデューサ", cnven("medusa"))
+			racename = lang(localText("メデューサ", "美杜莎"), cnven("medusa"))
 			cpicref = xy2pic(26, 6)
 			return
 		}
@@ -3684,7 +3684,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("カルーン", cnven("karune"))
+			racename = lang(localText("カルーン", "卡伦"), cnven("karune"))
 			cpicref = xy2pic(21, 0)
 			return
 		}
@@ -3757,7 +3757,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("鳥人", cnven("harpy"))
+			racename = lang(localText("鳥人", "鸟人"), cnven("harpy"))
 			cpicref = xy2pic(29, 6)
 			return
 		}
@@ -3825,7 +3825,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ドラゴン", cnven("dragon"))
+			racename = lang(localText("ドラゴン", "龙"), cnven("dragon"))
 			cpicref = xy2pic(30, 6)
 			return
 		}
@@ -3893,7 +3893,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("恐竜", cnven("dinosaur"))
+			racename = lang(localText("恐竜", "恐龙"), cnven("dinosaur"))
 			cpicref = xy2pic(26, 11)
 			return
 		}
@@ -3961,7 +3961,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("幻獣", cnven("beast"))
+			racename = lang(localText("幻獣", "幻兽"), cnven("beast"))
 			cpicref = xy2pic(31, 6)
 			return
 		}
@@ -4097,12 +4097,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ゴーレム", cnven("golem"))
+			racename = lang(localText("ゴーレム", "魔像"), cnven("golem"))
 			cpicref = xy2pic(0, 7)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("ゴーレムは魔力により生命を与えられた物質です。ゴーレムは他の種族に比べ遥かに高い体力を持っています。その代償としてか、彼らのマナと速度は、通常よりも劣っています。ゴーレムには毒への強い耐性があり、また朦朧状態にならないという利点があります。", "While certainly not a natural creature, the flows of the Etherwind have ingrained into them a spark of sentience. Strong as a team of oxen, and as tough as the rock they were sculpted from, those are pretty much the only strengths of a Golem. The wizards that made them wanted only laborers, not poets. Still, a Golem can slowly get better, and thankfully they lack the wit to even become bored doing so.")
+			buff = lang3("ゴーレムは魔力により生命を与えられた物質です。ゴーレムは他の種族に比べ遥かに高い体力を持っています。その代償としてか、彼らのマナと速度は、通常よりも劣っています。ゴーレムには毒への強い耐性があり、また朦朧状態にならないという利点があります。", "While certainly not a natural creature, the flows of the Etherwind have ingrained into them a spark of sentience. Strong as a team of oxen, and as tough as the rock they were sculpted from, those are pretty much the only strengths of a Golem. The wizards that made them wanted only laborers, not poets. Still, a Golem can slowly get better, and thankfully they lack the wit to even become bored doing so.", "魔像是被魔力赋予生命的物质。魔像拥有远超其他种族的体力。或许作为代价，他们的法力与速度劣于通常水平。魔像拥有强毒抗性，且不会陷入朦胧状态。")
 			ref1 = 231
 			ref2 = 231
 		}
@@ -4166,7 +4166,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("鉱物", cnven("rock"))
+			racename = lang(localText("鉱物", "矿物"), cnven("rock"))
 			cpicref = xy2pic(23, 11)
 			return
 		}
@@ -4235,7 +4235,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ザナン", cnven("zanan"))
+			racename = lang(localText("ザナン", "泽纳恩"), cnven("zanan"))
 			cpicref = xy2pic(11, 0)
 			return
 		}
@@ -4381,7 +4381,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("駒", cnven("piece"))
+			racename = lang(localText("駒", "棋子"), cnven("piece"))
 			cpicref = xy2pic(13, 7)
 			return
 		}
@@ -4518,7 +4518,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("犬", cnven("dog"))
+			racename = lang(localText("犬", "狗"), cnven("dog"))
 			cpicref = xy2pic(23, 7)
 			return
 		}
@@ -4586,7 +4586,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ローラン", cnven("roran"))
+			racename = lang(localText("ローラン", "罗兰"), cnven("roran"))
 			cpicref = xy2pic(4, 0)
 			return
 		}
@@ -4659,7 +4659,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ねずみ", cnven("rat"))
+			racename = lang(localText("ねずみ", "老鼠"), cnven("rat"))
 			cpicref = xy2pic(24, 7)
 			return
 		}
@@ -4727,7 +4727,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("甲殻", cnven("shell"))
+			racename = lang(localText("甲殻", "甲壳"), cnven("shell"))
 			cpicref = xy2pic(25, 7)
 			return
 		}
@@ -4797,7 +4797,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("猫の神", cnven("catgod"))
+			racename = lang(localText("猫の神", "猫神"), cnven("catgod"))
 			cpicref = xy2pic(1, 6)
 			return
 		}
@@ -4865,7 +4865,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("機械の神", cnven("machinegod"))
+			racename = lang(localText("機械の神", "机械神"), cnven("machinegod"))
 			cpicref = xy2pic(19, 10)
 			return
 		}
@@ -4933,7 +4933,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("死霊の神", cnven("undeadgod"))
+			racename = lang(localText("死霊の神", "死灵神"), cnven("undeadgod"))
 			cpicref = xy2pic(20, 10)
 			return
 		}
@@ -5000,7 +5000,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("機械", cnven("machine"))
+			racename = lang(localText("機械", "机械"), cnven("machine"))
 			cpicref = xy2pic(6, 8)
 			return
 		}
@@ -5070,7 +5070,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ウィスプ", cnven("wisp"))
+			racename = lang(localText("ウィスプ", "鬼火"), cnven("wisp"))
 			cpicref = xy2pic(8, 8)
 			return
 		}
@@ -5138,7 +5138,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("鳥", cnven("bird"))
+			racename = lang(localText("鳥", "鸟"), cnven("bird"))
 			cpicref = xy2pic(10, 8)
 			return
 		}
@@ -5274,7 +5274,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("ケモビト", cnven("catsister"))
+			racename = lang(localText("ケモビト", "兽人"), cnven("catsister"))
 			cpicref = xy2pic(24, 10)
 			return
 		}
@@ -5342,12 +5342,12 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("カオスシェイプ", cnven("mutant"))
+			racename = lang(localText("カオスシェイプ", "混沌形态"), cnven("mutant"))
 			cpicref = xy2pic(3, 0)
 			return
 		}
 		if ( dbmode == DBMODE_REF_CM ) {
-			buff = lang("カオスシェイプについて分かっていることは、ほとんどありません。異形の人とも呼ばれる彼らは、かろうじて人の形を保っています。カオスシェイプは成長とともに新しい身体の部位を獲得しますが、何が生えてくるかは予測不可能です。", "A living warning of the perils of Gene-Engineering, Chaos, and why pregnant women should not be caught in the Etherwind, most mutants live short and pain-filled lives. Still, one in every thousand not only lives but thrives due to the changes wrought on them. Healing quickly due to their quickened blood, and at least starting out mostly human-like, Mutants are the proof that a third hand is always helpful.")
+			buff = lang3("カオスシェイプについて分かっていることは、ほとんどありません。異形の人とも呼ばれる彼らは、かろうじて人の形を保っています。カオスシェイプは成長とともに新しい身体の部位を獲得しますが、何が生えてくるかは予測不可能です。", "A living warning of the perils of Gene-Engineering, Chaos, and why pregnant women should not be caught in the Etherwind, most mutants live short and pain-filled lives. Still, one in every thousand not only lives but thrives due to the changes wrought on them. Healing quickly due to their quickened blood, and at least starting out mostly human-like, Mutants are the proof that a third hand is always helpful.", "关于混沌之形，所知甚少。他们也被称为异形之人，勉强维持着人形。混沌之形会随成长获得新的身体部位，但会长出什么无法预测。")
 			ref1 = 3
 			ref2 = 3
 			ref2 = 4
@@ -5414,7 +5414,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("イーク", cnven("yeek"))
+			racename = lang(localText("イーク", "伊克"), cnven("yeek"))
 			cpicref = xy2pic(15, 11)
 			return
 		}
@@ -5482,7 +5482,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("異星主", cnven("yith"))
+			racename = lang(localText("異星主", "异星主"), cnven("yith"))
 			cpicref = xy2pic(0, 13)
 			return
 		}
@@ -5550,7 +5550,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("神の化身", cnven("servant"))
+			racename = lang(localText("神の化身", "神之化身"), cnven("servant"))
 			cpicref = xy2pic(1, 0)
 			return
 		}
@@ -5626,7 +5626,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("馬", cnven("horse"))
+			racename = lang(localText("馬", "马"), cnven("horse"))
 			cpicref = xy2pic(31, 7)
 			return
 		}
@@ -5780,7 +5780,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("クイックリング", cnven("quickling"))
+			racename = lang(localText("クイックリング", "快灵"), cnven("quickling"))
 			cpicref = xy2pic(17, 8)
 			return
 		}
@@ -5849,7 +5849,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("メタル", cnven("metal"))
+			racename = lang(localText("メタル", "金属"), cnven("metal"))
 			cpicref = xy2pic(21, 7)
 			return
 		}
@@ -5918,7 +5918,7 @@
 			return
 		}
 		if ( dbmode == DBMODE_REF ) {
-			racename = lang("乗用機械", cnven("vehicle"))
+			racename = lang(localText("乗用機械", "乘坐机械"), cnven("vehicle"))
 			cpicref = xy2pic(9, 14)
 			return
 		}

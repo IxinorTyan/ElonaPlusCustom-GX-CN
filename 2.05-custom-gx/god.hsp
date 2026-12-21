@@ -6,7 +6,7 @@
 			txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_LOVE
 			snd SOUNDLIST_MIND000
 			txtef COLOR_YELLOW2
-			txt lang("今なら、神への祈りが特別なものをもたらすかもしれない！", " Now prayer to God may bring something special!")
+			txt lang3("今なら、神への祈りが特別なものをもたらすかもしれない！", " Now prayer to God may bring something special!", "现在向神祈祷，或许会带来特别的东西！")
 			await 500
 		}
 	}
@@ -17,7 +17,7 @@
 			txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_LIKE
 			snd SOUNDLIST_MIND000
 			txtef COLOR_YELLOW2
-			txt lang("今なら、神への祈りが特別なものをもたらすかもしれない！", " Now prayer to God may bring something special!")
+			txt lang3("今なら、神への祈りが特別なものをもたらすかもしれない！", " Now prayer to God may bring something special!", "现在向神祈祷，或许会带来特别的东西！")
 		}
 	}
 	if ( gdata(GDATA_GOD_RANK) == 0 ) {
@@ -27,12 +27,12 @@
 			txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_LIKE
 			snd SOUNDLIST_MIND000
 			txtef COLOR_YELLOW2
-			txt lang("今なら、神への祈りが特別なものをもたらすかもしれない！", " Now prayer to God may bring something special!")
+			txt lang3("今なら、神への祈りが特別なものをもたらすかもしれない！", " Now prayer to God may bring something special!", "现在向神祈祷，或许会带来特别的东西！")
 		}
 	}
 	if ( sdata(SKILL_NORMAL_FAITH, CHARA_PLAYER) * 100 < cdata(CDATA_PIETY, CHARA_PLAYER) ) {
 		txtnew
-		txt lang("あなたの信仰は既に限界まで高まっている。", "Your god becomes indifferent to your gift.")
+		txt lang3("あなたの信仰は既に限界まで高まっている。", "Your god becomes indifferent to your gift.", "你的信仰已提升至极限。")
 		return 0
 	}
 	cdata(CDATA_PIETY, CHARA_PLAYER) += modpiety_arg1 / (1 + (gdata(GDATA_AREA) == AREA_SHOW_HOUSE) * 9)
@@ -78,15 +78,15 @@
 
 *god_init
 	sdim godname, 20, 9
-	godname(0) = lang("無のエイス", "Eyth of Infidel")
-	godname(1) = lang("機械のマニ", "Mani of Machine")
-	godname(2) = lang("風のルルウィ", "Lulwy of Wind")
-	godname(3) = lang("元素のイツパロトル", "Itzpalt of Element")
-	godname(4) = lang("幸運のエヘカトル", "Ehekatl of Luck")
-	godname(5) = lang("地のオパートス", "Opatos of Earth")
-	godname(6) = lang("癒しのジュア", "Jure of Healing")
-	godname(7) = lang("収穫のクミロミ", "Kumiromi of Harvest")
-	godname(8) = lang("富のヤカテクト", "Yacatect of Wealth")
+	godname(0) = lang3("無のエイス", "Eyth of Infidel", "无之艾斯")
+	godname(1) = lang3("機械のマニ", "Mani of Machine", "机械之玛尼")
+	godname(2) = lang3("風のルルウィ", "Lulwy of Wind", "风之露露薇")
+	godname(3) = lang3("元素のイツパロトル", "Itzpalt of Element", "元素之伊茨帕罗特尔")
+	godname(4) = lang3("幸運のエヘカトル", "Ehekatl of Luck", "幸运之埃赫卡特尔")
+	godname(5) = lang3("地のオパートス", "Opatos of Earth", "大地之奥帕托斯")
+	godname(6) = lang3("癒しのジュア", "Jure of Healing", "治愈之朱亚")
+	godname(7) = lang3("収穫のクミロミ", "Kumiromi of Harvest", "收获之库米罗米")
+	godname(8) = lang3("富のヤカテクト", "Yacatect of Wealth", "财富之雅卡泰克特")
 	return
 
 *god_effect
@@ -267,62 +267,62 @@
 *god_detail
 	buff = " "
 	if ( inv(INV_ITEM_PARAM1, ci) == GOD_EYTH ) {
-		buff += lang("無畏無頼(自動:神に与えるあらゆるダメージを+40%)<p>", "Atheism (Passive: Increase all damage you<br>give to gods.)<p>")
+		buff += lang3("無畏無頼(自動:神に与えるあらゆるダメージを+40%)<p>", "Atheism (Passive: Increase all damage you<br>give to gods.)<p>", "无畏无赖(自动:对神造成的一切伤害+40%)<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_MANI ) {
-		buff = lang("マニは機械仕掛けの神です。マニを信仰した者は、機械に対する膨大な知識を得るほか、研ぎ澄まされた感覚により精密な攻撃が可能になります。<p><p>", "Mani is a clockwork god of machinery. Those faithful to Mani<br>receive immense knowledge of machines and learn a way to use them<br>effectively.<p>")
-		buff += lang("　捧げ物: 死体 / 銃器 / 機械<p>", "Offering: Corpses/Guns/Machinery<p>")
-		buff += lang("ボーナス: 器用 / 感覚 / 銃 / 治癒 / 探知 / 宝石細工 / 鍵開け / 大工<p>", "Bonus   : DEX/PER/Firearms/Healing/Detection/Jeweler/Lockpick/Carpentry<p>")
-		buff += lang("特殊能力: 精密攻撃(自動:与える物理ダメージを+20%)<p>", "Ability : Precise Strikes (Physical Damage +20%)<p>")
+		buff = lang3("マニは機械仕掛けの神です。マニを信仰した者は、機械に対する膨大な知識を得るほか、研ぎ澄まされた感覚により精密な攻撃が可能になります。<p><p>", "Mani is a clockwork god of machinery. Those faithful to Mani<br>receive immense knowledge of machines and learn a way to use them<br>effectively.<p>", "玛尼是机械之神。信仰玛尼者不仅能获得庞大的机械知识，还能凭借敏锐的感觉进行精密攻击。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 銃器 / 機械<p>", "Offering: Corpses/Guns/Machinery<p>", "　祭品: 尸体 / 枪械 / 机械<p>")
+		buff += lang3("ボーナス: 器用 / 感覚 / 銃 / 治癒 / 探知 / 宝石細工 / 鍵開け / 大工<p>", "Bonus   : DEX/PER/Firearms/Healing/Detection/Jeweler/Lockpick/Carpentry<p>", "加成: 灵巧 / 感知 / 枪械 / 治愈 / 探知 / 宝石加工 / 开锁 / 木工<p>")
+		buff += lang3("特殊能力: 精密攻撃(自動:与える物理ダメージを+20%)<p>", "Ability : Precise Strikes (Physical Damage +20%)<p>", "特殊能力: 精密攻击(自动:造成的物理伤害+20%)<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_LULWY ) {
-		buff = lang("ルルウィは風を司る女神です。ルルウィを信仰した者は、風の恩恵を受け素早く動くことが可能になります。<p><p>", "Lulwy is a goddess of wind. Those faithful to Lulwy receive<br>the blessing of wind and can move swiftly.<p>")
-		buff += lang("　捧げ物: 死体 / 弓/ 矢<p>", "Offering: Corpses/Bows/Arrows<p>")
-		buff += lang("ボーナス: 感覚 / 速度 / 弓 / クロスボウ / 隠密 / 魔道具<p>", "Bonus   : PER/SPD/Bow/Crossbow/Stealth/Magic Device<p>")
-		buff += lang("特殊能力: ルルウィの憑依(スキル:瞬間的に高速になる)<p>", "Ability : Lulwy's trick (Boosts your speed for a short time.)<p>")
+		buff = lang3("ルルウィは風を司る女神です。ルルウィを信仰した者は、風の恩恵を受け素早く動くことが可能になります。<p><p>", "Lulwy is a goddess of wind. Those faithful to Lulwy receive<br>the blessing of wind and can move swiftly.<p>", "露露薇是掌管风的女神。信仰露露薇者能获得风的恩惠，行动迅捷。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 弓/ 矢<p>", "Offering: Corpses/Bows/Arrows<p>", "　祭品: 尸体 / 弓 / 箭<p>")
+		buff += lang3("ボーナス: 感覚 / 速度 / 弓 / クロスボウ / 隠密 / 魔道具<p>", "Bonus   : PER/SPD/Bow/Crossbow/Stealth/Magic Device<p>", "加成: 感知 / 速度 / 弓 / 弩 / 潜行 / 魔道具<p>")
+		buff += lang3("特殊能力: ルルウィの憑依(スキル:瞬間的に高速になる)<p>", "Ability : Lulwy's trick (Boosts your speed for a short time.)<p>", "特殊能力: 露露薇附身(技能:瞬间高速化)<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_ITZPALT ) {
-		buff = lang("イツパロトルは元素を司る神です。イツパロトルを信仰した者は、魔力を大気から吸収し、元素に対する保護を受けることができます。<p><p>", "Itzpalt is a god of elements. Those faithful to Itzpalt are<br>protected from elemental damage and learn to absorb mana from<br>their surroundings.<p>")
-		buff += lang("　捧げ物: 死体 / 魔杖<p>", "Offering: Corpses/Rods<p>")
-		buff += lang("ボーナス: 魔力 / 瞑想 / 火炎耐性 / 冷気耐性 / 電撃耐性<p>", "Bonus   : MAG/Meditation/RES Fire/RES Cold/RES Lightning<p>")
-		buff += lang("特殊能力: 魔力の吸収(スキル:周囲の空気からマナを吸い出す)<p>", "Ability : Absorb magic power (Absorbs mana from the air.)<p>")
+		buff = lang3("イツパロトルは元素を司る神です。イツパロトルを信仰した者は、魔力を大気から吸収し、元素に対する保護を受けることができます。<p><p>", "Itzpalt is a god of elements. Those faithful to Itzpalt are<br>protected from elemental damage and learn to absorb mana from<br>their surroundings.<p>", "伊茨帕洛特尔是掌管元素的神。信仰伊茨帕洛特尔者能从大气中吸收魔力，并获得元素保护。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 魔杖<p>", "Offering: Corpses/Rods<p>", "　祭品: 尸体 / 魔杖<p>")
+		buff += lang3("ボーナス: 魔力 / 瞑想 / 火炎耐性 / 冷気耐性 / 電撃耐性<p>", "Bonus   : MAG/Meditation/RES Fire/RES Cold/RES Lightning<p>", "加成: 魔力 / 冥想 / 火焰抗性 / 寒冷抗性 / 电击抗性<p>")
+		buff += lang3("特殊能力: 魔力の吸収(スキル:周囲の空気からマナを吸い出す)<p>", "Ability : Absorb magic power (Absorbs mana from the air.)<p>", "特殊能力: 魔力吸收(技能:从周围空气中吸取法力)<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_EHEKATL ) {
-		buff = lang("エヘカトルは幸運の女神です。エヘカトルを信仰した者は、運を味方につけます。<p><p>", "Ehekatl is a goddess of luck. Those faithful to Ehekatl are<br>really lucky.<p><p>")
-		buff += lang("　捧げ物: 死体 / 魚<p>", "Offering: Corpses/Fish<p>")
-		buff += lang("ボーナス: 魅力 / 運 / 回避 / 魔力の限界 / 釣り/ 鍵開け<p>", "Bonus   : CHR/LUCK/Evasion/Magic Capacity/Fishing/Lockpick<p>")
-		buff += lang("特殊能力: エヘカトル流魔術(自動:マナの消費がランダムになる)<p>", "Ability : Ehekatl school of magic (Passive: randomize casting mana<br>cost.)<p>")
+		buff = lang3("エヘカトルは幸運の女神です。エヘカトルを信仰した者は、運を味方につけます。<p><p>", "Ehekatl is a goddess of luck. Those faithful to Ehekatl are<br>really lucky.<p><p>", "埃赫卡特尔是幸运女神。信仰埃赫卡特尔者能得幸运相伴。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 魚<p>", "Offering: Corpses/Fish<p>", "　祭品: 尸体 / 鱼<p>")
+		buff += lang3("ボーナス: 魅力 / 運 / 回避 / 魔力の限界 / 釣り/ 鍵開け<p>", "Bonus   : CHR/LUCK/Evasion/Magic Capacity/Fishing/Lockpick<p>", "加成: 魅力 / 幸运 / 闪避 / 魔力极限 / 钓鱼 / 开锁<p>")
+		buff += lang3("特殊能力: エヘカトル流魔術(自動:マナの消費がランダムになる)<p>", "Ability : Ehekatl school of magic (Passive: randomize casting mana<br>cost.)<p>", "特殊能力: 埃赫卡特尔流魔术(自动:法力消耗随机化)<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_OPATOS ) {
-		buff = lang("オパートスは大地の神です。オパートスを信仰した者は、高い防御力と破壊力を身につけます。<p><p>", "Opatos is a god of earth. Those faithful to Opatos have massive<br>strength and defense.<p><p>")
-		buff += lang("　捧げ物: 死体 / 鉱石<p>", "Offering: Corpses/Ores<p>")
-		buff += lang("ボーナス: 筋力 / 耐久 / 盾 / 重量挙げ / 採掘 / 魔道具<p>", "Bonus   : STR/CON/Shield/Weight Lifting/Mining/Magic Device<p>")
-		buff += lang("特殊能力: オパートスの甲殻(自動:あらゆる被ダメージを-10%)<p>", "Ability : Opatos' shell (Passive: Reduce any damage you<br>receive.)<p>")
+		buff = lang3("オパートスは大地の神です。オパートスを信仰した者は、高い防御力と破壊力を身につけます。<p><p>", "Opatos is a god of earth. Those faithful to Opatos have massive<br>strength and defense.<p><p>", "奥帕托斯是大地之神。信仰奥帕托斯者能获得高防御力与破坏力。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 鉱石<p>", "Offering: Corpses/Ores<p>", "　祭品: 尸体 / 矿石<p>")
+		buff += lang3("ボーナス: 筋力 / 耐久 / 盾 / 重量挙げ / 採掘 / 魔道具<p>", "Bonus   : STR/CON/Shield/Weight Lifting/Mining/Magic Device<p>", "加成: 力量 / 耐久 / 盾 / 举重 / 采矿 / 魔道具<p>")
+		buff += lang3("特殊能力: オパートスの甲殻(自動:あらゆる被ダメージを-10%)<p>", "Ability : Opatos' shell (Passive: Reduce any damage you<br>receive.)<p>", "特殊能力: 奥帕托斯之甲壳(自动:受到的一切伤害-10%)<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_JURE ) {
-		buff = lang("ジュアは癒しの女神です。ジュアを信仰した者は、傷ついた身体を癒すことができます。<p><p>", "Jure is a god of healing. Those faithful to Jure can heal wounds.<p><p>")
-		buff += lang("　捧げ物: 死体 / 花類<p>", "Offering: Corpses/Flowers<p>")
-		buff += lang("ボーナス: 意志 / 治癒 / 瞑想 / 解剖学 / 料理 / 魔道具 / 魔力の限界<p>", "Bonus   : WIL/Healing/Meditation/Anatomy/Cooking/Magic Device/Magic Capacity<p>")
-		buff += lang("特殊能力: ジュアの祈り(スキル:失った体力を回復)<p>", "Ability : Prayer of Jure (Heal yourself.)<p>")
+		buff = lang3("ジュアは癒しの女神です。ジュアを信仰した者は、傷ついた身体を癒すことができます。<p><p>", "Jure is a god of healing. Those faithful to Jure can heal wounds.<p><p>", "朱亚是治愈女神。信仰朱亚者能治愈受伤的身体。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 花類<p>", "Offering: Corpses/Flowers<p>", "　祭品: 尸体 / 花类<p>")
+		buff += lang3("ボーナス: 意志 / 治癒 / 瞑想 / 解剖学 / 料理 / 魔道具 / 魔力の限界<p>", "Bonus   : WIL/Healing/Meditation/Anatomy/Cooking/Magic Device/Magic Capacity<p>", "奖励：意志 / 治愈 / 冥想 / 解剖学 / 料理 / 魔道具 / 魔力极限<p>")
+		buff += lang3("特殊能力: ジュアの祈り(スキル:失った体力を回復)<p>", "Ability : Prayer of Jure (Heal yourself.)<p>", "特殊能力：朱亚的祈祷（技能：恢复失去的体力）<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_KUMIROMI ) {
-		buff = lang("クミロミは収穫の神です。クミロミを信仰した者は、大地の恵みを収穫し、それを加工する術を知ります。<p><p>", "Kumiromi is a god of harvest. Those faithful to Kumiromi receive<br>the blessings of nature.<p><p>")
-		buff += lang("　捧げ物: 死体 / 野菜<p>", "Offering: Corpses/Vegetables<p>")
-		buff += lang("ボーナス: 感覚 / 器用 / 習得 / 栽培 / 錬金術 / 裁縫 / 読書<p>", "Bonus   : PER/DEX/LER/Gardening/Alchemy/Tailoring/Literacy<p>")
-		buff += lang("特殊能力: 無限の活性力(自動：スタミナの自動回復増加)<p>", "Ability : Boundless vigor (Passive: Heal stamina turn by turn.)<p>")
+		buff = lang3("クミロミは収穫の神です。クミロミを信仰した者は、大地の恵みを収穫し、それを加工する術を知ります。<p><p>", "Kumiromi is a god of harvest. Those faithful to Kumiromi receive<br>the blessings of nature.<p><p>", "库米罗米是收获之神。信仰库米罗米者，将学会收获大地恩惠并将其加工的技术。<p><p>")
+		buff += lang3("　捧げ物: 死体 / 野菜<p>", "Offering: Corpses/Vegetables<p>", "　祭品：尸体 / 蔬菜<p>")
+		buff += lang3("ボーナス: 感覚 / 器用 / 習得 / 栽培 / 錬金術 / 裁縫 / 読書<p>", "Bonus   : PER/DEX/LER/Gardening/Alchemy/Tailoring/Literacy<p>", "奖励：感觉 / 灵巧 / 学习 / 栽培 / 炼金术 / 裁缝 / 读书<p>")
+		buff += lang3("特殊能力: 無限の活性力(自動：スタミナの自動回復増加)<p>", "Ability : Boundless vigor (Passive: Heal stamina turn by turn.)<p>", "特殊能力：无限活力（自动：体力自动回复增加）<p>")
 	}
 	if ( inv(INV_ITEM_GOD, ci) == GOD_YACATECT ) {
-		buff = lang("ヤカテクトは富の女神です。ヤカテクトを信仰した者は、高い交渉技術を身につけ莫大な富を築き上げます。<p><p>", "Yacatect is a god of wealth.<p><p>")
-		buff += lang("　捧げ物: 死体  / 首飾り / 指輪<p>", "Offering: Corpses/Accessories<p>")
-		buff += lang("ボーナス: 感覚 / 耐久 / 交渉 / 自然鑑定 / 旅歩き / 錬金術 / 投資<p>", "Bonus   : PER/CON/Negotiation/Sense Quality/Traveling/Alchemy/Investing<p>")
-		buff += lang("特殊能力: オールコレクション(自動：アイテムドロップ判定増加)<p>", "Ability : All collection (Passive: Increase chances of get loot.)<p>")
+		buff = lang3("ヤカテクトは富の女神です。ヤカテクトを信仰した者は、高い交渉技術を身につけ莫大な富を築き上げます。<p><p>", "Yacatect is a god of wealth.<p><p>", "雅卡泰克托是财富女神。信仰雅卡泰克托者，将掌握高超的交涉技巧并积累巨额财富。<p><p>")
+		buff += lang3("　捧げ物: 死体  / 首飾り / 指輪<p>", "Offering: Corpses/Accessories<p>", "　祭品：尸体 / 项链 / 戒指<p>")
+		buff += lang3("ボーナス: 感覚 / 耐久 / 交渉 / 自然鑑定 / 旅歩き / 錬金術 / 投資<p>", "Bonus   : PER/CON/Negotiation/Sense Quality/Traveling/Alchemy/Investing<p>", "奖励：感觉 / 耐久 / 交涉 / 自然鉴定 / 旅行 / 炼金术 / 投资<p>")
+		buff += lang3("特殊能力: オールコレクション(自動：アイテムドロップ判定増加)<p>", "Ability : All collection (Passive: Increase chances of get loot.)<p>", "特殊能力：全收集（自动：物品掉落判定增加）<p>")
 	}
 	return
 
 *god_select
 	if ( gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_LEVEL) == 179 ) {
 		txtef COLOR_PURPLE
-		txt lang("ここからでは神に届かないようだ…。", "It seems that it will not reach the god from here...")
+		txt lang3("ここからでは神に届かないようだ…。", "It seems that it will not reach the god from here...", "从这里似乎无法传达给神……")
 		goto *turn_end
 	}
 	cs = 0
@@ -337,17 +337,17 @@
 	chatesc = 2
 	if ( cdata(CDATA_GOD, CHARA_PLAYER) != GOD_EYTH ) {
 		if ( inv(INV_ITEM_GOD, ci) == GOD_EYTH ) {
-			s = lang("信仰を捨てる", "Abandon God")
+			s = lang3("信仰を捨てる", "Abandon God", "舍弃信仰")
 		}
 		else {
-			s = lang(godname(inv(INV_ITEM_GOD, ci)) + "に改宗する", "Convert to " + godname(inv(INV_ITEM_GOD, ci)))
+			s = lang(godname(inv(INV_ITEM_GOD, ci)) + localText("に改宗する", "改宗至"), "Convert to " + godname(inv(INV_ITEM_GOD, ci)))
 		}
 		chatList 0, s
 	}
 	else {
-		chatList 0, lang(godname(inv(INV_ITEM_GOD, ci)) + "を信仰する", "Believe in " + godname(inv(INV_ITEM_GOD, ci)))
+		chatList 0, lang(godname(inv(INV_ITEM_GOD, ci)) + localText("を信仰する", "信仰"), "Believe in " + godname(inv(INV_ITEM_GOD, ci)))
 	}
-	chatList 2, lang("やめる", "Cancel")
+	chatList 2, lang3("やめる", "Cancel", "取消")
 	snd SOUNDLIST_POP4
 	redraw 0
 	gsel 4
@@ -421,28 +421,28 @@
 		pos wx + 20, wy + 45
 		color 0, 0, 0
 		if ( inv(INV_ITEM_PARAM1, ci) == 1 ) {
-			bmes lang("「…機械に興味があるのか？」", "--- Are you... interested in machines? ---"), 155, 155, 155
+			bmes lang3("「…機械に興味があるのか？」", "--- Are you... interested in machines? ---", "「……你对机械感兴趣吗？」"), 155, 155, 155
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 2 ) {
-			bmes lang("「ノロマは死ぬ、ってことにようやく気づいたみたいね」", "--- Ahaha! Looks like you finally realized that slow is going to die! ---"), 155, 125, 205
+			bmes lang3("「ノロマは死ぬ、ってことにようやく気づいたみたいね」", "--- Ahaha! Looks like you finally realized that slow is going to die! ---", "「看来你终于明白，慢吞吞的家伙会死呢」"), 155, 125, 205
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 3 ) {
-			bmes lang("「研鑽せよ。元素は大いなる力を汝にもたらす」", "--- Elements will be your great power ---"), 255, 255, 205
+			bmes lang3("「研鑽せよ。元素は大いなる力を汝にもたらす」", "--- Elements will be your great power ---", "「钻研吧。元素将赐予你强大的力量」"), 255, 255, 205
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 4 ) {
-			bmes lang("「たらばがに、すき！！！」", "--- Mewmewmew! Coconut crab! ---"), 105, 255, 255
+			bmes lang3("「たらばがに、すき！！！」", "--- Mewmewmew! Coconut crab! ---", "「帝王蟹，最喜欢了！！！」"), 105, 255, 255
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 5 ) {
-			bmes lang("「フハハー！鍛えたボディは最後までお前の味方だっ」", "--- Muwahaha! A well-trained body will be your friend until the end! ---"), 255, 155, 105
+			bmes lang3("「フハハー！鍛えたボディは最後までお前の味方だっ」", "--- Muwahaha! A well-trained body will be your friend until the end! ---", "「哈哈哈！锻炼过的身体到最后都是你的伙伴」"), 255, 155, 105
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 6 ) {
-			bmes lang("「け、怪我を治してあげるって言ってんのよ…」", "--- I-I say that I will heal your wounds... ---"), 255, 255, 255
+			bmes lang3("「け、怪我を治してあげるって言ってんのよ…」", "--- I-I say that I will heal your wounds... ---", "「我、我说要帮你治疗伤口啦……」"), 255, 255, 255
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 7 ) {
-			bmes lang("「僕、活力…与える…から」", "--- I give...vitality... ---"), 105, 255, 105
+			bmes lang3("「僕、活力…与える…から」", "--- I give...vitality... ---", "「我、会给你……活力……的」"), 105, 255, 105
 		}
 		if ( inv(INV_ITEM_PARAM1, ci) == 8 ) {
-			bmes lang("「何するにしても資産は有ったほうがええやろ？ウチの出番やん！」", "--- Yeah~! No matter what you do, it's better to have property, right? ---"), 255, 155, 255
+			bmes lang3("「何するにしても資産は有ったほうがええやろ？ウチの出番やん！」", "--- Yeah~! No matter what you do, it's better to have property, right? ---", "「不管做什么，有资产总归好一些吧？该我出场了！」"), 255, 155, 255
 		}
 	}
 	gmesx = HIGHDPI_X(wx + 23)
@@ -557,7 +557,7 @@
 		if ( cdata(CDATA_GOD, CHARA_PLAYER) != GOD_EYTH ) {
 			mode = MODELIST_TXT_ADV
 			txtef COLOR_PURPLE
-			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "は激怒した。", godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " is enraged.")
+			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("は激怒した。", "勃然大怒。"), godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " is enraged.")
 			txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_BETRAY
 			redraw 1
 			efid = SKILL_SPACT_PUNISHMENT
@@ -587,7 +587,7 @@
 	gdata(GDATA_FLAG_TRUCE_GROUND_SUMMONING) = 1
 	if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_EYTH ) {
 		txtef COLOR_YELLOW
-		txt lang("あなたは今や無信仰者だ。", "You are an unbeliever now.")
+		txt lang3("あなたは今や無信仰者だ。", "You are an unbeliever now.", "你现在是无信仰者。")
 	}
 	else {
 		animeid = ANIMATION_HOLY
@@ -595,7 +595,7 @@
 		gosub *anime
 		snd SOUNDLIST_COMPLETE1
 		txtef COLOR_YELLOW
-		txt lang("あなたは今や" + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "の信者だ！", "You become a follower of " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "!")
+		txt lang(localText("あなたは今や", "你现在是") + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("の信者だ！", "的信徒！"), "You become a follower of " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "!")
 		if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_ITZPALT ) {
 			spact(SKILL_SPACT_ABSORB_MAGIC - STARTING_SKILL_SPACT) = 1
 		}
@@ -613,32 +613,32 @@
 
 *god_pray
 	if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_EYTH ) {
-		txt lang(name(CHARA_PLAYER) + "は神を信仰していないが、試しに祈ってみた。", "You don't believe in the gods.")
+		txt lang(name(CHARA_PLAYER) + localText("は神を信仰していないが、試しに祈ってみた。", "并不信仰神，但试着祈祷了一下。"), "You don't believe in the gods.")
 		goto *turn_end
 	}
 	txtnew
-	txt lang("あなたの神に祈りを乞う？", "Really pray to your god?")
+	txt lang3("あなたの神に祈りを乞う？", "Really pray to your god?", "要向你的神祈求吗？")
 	promptYesNo
 	if ( rtval != 0 ) {
 		gosub *screen_draw
 		goto *pc_turn
 	}
-	txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "に祈った。", "You pray to " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + ".")
+	txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("に祈った。", "向祈祷了。"), "You pray to " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + ".")
 	if ( cdata(CDATA_PIETY, CHARA_PLAYER) < 200 | cdata(CDATA_PRAY, CHARA_PLAYER) < 1000 ) {
 		txtmore
-		txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "はあなたに無関心だ。", godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " is indifferent to you.")
+		txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("はあなたに無関心だ。", "对你漠不关心。"), godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " is indifferent to you.")
 		goto *turn_end
 	}
 	if ( gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_LEVEL) == 179 ) {
 		if ( gdata(GDATA_FLAG_MAIN) < 845 ) {
 			txtef COLOR_PURPLE
 			txtmore
-			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "の助けも、ここに届かないようだ…。", "" + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "'s help does not seem to reach here...")
+			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("の助けも、ここに届かないようだ…。", "的帮助似乎也传不到这里……。"), "" + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "'s help does not seem to reach here...")
 		}
 		if ( gdata(GDATA_FLAG_MAIN) >= 845 & gdata(GDATA_FLAG_MAIN) < 900 ) {
 			txtef COLOR_PURPLE
 			txtmore
-			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "も、今は余裕がないようだ…。", "It seems that not even " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " can afford to help you right now...")
+			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("も、今は余裕がないようだ…。", "似乎也自顾不暇……。"), "It seems that not even " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " can afford to help you right now...")
 		}
 		goto *turn_end
 	}
@@ -670,7 +670,7 @@
 						p++
 						if ( p + gdata(GDATA_ACTIVE_GOD_PETS) >= sdata(SKILL_NORMAL_FAITH, CHARA_PLAYER) / 10 ) {
 							f = 1
-							txt lang("今の信仰スキルではこれ以上神の使徒は仲間にできない。", "With your current faith skill, you are unable to befriend any more god pets.")
+							txt lang3("今の信仰スキルではこれ以上神の使徒は仲間にできない。", "With your current faith skill, you are unable to befriend any more god pets.", "以现在的信仰技能，无法再让神的使徒成为同伴。")
 							break
 						}
 					}
@@ -679,12 +679,12 @@
 			if ( f == 0 ) {
 				if ( get_freeally() == 0 ) {
 					f = 1
-					txt lang("仲間が一杯で、神からの贈り物を受け取ることができなかった。", "Your party is full. The gift is reserved.")
+					txt lang3("仲間が一杯で、神からの贈り物を受け取ることができなかった。", "Your party is full. The gift is reserved.", "同伴已满，无法接收神的礼物。")
 				}
 			}
 			if ( f ) {
 				txtmore
-				txt lang("この贈り物を諦める？", "Do you want to decline this gift?")
+				txt lang3("この贈り物を諦める？", "Do you want to decline this gift?", "要放弃这份礼物吗？")
 				promptYesNo
 				if ( rtval == 0 ) {
 					gdata(GDATA_GOD_RANK)++
@@ -697,35 +697,35 @@
 			txtmore
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_MANI ) {
 				dbid = CREATURE_ID_ANDROID
-				txt lang("このアンドロイドは恐ろしく頑丈なようだ。", "This android appears to be incredibly durable.")
+				txt lang3("このアンドロイドは恐ろしく頑丈なようだ。", "This android appears to be incredibly durable.", "这个机器人似乎异常坚固。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_LULWY ) {
 				dbid = CREATURE_ID_BLACK_ANGEL
-				txt lang("この黒天使はブーストした時に恐るべき力を発揮するようだ。", "This black angel shows enormous strength when boosting.")
+				txt lang3("この黒天使はブーストした時に恐るべき力を発揮するようだ。", "This black angel shows enormous strength when boosting.", "这个黑天使在加速时似乎能发挥可怕的力量。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_ITZPALT ) {
 				dbid = CREATURE_ID_EXILE
-				txt lang("この追放者は連続矢魔法を使えるようだ。", "This exile can cast several spells in a raw.")
+				txt lang3("この追放者は連続矢魔法を使えるようだ。", "This exile can cast several spells in a raw.", "这个流放者似乎能使用连射箭魔法。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_EHEKATL ) {
 				dbid = CREATURE_ID_BLACK_CAT
-				txt lang("この猫に舐められた武具は、エヘカトルの祝福を授かるようだ。祝福を受けた武具にはエンチャントが一つ付与される。", "Weapons and armor licked by this cat receive a blessing of Ehekatl which adds an extra enchantment.")
+				txt lang3("この猫に舐められた武具は、エヘカトルの祝福を授かるようだ。祝福を受けた武具にはエンチャントが一つ付与される。", "Weapons and armor licked by this cat receive a blessing of Ehekatl which adds an extra enchantment.", "被这只猫舔过的武具似乎会获得埃赫卡特尔的祝福。受祝福的武具会被赋予一项附魔。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_OPATOS ) {
 				dbid = CREATURE_ID_GOLDEN_KNIGHT
-				txt lang("この騎士はある程度重いものをもたせても文句をいわないようだ。", "This knight can hold really heavy stuff for you.")
+				txt lang3("この騎士はある程度重いものをもたせても文句をいわないようだ。", "This knight can hold really heavy stuff for you.", "这个骑士即使让他携带相当重的东西似乎也不会抱怨。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_JURE ) {
 				dbid = CREATURE_ID_DEFENDER
-				txt lang("この防衛者は致死ダメージを受けた仲間をレイハンドで回復できるようだ。レイハンドは眠るたびに再使用可能になる。", "This defender can use Lay on hand to heal a deadly wounded ally. The ability becomes re-useable after sleeping.")
+				txt lang3("この防衛者は致死ダメージを受けた仲間をレイハンドで回復できるようだ。レイハンドは眠るたびに再使用可能になる。", "This defender can use Lay on hand to heal a deadly wounded ally. The ability becomes re-useable after sleeping.", "这个防卫者似乎能用雷之手治疗受到致命伤害的同伴。雷之手每次睡眠后可再次使用。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_KUMIROMI ) {
 				dbid = CREATURE_ID_CUTE_FAIRY
-				txt lang("この妖精は食後に種を吐き出すようだ。一度種を吐き出した後は睡眠をとるまで再度出すことはない。", "This fairy generates a seed after eating. The ability becomes re-useable after sleeping.")
+				txt lang3("この妖精は食後に種を吐き出すようだ。一度種を吐き出した後は睡眠をとるまで再度出すことはない。", "This fairy generates a seed after eating. The ability becomes re-useable after sleeping.", "这个妖精似乎会在进食后吐出种子。吐过一次种子后，直到睡眠为止都不会再次吐出。")
 			}
 			if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_YACATECT ) {
 				dbid = CREATURE_ID_GOOSE
-				txt lang("このガチョウはおなかいっぱい食べさせるとプラチナの卵を産むようだ。一度プラチナを産んだ後は睡眠をとるまで再度産むことはない。", "This goose lay platinum after eating. The ability becomes re-useable after sleeping.")
+				txt lang3("このガチョウはおなかいっぱい食べさせるとプラチナの卵を産むようだ。一度プラチナを産んだ後は睡眠をとるまで再度産むことはない。", "This goose lay platinum after eating. The ability becomes re-useable after sleeping.", "这只鹅似乎只要喂饱就会产下铂金蛋。产过一次铂金后，直到睡眠为止都不会再次产下。")
 			}
 			flt
 			novoidlv = 1
@@ -849,7 +849,7 @@
 				if ( cdata(CDATA_GOD, CHARA_PLAYER) != GOD_EYTH ) {
 					if ( gdata(GDATA_FLAG_TRUCE_GROUND_SUMMONING) == 0 ) {
 						txtef COLOR_GREEN
-						txt lang("あなたの祈りが神を呼び寄せた！", "Your prayers have summoned your god.")
+						txt lang3("あなたの祈りが神を呼び寄せた！", "Your prayers have summoned your god.", "你的祈祷引来了神！")
 						if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_MANI ) {
 							dbid = CREATURE_ID_MANI
 							gdata(GDATA_FLAG_TRUCE_GROUND_SUMMONING) = CREATURE_ID_MANI
@@ -896,16 +896,16 @@
 *god_offer
 	if ( gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_LEVEL) == 179 ) {
 		txtef COLOR_PURPLE
-		txt lang("ここからでは神に届かないようだ…。", "It seems that it will not reach your god from here...")
+		txt lang3("ここからでは神に届かないようだ…。", "It seems that it will not reach your god from here...", "从这里似乎无法传达给神……")
 		goto *turn_end
 	}
 	if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_EYTH ) {
-		txt lang("あなたは神を信仰していないが、試しに捧げてみた。", "You don't believe in the gods.")
+		txt lang3("あなたは神を信仰していないが、試しに捧げてみた。", "You don't believe in the gods.", "你并未信仰神，但还是试着献上了供品。")
 		goto *turn_end
 	}
 	rowact_item ci
 	item_separate ci
-	txt lang("あなたは" + itemname(ci) + "を" + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "に捧げ、その名を唱えた。", "You put " + itemname(ci) + " on the altar and mutter the name of " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + ".")
+	txt lang(localText("あなたは", "你") + itemname(ci) + localText("を", "把") + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("に捧げ、その名を唱えた。", "向{xxx}献上，并念诵了其名。"), "You put " + itemname(ci) + " on the altar and mutter the name of " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + ".")
 	snd SOUNDLIST_OFFER2
 	animeid = ANIMATION_OFFER
 	tc = CHARA_PLAYER
@@ -936,10 +936,10 @@
 		f = 0
 		if ( inv(INV_ITEM_GOD, ti) == GOD_EYTH ) {
 			f = 1
-			txt lang("異世界で、" + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "が空白の祭壇の権利を主張した。", godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " claims the empty altar.")
+			txt lang(localText("異世界で、", "在异世界，") + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("が空白の祭壇の権利を主張した。", "主张了空白祭坛的权利。"), godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " claims the empty altar.")
 		}
 		else {
-			txt lang("異様な霧が現れ、" + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "と" + godname(inv(INV_ITEM_GOD, ti)) + "の幻影がせめぎあった。", "Strange fogs surround all over the place. You see shadows of " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " and " + godname(inv(INV_ITEM_GOD, ti)) + " make a fierce dance.")
+			txt lang(localText("異様な霧が現れ、", "诡异的雾出现，") + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("と", "与") + godname(inv(INV_ITEM_GOD, ti)) + localText("の幻影がせめぎあった。", "的幻影相互争斗。"), "Strange fogs surround all over the place. You see shadows of " + godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " and " + godname(inv(INV_ITEM_GOD, ti)) + " make a fierce dance.")
 			if ( rnd(17) <= i ) {
 				f = 1
 			}
@@ -955,15 +955,15 @@
 			gosub *anime
 			snd SOUNDLIST_PRAY2
 			if ( inv(INV_ITEM_GOD, ti) != GOD_EYTH ) {
-				txt lang("あなたの神の幻影は、次第に色濃くなった。", "The shadow of your god slowly gets bolder.")
+				txt lang3("あなたの神の幻影は、次第に色濃くなった。", "The shadow of your god slowly gets bolder.", "你的神的幻影逐渐变得浓郁。")
 			}
 			txtef COLOR_YELLOW
-			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + "は" + itemname(ti) + "を支配した。", godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " takes over the altar.")
+			txt lang(godname(cdata(CDATA_GOD, CHARA_PLAYER)) + localText("は", "是") + itemname(ti) + localText("を支配した。", "支配了。"), godname(cdata(CDATA_GOD, CHARA_PLAYER)) + " takes over the altar.")
 			txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_TAKE_OVER
 			inv(INV_ITEM_GOD, ti) = cdata(CDATA_GOD, CHARA_PLAYER)
 		}
 		else {
-			txt lang(godname(inv(INV_ITEM_GOD, ti)) + "は祭壇を守りきった。", godname(inv(INV_ITEM_GOD, ti)) + " keeps the altar.")
+			txt lang(godname(inv(INV_ITEM_GOD, ti)) + localText("は祭壇を守りきった。", "守住了祭坛。"), godname(inv(INV_ITEM_GOD, ti)) + " keeps the altar.")
 			txtgod inv(INV_ITEM_GOD, ti), GOD_TEXT_TAKE_OVER_FAIL
 			gosub *god_punish
 		}
@@ -973,33 +973,33 @@
 		repeat 1
 			if ( i == 60 ) {
 				if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_EHEKATL ) {
-					txt lang(itemname(ci) + "はまばゆく輝いて消え、四つ葉のクローバーがふってきた。", itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " brightly and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ". A four-leaved clover falls onto the altar.")
+					txt lang(itemname(ci) + localText("はまばゆく輝いて消え、四つ葉のクローバーがふってきた。", "闪耀着消失，四叶草纷纷落下。"), itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " brightly and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ". A four-leaved clover falls onto the altar.")
 					txtef COLOR_YELLOW
-					txt lang("「たらばがに？…たらばがに！！！！！」", cnvtalk("Coconut crab?.. Coconut crab!!!!"))
+					txt lang(localText("「たらばがに？…たらばがに！！！！！」", "「帝王蟹？…帝王蟹！！！！！」"), cnvtalk("Coconut crab?.. Coconut crab!!!!"))
 					break
 				}
 				if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_JURE ) {
-					txt lang(itemname(ci) + "はまばゆく輝いて消え、四つ葉のクローバーがふってきた。", itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " brightly and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ". A four-leaved clover falls onto the altar.")
+					txt lang(itemname(ci) + localText("はまばゆく輝いて消え、四つ葉のクローバーがふってきた。", "闪耀着消失，四叶草纷纷落下。"), itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " brightly and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ". A four-leaved clover falls onto the altar.")
 					txtef COLOR_YELLOW
-					txt lang("「わぁっ♪………な、何よ！？別に喜んでいるわけじゃないから！」", cnvtalk("I'm glad....j-just a little!!"))
+					txt lang(localText("「わぁっ♪………な、何よ！？別に喜んでいるわけじゃないから！」", "「哇♪………什、什么啊！？我才没有高兴呢！」"), cnvtalk("I'm glad....j-just a little!!"))
 					break
 				}
 			}
 			if ( i >= 15 ) {
-				txt lang(itemname(ci) + "はまばゆく輝いて消えた。", itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " brightly and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ".")
+				txt lang(itemname(ci) + localText("はまばゆく輝いて消えた。", "{xxx}闪耀着光芒消失了。"), itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " brightly and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ".")
 				txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_OFFER_GREAT
 				break
 			}
 			if ( i >= 10 ) {
-				txt lang(itemname(ci) + "は輝いて消え、三つ葉のクローバーがふってきた。", itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " for a moment and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ". A three-leaved clover falls from the altar.")
+				txt lang(itemname(ci) + localText("は輝いて消え、三つ葉のクローバーがふってきた。", "闪耀着消失，三叶草纷纷落下。"), itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " for a moment and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ". A three-leaved clover falls from the altar.")
 				break
 			}
 			if ( i >= 5 ) {
-				txt lang(itemname(ci) + "は一瞬輝いて消えた。", itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " for a moment and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ".")
+				txt lang(itemname(ci) + localText("は一瞬輝いて消えた。", "一瞬间闪耀后消失了。"), itemname(ci) + " shine" + _s2(inv(INV_ITEM_NUM, ci)) + " for a moment and disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ".")
 				break
 			}
 			if ( i >= 1 ) {
-				txt lang(itemname(ci) + "は消えた。", itemname(ci) + " disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ".")
+				txt lang(itemname(ci) + localText("は消えた。", "消失了。"), itemname(ci) + " disappear" + _s2(inv(INV_ITEM_NUM, ci)) + ".")
 				break
 			}
 		loop

@@ -7,6 +7,7 @@ obj
 *.exe
 error.txt
 assets/
+/.local/
 start.hsp
 TAGS
 $

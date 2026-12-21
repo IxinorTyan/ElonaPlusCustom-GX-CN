@@ -56,7 +56,7 @@
 		}
 	loop
 	if ( promptmax == 0 ) {
-		txt lang("autopick.txtは見つかりませんでした。作成する？", "There's no autopick.txt for this save. Create one?")
+		txt lang3("autopick.txtは見つかりませんでした。作成する？", "There's no autopick.txt for this save. Create one?", "未找到 autopick.txt。要创建吗？")
 		promptYesNo
 		if ( rtval == 0 ) {
 			AutoPickWriteDefaultSettingsFile
@@ -71,7 +71,7 @@
 	}
 	else {
 		if ( promptmax > 1 ) {
-			txt lang("どのファイルを再読み込みする？", "Which autopickup file do you want to load?")
+			txt lang3("どのファイルを再読み込みする？", "Which autopickup file do you want to load?", "要重新加载哪个文件？")
 			val = promptx, prompty, 220, 1
 			gosub *prompt_key
 			if ( rtval == (-1) ) {
@@ -85,10 +85,10 @@
 	}
 	AutoPickLoadSettingsFile rtval
 	if ( rtval == 0 ) {
-		txt lang("autopick.txtを再読み込みした。", "Reloaded autopick.txt.")
+		txt lang3("autopick.txtを再読み込みした。", "Reloaded autopick.txt.", "已重新加载 autopick.txt。")
 	}
 	else {
-		txt lang("autopick_" + rtval + ".txtを再読み込みした。", "Reloaded autopick_" + rtval + ".txt.")
+		txt lang("autopick_" + rtval + localText(".txtを再読み込みした。", "已重新读取.txt。"), "Reloaded autopick_" + rtval + ".txt.")
 	}
 	await 200
 	gosub *screen_draw
@@ -147,42 +147,42 @@
 			s = " " + s + " "
 			if ( instr(s, 0, lang("すべての", " all ")) != (-1) ) {
 				p(1) = 1
-				delstr s, lang("すべての", " all ")
-				sreplace s, s, lang("すべての", " all "), " "
+				delstr s, lang3("すべての", " all ", "所有")
+				sreplace s, s, lang3("すべての", " all ", "所有"), " "
 			}
 			if ( instr(s, 0, lang("名称不明の", " unknown ")) != (-1) ) {
 				if ( inv(INV_ITEM_KNOWN, cnt2) != ITEM_KNOWN_NONE ) {
 					continue
 				}
-				sreplace s, s, lang("名称不明の", " unknown "), " "
+				sreplace s, s, lang3("名称不明の", " unknown ", "名称不明的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("鑑定段階1の", " name identified ")) != (-1) ) {
 				if ( inv(INV_ITEM_KNOWN, cnt2) != ITEM_KNOWN_NAME ) {
 					continue
 				}
-				sreplace s, s, lang("鑑定段階1の", " name identified "), " "
+				sreplace s, s, lang3("鑑定段階1の", " name identified ", "鉴定阶段1的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("鑑定段階2の", " quality identified ")) != (-1) ) {
 				if ( inv(INV_ITEM_KNOWN, cnt2) != ITEM_KNOWN_QUALITY ) {
 					continue
 				}
-				sreplace s, s, lang("鑑定段階2の", " quality identified "), " "
+				sreplace s, s, lang3("鑑定段階2の", " quality identified ", "鉴定阶段2的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("鑑定段階3の", " fully identified ")) != (-1) ) {
 				if ( inv(INV_ITEM_KNOWN, cnt2) != ITEM_KNOWN_FULL ) {
 					continue
 				}
-				sreplace s, s, lang("鑑定段階3の", " fully identified "), " "
+				sreplace s, s, lang3("鑑定段階3の", " fully identified ", "鉴定阶段3的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("無価値の", " worthless ")) != (-1) ) {
 				if ( inv(INV_ITEM_VALUE, cnt2) > 10 ) {
 					continue
 				}
-				sreplace s, s, lang("無価値の", " worthless "), " "
+				sreplace s, s, lang3("無価値の", " worthless ", "无价值的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("腐った", " rotten ")) != (-1) ) {
@@ -192,7 +192,7 @@
 				if ( inv(INV_ITEM_PARAM3, cnt2) >= 0 ) {
 					continue
 				}
-				sreplace s, s, lang("腐った", " rotten "), " "
+				sreplace s, s, lang3("腐った", " rotten ", "腐烂的"), " "
 				p(1) = 1
 			}
 			// if ( instr(s, 0, lang("腐りきった", " zombie ")) != (-1) ) {
@@ -222,7 +222,7 @@
 				if ( inv(INV_ITEM_PARAM1, cnt2) != 0 ) {
 					continue
 				}
-				sreplace s, s, lang("空っぽの", " empty "), " "
+				sreplace s, s, lang3("空っぽの", " empty ", "空的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("粗悪な", " bad ")) != (-1) ) {
@@ -232,7 +232,7 @@
 				if ( inv(INV_ITEM_QUALITY, cnt2) != FIX_QUALITY_BAD ) {
 					continue
 				}
-				sreplace s, s, lang("粗悪な", " bad "), " "
+				sreplace s, s, lang3("粗悪な", " bad ", "劣质的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("良質な", " good ")) != (-1) ) {
@@ -242,7 +242,7 @@
 				if ( inv(INV_ITEM_QUALITY, cnt2) != FIX_QUALITY_GOOD ) {
 					continue
 				}
-				sreplace s, s, lang("良質な", " good "), " "
+				sreplace s, s, lang3("良質な", " good ", "良质的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("高品質な", " great ")) != (-1) ) {
@@ -252,7 +252,7 @@
 				if ( inv(INV_ITEM_QUALITY, cnt2) != FIX_QUALITY_GREAT ) {
 					continue
 				}
-				sreplace s, s, lang("高品質な", " great "), " "
+				sreplace s, s, lang3("高品質な", " great ", "高品质的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("奇跡の", " miracle ")) != (-1) ) {
@@ -262,7 +262,7 @@
 				if ( inv(INV_ITEM_QUALITY, cnt2) != FIX_QUALITY_MIRACLE ) {
 					continue
 				}
-				sreplace s, s, lang("奇跡の", " miracle "), " "
+				sreplace s, s, lang3("奇跡の", " miracle ", "奇迹的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("神器の", " godly ")) != (-1) ) {
@@ -272,7 +272,7 @@
 				if ( inv(INV_ITEM_QUALITY, cnt2) != FIX_QUALITY_GODLY ) {
 					continue
 				}
-				sreplace s, s, lang("神器の", " godly "), " "
+				sreplace s, s, lang3("神器の", " godly ", "神器的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("特別な", " special ")) != (-1) ) {
@@ -282,7 +282,7 @@
 				if ( inv(INV_ITEM_QUALITY, cnt2) != FIX_QUALITY_UNIQUE ) {
 					continue
 				}
-				sreplace s, s, lang("特別な", " special "), " "
+				sreplace s, s, lang3("特別な", " special ", "特别的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("貴重な", " precious ")) != (-1) ) {
@@ -292,7 +292,7 @@
 				if ( ibit(ITEM_BIT_PRECIOUS, cnt2) != TRUE ) {
 					continue
 				}
-				sreplace s, s, lang("貴重な", " precious "), " "
+				sreplace s, s, lang3("貴重な", " precious ", "贵重的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("祝福された", " blessed ")) != (-1) ) {
@@ -302,7 +302,7 @@
 				if ( inv(INV_ITEM_STATUS, cnt2) != ITEM_STATUS_BLESSED ) {
 					continue
 				}
-				sreplace s, s, lang("祝福された", " blessed "), " "
+				sreplace s, s, lang3("祝福された", " blessed ", "被祝福的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("呪われていない", " uncursed ")) != (-1) ) {
@@ -312,7 +312,7 @@
 				if ( inv(INV_ITEM_STATUS, cnt2) != ITEM_STATUS_NORMAL ) {
 					continue
 				}
-				sreplace s, s, lang("呪われていない", " uncursed "), " "
+				sreplace s, s, lang3("呪われていない", " uncursed ", "未被诅咒的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("呪われた", " cursed ")) != (-1) ) {
@@ -322,7 +322,7 @@
 				if ( inv(INV_ITEM_STATUS, cnt2) != ITEM_STATUS_CURSED ) {
 					continue
 				}
-				sreplace s, s, lang("呪われた", " cursed "), " "
+				sreplace s, s, lang3("呪われた", " cursed ", "被诅咒的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("堕落した", " doomed ")) != (-1) ) {
@@ -332,21 +332,21 @@
 				if ( inv(INV_ITEM_STATUS, cnt2) != ITEM_STATUS_DOOMED ) {
 					continue
 				}
-				sreplace s, s, lang("堕落した", " doomed "), " "
+				sreplace s, s, lang3("堕落した", " doomed ", "堕落的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("生きている", " alive ")) != (-1) ) {
 				if ( ibit(ITEM_BIT_ALIVE, cnt2) != TRUE ) {
 					continue
 				}
-				sreplace s, s, lang("生きている", " alive "), " "
+				sreplace s, s, lang3("生きている", " alive ", "活着的"), " "
 				p(1) = 1
 			}
 			if ( instr(s, 0, lang("進化", " evolution ")) != (-1) ) {
 				if ( inv(INV_ITEM_EFFECT, cnt2) != EFFECT_EVOLUTION_ITEM ) {
 					continue
 				}
-				sreplace s, s, lang("進化", " evolution "), " "
+				sreplace s, s, lang3("進化", " evolution ", "进化"), " "
 				p(1) = 1
 			}
 			s = strtrim(s, 0, 32)
@@ -562,7 +562,7 @@
 					if ( ibit(ITEM_BIT_PRECIOUS, cnt2) == FALSE | instr(buff, 0, "!!") != (-1) ) {
 						if ( locvar_autopick_prompt ) { ; Prompting (?)
 							if ( cnt3 == 0 ) {
-								txt lang(itemname(cnt2) + "を破壊する？", "Destroy " + itemname(cnt2) + "?")
+								txt lang(itemname(cnt2) + localText("を破壊する？", "要破坏吗？"), "Destroy " + itemname(cnt2) + "?")
 								promptl(0, 0) = stryes, "y", "0"
 								promptl(0, 1) = strno, "n", "1"
 								promptmax = 2
@@ -574,7 +574,7 @@
 								}
 							}
 							else {
-								txt lang(name(cnt3) + "に" + itemname(cnt2) + "を破壊してもらう？", "Let " + name(cnt3) + " destroy " + itemname(cnt2) + "?")
+								txt lang(name(cnt3) + localText("に", "对") + itemname(cnt2) + localText("を破壊してもらう？", "要让人破坏吗？"), "Let " + name(cnt3) + " destroy " + itemname(cnt2) + "?")
 								promptl(0, 0) = stryes, "y", "0"
 								promptl(0, 1) = strno, "n", "1"
 								promptmax = 2
@@ -591,7 +591,7 @@
 						}
 						inv(INV_ITEM_NUM, cnt2) = 0
 						if ( synccheck(cnt3, -1) ) {
-							txt lang(name(cnt3) + "は" + itemname(cnt2) + "を破壊した。", itemname(cnt2) + " was destroyed. ")
+							txt lang(name(cnt3) + localText("は", "是") + itemname(cnt2) + localText("を破壊した。", "破坏了。"), itemname(cnt2) + " was destroyed. ")
 						}
 						cell_refresh x, y
 						map(x, y, MAP_ITEM_CHIPS_MEMORY) = map(x, y, MAP_ITEM_CHIPS)
@@ -603,7 +603,7 @@
 				}
 				if ( locvar_autopick_prompt ) { ; Prompting (?)
 					if ( cnt3 == 0 ) {
-						txt lang(itemname(cnt2) + "を拾う？", "Pick up " + itemname(cnt2) + "?")
+						txt lang(itemname(cnt2) + localText("を拾う？", "要拾取吗？"), "Pick up " + itemname(cnt2) + "?")
 						promptl(0, 0) = stryes, "y", "0"
 						promptl(0, 1) = strno, "n", "1"
 						promptmax = 2
@@ -615,7 +615,7 @@
 						}
 					}
 					else {
-						txt lang(name(cnt3) + "に" + itemname(cnt2) + "を拾ってもらう？", "Let " + name(cnt3) + " pick up " + itemname(cnt2) + "?")
+						txt lang(name(cnt3) + localText("に", "对") + itemname(cnt2) + localText("を拾ってもらう？", "要让人拾取吗？"), "Let " + name(cnt3) + " pick up " + itemname(cnt2) + "?")
 						promptl(0, 0) = stryes, "y", "0"
 						promptl(0, 1) = strno, "n", "1"
 						promptmax = 2
@@ -639,7 +639,7 @@
 						autosave = 1 * (gdata(GDATA_AREA) != AREA_SHOW_HOUSE)
 					}
 					if ( instr(buff, 0, "=") != (-1) ) { ; Set no-drop (=)
-						txt lang(itemname(cnt2) + "を大事なものに指定した。", "You set " + itemname(cnt2) + " as no-drop.")
+						txt lang(itemname(cnt2) + localText("を大事なものに指定した。", "已将其指定为重要物品。"), "You set " + itemname(cnt2) + " as no-drop.")
 						ibitmod ITEM_BIT_NO_DROP, cnt2, TRUE
 					}
 					locvar_autopick_charpos = instr(buff, 0, ":sound")

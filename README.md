@@ -1,4 +1,6 @@
-# Elona+ Custom-GX 2.33R
+# Elona+ Custom-GX 2.33R 简体中文版
+
+[简中版构建、安装、旧档迁移与鼠标操作](zh/README.md) · 本分支使用 UTF-8 源码和 HSP3UTF。下面的下载链接为上游原版。
 
 *\~Believe in Jure and hold a determination to mince.\~*
 
@@ -17,15 +19,9 @@ This repository is an unofficial continuation of the above repository using Ruin
 
 ![](installation.gif)
 
-## Building (You don't need this for playing.)
+## Building this fork
 
-1. Follow the installation instructions above. Rename the `elonaplus2.33R` folder to `2.05-custom-gx` and move it to the `assets/` folder of this repository.
-2. Download the HSP3.6 SDK (`hsp36.zip`) from [here](https://www.onionsoft.net/hsp/file/hsp36.zip) and extract it somewhere.
-3. Copy `hsplua.dll` from the `2.05-custom-gx` folder into the HSP3.6 SDK folder. Otherwise, you'll get an error saying it's missing when running the game from the editor.
-4. Open `2.05-custom-gx/main.hsp` with `hsed3.exe` from the HSP3.6 SDK folder. Press <kbd>F5</kbd> to compile and run under debug mode.
-5. Press <kbd>Ctrl+F9</kbd> to create an executable named `elonapluscgx.exe`. You can then copy it to your Custom-GX install folder.
-
-**Warning**: If you make any changes to the code, *always make sure the file encoding is set to SHIFT_JIS!* Otherwise, you'll get a lot of cryptic compiler errors.
+Keep the game sources in UTF-8. Follow the [native build instructions](zh/README.md) and run `Build-CN.cmd` from the repository root. The upstream Shift-JIS runtime cannot read this fork’s UTF-8 saves.
 
 ## Thanks
 

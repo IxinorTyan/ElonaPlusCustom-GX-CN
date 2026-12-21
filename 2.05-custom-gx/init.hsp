@@ -20,7 +20,7 @@ if instr(s,0,%1)!-1{	%c\
 	:promptl(0,1)=strno,"n","1"\
 	:promptmax=2:val=promptx,%3,%1,%2:gosub *prompt_key
 
-#define global promptOk(%1=200,%2=1,%3=prompty) promptl(0,0)=lang("オッケー","Ok"),"y","0"\
+#define global promptOk(%1=200,%2=1,%3=prompty) promptl(0,0)=lang3("オッケー", "Ok", "确定"),"y","0"\
 	:promptmax=1:val=promptx,%3,%1,%2:gosub *prompt_key
 
 #define global promptAdd(%1,%2="null",%3=promptmax) promptl(0,promptmax)=%1,%2,""+%3:promptmax++
@@ -73,7 +73,7 @@ if instr(s,0,%1)!-1{	%c\
 		return
 	}
 	neterror locvar_netload_estr
-	dialog lang("エラー:", "Error:") + locvar_netload_estr
+	dialog lang3("エラー:", "Error:", "错误：") + locvar_netload_estr
 	return
 
 /********** ANNA CUSTOM - BEGINNING **********/
@@ -127,8 +127,6 @@ if instr(s,0,%1)!-1{	%c\
 #defcfunc hantozen str hantozen_arg1, var hantozen_arg2, int hantozen_arg3
 	return LCMapStringA(GetUserDefaultLCID(), 8388608, hantozen_arg1, -1, hantozen_arg2, hantozen_arg3)
 
-#defcfunc zentohan str zentohan_arg1, var zentohan_arg2, int zentohan_arg3
-	return LCMapStringA(GetUserDefaultLCID(), 4194304, zentohan_arg1, -1, zentohan_arg2, zentohan_arg3)
 
 #deffunc tmset
 	timeBeginPeriod 1
@@ -352,14 +350,14 @@ if instr(s,0,%1)!-1{	%c\
 
 *rank_init
 	sdim rankn, 30, 11, 9
-	rankn(0, 0) = lang("アリーナのチャンピオン", "Arena champion"), lang("アリーナの超エリート闘士", "Super elite gladiator"), lang("アリーナのスター闘士", "Star gladiator"), lang("アリーナのエリート闘士", "Elite gladiator"), lang("アリーナの熟練闘士", "Veteran gladiator"), lang("アリーナの中堅闘士", "Popular gladiator"), lang("アリーナの期待の星", "New hope"), lang("アリーナのダークホース", "Darkhorse"), lang("アリーナの下級闘士", "Low class fighter"), lang("アリーナの無名の闘士", "Unknown fighter"), lang("アリーナ", "Arena")
-	rankn(0, 1) = lang("全てのペットの王", "King of tamer"), lang("超エリートペット使い", "Super elite tamer"), lang("ペットの王子", "Prince of animals"), lang("ペットの憧れの的", "Chief of animals"), lang("ペット使いのエリート", "Elite tamer"), lang("名の知れたペット使い", "Notorious tamer"), lang("ペットの母", "New hope"), lang("なかなかのペット使い", "Average tamer"), lang("駆け出しのペット使い", "Petty tamer"), lang("無名のペット使い", "Unknown tamer"), lang("ペットアリーナ", "Pet Arena")
-	rankn(0, 2) = lang("ネフィアを統べる者", "King of Nefia"), lang("迷宮の覇者", "Champion of labyrinth"), lang("ダンジョンの主", "Dungeon master"), lang("高名な探検者", "Famous adventurer"), lang("子供達の憧れの的", "Children's star"), lang("ダンジョン案内人", "Guide of Nefia"), lang("名の知れた遺跡荒らし", "Notorious tomb robber"), lang("探検者", "Tomb robber"), lang("ちんけな遺跡荒らし", "Famous tourist"), lang("観光客", "Tourist"), lang("クローラー", "Crawler")
-	rankn(0, 3) = lang("ティリス最大の博物館", "Tyris' greatest museum"), lang("超有名な博物館", "Royal museum"), lang("大人気の博物館", "Great museum"), lang("有名な博物館", "Top museum"), lang("来客の絶えない博物館", "Great museum"), lang("ちょっと人気のある博物館", "Good museum"), lang("名の知れた博物館", "Average museum"), lang("まあまあの博物館", "Small museum"), lang("来客の少ない博物館", "Unknown museum"), lang("無名の博物館", "Unknown Ruin"), lang("博物館", "Museum")
-	rankn(0, 4) = lang("イルヴァの楽園", "Heaven of Tyris"), lang("超セレブな家", "Royal mansion"), lang("世界有数の家", "Celebrity mansion"), lang("とても住みたくなる家", "Dream mansion"), lang("主婦の憧れの家", "Cozy mansion"), lang("ちょっと人目をひく家", "Attractive house"), lang("まあまあの家", "Average house"), lang("少しみすぼらしい家", "Poor house"), lang("貧困にあえぐ家", "Peasant's shack"), lang("乞食の家", "Beggar's shack"), lang("ホーム", "Home")
-	rankn(0, 5) = lang("イルヴァ最大の店", "Tyris' greatest mall"), lang("王様が来る店", "Royal mall"), lang("大繁盛している店", "Prosperous mall"), lang("セレブが来る店", "Celebrity shop"), lang("来客の絶えない店", "Prosperous shop"), lang("マダムの来る店", "Popular shop"), lang("リピーターのいる店", "Average shop"), lang("人が増えてきた売店", "Small shop"), lang("ほとんど売れない売店", "Souvenir shop"), lang("無名の売店", "Unknown shop"), lang("店", "Shop")
-	rankn(0, 6) = lang("ボス", "Boss"), lang("王様のアドバイザー", "King's advisor"), lang("エリートコンサルター", "Elite consultant"), lang("ご意見番", "Famous consultant"), lang("有権者の鑑", "Model voter"), lang("マダム好みの有権者", "Nice voter"), lang("名の知れた有権者", "Infamous voter"), lang("普通の有権者", "Average voter"), lang("無関心な有権者", "Indifferent voter"), lang("ぎりぎり有権者", "Almost voter"), lang("コミュニティ", "Community")
-	rankn(0, 8) = lang("次代ギルドマスター", "Future Guildmaster"), lang("ギルドマスターの右腕", "High Champion"), lang("ギルドの重役", "Champion"), lang("ギルドの重役候補", "Master"), lang("アダプト", "Adept"), lang("エキスパート", "Expert"), lang("ジャーニーマン", "Journeyman"), lang("ギルドの正式メンバー", "Member"), lang("ギルドのメンバー候補", "Candidate"), lang("見習い", "Apprentice"), lang("ギルド", "Novice")
+	rankn(0, 0) = lang3("アリーナのチャンピオン", "Arena champion", "竞技场冠军"), lang3("アリーナの超エリート闘士", "Super elite gladiator", "竞技场超级精英斗士"), lang3("アリーナのスター闘士", "Star gladiator", "竞技场明星斗士"), lang3("アリーナのエリート闘士", "Elite gladiator", "竞技场精英斗士"), lang3("アリーナの熟練闘士", "Veteran gladiator", "竞技场的熟练斗士"), lang3("アリーナの中堅闘士", "Popular gladiator", "竞技场的中坚斗士"), lang3("アリーナの期待の星", "New hope", "竞技场的希望之星"), lang3("アリーナのダークホース", "Darkhorse", "竞技场的黑马"), lang3("アリーナの下級闘士", "Low class fighter", "竞技场的下级斗士"), lang3("アリーナの無名の闘士", "Unknown fighter", "竞技场的无名斗士"), lang3("アリーナ", "Arena", "竞技场")
+	rankn(0, 1) = lang3("全てのペットの王", "King of tamer", "所有宠物的王者"), lang3("超エリートペット使い", "Super elite tamer", "超精英驯宠师"), lang3("ペットの王子", "Prince of animals", "宠物王子"), lang3("ペットの憧れの的", "Chief of animals", "宠物的憧憬对象"), lang3("ペット使いのエリート", "Elite tamer", "精英驯宠师"), lang3("名の知れたペット使い", "Notorious tamer", "知名的驯宠师"), lang3("ペットの母", "New hope", "宠物之母"), lang3("なかなかのペット使い", "Average tamer", "相当不错的驯宠师"), lang3("駆け出しのペット使い", "Petty tamer", "初出茅庐的驯宠师"), lang3("無名のペット使い", "Unknown tamer", "无名驯宠师"), lang3("ペットアリーナ", "Pet Arena", "宠物竞技场")
+	rankn(0, 2) = lang3("ネフィアを統べる者", "King of Nefia", "统治奈菲亚者"), lang3("迷宮の覇者", "Champion of labyrinth", "迷宫霸主"), lang3("ダンジョンの主", "Dungeon master", "地下城主"), lang3("高名な探検者", "Famous adventurer", "著名探险者"), lang3("子供達の憧れの的", "Children's star", "孩子们的憧憬对象"), lang3("ダンジョン案内人", "Guide of Nefia", "地下城向导"), lang3("名の知れた遺跡荒らし", "Notorious tomb robber", "知名的遗迹掠夺者"), lang3("探検者", "Tomb robber", "探险者"), lang3("ちんけな遺跡荒らし", "Famous tourist", "不入流的遗迹破坏者"), lang3("観光客", "Tourist", "观光客"), lang3("クローラー", "Crawler", "爬行者")
+	rankn(0, 3) = lang3("ティリス最大の博物館", "Tyris' greatest museum", "提里斯最大的博物馆"), lang3("超有名な博物館", "Royal museum", "超有名的博物馆"), lang3("大人気の博物館", "Great museum", "超受欢迎的博物馆"), lang3("有名な博物館", "Top museum", "有名的博物馆"), lang3("来客の絶えない博物館", "Great museum", "来客络绎不绝的博物馆"), lang3("ちょっと人気のある博物館", "Good museum", "小有人气的博物馆"), lang3("名の知れた博物館", "Average museum", "知名的博物馆"), lang3("まあまあの博物館", "Small museum", "还算可以的博物馆"), lang3("来客の少ない博物館", "Unknown museum", "来客稀少的博物馆"), lang3("無名の博物館", "Unknown Ruin", "无名的博物馆"), lang3("博物館", "Museum", "博物馆")
+	rankn(0, 4) = lang3("イルヴァの楽園", "Heaven of Tyris", "伊尔瓦的乐园"), lang3("超セレブな家", "Royal mansion", "超级名流的家"), lang3("世界有数の家", "Celebrity mansion", "世界屈指可数的家"), lang3("とても住みたくなる家", "Dream mansion", "非常想住的家"), lang3("主婦の憧れの家", "Cozy mansion", "主妇憧憬的家"), lang3("ちょっと人目をひく家", "Attractive house", "有点引人注目的家"), lang3("まあまあの家", "Average house", "还算可以的家"), lang3("少しみすぼらしい家", "Poor house", "略显寒酸的家"), lang3("貧困にあえぐ家", "Peasant's shack", "穷困潦倒的家"), lang3("乞食の家", "Beggar's shack", "乞丐的家"), lang3("ホーム", "Home", "家")
+	rankn(0, 5) = lang3("イルヴァ最大の店", "Tyris' greatest mall", "伊尔瓦最大的店"), lang3("王様が来る店", "Royal mall", "国王光顾的店"), lang3("大繁盛している店", "Prosperous mall", "生意兴隆的店"), lang3("セレブが来る店", "Celebrity shop", "名流光顾的店"), lang3("来客の絶えない店", "Prosperous shop", "客流不断的店"), lang3("マダムの来る店", "Popular shop", "贵妇光顾的店"), lang3("リピーターのいる店", "Average shop", "有回头客的店"), lang3("人が増えてきた売店", "Small shop", "人气渐旺的摊店"), lang3("ほとんど売れない売店", "Souvenir shop", "几乎卖不动的摊店"), lang3("無名の売店", "Unknown shop", "无名的摊店"), lang("店", "Shop")
+	rankn(0, 6) = lang3("ボス", "Boss", "首领"), lang3("王様のアドバイザー", "King's advisor", "国王的顾问"), lang3("エリートコンサルター", "Elite consultant", "精英顾问"), lang3("ご意見番", "Famous consultant", "意见领袖"), lang3("有権者の鑑", "Model voter", "选民楷模"), lang3("マダム好みの有権者", "Nice voter", "贵妇青睐的选民"), lang3("名の知れた有権者", "Infamous voter", "知名选民"), lang3("普通の有権者", "Average voter", "普通选民"), lang3("無関心な有権者", "Indifferent voter", "冷漠的选民"), lang3("ぎりぎり有権者", "Almost voter", "勉强够格的选民"), lang3("コミュニティ", "Community", "社区")
+	rankn(0, 8) = lang3("次代ギルドマスター", "Future Guildmaster", "下任公会会长"), lang3("ギルドマスターの右腕", "High Champion", "公会会长的心腹"), lang3("ギルドの重役", "Champion", "公会要职"), lang3("ギルドの重役候補", "Master", "公会要职候选人"), lang3("アダプト", "Adept", "熟练者"), lang3("エキスパート", "Expert", "专家"), lang3("ジャーニーマン", "Journeyman", "熟练工"), lang3("ギルドの正式メンバー", "Member", "公会正式成员"), lang3("ギルドのメンバー候補", "Candidate", "公会候选成员"), lang3("見習い", "Apprentice", "见习"), lang3("ギルド", "Novice", "公会")
 	dim ranknorma, 9
 	ranknorma(0) = 20
 	ranknorma(1) = 60
@@ -370,24 +368,24 @@ if instr(s,0,%1)!-1{	%c\
 #defcfunc guildname
 	locvar_guildname_s = lang("なし", "None")
 	if ( gdata(GDATA_FLAG_GUILD_MAGE) != 0 ) {
-		locvar_guildname_s = lang("魔術士ギルド", "Mages Guild")
+		locvar_guildname_s = lang3("魔術士ギルド", "Mages Guild", "魔术师公会")
 	}
 	if ( gdata(GDATA_FLAG_GUILD_FIGHTER) != 0 ) {
-		locvar_guildname_s = lang("戦士ギルド", "Fighters Guild")
+		locvar_guildname_s = lang3("戦士ギルド", "Fighters Guild", "战士公会")
 	}
 	if ( gdata(GDATA_FLAG_GUILD_THIEF) != 0 ) {
-		locvar_guildname_s = lang("盗賊ギルド", "Thieves Guild")
+		locvar_guildname_s = lang3("盗賊ギルド", "Thieves Guild", "盗贼公会")
 	}
 	return locvar_guildname_s
 
 *politics_init
 	sdim popostname, 20, 7
-	popostname(1) = lang("市長", "mayor")
-	popostname(2) = lang("村長", "chief")
+	popostname(1) = lang3("市長", "mayor", "市长")
+	popostname(2) = lang3("村長", "chief", "村长")
 	popostname(3) = lang("司祭", "priest")
-	popostname(4) = lang("守衛長", "guard master")
-	popostname(5) = lang("徴税官", "tax master")
-	popostname(6) = lang("建設主任", "head architect")
+	popostname(4) = lang3("守衛長", "guard master", "守卫长")
+	popostname(5) = lang3("徴税官", "tax master", "征税官")
+	popostname(6) = lang3("建設主任", "head architect", "建设主任")
 	dim pochart, 10, 10, 10
 	pochart(0, 0, 0) = 2
 	pochart(0, 1, 0) = 3, 4
@@ -405,12 +403,12 @@ if instr(s,0,%1)!-1{	%c\
 	bdref(0, 4) = 3, 2500
 	bdref(0, 5) = 4, 2500
 	bdref(0, 6) = 5, 2500
-	bdrefn(1) = lang("炭鉱", "Mine")
-	bdrefn(2) = lang("畑", "Field")
-	bdrefn(3) = lang("アトリエ", "Art Atelier")
+	bdrefn(1) = lang3("炭鉱", "Mine", "煤矿")
+	bdrefn(2) = lang3("畑", "Field", "农田")
+	bdrefn(3) = lang3("アトリエ", "Art Atelier", "工作室")
 	bdrefn(4) = lang("寺院", "Temple")
-	bdrefn(5) = lang("盗賊の隠れ家", "Smuggler's Hideout")
-	bdrefn(6) = lang("灯台", "Light House")
+	bdrefn(5) = lang3("盗賊の隠れ家", "Smuggler's Hideout", "盗贼藏身处")
+	bdrefn(6) = lang3("灯台", "Light House", "灯塔")
 	return
 
 #include "buff.hsp"
@@ -1263,7 +1261,7 @@ if instr(s,0,%1)!-1{	%c\
 #ifdef CUSTOM_GX_MOCK
 			mes bmes_arg1
 #else
-			mes@HSP bmes_arg1
+			mes bmes_arg1
 #endif
 		loop
 	loop
@@ -1272,7 +1270,7 @@ if instr(s,0,%1)!-1{	%c\
 #ifdef CUSTOM_GX_MOCK
 	mes bmes_arg1
 #else
-	mes@HSP bmes_arg1
+	mes bmes_arg1
 #endif
 	return
 
@@ -1281,45 +1279,14 @@ if instr(s,0,%1)!-1{	%c\
 	if ( jp ) {
 		msgtemp@txtfunc = talk_conv_arg1
 		talk_conv_arg1 = ""
-		repeat 100
+		repeat
 			len@txtfunc = strlen(msgtemp@txtfunc)
-			p2@txtfunc = 0
-			if ( len@txtfunc < talk_conv_arg2 ) {
-				break
-			}
-			repeat len@txtfunc
-				p@txtfunc = peek(msgtemp@txtfunc, p2@txtfunc)
-				if ( p2@txtfunc > len@txtfunc ) {
-					break
-				}
-				if ( p@txtfunc >= 129 & p@txtfunc <= 159 | p@txtfunc >= 224 & p@txtfunc <= 252 ) {
-					p@txtfunc = 2
-				}
-				else {
-					p@txtfunc = 1
-				}
-				p2@txtfunc += p@txtfunc
-
-				/********** JAMES CUSTOM - BEGINNING **********/ // Fix jp linebreak when text contains newlines
-				if ( peek(msgtemp@txtfunc, p2@txtfunc - p@txtfunc) == 10 & scenemode == 0 ) {
-					talk_conv_arg1 += strmid(msgtemp@txtfunc, 0, p2@txtfunc)
-					n@txtfunc++
-					msgtemp@txtfunc = strmid(msgtemp@txtfunc, p2@txtfunc, len@txtfunc - p2@txtfunc)
-					break
-				}
-				/********** JAMES CUSTOM - ENDING **********/
-
-				if ( p2@txtfunc > talk_conv_arg2 ) {
-					m@txtfunc = strmid(msgtemp@txtfunc, p2@txtfunc, 2)
-					if ( m@txtfunc == "。" | m@txtfunc == "、" | m@txtfunc == "」" | m@txtfunc == "』" | m@txtfunc == "！" | m@txtfunc == "？" | m@txtfunc == "…" ) {
-						p2@txtfunc += 2
-					}
-					talk_conv_arg1 += strmid(msgtemp@txtfunc, 0, p2@txtfunc) + "\n"
-					n@txtfunc++
-					msgtemp@txtfunc = strmid(msgtemp@txtfunc, p2@txtfunc, len@txtfunc - p2@txtfunc)
-					break
-				}
-			loop
+			p2@txtfunc = fitBytes(msgtemp@txtfunc, talk_conv_arg2, 1)
+			if ( p2@txtfunc >= len@txtfunc ) : break
+			talk_conv_arg1 += strmid(msgtemp@txtfunc, 0, p2@txtfunc)
+			if ( peek(msgtemp@txtfunc, p2@txtfunc - 1) != 10 ) : talk_conv_arg1 += "\n"
+			n@txtfunc++
+			msgtemp@txtfunc = strmid(msgtemp@txtfunc, p2@txtfunc, len@txtfunc - p2@txtfunc)
 		loop
 		talk_conv_arg1 += msgtemp@txtfunc
 	}
@@ -1373,21 +1340,21 @@ if instr(s,0,%1)!-1{	%c\
 	repeat 1
 		mp@txtfunc = instr(msg_write_arg1, 0, "♪")
 		if ( mp@txtfunc != (-1) ) {
-			mark@txtfunc = int(strmid(msg_write_arg1, mp@txtfunc + 2, 1))
+			mark@txtfunc = int(strmid(msg_write_arg1, mp@txtfunc + strlen("♪"), 1))
 			if ( jp ) {
 				if ( mark@txtfunc == 0 ) {
 					break
 				}
 			}
-			msg_write_arg1 = strmid(msg_write_arg1, 0, mp@txtfunc) + "  " + strmid(msg_write_arg1, mp@txtfunc + 2 + (mark@txtfunc != 0), 9999)
-			pos (msglen + mp@txtfunc) * inf_mesfont / 2 + inf_msgx + 7 + en * 3, (inf_msgline - 1) * inf_msgspace + inf_msgy + 5
+			msg_write_arg1 = strmid(msg_write_arg1, 0, mp@txtfunc) + "  " + strmid(msg_write_arg1, mp@txtfunc + strlen("♪") + (mark@txtfunc != 0), 9999)
+			pos (msglen + textWidth(strmid(msg_write_arg1, 0, mp@txtfunc))) * inf_mesfont / 2 + inf_msgx + 7 + en * 3, (inf_msgline - 1) * inf_msgspace + inf_msgy + 5
 			gmode 2
 			gcopy 3, 600 + mark@txtfunc * 24, 360, 16, 16
 			continue cnt
 		}
 	loop
 	color tcol@txtfunc(0), tcol@txtfunc(1), tcol@txtfunc(2)
-	pos msglen * (inf_mesfont / 2 + inf_mespad) + inf_msgx + 6, (inf_msgline - 1) * inf_msgspace + inf_msgy + 6
+	pos msglen * (inf_mesfont / 2 + inf_mespad) + inf_msgx + 6, (inf_msgline - 1) * inf_msgspace + inf_msgy + 6 - cn * 2
 	font lang(cfg_font1, cfg_font2), inf_mesfont - en * 2, 0
 	mes msg_write_arg1
 	return
@@ -1570,7 +1537,7 @@ if instr(s,0,%1)!-1{	%c\
 				/********** JAMES CUSTOM - JOB QUESTS - BEGINNING **********/
 				if ( gdata(GDATA_TIME_LIMIT) > 0 & gdata(GDATA_AREA) == AREA_QUEST ) {
 					if ( gdata(GDATA_QUEST) != QUEST_TYPE_MINEFIELD ) {
-						msgtemp = lang("[残り" + (gdata(GDATA_TIME_LIMIT) + 1) + "分] ", "(" + (gdata(GDATA_TIME_LIMIT) + 1) + " min left) ") + msgtemp
+						msgtemp = lang(localText("[残り", "[剩余") + (gdata(GDATA_TIME_LIMIT) + 1) + "分] ", "(" + (gdata(GDATA_TIME_LIMIT) + 1) + " min left) ") + msgtemp
 					}
 				}
 				/********** JAMES CUSTOM - JOB QUESTS - ENDING **********/
@@ -1608,27 +1575,8 @@ if instr(s,0,%1)!-1{	%c\
 					msg_newline
 				}
 			}
-			if ( msglen + len@txtfunc > inf_maxmsglen ) {
-				p2@txtfunc = 0
-				repeat
-					p@txtfunc = peek(msgtemp, p2@txtfunc)
-					p2@txtfunc++
-					if ( p@txtfunc > 128 & p@txtfunc < 160 ) {
-						p2@txtfunc++
-					}
-					if ( p@txtfunc > 223 & p@txtfunc < 253 ) {
-						p2@txtfunc++
-					}
-					if ( p2@txtfunc + msglen > inf_maxmsglen ) {
-						if ( p2@txtfunc + msglen > inf_maxmsglen + 2 ) {
-							break
-						}
-						m@txtfunc = strmid(msgtemp, p2@txtfunc, 2)
-						if ( m@txtfunc != "。" & m@txtfunc != "、" & m@txtfunc != "」" & m@txtfunc != "』" & m@txtfunc != "！" & m@txtfunc != "？" & m@txtfunc != "…" ) {
-							break
-						}
-					}
-				loop
+			if ( msglen + textWidth(msgtemp) > inf_maxmsglen ) {
+				p2@txtfunc = fitBytes(msgtemp, inf_maxmsglen - msglen, 1)
 				m@txtfunc = strmid(msgtemp, 0, p2@txtfunc)
 				msg(msgline \ inf_maxlog) += m@txtfunc
 				msg_write m@txtfunc
@@ -1643,7 +1591,7 @@ if instr(s,0,%1)!-1{	%c\
 		loop
 		msg(msgline \ inf_maxlog) += msgtemp
 		msg_write msgtemp
-		msglen += len@txtfunc
+		msglen += textWidth(msgtemp)
 	}
 	else {
 		if ( tcontinue@txtfunc == 0 ) {
@@ -1701,13 +1649,13 @@ if instr(s,0,%1)!-1{	%c\
 		if ( gdata(GDATA_TEMPORARY_FLAGS) == 7777 ) {
 			return cdatan(CDATAN_NAME, CHARA_PLAYER)
 		}
-		return lang("あなた", "you")
+		return lang3("あなた", "you", "你")
 	}
 	if ( synccheck(name_arg1, -1) == 0 ) {
-		return lang("何か", "something")
+		return lang3("何か", "something", "某物")
 	}
 	if ( charaIsVisible(name_arg1) == 0 ) {
-		return lang("何か", "something")
+		return lang3("何か", "something", "某物")
 	}
 	if ( en ) {
 		locvar_name_s = strmid(cdatan(CDATAN_NAME, name_arg1), 0, 1)
@@ -1725,18 +1673,18 @@ if instr(s,0,%1)!-1{	%c\
 		return ""
 	}
 	if ( synccheck(aln_charid, -1) == 0 ) {
-		return "それは"
+		return localText("それは", "那是")
 	}
-	return "" + cdatan(CDATAN_NAME, aln_charid) + "は"
+	return "" + cdatan(CDATAN_NAME, aln_charid) + localText("は", "是")
 
 #defcfunc npcn int npcn_charid
 	if ( npcn_charid == CHARA_PLAYER ) {
 		return ""
 	}
 	if ( synccheck(npcn_charid, -1) == 0 ) {
-		return "それは"
+		return localText("それは", "那是")
 	}
-	return "" + cdatan(CDATAN_NAME, npcn_charid) + "は"
+	return "" + cdatan(CDATAN_NAME, npcn_charid) + localText("は", "是")
 
 #defcfunc _s int _s_charid, int _s_arg2
 	if ( _s_charid < CHARA_PLAYER | _s_charid >= MAX_CHARA_TOTAL ) {
@@ -1811,22 +1759,22 @@ if instr(s,0,%1)!-1{	%c\
 #defcfunc he int he_charid, int he_arg2
 	if ( he_arg2 ) {
 		if ( cdatan(CDATAN_NEWSEX, he_charid) == lang("男性", "male") | cdatan(CDATAN_NEWSEX, he_charid) == lang("なし", "none") ) {
-			return lang("彼", "he")
+			return lang3("彼", "he", "他")
 		}
 		if ( cdatan(CDATAN_NEWSEX, he_charid) == lang("自称男性", "male?") | cdatan(CDATAN_NEWSEX, he_charid) == lang("自称男性", "trans-male") ) {
-			return lang("彼？", "he?")
+			return lang3("彼？", "he?", "他？")
 		}
 		if ( cdatan(CDATAN_NEWSEX, he_charid) == lang("女性", "female") | cdatan(CDATAN_NEWSEX, he_charid) == lang("両性具有", "hermaphrodite") ) {
-			return lang("彼女", "she")
+			return lang3("彼女", "she", "她")
 		}
 		if ( cdatan(CDATAN_NEWSEX, he_charid) == lang("自称女性", "female?") | cdatan(CDATAN_NEWSEX, he_charid) == lang("自称女性", "trans-female") ) {
-			return lang("彼女？", "she?")
+			return lang3("彼女？", "she?", "她？")
 		}
 		if ( cdata(CDATA_SEX, he_charid) == 0 ) {
-			return lang("彼", "he")
+			return lang3("彼", "he", "他")
 		}
 		else {
-			return lang("彼女", "she")
+			return lang3("彼女", "she", "她")
 		}
 	}
 	if ( he_charid < CHARA_PLAYER | he_charid >= MAX_CHARA_TOTAL ) {
@@ -1956,28 +1904,28 @@ if instr(s,0,%1)!-1{	%c\
 #defcfunc his int his_charid, int his_arg2
 	if ( his_arg2 ) {
 		if ( his_charid < CHARA_PLAYER | his_charid >= MAX_CHARA_TOTAL ) {
-			return lang("あなたの", "your")
+			return lang3("あなたの", "your", "你的")
 		}
 		if ( his_charid == CHARA_PLAYER ) {
-			return lang("あなたの", "your")
+			return lang3("あなたの", "your", "你的")
 		}
 		if ( cdatan(CDATAN_NEWSEX, his_charid) == lang("男性", "male") | cdatan(CDATAN_NEWSEX, his_charid) == lang("なし", "none") ) {
-			return lang("彼の", "his")
+			return lang3("彼の", "his", "他的")
 		}
 		if ( cdatan(CDATAN_NEWSEX, his_charid) == lang("自称男性", "male?") | cdatan(CDATAN_NEWSEX, his_charid) == lang("自称男性", "trans-male") ) {
-			return lang("彼？の", "his?")
+			return lang3("彼？の", "his?", "他？的")
 		}
 		if ( cdatan(CDATAN_NEWSEX, his_charid) == lang("女性", "female") | cdatan(CDATAN_NEWSEX, his_charid) == lang("両性具有", "hermaphrodite") ) {
-			return lang("彼女の", "her")
+			return lang3("彼女の", "her", "她的")
 		}
 		if ( cdatan(CDATAN_NEWSEX, his_charid) == lang("自称男性", "female?") | cdatan(CDATAN_NEWSEX, his_charid) == lang("自称女性", "trans-female") ) {
-			return lang("彼女？の", "her?")
+			return lang3("彼女？の", "her?", "她？的")
 		}
 		if ( cdata(CDATA_SEX, his_charid) == SEX_MALE ) {
-			return lang("彼の", "his")
+			return lang3("彼の", "his", "他的")
 		}
 		else {
-			return lang("彼女の", "her")
+			return lang3("彼女の", "her", "她的")
 		}
 	}
 	if ( his_charid < CHARA_PLAYER | his_charid >= MAX_CHARA_TOTAL ) {
@@ -1997,25 +1945,25 @@ if instr(s,0,%1)!-1{	%c\
 #defcfunc him int him_charid, int him_arg2
 	if ( him_arg2 ) {
 		if ( him_charid < CHARA_PLAYER | him_charid >= MAX_CHARA_TOTAL ) {
-			return lang("彼", "he")
+			return lang3("彼", "he", "他")
 		}
 		if ( cdatan(CDATAN_NEWSEX, him_charid) == lang("男性", "male") | cdatan(CDATAN_NEWSEX, him_charid) == lang("なし", "none") ) {
-			return lang("彼", "he")
+			return lang3("彼", "he", "他")
 		}
 		if ( cdatan(CDATAN_NEWSEX, him_charid) == lang("自称男性", "male?") | cdatan(CDATAN_NEWSEX, him_charid) == lang("自称男性", "trans-male") ) {
-			return lang("彼？", "he?")
+			return lang3("彼？", "he?", "他？")
 		}
 		if ( cdatan(CDATAN_NEWSEX, him_charid) == lang("女性", "female") | cdatan(CDATAN_NEWSEX, him_charid) == lang("両性具有", "hermaphrodite") ) {
-			return lang("彼女", "she")
+			return lang3("彼女", "she", "她")
 		}
 		if ( cdatan(CDATAN_NEWSEX, him_charid) == lang("自称女性", "female?") | cdatan(CDATAN_NEWSEX, him_charid) == lang("自称女性", "trans-female") ) {
-			return lang("彼女？", "she?")
+			return lang3("彼女？", "she?", "她？")
 		}
 		if ( cdata(CDATA_SEX, him_charid) == 0 ) {
-			return lang("彼", "he")
+			return lang3("彼", "he", "他")
 		}
 		else {
-			return lang("彼女", "she")
+			return lang3("彼女", "she", "她")
 		}
 	}
 	if ( him_charid < CHARA_PLAYER | him_charid >= MAX_CHARA_TOTAL ) {
@@ -2079,7 +2027,7 @@ if instr(s,0,%1)!-1{	%c\
 	}
     else {
 		if ( cdatan(CDATAN_NEWSEX, gendername_charid) == lang("なし", "none") ) {
-			return lang("性別不明", "unknown")
+			return lang3("性別不明", "unknown", "性别不明")
 		}
     	else {
 			return cdatan(CDATAN_NEWSEX, gendername_charid)
@@ -2224,15 +2172,15 @@ if instr(s,0,%1)!-1{	%c\
 	locvar_cnvdate_year = locvar_cnvdate_p / 24 / 30 / 12
 	locvar_cnvdate_s = "" + locvar_cnvdate_year + lang("年", " ") + locvar_cnvdate_month + lang("月", "/") + locvar_cnvdate_day + lang("日", " ")
 	if ( cnvdate_arg2 == 1 ) {
-		locvar_cnvdate_s += "" + locvar_cnvdate_hour + lang("時", "h")
+		locvar_cnvdate_s += "" + locvar_cnvdate_hour + lang3("時", "h", "时")
 	}
    	if ( cnvdate_arg2 == 2 ) {
-   		locvar_cnvdate_s = "" + locvar_cnvdate_month + lang("月", "/") + locvar_cnvdate_day + lang("日", " ") + locvar_cnvdate_hour + lang("時", "h")
+		locvar_cnvdate_s = "" + locvar_cnvdate_month + lang("月", "/") + locvar_cnvdate_day + lang("日", " ") + locvar_cnvdate_hour + lang3("時", "h", "时")
    	}
 	return locvar_cnvdate_s
 
 #defcfunc cnvplaytime int cnvplaytime_arg1
-	return "" + cnvplaytime_arg1 / 60 / 60 + lang("時間", ":") + cnvplaytime_arg1 / 60 \ 60 + lang("分", ":") + cnvplaytime_arg1 \ 60 + lang("秒", " Sec")
+	return "" + cnvplaytime_arg1 / 60 / 60 + lang3("時間", ":", "时间") + cnvplaytime_arg1 / 60 \ 60 + lang("分", ":") + cnvplaytime_arg1 \ 60 + lang("秒", " Sec")
 
 #defcfunc roundmargin int roundmargin_arg1, int roundmargin_arg2
 	if ( roundmargin_arg1 > roundmargin_arg2 ) {
@@ -2552,8 +2500,8 @@ if instr(s,0,%1)!-1{	%c\
 	repeat inf_maxlog - 2
 		noteadd ""
 	loop
-	noteadd lang("■メッセージログ", "<Message Log>")
-	noteadd lang("過去の20行分のメッセージが表示されます。", "Past 20 message lines are logged.")
+	noteadd lang3("■メッセージログ", "<Message Log>", "■消息记录")
+	noteadd lang3("過去の20行分のメッセージが表示されます。", "Past 20 message lines are logged.", "显示过去20行的消息。")
 	fmode = 10
 	gosub *game_ctrlFile
 	tc = CHARA_PLAYER
@@ -2563,7 +2511,7 @@ if instr(s,0,%1)!-1{	%c\
 	mesbox keylog, 0, 0, 1, 10
 	sdim buffboard
 	notesel buffboard
-	noteload exedir + "data\\board.txt"
+	noteload exedir + localText("data\\board.txt", "data\\cn\\board.txt")
 	sdim filter_item
 	sdim rffilter_item
 	sdim ioriginalnameref
@@ -2668,47 +2616,47 @@ if instr(s,0,%1)!-1{	%c\
     sdim ErrorMsg, 2, 42
 
     ErrorMsg(0, 0) = "",                                            ""
-    ErrorMsg(0, 1) = "システムエラーが発生しました",                "Unknown system error"
-    ErrorMsg(0, 2) = "文法が間違っています",                        "Syntax error"
-    ErrorMsg(0, 3) = "パラメータの値が異常です",                    "Illegal function call"
-    ErrorMsg(0, 4) = "計算式でエラーが発生しました",                "Wrong expression"
-    ErrorMsg(0, 5) = "パラメータの省略はできません",                "Default parameter not allowed"
-    ErrorMsg(0, 6) = "パラメータの型が違います",                    "Type mismatch"
-    ErrorMsg(0, 7) = "配列の要素が無効です",                        "Array overflow"
-    ErrorMsg(0, 8) = "有効なラベルが指定されていません",            "Not a label object"
-    ErrorMsg(0, 9) = "サブルーチンやループのネストが深すぎます",    "Too many nesting"
-    ErrorMsg(0, 10) = "サブルーチン外のreturnは無効です",           "Return without gosub"
-    ErrorMsg(0, 11) = "repeat外でのloopは無効です",                 "Loop without repeat"
-    ErrorMsg(0, 12) = "ファイルが見つからないか無効な名前です",     "File I/O error"
-    ErrorMsg(0, 13) = "画像ファイルがありません",                   "Picture file missing"
-    ErrorMsg(0, 14) = "外部ファイル呼び出し中のエラーです",         "External execute error"
-    ErrorMsg(0, 15) = "計算式でカッコの記述が違います",             "Priority error"
-    ErrorMsg(0, 16) = "パラメータの数が多すぎます",                 "Too many parameters"
-    ErrorMsg(0, 17) = "文字列式で扱える文字数を越えました",         "Temporary buffer overflow"
-    ErrorMsg(0, 18) = "代入できない変数名を指定しています",         "Wrong valiable name"
-    ErrorMsg(0, 19) = "0で除算しました",                            "Divided by zero"
-    ErrorMsg(0, 20) = "バッファオーバーフローが発生しました",       "Buffer Overflow"
-    ErrorMsg(0, 21) = "サポートされない機能を選択しました",         "Unsupported function"
-    ErrorMsg(0, 22) = "計算式のカッコが深すぎます",                 "Expression too complex"
-    ErrorMsg(0, 23) = "変数名が指定されていません",                 "Variable required"
-    ErrorMsg(0, 24) = "整数以外が指定されています",                 "Integer value required"
-    ErrorMsg(0, 25) = "配列の要素書式が間違っています",             "Bad array expression"
-    ErrorMsg(0, 26) = "メモリの確保ができませんでした",             "Out of memory"
-    ErrorMsg(0, 27) = "タイプの初期化に失敗しました",               "Type initalization failed"
-    ErrorMsg(0, 28) = "関数に引数が設定されていません",             "No Function parameters"
-    ErrorMsg(0, 29) = "スタック領域のオーバーフローです",           "Stack overflow"
-    ErrorMsg(0, 30) = "無効な名前がパラメーターに指定されています", "Invalid parameter name"
-    ErrorMsg(0, 31) = "異なる型を持つ配列変数に代入しました",       "Invalid type of array"
-    ErrorMsg(0, 32) = "関数のパラメーター記述が不正です",           "Invalid function parameter"
-    ErrorMsg(0, 33) = "オブジェクト数が多すぎます",                 "Too many window objects"
-    ErrorMsg(0, 34) = "配列・関数として使用できない型です",         "Invalid Array/Function"
-    ErrorMsg(0, 35) = "モジュール変数が指定されていません",         "Structure required"
-    ErrorMsg(0, 36) = "モジュール変数の指定が無効です",             "Illegal structure call"
-    ErrorMsg(0, 37) = "変数型の変換に失敗しました",                 "Invalid type of variable"
-    ErrorMsg(0, 38) = "外部DLLの呼び出しに失敗しました",            "DLL call failed"
-    ErrorMsg(0, 39) = "外部オブジェクトの呼び出しに失敗しました",   "External COM call failed"
-    ErrorMsg(0, 40) = "関数の戻り値が設定されていません。",         "No function result"
-    ErrorMsg(0, 41) = "関数を命令として記述しています。",           "Invalid syntax for function"
+    ErrorMsg(0, 1) = localText("システムエラーが発生しました", "发生了系统错误"),                "Unknown system error"
+    ErrorMsg(0, 2) = localText("文法が間違っています", "语法错误"),                        "Syntax error"
+    ErrorMsg(0, 3) = localText("パラメータの値が異常です", "参数值异常"),                    "Illegal function call"
+    ErrorMsg(0, 4) = localText("計算式でエラーが発生しました", "计算公式发生错误"),                "Wrong expression"
+    ErrorMsg(0, 5) = localText("パラメータの省略はできません", "不能省略参数"),                "Default parameter not allowed"
+    ErrorMsg(0, 6) = localText("パラメータの型が違います", "参数类型错误"),                    "Type mismatch"
+    ErrorMsg(0, 7) = localText("配列の要素が無効です", "数组元素无效"),                        "Array overflow"
+    ErrorMsg(0, 8) = localText("有効なラベルが指定されていません", "未指定有效标签"),            "Not a label object"
+    ErrorMsg(0, 9) = localText("サブルーチンやループのネストが深すぎます", "子程序或循环嵌套过深"),    "Too many nesting"
+    ErrorMsg(0, 10) = localText("サブルーチン外のreturnは無効です", "子程序外的return无效"),           "Return without gosub"
+    ErrorMsg(0, 11) = localText("repeat外でのloopは無効です", "repeat外的loop无效"),                 "Loop without repeat"
+    ErrorMsg(0, 12) = localText("ファイルが見つからないか無効な名前です", "找不到文件或文件名无效"),     "File I/O error"
+    ErrorMsg(0, 13) = localText("画像ファイルがありません", "没有图像文件"),                   "Picture file missing"
+    ErrorMsg(0, 14) = localText("外部ファイル呼び出し中のエラーです", "调用外部文件时出错"),         "External execute error"
+    ErrorMsg(0, 15) = localText("計算式でカッコの記述が違います", "计算公式中的括号写法有误"),             "Priority error"
+    ErrorMsg(0, 16) = localText("パラメータの数が多すぎます", "参数数量过多"),                 "Too many parameters"
+    ErrorMsg(0, 17) = localText("文字列式で扱える文字数を越えました", "超出了字符串表达式可处理的字符数"),         "Temporary buffer overflow"
+    ErrorMsg(0, 18) = localText("代入できない変数名を指定しています", "指定了无法赋值的变量名"),         "Wrong valiable name"
+    ErrorMsg(0, 19) = localText("0で除算しました", "除以了0"),                            "Divided by zero"
+    ErrorMsg(0, 20) = localText("バッファオーバーフローが発生しました", "发生了缓冲区溢出"),       "Buffer Overflow"
+    ErrorMsg(0, 21) = localText("サポートされない機能を選択しました", "选择了不受支持的功能"),         "Unsupported function"
+    ErrorMsg(0, 22) = localText("計算式のカッコが深すぎます", "计算公式的括号嵌套过深"),                 "Expression too complex"
+    ErrorMsg(0, 23) = localText("変数名が指定されていません", "未指定变量名"),                 "Variable required"
+    ErrorMsg(0, 24) = localText("整数以外が指定されています", "指定了非整数"),                 "Integer value required"
+    ErrorMsg(0, 25) = localText("配列の要素書式が間違っています", "数组元素格式错误"),             "Bad array expression"
+    ErrorMsg(0, 26) = localText("メモリの確保ができませんでした", "无法分配内存"),             "Out of memory"
+    ErrorMsg(0, 27) = localText("タイプの初期化に失敗しました", "类型初始化失败"),               "Type initalization failed"
+    ErrorMsg(0, 28) = localText("関数に引数が設定されていません", "函数未设置参数"),             "No Function parameters"
+    ErrorMsg(0, 29) = localText("スタック領域のオーバーフローです", "栈区域溢出"),           "Stack overflow"
+    ErrorMsg(0, 30) = localText("無効な名前がパラメーターに指定されています", "参数中指定了无效名称"), "Invalid parameter name"
+    ErrorMsg(0, 31) = localText("異なる型を持つ配列変数に代入しました", "赋值给了类型不同的数组变量"),       "Invalid type of array"
+    ErrorMsg(0, 32) = localText("関数のパラメーター記述が不正です", "函数的参数写法不正确"),           "Invalid function parameter"
+    ErrorMsg(0, 33) = localText("オブジェクト数が多すぎます", "对象数量过多"),                 "Too many window objects"
+    ErrorMsg(0, 34) = localText("配列・関数として使用できない型です", "该类型不能作为数组或函数使用"),         "Invalid Array/Function"
+    ErrorMsg(0, 35) = localText("モジュール変数が指定されていません", "未指定模块变量"),         "Structure required"
+    ErrorMsg(0, 36) = localText("モジュール変数の指定が無効です", "模块变量的指定无效"),             "Illegal structure call"
+    ErrorMsg(0, 37) = localText("変数型の変換に失敗しました", "变量类型转换失败"),                 "Invalid type of variable"
+    ErrorMsg(0, 38) = localText("外部DLLの呼び出しに失敗しました", "调用外部DLL失败"),            "DLL call failed"
+    ErrorMsg(0, 39) = localText("外部オブジェクトの呼び出しに失敗しました", "调用外部对象失败"),   "External COM call failed"
+    ErrorMsg(0, 40) = localText("関数の戻り値が設定されていません。", "未设置函数返回值。"),         "No function result"
+    ErrorMsg(0, 41) = localText("関数を命令として記述しています。", "将函数作为指令描述。"),           "Invalid syntax for function"
 
     return
 
@@ -2870,7 +2818,7 @@ if instr(s,0,%1)!-1{	%c\
 	if ( rc >= MAX_CHARA_TOTAL ) {
 		buf += "* rc is above max\n"
 	}
-	buf += lang("\n\nどのようなことをしてエラーが出たのか、再現性の有無、状況のわかるスクリーンショット、本家開発版との比較結果などの情報を確認・整理してください。そのうえでElona板の開発スレにバグ報告用テンプレに沿って報告して頂けると、原因の特定ができて助かります。起きたことを簡潔に述べる、エラー文のみを報告する、程度では解決する見込みはほとんどありません。", "\n\nPlease check and organize the information as to what kind of thing you were doing when the error occurred, if it is reproducible, screenshot showing the problem, comparison of the results from the vanilla version. In addition, if you can use the bug reporting template on the Elona board development thread, it would help identify the cause and will be saved for reference. There is little chance it will be solved if you provide very little information or just the error code.")
+	buf += lang3("\n\nどのようなことをしてエラーが出たのか、再現性の有無、状況のわかるスクリーンショット、本家開発版との比較結果などの情報を確認・整理してください。そのうえでElona板の開発スレにバグ報告用テンプレに沿って報告して頂けると、原因の特定ができて助かります。起きたことを簡潔に述べる、エラー文のみを報告する、程度では解決する見込みはほとんどありません。", "\n\nPlease check and organize the information as to what kind of thing you were doing when the error occurred, if it is reproducible, screenshot showing the problem, comparison of the results from the vanilla version. In addition, if you can use the bug reporting template on the Elona board development thread, it would help identify the cause and will be saved for reference. There is little chance it will be solved if you provide very little information or just the error code.", "\n\n请确认并整理出错时做了什么、是否可复现、能看出状况的截图、与官方开发版的比较结果等信息。然后按Elona版开发帖的bug报告模板发到帖子里，有助于定位原因。仅简述发生了什么或只报告错误信息，基本无法解决。")
 	notesel buf
 	notesave exedir + "error.txt"
 	exec exedir + "error.txt", 16

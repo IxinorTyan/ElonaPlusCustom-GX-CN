@@ -36,7 +36,7 @@
 			if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CROP | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CAMP | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_MUSEUM | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_SHOP | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_STORAGE_HOUSE | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_RANCH | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_DISCARDED_RANCH | adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_DUNGEON ) {
 				item_separate ci
 				inv(INV_ITEM_PARAM2, ci) = gdata(GDATA_AREA)
-				txt lang("物件No" + inv(INV_ITEM_PARAM2, ci) + "を登録" + adata(ADATA_ARENA_WIN, gdata(GDATA_AREA)) + "した。", "Property No. " + inv(INV_ITEM_PARAM2, ci) + " has been registered. (" + adata(ADATA_ARENA_WIN, gdata(GDATA_AREA)) + ")")
+				txt lang("物件No" + inv(INV_ITEM_PARAM2, ci) + localText("を登録", "已登记") + adata(ADATA_ARENA_WIN, gdata(GDATA_AREA)) + localText("した。", "。"), "Property No. " + inv(INV_ITEM_PARAM2, ci) + " has been registered. (" + adata(ADATA_ARENA_WIN, gdata(GDATA_AREA)) + ")")
 				adata(ADATA_ARENA_WIN, gdata(GDATA_AREA)) = -1
 				snd SOUNDLIST_ENC
 				gosub *screen_draw
@@ -45,19 +45,19 @@
 		}
 		if ( inv(INV_ITEM_PARAM2, ci) == 0 ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("移設したい物件内で読むとNoを登録できる。", "You must read it inside a building to register your property.")
+			txt lang3("移設したい物件内で読むとNoを登録できる。", "You must read it inside a building to register your property.", "在要迁移的物件内阅读可登记No。")
 			gosub *screen_draw
 			goto *pc_turn
 		}
 	}
 	if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
-		txt lang("それはワールドマップでしか使えない。", "You can only use it in the world map.")
+		txt lang3("それはワールドマップでしか使えない。", "You can only use it in the world map.", "只能在世界地图上使用。")
 		gosub *screen_draw
 		goto *pc_turn
 	}
 	cell_featread cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
 	if ( feat(FEAT_CELL_PIC) != 0 | gdata(GDATA_WORLD) == AREA_OCEAN ) {
-		txt lang("その場所には建てられない。", "You can't build it here.")
+		txt lang3("その場所には建てられない。", "You can't build it here.", "那个地方不能建造。")
 		gosub *screen_draw
 		goto *pc_turn
 	}
@@ -69,15 +69,15 @@
 		}
 	loop
 	if ( area == (-1) ) {
-		txt lang("もうこれ以上建物は建てられない。", "You can't build a building anymore.")
+		txt lang3("もうこれ以上建物は建てられない。", "You can't build a building anymore.", "无法再建造更多建筑了。")
 		gosub *screen_draw
 		goto *pc_turn
 	}
 	if ( inv(INV_ITEM_ID, ci) != ITEM_ID_DEED_PROPERTY_TRANSFER ) {
-		txt lang("本当にこの場所に建設する？ ", "Really build it here? ")
+		txt lang3("本当にこの場所に建設する？ ", "Really build it here? ", "真的要在此处建设吗？ ")
 	}
 	else {
-		txt lang("本当にこの場所に移設する？ ", "Really move it here? ")
+		txt lang3("本当にこの場所に移設する？ ", "Really move it here? ", "真的要迁移到此处吗？ ")
 	}
 	promptYesNo
 	if ( rtval != 0 ) {
@@ -107,7 +107,7 @@
 		gdata(GDATA_WORLD_Y) = adata(ADATA_Y, AREA_HOME)
 		snd SOUNDLIST_BUILD1
 		txtef COLOR_GREEN
-		txt lang("新しい家を建てた！ ", "You've built a new house!")
+		txt lang3("新しい家を建てた！ ", "You've built a new house!", "建好了新家！ ")
 		msg_halt
 		snd SOUNDLIST_EXITMAP1
 		exgauge = 10
@@ -126,7 +126,7 @@
 		gdata(GDATA_WORLD_Y) = adata(ADATA_Y, AREA_HOME)
 		snd SOUNDLIST_BUILD1
 		txtef COLOR_GREEN
-		txt lang("引っ越しが完了した！ ", "You've moved your house!")
+		txt lang3("引っ越しが完了した！ ", "You've moved your house!", "搬家完成了！ ")
 		msg_halt
 		snd SOUNDLIST_EXITMAP1
 		if ( gdata(GDATA_HOME_LEVEL) == 0 ) {
@@ -149,7 +149,7 @@
 		gdata(GDATA_WORLD_Y) = adata(ADATA_Y, bukken)
 		snd SOUNDLIST_BUILD1
 		txtef COLOR_GREEN
-		txt lang("移設が完了した！ ", "Property relocation finished!")
+		txt lang3("移設が完了した！ ", "Property relocation finished!", "迁移完成了！ ")
 		msg_halt
 		adata(ADATA_ARENA_WIN, bukken) = 0
 		snd SOUNDLIST_EXITMAP1
@@ -174,13 +174,13 @@
 		adata(ADATA_ID, p) = AREA_MUSEUM
 		adata(ADATA_ICON, p) = xy2pic(19, 4)
 		adata(ADATA_FIELD, p) = 1
-		s = lang("博物館", "museum")
+		s = lang3("博物館", "museum", "博物馆")
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_DEED_CAMP ) {
 		adata(ADATA_ID, p) = AREA_CAMP
 		adata(ADATA_ICON, p) = xy2pic(29, 4)
 		adata(ADATA_FIELD, p) = 1
-		s = lang("収容所", "camp")
+		s = lang3("収容所", "camp", "收容所")
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_DEED_SHOP ) {
 		adata(ADATA_ID, p) = AREA_SHOP
@@ -192,38 +192,38 @@
 		adata(ADATA_ID, p) = AREA_CROP
 		adata(ADATA_ICON, p) = xy2pic(20, 4)
 		adata(ADATA_FIELD, p) = 2
-		s = lang("畑", "crop")
+		s = lang3("畑", "crop", "农田")
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_DEED_STORAGE_HOUSE ) {
 		adata(ADATA_ID, p) = AREA_STORAGE_HOUSE
 		adata(ADATA_ICON, p) = xy2pic(21, 4)
 		adata(ADATA_FIELD, p) = 1
-		s = lang("倉庫", "storage")
+		s = lang3("倉庫", "storage", "仓库")
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_DEED_RANCH ) {
 		adata(ADATA_ID, p) = AREA_RANCH
 		adata(ADATA_ICON, p) = xy2pic(22, 4)
 		adata(ADATA_FIELD, p) = 2
 		adata(ADATA_RESTORE_POS, p) = 1
-		s = lang("牧場", "ranch")
+		s = lang3("牧場", "ranch", "牧场")
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_DEED_DUNGEON ) {
 		adata(ADATA_ID, p) = AREA_DUNGEON
 		adata(ADATA_ICON, p) = xy2pic(6, 4)
 		adata(ADATA_FIELD, p) = 1
 		adata(ADATA_RESTORE_POS, p) = 1
-		s = lang("ダンジョン", "dungeon")
+		s = lang3("ダンジョン", "dungeon", "地下城")
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_DEED_DISCARDED_RANCH ) {
 		adata(ADATA_ID, p) = AREA_DISCARDED_RANCH
 		adata(ADATA_ICON, p) = xy2pic(10, 4)
 		adata(ADATA_FIELD, p) = 2
 		adata(ADATA_RESTORE_POS, p) = 1
-		s = lang("廃モンスター牧場", "discarded ranch")
+		s = lang3("廃モンスター牧場", "discarded ranch", "废弃怪物牧场")
 	}
 	snd SOUNDLIST_BUILD1
 	txtef COLOR_YELLOW
-	txt lang("あなたは" + s + "を建設した！ ", "You've built a " + s + "!")
+	txt lang(localText("あなたは", "你") + s + localText("を建設した！ ", "已建造！ "), "You've built a " + s + "!")
 	gosub *world_refresh
 	inv(INV_ITEM_NUM, ci)--
 	cell_refresh inv(INV_ITEM_X, ci), inv(INV_ITEM_Y, ci)
@@ -249,7 +249,7 @@
 	adata(ADATA_ICON, p) = xy2pic(6, 4)
 	adata(ADATA_FIELD, p) = 1
 	adata(ADATA_RESTORE_POS, p) = 1
-	s = lang("ダンジョン", "dungeon")
+	s = lang3("ダンジョン", "dungeon", "地下城")
 	gdata(GDATA_AREA) = area
 	gdata(GDATA_LEVEL) = 1
 	gdata(GDATA_LEVEL_START_ON) = 8
@@ -282,7 +282,7 @@
 	txtnew
 	if ( mdata(MDATA_TYPE) != MAP_TYPE_HOME ) {
 		msgdup++
-		txt lang("ここはあなたの家ではない。", "You can only use it in your home.")
+		txt lang3("ここはあなたの家ではない。", "You can only use it in your home.", "这里不是你的家。")
 		gosub *screen_draw
 		goto *pc_turn
 	}
@@ -302,7 +302,7 @@
 	if ( mdata(MDATA_MAX_INV) != 0 ) {
 		p(2) = mdata(MDATA_MAX_INV)
 	}
-	txt lang(mapname(gdata(GDATA_AREA)) + "には" + p + "個のアイテムと" + p(1) + "個の家具がある(アイテム最大" + p(2) + "個) ", "There are " + p + " items and " + p(1) + " furniture in " + mapname(gdata(GDATA_AREA)) + ".(Max: " + p(2) + ") ")
+	txt lang(mapname(gdata(GDATA_AREA)) + localText("には", "有") + p + localText("個のアイテムと", "个物品和") + p(1) + localText("個の家具がある(アイテム最大", "个家具（物品上限") + p(2) + localText("個) ", "个) "), "There are " + p + " items and " + p(1) + " furniture in " + mapname(gdata(GDATA_AREA)) + ".(Max: " + p(2) + ") ")
 	txtmore
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CAMP ) {
 		pet = 0
@@ -317,11 +317,11 @@
 			pet++
 		loop
 		txtef COLOR_YELLOW2
-		txt lang("現在の収容者は" + pet + "体、労働強度は" + adata(ADATA_LABOR_CAMP_TOIL_LEVEL, gdata(GDATA_AREA)) + "、溜まっている労働エナジーは" + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + "だ。", "Current Toil-Lv is " + adata(ADATA_LABOR_CAMP_TOIL_LEVEL, gdata(GDATA_AREA)) + ", Toil-Energy is " + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + ".")
+		txt lang(localText("現在の収容者は", "当前收容者") + pet + localText("体、労働強度は", "体，劳动强度为") + adata(ADATA_LABOR_CAMP_TOIL_LEVEL, gdata(GDATA_AREA)) + localText("、溜まっている労働エナジーは", "，积攒的劳动能量为") + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + localText("だ。", "。"), "Current Toil-Lv is " + adata(ADATA_LABOR_CAMP_TOIL_LEVEL, gdata(GDATA_AREA)) + ", Toil-Energy is " + adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) + ".")
 	}
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_SHOP ) {
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_GOODS ) {
-			shops = lang("何でも屋", "Goods shop")
+			shops = lang3("何でも屋", "Goods shop", "杂货店")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_FOOD ) {
 			shops = lang("食品店", "Food shop")
@@ -333,85 +333,85 @@
 			shops = lang("武具店", "Blacksmith")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_INN ) {
-			shops = lang("宿屋", "Inn shop")
+			shops = lang3("宿屋", "Inn shop", "旅馆")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_DECORATIVE_ARTS ) {
-			shops = lang("装飾家具店", "Decorative arts shop")
+			shops = lang3("装飾家具店", "Decorative arts shop", "装饰家具店")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_JUNK ) {
-			shops = lang("ジャンク屋", "Junk shop")
+			shops = lang3("ジャンク屋", "Junk shop", "废品店")
  		}
-		txt lang("店タイプ：" + shops + "。", "Shop type: " + shops + ".")
+		txt lang(localText("店タイプ：", "店铺类型：") + shops + "。", "Shop type: " + shops + ".")
 		if ( adata(ADATA_SHOP_SALE_RESTRICTION, gdata(GDATA_AREA)) == SHOP_SALE_NONE ) {
-			txt lang("販売制限なし。", "No sale restrictions.")
+			txt lang3("販売制限なし。", "No sale restrictions.", "无销售限制。")
 		}
 		if ( adata(ADATA_SHOP_SALE_RESTRICTION, gdata(GDATA_AREA)) == SHOP_SALE_15_ITEMS ) {
-			txt lang("1日15品限定販売。", "Sales limited to 15 items.")
+			txt lang3("1日15品限定販売。", "Sales limited to 15 items.", "每日限售15件。")
 		}
 		if ( adata(ADATA_SHOP_SALE_RESTRICTION, gdata(GDATA_AREA)) == SHOP_SALE_5_ITEMS ) {
-			txt lang("1日5品限定販売。", "Sales limited to 5 items.")
+			txt lang3("1日5品限定販売。", "Sales limited to 5 items.", "每日限售5件。")
 		}
 		if ( getworker(gdata(GDATA_AREA)) != (-1) ) {
-			txt lang("現在の店主：" + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + " ", "Current shopkeeper is " + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + ".")
+			txt lang(localText("現在の店主：", "当前店主：") + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + " ", "Current shopkeeper is " + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + ".")
 		}
 		else {
-			txt lang("現在店主はいない。", "You haven't assigned a shopkeeper yet.")
+			txt lang3("現在店主はいない。", "You haven't assigned a shopkeeper yet.", "店主现在不在。")
 		}
 		if ( getworker(gdata(GDATA_AREA)) != (-1) ) {
 			sc = getworker(gdata(GDATA_AREA))
 			p = sdata(SKILL_NORMAL_NEGOTIATION + STARTING_SKILL_SPACT, sc) \ 1000
 			if ( p >= 400 ) {
-				txt lang("[交渉潜在：Supreme]", "[Trade potential : Supreme]")
+				txt lang3("[交渉潜在：Supreme]", "[Trade potential : Supreme]", "[交涉潜能：Supreme]")
 			}
 			if ( p >= 300 & p < 400 ) {
-				txt lang("[交渉潜在：Amazing]", "[Trade potential : Amazing]")
+				txt lang3("[交渉潜在：Amazing]", "[Trade potential : Amazing]", "[交涉潜能：Amazing]")
 			}
 			if ( p >= 200 & p < 300 ) {
-				txt lang("[交渉潜在：Superb]", "[Trade potential: Superb]")
+				txt lang3("[交渉潜在：Superb]", "[Trade potential: Superb]", "[交涉潜能：Superb]")
 			}
 			if ( p >= 150 & p < 200 ) {
-				txt lang("[交渉潜在：Great]", "[Trade potential: Great]")
+				txt lang3("[交渉潜在：Great]", "[Trade potential: Great]", "[交涉潜能：Great]")
 			}
 			if ( p >= 100 & p < 150 ) {
-				txt lang("[交渉潜在：Good]", "[Trade potential: Good]")
+				txt lang3("[交渉潜在：Good]", "[Trade potential: Good]", "[交涉潜能：Good]")
 			}
 			if ( p >= 50 & p < 100 ) {
-				txt lang("[交渉潜在：Bad]", "[Trade potential: Bad]")
+				txt lang3("[交渉潜在：Bad]", "[Trade potential: Bad]", "[交涉潜能：Bad]")
 			}
 			if ( p < 50 ) {
-				txt lang("[交渉潜在：Hopeless]", "[Trade potential: Hopeless]")
+				txt lang3("[交渉潜在：Hopeless]", "[Trade potential: Hopeless]", "[交涉潜能：Hopeless]")
 			}
 			p = sdata(SKILL_ATTR_CHA + STARTING_SKILL_SPACT, sc) \ 1000
 			if ( p >= 400 ) {
-				txt lang("[魅力潜在：Supreme]", "[Charisma potential : Supreme]")
+				txt lang3("[魅力潜在：Supreme]", "[Charisma potential : Supreme]", "[魅力潜能：Supreme]")
 			}
 			if ( p >= 300 & p < 400 ) {
-				txt lang("[魅力潜在：Amazing]", "[Charisma potential : Amazing]")
+				txt lang3("[魅力潜在：Amazing]", "[Charisma potential : Amazing]", "[魅力潜能：Amazing]")
 			}
 			if ( p >= 200 & p < 300 ) {
-				txt lang("[魅力潜在：Superb]", "[Charisma potential: Superb]")
+				txt lang3("[魅力潜在：Superb]", "[Charisma potential: Superb]", "[魅力潜能：Superb]")
 			}
 			if ( p >= 150 & p < 200 ) {
-				txt lang("[魅力潜在：Great]", "[Charisma potential: Great]")
+				txt lang3("[魅力潜在：Great]", "[Charisma potential: Great]", "[魅力潜能：Great]")
 			}
 			if ( p >= 100 & p < 150 ) {
-				txt lang("[魅力潜在：Good]", "[Charisma potential: Good]")
+				txt lang3("[魅力潜在：Good]", "[Charisma potential: Good]", "[魅力潜能：Good]")
 			}
 			if ( p >= 50 & p < 100 ) {
-				txt lang("[魅力潜在：Bad]", "[Charisma potential: Bad]")
+				txt lang3("[魅力潜在：Bad]", "[Charisma potential: Bad]", "[魅力潜能：Bad]")
 			}
 			if ( p < 50 ) {
-				txt lang("[魅力潜在：Hopeless]", "[Charisma potential: Hopeless]")
+				txt lang3("[魅力潜在：Hopeless]", "[Charisma potential: Hopeless]", "[魅力潜能：Hopeless]")
 			}
-			txt lang("[営業実績：" + cdata(CDATA_SALES_EXP, sc) + "]", "[Sales exp: " + cdata(CDATA_SALES_EXP, sc) + "]")
+			txt lang(localText("[営業実績：", "[营业实绩：") + cdata(CDATA_SALES_EXP, sc) + "]", "[Sales exp: " + cdata(CDATA_SALES_EXP, sc) + "]")
 		}
 	}
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_RANCH ) {
 		if ( getworker(gdata(GDATA_AREA)) != (-1) ) {
-			txt lang("現在のブリーダーは" + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + "だ。", "Current breeder is " + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + ".")
+			txt lang(localText("現在のブリーダーは", "当前饲养员有") + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + localText("だ。", "。"), "Current breeder is " + cdatan(CDATAN_NAME, getworker(gdata(GDATA_AREA))) + ".")
 		}
 		else {
-			txt lang("現在ブリーダーはいない。", "You haven't assigned a breeder yet.")
+			txt lang3("現在ブリーダーはいない。", "You haven't assigned a breeder yet.", "饲养员现在不在。")
 		}
 	}
 	if ( gdata(GDATA_AREA) == AREA_HOME ) {
@@ -424,12 +424,12 @@
 			}
 		loop
 		txtmore
-		txt lang("現在" + p + "人の滞在者がいる(最大" + (gdata(GDATA_HOME_LEVEL) + 2) + "人) ", "" + p + " members are staying at your home. (Max: " + (gdata(GDATA_HOME_LEVEL) + 2) + ").")
+		txt lang(localText("現在", "现在") + p + localText("人の滞在者がいる(最大", "人停留（上限") + (gdata(GDATA_HOME_LEVEL) + 2) + "人) ", "" + p + " members are staying at your home. (Max: " + (gdata(GDATA_HOME_LEVEL) + 2) + ").")
 	}
 	txtnew
-	txt lang("何をする？", "What do you want to do?")
+	txt lang3("何をする？", "What do you want to do?", "要做什么？")
 	p = 0
-	promptAdd lang("旅経験の整理・共有", "Organize and share travelExp"), "null", 27
+	promptAdd lang3("旅経験の整理・共有", "Organize and share travelExp", "整理・分享旅行经验"), "null", 27
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_SHOP ) {
 		if ( getworker(gdata(GDATA_AREA)) != (-1) ) {
 			kunren = 0
@@ -439,80 +439,80 @@
 				kunren = 1000000
 			}
 		}
-		promptAdd lang("仲間に店主を頼む", "Assign a shopkeeper"), "null", 4
+		promptAdd lang3("仲間に店主を頼む", "Assign a shopkeeper", "委托同伴当店主"), "null", 4
 		if ( mdata(MDATA_MAX_INV) < 400 ) {
-			promptAdd lang("店を拡張", "Extend") + " (" + calcshopreform() + " GP)", "null", 5
+			promptAdd lang3("店を拡張", "Extend", "扩张店铺") + " (" + calcshopreform() + " GP)", "null", 5
 		}
-		promptAdd lang("店の種類変更", "Change shop type"), "null", 11
+		promptAdd lang3("店の種類変更", "Change shop type", "更改店铺类型"), "null", 11
 		if ( getworker(gdata(GDATA_AREA)) != (-1) ) {
 			if ( kunren != 1000000 ) {
-				promptAdd lang("店主訓練 (ブロンズ硬貨" + kunren + "枚)", "Train shopkeeper for " + kunren + " bronze coins"), "null", 12
+				promptAdd lang(localText("店主訓練 (ブロンズ硬貨", "店主训练（铜币") + kunren + "枚)", "Train shopkeeper for " + kunren + " bronze coins"), "null", 12
 			}
 		}
 		if ( getworker(gdata(GDATA_AREA)) != (-1) ) {
-			promptAdd lang("営業フィート獲得", "Get shopkeeper feat"), "null", 13
+			promptAdd lang3("営業フィート獲得", "Get shopkeeper feat", "获得营业专长"), "null", 13
 		}
-		promptAdd lang("1日の販売数を制限", "Limit sales per day"), "null", 14
+		promptAdd lang3("1日の販売数を制限", "Limit sales per day", "限制每日销售数量"), "null", 14
 	}
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_RANCH ) {
-		promptAdd lang("ブリーダーを任命する", "Assign a breeder"), "null", 4
-		promptAdd lang("家畜・ブリーダー移動", "Move a livestock"), "null", 3
-		promptAdd lang("餌を撒く（家畜の餌消費）", "Consume livestock feed"), "null", 17
-		promptAdd lang("場内消毒（浄化消毒薬消費）", "Consume disinfectant"), "null", 18
+		promptAdd lang3("ブリーダーを任命する", "Assign a breeder", "任命培育者"), "null", 4
+		promptAdd lang3("家畜・ブリーダー移動", "Move a livestock", "移动家畜·培育者"), "null", 3
+		promptAdd lang3("餌を撒く（家畜の餌消費）", "Consume livestock feed", "撒饲料（消耗家畜饲料）"), "null", 17
+		promptAdd lang3("場内消毒（浄化消毒薬消費）", "Consume disinfectant", "场内消毒（消耗净化消毒药）"), "null", 18
 		if ( adata(ADATA_RANCH_BREED_RESTRICTION, gdata(GDATA_AREA)) == 0 ) {
-			promptAdd lang("繁殖防止コード発動", "Activate breeding-prevent code"), "null", 19
+			promptAdd lang3("繁殖防止コード発動", "Activate breeding-prevent code", "启动繁殖防止代码"), "null", 19
 		}
 		else {
-			promptAdd lang("繁殖防止コード解除", "Cancel breeding-prevent code"), "null", 21
+			promptAdd lang3("繁殖防止コード解除", "Cancel breeding-prevent code", "解除繁殖防止代码"), "null", 21
 		}
 		if ( adata(ADATA_RANCH_PRODUCE_RESTRICTION, gdata(GDATA_AREA)) == 0 ) {
-			promptAdd lang("生産防止コード発動", "Activate production-prevent code"), "null", 20
+			promptAdd lang3("生産防止コード発動", "Activate production-prevent code", "启动生产防止代码"), "null", 20
 		}
 		else {
-			promptAdd lang("生産防止コード解除", "Cancel production-prevent code"), "null", 22
+			promptAdd lang3("生産防止コード解除", "Cancel production-prevent code", "解除生产防止代码"), "null", 22
 		}
 	}
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CAMP ) {
-		promptAdd lang("檻から出して収容", "Contain a inmate"), "null", 24
-		promptAdd lang("収容者の移動", "Move a inmate"), "null", 3
-		promptAdd lang("労働強度の変更", "Change Toil-Lv"), "null", 25
-		promptAdd lang("労働エナジー交換", "Exchange Toil-Energy"), "null", 26
+		promptAdd lang3("檻から出して収容", "Contain a inmate", "从笼中放出并收容"), "null", 24
+		promptAdd lang3("収容者の移動", "Move a inmate", "移动收容者"), "null", 3
+		promptAdd lang3("労働強度の変更", "Change Toil-Lv", "变更劳动强度"), "null", 25
+		promptAdd lang3("労働エナジー交換", "Exchange Toil-Energy", "兑换劳动能量"), "null", 26
 	}
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_DISCARDED_RANCH ) {
-		promptAdd lang("ペットを放す", "Release ally"), "null", 8
-		promptAdd lang("滞在者の移動", "Move a stayer"), "null", 3
+		promptAdd lang3("ペットを放す", "Release ally", "放出宠物"), "null", 8
+		promptAdd lang3("滞在者の移動", "Move a stayer", "移动滞留者"), "null", 3
 	}
-	promptAdd lang("家の模様替え", "Design"), "null", 0
+	promptAdd lang3("家の模様替え", "Design", "房屋重新布置"), "null", 0
 	if ( gdata(GDATA_AREA) == AREA_HOME ) {
-		promptAdd lang("家の情報", "Home rank"), "null", 2
-		promptAdd lang("仲間の滞在", "Allies in your home"), "null", 4
+		promptAdd lang3("家の情報", "Home rank", "房屋信息"), "null", 2
+		promptAdd lang3("仲間の滞在", "Allies in your home", "同伴滞留"), "null", 4
 		if ( gdata(GDATA_LEVEL) == 1 ) {
-			promptAdd lang("使用人を募集する", "Recruit a servant"), "null", 6
+			promptAdd lang3("使用人を募集する", "Recruit a servant", "招募佣人"), "null", 6
 		}
-		promptAdd lang("滞在者の移動", "Move a stayer"), "null", 3
+		promptAdd lang3("滞在者の移動", "Move a stayer", "移动滞留者"), "null", 3
 	}
 	if ( gdata(GDATA_AREA) == AREA_MAID_MANSION ) {
-		promptAdd lang("滞在者の移動", "Move a stayer"), "null", 3
+		promptAdd lang3("滞在者の移動", "Move a stayer", "移动滞留者"), "null", 3
 	}
-	promptAdd lang("生成される扉変更", "Change door type"), "null", 7
-	promptAdd lang("タイルグループ変更", "Change tile group"), "null", 16
-	promptAdd lang("外装変更", "Change Map Icon"), "null", 9
+	promptAdd lang3("生成される扉変更", "Change door type", "变更生成的门"), "null", 7
+	promptAdd lang3("タイルグループ変更", "Change tile group", "变更地块组"), "null", 16
+	promptAdd lang3("外装変更", "Change Map Icon", "变更外观"), "null", 9
 	if ( gdata(GDATA_AREA) != AREA_HOME ) {
 		if ( gdata(GDATA_AREA) != AREA_MAID_MANSION ) {
-			promptAdd lang("施設名称変更", "Change Map Name"), "null", 10
+			promptAdd lang3("施設名称変更", "Change Map Name", "变更设施名称"), "null", 10
 		}
 	}
-	promptAdd lang("お片付け機能", "Collecting function"), "null", 23
+	promptAdd lang3("お片付け機能", "Collecting function", "整理功能"), "null", 23
 	if ( gdata(GDATA_AREA) != AREA_HOME ) {
-		promptAdd lang("バイトを募集する", "Hire part time worker"), "null", 15
+		promptAdd lang3("バイトを募集する", "Hire part time worker", "招募兼职"), "null", 15
 	}
 	homemakewall = 0
 
 	/********** BLOODYSHADE CUSTOM - BEGINNING **********/ // House Board - Plant seeds/Collect yield
 
 	if ( adata(ADATA_ID, gdata(GDATA_AREA)) == AREA_CROP ) {
-		promptAdd lang("種を植える", "Plant seeds"), "null", 666
-		promptAdd lang("収量を収集する", "Collect yield"), "null", 667
+		promptAdd lang3("種を植える", "Plant seeds", "种植种子"), "null", 666
+		promptAdd lang3("収量を収集する", "Collect yield", "收集产量"), "null", 667
 	}
 
 	/********** BLOODYSHADE CUSTOM - ENDING **********/
@@ -601,7 +601,7 @@
 		cell_refresh x, y
 
 		txtef COLOR_GREEN
-		txt lang("すべての果物と栽培作物を収穫しました", "You harvested all grown crops and fruits.")
+		txt lang3("すべての果物と栽培作物を収穫しました", "You harvested all grown crops and fruits.", "已收获所有水果和栽培作物")
 
 		gosub *calcBurdenPc
 		goto *turn_end
@@ -619,7 +619,7 @@
 		gosub *home_setWallTile
 		n = 0
 		txtnew
-		txt lang("マウスの左クリックでタイルの敷設、右クリックでタイルの取得、移動キーでスクリーン移動、決定キーでタイル一覧、キャンセルキーで終了。", "Left click to place the tile, right click to pick the tile under your mouse cursor, movement keys to move current position, hit the enter key to show the list of tiles, hit the cancel key to exit.")
+		txt lang3("マウスの左クリックでタイルの敷設、右クリックでタイルの取得、移動キーでスクリーン移動、決定キーでタイル一覧、キャンセルキーで終了。", "Left click to place the tile, right click to pick the tile under your mouse cursor, movement keys to move current position, hit the enter key to show the list of tiles, hit the cancel key to exit.", "鼠标左键铺设地块，右键拾取地块，移动键移动画面，确认键查看地块列表，取消键退出。")
 		tlocinitx = cdata(CDATA_X, CHARA_PLAYER)
 		tlocinity = cdata(CDATA_Y, CHARA_PLAYER)
 		tile = 0
@@ -669,7 +669,7 @@
 		}
 		snd SOUNDLIST_LOG
 		txtef COLOR_LIGHT_GREEN
-		txt lang("蓄積した" + gdata(GDATA_TRAVEL_DISTANCE) + "の旅経験を整理・共有しようか？", "Organize and share your accumulated " + gdata(GDATA_TRAVEL_DISTANCE) + " travelExp?")
+		txt lang(localText("蓄積した", "已累积的") + gdata(GDATA_TRAVEL_DISTANCE) + localText("の旅経験を整理・共有しようか？", "要整理并分享旅途经验吗？"), "Organize and share your accumulated " + gdata(GDATA_TRAVEL_DISTANCE) + " travelExp?")
 		promptYesNo
 		if ( rtval == 0 ) {
 			p = 0
@@ -684,7 +684,7 @@
 				gain1 = gdata(GDATA_TRAVEL_DISTANCE) * 30 + sdata(SKILL_NORMAL_TRAVELING, tc) * 30 + sdata(SKILL_ATTR_LER, tc) * 10
 				gain2 = gain1 - cdata(CDATA_ACCUMULATED_TRAVEL_EXP, tc)
 				if ( gain2 < 900 ) {
-					txt lang(name(tc) + "は特に得るものが無かったようだ。", name(tc) + " didn't seem to have anything to gain from the travel.")
+					txt lang(name(tc) + localText("は特に得るものが無かったようだ。", "似乎没特别得到什么。"), name(tc) + " didn't seem to have anything to gain from the travel.")
 					continue
 				}
 				skillexp SKILL_NORMAL_TRAVELING, tc, limit(gdata(GDATA_TRAVEL_DISTANCE) / 10 + 500, 0, 2000), 9999
@@ -715,19 +715,19 @@
 	}
 	if ( _switch_val == 10 | _switch_sw ) {
 		_switch_sw = 0
-		txt lang(mdatan(MDATAN_NAME) + "を何と呼ぶ？ ", "What do you want to call " + mdatan(MDATAN_NAME) + "? ")
+		txt lang(mdatan(MDATAN_NAME) + localText("を何と呼ぶ？ ", "叫什么名字？ "), "What do you want to call " + mdatan(MDATAN_NAME) + "? ")
 		val = (windoww - 290) / 2 + inf_screenx, winposy(90), 16, 1, 0
 		inputlog = ""
 		input_mode = 1
 		gosub *prompt_word
 		if ( inputlog == "" ) {
-			txt lang("名前をつけるのはやめた。", "You changed your mind.")
+			txt lang3("名前をつけるのはやめた。", "You changed your mind.", "放弃命名。")
 			adata(ADATA_FESTIVAL, gdata(GDATA_AREA)) = 0
 		}
 		else {
 			mdatan(MDATAN_NAME) = "" + inputlog
 			adata(ADATA_FESTIVAL, gdata(GDATA_AREA)) = 9999
-			txt lang("" + mdatan(MDATAN_NAME) + "という名前で呼ぶことにした。", "You named " + him(tc) + " " + cdatan(CDATAN_NAME, tc) + ".")
+			txt lang("" + mdatan(MDATAN_NAME) + localText("という名前で呼ぶことにした。", "决定命名为。"), "You named " + him(tc) + " " + cdatan(CDATAN_NAME, tc) + ".")
 			gosub *screen_refreshFull
 		}
 		gosub *screen_refresh
@@ -746,11 +746,11 @@
 		pagesize = 0
 		keyrange = 0
 		key_list = key_cancel
-		s = lang("家の情報", "Home Value"), lang("決定ｷｰ,", "Enter key,") + strhint3
+		s = lang3("家の情報", "Home Value", "房屋信息"), lang3("決定ｷｰ,", "Enter key,", "确认键，") + strhint3
 		windowshadow = 1
 		display_window (windoww - 440) / 2 + inf_screenx, winposy(360), 440, 360
-		display_topic lang("価値", "Value"), wx + 28, wy + 36
-		display_topic lang("家宝ランク", "Heirloom Rank"), wx + 28, wy + 106
+		display_topic lang3("価値", "Value", "价值"), wx + 28, wy + 36
+		display_topic lang3("家宝ランク", "Heirloom Rank", "家宝等级"), wx + 28, wy + 106
 		cmbg++
 		x = ww / 5 * 2
 		y = wh - 80
@@ -759,7 +759,7 @@
 		grotate 4, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 		gmode 2
 		gosub *house_update
-		s = lang("基本.", "Base"), lang("家具.", "Deco"), lang("家宝.", "Heir"), lang("総合.", "Total")
+		s = lang3("基本.", "Base", "基本。"), lang3("家具.", "Deco", "家具。"), lang3("家宝.", "Heir", "家宝。"), lang3("総合.", "Total", "综合。")
 		p = gdata(GDATA_HOME_BASE), gdata(GDATA_HOME_FURNITURE), gdata(GDATA_HOME_VALUE)
 		p(3) = (p + p(1) + p(2)) / 3
 		repeat 4
@@ -798,7 +798,7 @@
 			gmode 2, chipi(CHIPI_WIDTH, p(1)), chipi(CHIPI_HEIGHT, p(1))
 			grotate 1, 0, 960, 0, chipi(CHIPI_WIDTH, p(1)) * inf_tiles / chipi(CHIPI_HEIGHT, p(1)), inf_tiles
 			pos wx + 68, cnt * 16 + wy + 138
-			mes "" + cnvrank(10 - cnt) + lang("位.", "")
+			mes "" + cnvrank(10 - cnt) + lang3("位.", "", "位。")
 			pos wx + 110, cnt * 16 + wy + 138
 			mes itemname(p)
 		loop
@@ -821,7 +821,7 @@
 		_switch_sw = 0
 *com_home_WHILE2
 		txtnew
-		txt lang("誰を移動させる？", "Move who?")
+		txt lang3("誰を移動させる？", "Move who?", "移动谁？")
 		allyctrl = 0
 		gosub *com_listNpc
 		locvar_cc = stat
@@ -831,7 +831,7 @@
 		if ( cdata(CDATA_RELATION, locvar_cc) <= (-3) ) {
 			txtnew
 			txtef COLOR_SKY_BLUE
-			txt cdatan(CDATAN_NAME, locvar_cc) + lang("「触るな！」", " " + cnvtalk("Don't touch me!"))
+			txt cdatan(CDATAN_NAME, locvar_cc) + lang(localText("「触るな！」", "“别碰！”"), " " + cnvtalk("Don't touch me!"))
 			goto *turn_end
 		}
 		tchome = locvar_cc
@@ -839,13 +839,13 @@
 		snd SOUNDLIST_OK1
 *com_home_WHILE3
 		txtnew
-		txt lang(cdatan(CDATAN_NAME, tc) + "をどこに移動させる？", "Where do you want to move " + cdatan(CDATAN_NAME, tc) + "?")
+		txt lang(cdatan(CDATAN_NAME, tc) + localText("をどこに移動させる？", "要移到哪里？"), "Where do you want to move " + cdatan(CDATAN_NAME, tc) + "?")
 		gosub *findLocation
 		if ( stat == (-1) ) {
 			goto *com_home_WHILE2
 		}
 		if ( chipm(CHIPM_ATTRIB, map(tlocx, tlocy, MAP_TILE_ID)) & CHIPM_ATTRIB_CANT_PASS | map(tlocx, tlocy, MAP_CHARA_INDEX_PLUS_ONE) != 0 ) {
-			txt lang("その場所には移動させることができない。", "The location is invalid.")
+			txt lang3("その場所には移動させることができない。", "The location is invalid.", "无法移动到该位置。")
 			tc = tchome
 			tlochomex = tlocx
 			tlochomey = tlocy
@@ -860,7 +860,7 @@
 		cdata(CDATA_Y_ORG, tc) = tlocy
 		rowactend tc
 		txtnew
-		txt lang(cdatan(CDATAN_NAME, tc) + "を移動させた。", cdatan(CDATAN_NAME, tc) + " " + is(tc) + " moved to the location.")
+		txt lang(cdatan(CDATAN_NAME, tc) + localText("を移動させた。", "已移动。"), cdatan(CDATAN_NAME, tc) + " " + is(tc) + " moved to the location.")
 		snd SOUNDLIST_FOOT
 		goto *com_home_WHILE2
 	}
@@ -875,24 +875,24 @@
 			if ( cdata(CDATA_IN_TAGTEAM, c) != 0 ) {
 				snd SOUNDLIST_FAIL1
 				txtef COLOR_RED
-				txt lang("タッグを解散する必要がある。", "You need to dissolve the tag-team.")
+				txt lang3("タッグを解散する必要がある。", "You need to dissolve the tag-team.", "需要解散队伍。")
 				goto *com_home_SWEND1
 			}
 			if ( getworker(gdata(GDATA_AREA), c) == c ) {
 				f = get_freeallyne()
 				if ( f == 0 ) {
 					snd SOUNDLIST_FAIL1
-					txt lang("仲間の最大数に達しているため、連れていけない。", "Your party is already full. You can't invite someone anymore.")
+					txt lang3("仲間の最大数に達しているため、連れていけない。", "Your party is already full. You can't invite someone anymore.", "已达同伴上限，无法携带。")
 					goto *com_home_SWEND1
 				}
 				if ( gdata(GDATA_AREA) == AREA_HOME ) {
 					cdata(CDATA_AREA, c) = AREA_NONE
-					txt lang(cdatan(CDATAN_NAME, c) + "の滞在を取り消した。", cdatan(CDATAN_NAME, c) + " " + is(c) + " no longer staying at your home.")
+					txt lang(cdatan(CDATAN_NAME, c) + localText("の滞在を取り消した。", "已取消停留。"), cdatan(CDATAN_NAME, c) + " " + is(c) + " no longer staying at your home.")
 					cdata(CDATA_HOME, c) = 0
 				}
 				else {
 					removeworker gdata(GDATA_AREA)
-					txt lang(cdatan(CDATAN_NAME, c) + "を役目から外した。", "You remove " + cdatan(CDATAN_NAME, c) + " from " + his(c) + " job.")
+					txt lang(cdatan(CDATAN_NAME, c) + localText("を役目から外した。", "已解除职务。"), "You remove " + cdatan(CDATAN_NAME, c) + " from " + his(c) + " job.")
 				}
 			}
 			else {
@@ -900,11 +900,11 @@
 					cdata(CDATA_X_ORG, c) = cdata(CDATA_X, c)
 					cdata(CDATA_Y_ORG, c) = cdata(CDATA_Y, c)
 					cdata(CDATA_HOME, c) = gdata(GDATA_LEVEL)
-					txt lang(cdatan(CDATAN_NAME, c) + "を滞在させた。", cdatan(CDATAN_NAME, c) + " stay" + _s(c) + " at your home now.")
+					txt lang(cdatan(CDATAN_NAME, c) + localText("を滞在させた。", "已让其停留。"), cdatan(CDATAN_NAME, c) + " stay" + _s(c) + " at your home now.")
 				}
 				else {
 					removeworker gdata(GDATA_AREA)
-					txt lang(cdatan(CDATAN_NAME, c) + "を任命した。", cdatan(CDATAN_NAME, c) + " take" + _s(c) + " charge of the job now.")
+					txt lang(cdatan(CDATAN_NAME, c) + localText("を任命した。", "已任命。"), cdatan(CDATAN_NAME, c) + " take" + _s(c) + " charge of the job now.")
 				}
 				cdata(CDATA_AREA, c) = gdata(GDATA_AREA)
 			}
@@ -921,7 +921,7 @@
 		loop
 		if ( pet >= 150 ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("150体までしか放せない。", "You can only leave 150 allies in this ranch.")
+			txt lang3("150体までしか放せない。", "You can only leave 150 allies in this ranch.", "最多只能放出150只。")
 			goto *com_home_SWEND1
 		}
 		allyctrl = 3
@@ -934,7 +934,7 @@
 			cdata(CDATA_Y_ORG, c) = cdata(CDATA_Y, c)
 			if ( cbit(CHARA_BIT_BODYGUARD, c) != 0 | cbit(CHARA_BIT_GUARD_TEMP, c) != 0 ) {
 				snd SOUNDLIST_FAIL1
-				txt lang("護衛対象は放せない。", "You can't release escort targets.")
+				txt lang3("護衛対象は放せない。", "You can't release escort targets.", "无法放出护卫对象。")
 				goto *com_home_SWEND1
 			}
 			cbitmod CHARA_BIT_LIVESTOCK, c, 1
@@ -946,11 +946,11 @@
 
 			/********** ANNA CUSTOM - ENDING **********/
 
-			txt lang(cdatan(CDATAN_NAME, c) + "を放してやった。", cdatan(CDATAN_NAME, c) + " stay" + _s(c) + " at this ranch.")
+			txt lang(cdatan(CDATAN_NAME, c) + localText("を放してやった。", "已放走。"), cdatan(CDATAN_NAME, c) + " stay" + _s(c) + " at this ranch.")
 			if ( cbit(CHARA_BIT_PCC, c) == 1 ) {
 				txtef COLOR_YELLOW
 				txtmore
-				txt lang(cdatan(CDATAN_NAME, c) + "は元々の姿に着替えた。", cdatan(CDATAN_NAME, c) + " changed original cloth.")
+				txt lang(cdatan(CDATAN_NAME, c) + localText("は元々の姿に着替えた。", "换回了原本的装扮。"), cdatan(CDATAN_NAME, c) + " changed original cloth.")
 				cbitmod CHARA_BIT_PCC, c, 0
 			}
 			cdata(CDATA_AREA, c) = gdata(GDATA_AREA)
@@ -971,18 +971,18 @@
 		if ( stat == (-1) ) {
 			snd SOUNDLIST_FAIL1
 			txtef COLOR_RED
-			txt lang("家畜の餌を持っていない。", "You need a livestock feed.")
+			txt lang3("家畜の餌を持っていない。", "You need a livestock feed.", "没有家畜饲料。")
 			goto *com_home_SWEND1
 		}
 		else {
 			ci = stat
-			txt lang(itemname(ci, 1) + "を使う？", "Really use " + itemname(ci, 1) + "?")
+			txt lang(itemname(ci, 1) + localText("を使う？", "要使用吗？"), "Really use " + itemname(ci, 1) + "?")
 			promptYesNo
 			if ( rtval != 0 ) {
 				gosub *screen_draw
 				goto *pc_turn
 			}
-			txt lang("辺りに餌を撒いた。", name(CHARA_PLAYER) + " sprinkled " + itemname(ci, 1) + ".")
+			txt lang(localText("辺りに餌を撒いた。", "在附近撒了饵料。"), name(CHARA_PLAYER) + " sprinkled " + itemname(ci, 1) + ".")
 			inv(INV_ITEM_NUM, ci) -= 1
 			gosub *calcBurdenPc
 			snd SOUNDLIST_BUSH1
@@ -1022,18 +1022,18 @@
 		if ( stat == (-1) ) {
 			snd SOUNDLIST_FAIL1
 			txtef COLOR_RED
-			txt lang("浄化消毒薬を持っていない。", "You need a disinfectant.")
+			txt lang3("浄化消毒薬を持っていない。", "You need a disinfectant.", "没有净化消毒药。")
 			goto *com_home_SWEND1
 		}
 		else {
 			ci = stat
-			txt lang(itemname(ci, 1) + "を使う？", "Really use " + itemname(ci, 1) + "?")
+			txt lang(itemname(ci, 1) + localText("を使う？", "要使用吗？"), "Really use " + itemname(ci, 1) + "?")
 			promptYesNo
 			if ( rtval != 0 ) {
 				gosub *screen_draw
 				goto *pc_turn
 			}
-			txt lang("場内を消毒した。", name(CHARA_PLAYER) + " sprinkled " + itemname(ci, 1) + ".")
+			txt lang(localText("場内を消毒した。", "已对场内消毒。"), name(CHARA_PLAYER) + " sprinkled " + itemname(ci, 1) + ".")
 			disip = 40
 			if ( inv(INV_ITEM_STATUS, ci) == ITEM_STATUS_NORMAL ) {
 				disip = 20
@@ -1070,7 +1070,7 @@
 		txtnew
 		snd SOUNDLIST_AMMO
 		txtef COLOR_RED
-		txt lang("この牧場では繁殖が行われない。", "Breeding will be prevented in this area.")
+		txt lang3("この牧場では繁殖が行われない。", "Breeding will be prevented in this area.", "该牧场不进行繁殖。")
 		adata(ADATA_RANCH_BREED_RESTRICTION, gdata(GDATA_AREA)) = 10
 		goto *com_home_SWEND1
 	}
@@ -1079,7 +1079,7 @@
 		txtnew
 		snd SOUNDLIST_AMMO
 		txtef COLOR_RED
-		txt lang("この牧場では生産が行われない。", "Production will be prevented in this area.")
+		txt lang3("この牧場では生産が行われない。", "Production will be prevented in this area.", "该牧场不进行生产。")
 		adata(ADATA_RANCH_PRODUCE_RESTRICTION, gdata(GDATA_AREA)) = 10
 		goto *com_home_SWEND1
 	}
@@ -1088,7 +1088,7 @@
 		txtnew
 		snd SOUNDLIST_ENC
 		txtef COLOR_GREEN
-		txt lang("繁殖が通常通り行われるようになった。", "Breeding is no longer prevented in this area.")
+		txt lang3("繁殖が通常通り行われるようになった。", "Breeding is no longer prevented in this area.", "繁殖已恢复正常。")
 		adata(ADATA_RANCH_BREED_RESTRICTION, gdata(GDATA_AREA)) = 0
 		goto *com_home_SWEND1
 	}
@@ -1097,7 +1097,7 @@
 		txtnew
 		snd SOUNDLIST_ENC
 		txtef COLOR_GREEN
-		txt lang("生産が通常通り行われるようになった。", "Production is no longer prevented in this area.")
+		txt lang3("生産が通常通り行われるようになった。", "Production is no longer prevented in this area.", "生产已恢复正常。")
 		adata(ADATA_RANCH_PRODUCE_RESTRICTION, gdata(GDATA_AREA)) = 0
 		goto *com_home_SWEND1
 	}
@@ -1105,7 +1105,7 @@
 		_switch_sw = 0
 		txtnew
 		txtef COLOR_RED
-		txt lang("落ちているアイテム全てを足元に集める機能だ。", "This is a function to collect all the dropped items at your feet.")
+		txt lang3("落ちているアイテム全てを足元に集める機能だ。", "This is a function to collect all the dropped items at your feet.", "将地上所有道具集中到脚下的功能。")
 		txtselectuse 2
 		repeat 2
 			promptAdd s(cnt), key_select(cnt), promptmax
@@ -1146,7 +1146,7 @@
 		loop
 		if ( pet >= 30 ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("30体までしか収容できない。", "You cannot contain more than 30 in this camp.")
+			txt lang3("30体までしか収容できない。", "You cannot contain more than 30 in this camp.", "最多只能容纳30个。")
 			goto *com_home_SWEND1
 		}
 		allyctrl = 9
@@ -1160,7 +1160,7 @@
 			cdata(CDATA_Y_ORG, c) = cdata(CDATA_Y, c)
 			if ( cbit(CHARA_BIT_BODYGUARD, c) != FALSE | cbit(CHARA_BIT_GUARD_TEMP, c) != FALSE ) {
 				snd SOUNDLIST_FAIL1
-				txt lang("護衛対象は放せない。", "You can not contain escort target in this camp.")
+				txt lang3("護衛対象は放せない。", "You can not contain escort target in this camp.", "无法放出护卫对象。")
 				goto *com_home_SWEND1
 			}
 			cbitmod CHARA_BIT_LOCKED_UP, c, FALSE
@@ -1169,11 +1169,11 @@
 			itemcreate -1, ITEM_ID_FLOAT_CAGE, cdata(CDATA_X, c), cdata(CDATA_Y, c), 0
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_NORMAL
 			snd SOUNDLIST_ENC
-			txt lang(cdatan(CDATAN_NAME, c) + "を収容した。", cdatan(CDATAN_NAME, c) + " stay" + _s(c) + " at this camp.")
+			txt lang(cdatan(CDATAN_NAME, c) + localText("を収容した。", "已收容。"), cdatan(CDATAN_NAME, c) + " stay" + _s(c) + " at this camp.")
 			if ( cbit(CHARA_BIT_PCC, c) == TRUE ) {
 				txtef COLOR_YELLOW
 				txtmore
-				txt lang(cdatan(CDATAN_NAME, c) + "は元々の姿に着替えた。", cdatan(CDATAN_NAME, c) + " changed to original cloth.")
+				txt lang(cdatan(CDATAN_NAME, c) + localText("は元々の姿に着替えた。", "换回了原本的装扮。"), cdatan(CDATAN_NAME, c) + " changed to original cloth.")
 				cbitmod CHARA_BIT_PCC, c, FALSE
 			}
 			if ( cdata(CDATA_EXIST, c) != CHAR_STATE_DEAD ) {
@@ -1360,7 +1360,7 @@
 			adata(ADATA_LABOR_CAMP_TOIL_ENERGY, gdata(GDATA_AREA)) -= 10000
 			mat(1) += 10
 			txtef COLOR_YELLOW
-			txt lang("マテリアル:カジノチップを10個受け取った。", "You get 10 Casino chips.")
+			txt lang3("マテリアル:カジノチップを10個受け取った。", "You get 10 Casino chips.", "获得了10个材料：赌场筹码。")
 		}
 		goto *com_home_SWEND1
 		_switch_sw++
@@ -1369,14 +1369,14 @@
 		_switch_sw = 0
 		txtnew
 		if ( cdata(CDATA_GOLD, CHARA_PLAYER) < calcshopreform() ) {
-			txt lang("お金が足りない…", "You don't have enough money...")
+			txt lang3("お金が足りない…", "You don't have enough money...", "金钱不足…")
 		}
 		else {
 			snd SOUNDLIST_PAYGOLD1
 			cdata(CDATA_GOLD, CHARA_PLAYER) -= calcshopreform()
 			mdata(MDATA_MAX_INV) = limit(mdata(MDATA_MAX_INV) + 10, 1, 400)
 			txtef COLOR_GREEN
-			txt lang("店を拡張した！これからは" + mdata(MDATA_MAX_INV) + "個のアイテムを陳列できる。", "You extend your shop! You can display a total of " + mdata(MDATA_MAX_INV) + " items now!")
+			txt lang(localText("店を拡張した！これからは", "店铺已扩建！今后可陈列") + mdata(MDATA_MAX_INV) + localText("個のアイテムを陳列できる。", "个物品。"), "You extend your shop! You can display a total of " + mdata(MDATA_MAX_INV) + " items now!")
 		}
 		goto *com_home_SWEND1
 	}
@@ -1384,7 +1384,7 @@
 		_switch_sw = 0
 		txtnew
 		if ( adata(ADATA_SHOP_TYPE_CHANGE_COOLDOWN, gdata(GDATA_AREA)) > gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 ) {
-			txt lang("次に変更できるのは" + cnvdate(adata(ADATA_SHOP_TYPE_CHANGE_COOLDOWN, gdata(GDATA_AREA)), 1) + "だ。", "This Shop will be changeable again at " + cnvdate(adata(ADATA_SHOP_TYPE_CHANGE_COOLDOWN, gdata(GDATA_AREA)), 1) + ".")
+			txt lang(localText("次に変更できるのは", "下次可更改的是") + cnvdate(adata(ADATA_SHOP_TYPE_CHANGE_COOLDOWN, gdata(GDATA_AREA)), 1) + localText("だ。", "。"), "This Shop will be changeable again at " + cnvdate(adata(ADATA_SHOP_TYPE_CHANGE_COOLDOWN, gdata(GDATA_AREA)), 1) + ".")
 			snd SOUNDLIST_FAIL1
 			goto *com_home_SWEND1
 		}
@@ -1400,7 +1400,7 @@
 		adata(ADATA_SHOP_TYPE_CHANGE_COOLDOWN, gdata(GDATA_AREA)) = gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 + 24 * 15
 		adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) = rtval - 1
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_GOODS ) {
-			shops = lang("何でも屋", "Goods shop")
+			shops = lang3("何でも屋", "Goods shop", "杂货店")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_FOOD ) {
 			shops = lang("食品店", "Food shop")
@@ -1412,16 +1412,16 @@
 			shops = lang("武具店", "Blacksmith")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_INN ) {
-			shops = lang("宿屋", "Inn shop")
+			shops = lang3("宿屋", "Inn shop", "旅馆")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_DECORATIVE_ARTS ) {
-			shops = lang("装飾家具店", "Decorative arts shop")
+			shops = lang3("装飾家具店", "Decorative arts shop", "装饰家具店")
 		}
 		if ( adata(ADATA_SHOP_TYPE, gdata(GDATA_AREA)) == SHOP_TYPE_JUNK ) {
-			shops = lang("ジャンク屋", "Junk shop")
+			shops = lang3("ジャンク屋", "Junk shop", "废品店")
  		}
 		txtef COLOR_GREEN
-		txt lang("店種類変更：" + shops + "。", "Shop type changed: " + shops + ".")
+		txt lang(localText("店種類変更：", "店铺种类变更：") + shops + "。", "Shop type changed: " + shops + ".")
 		snd SOUNDLIST_BUILD1
 		goto *com_home_SWEND1
 	}
@@ -1439,11 +1439,11 @@
 				modgrowth sc, SKILL_ATTR_CHA, 150
 				snd SOUNDLIST_DING3
 				txtef COLOR_SKY_BLUE
-				txt lang(cdatan(CDATAN_NAME, sc) + "は講師を呼び、潜在能力を伸ばした！", cdatan(CDATAN_NAME, sc) + " calls a trainer and develops " + his(sc) + " potential!")
+				txt lang(cdatan(CDATAN_NAME, sc) + localText("は講師を呼び、潜在能力を伸ばした！", "召唤了讲师，提升了潜能！"), cdatan(CDATAN_NAME, sc) + " calls a trainer and develops " + his(sc) + " potential!")
 				goto *turn_end
 			}
 		}
-		txt lang("ブロンズ硬貨が足りない…", "You don't have enough bronze coins...")
+		txt lang3("ブロンズ硬貨が足りない…", "You don't have enough bronze coins...", "铜币不足…")
 		snd SOUNDLIST_FAIL1
 		goto *com_home_SWEND1
 	}
@@ -1453,25 +1453,25 @@
 		sc = getworker(gdata(GDATA_AREA))
 		if ( cdata(CDATA_SALES_FEATS, sc) == 0 ) {
 			if ( cdata(CDATA_SALES_EXP, sc) < 120 ) {
-				txt lang("営業実績が120は必要だ…。", "120 sales exp is needed...")
+				txt lang3("営業実績が120は必要だ…。", "120 sales exp is needed...", "需要营业实绩120…。")
 				snd SOUNDLIST_FAIL1
 				goto *com_home_SWEND1
 			}
 		}
 		if ( cdata(CDATA_SALES_FEATS, sc) == 1 ) {
 			if ( cdata(CDATA_SALES_EXP, sc) < 360 ) {
-				txt lang("営業実績が360は必要だ…。", "360 sales exp is needed...")
+				txt lang3("営業実績が360は必要だ…。", "360 sales exp is needed...", "需要营业实绩360…。")
 				snd SOUNDLIST_FAIL1
 				goto *com_home_SWEND1
 			}
 		}
 		if ( cdata(CDATA_SALES_FEATS, sc) >= 2 ) {
-			txt lang("これ以上は獲得できない。", cdatan(CDATAN_NAME, sc) + " can't earn any more feats.")
+			txt lang(localText("これ以上は獲得できない。", "无法再获得更多。"), cdatan(CDATAN_NAME, sc) + " can't earn any more feats.")
 			snd SOUNDLIST_FAIL1
 			goto *com_home_SWEND1
 		}
 		txtef COLOR_GREEN
-		txt lang(cdatan(CDATAN_NAME, sc) + "は営業で得た経験をもとにフィートを獲得できる！それは…", cdatan(CDATAN_NAME, sc) + " has earned enough sales exp to learn a new feat! Which is...")
+		txt lang(cdatan(CDATAN_NAME, sc) + localText("は営業で得た経験をもとにフィートを獲得できる！それは…", "可凭营业所得经验获得专长！那就是…"), cdatan(CDATAN_NAME, sc) + " has earned enough sales exp to learn a new feat! Which is...")
 		txtsetshopfeat 6
 		repeat 6
 			promptAdd s(cnt), key_select(cnt)
@@ -1494,7 +1494,7 @@
 		txtnew
 		if ( shopval == 0 ) {
 			txtef COLOR_GREEN
-			txt lang(cdatan(CDATAN_NAME, sc) + "はずっこけた。", cdatan(CDATAN_NAME, sc) + " smiled.")
+			txt lang(cdatan(CDATAN_NAME, sc) + localText("はずっこけた。", "摔了个大跟头。"), cdatan(CDATAN_NAME, sc) + " smiled.")
 			goto *com_home_SWEND1
 		}
 		if ( shopval > 0 & shopval <= 5 ) {
@@ -1515,7 +1515,7 @@
 			}
 			if ( cbit(bitp, sc) ) {
 				txtef COLOR_RED
-				txt lang(cdatan(CDATAN_NAME, sc) + "はそのフィートを既に持っている。", cdatan(CDATAN_NAME, sc) + " already has that feat.")
+				txt lang(cdatan(CDATAN_NAME, sc) + localText("はそのフィートを既に持っている。", "已拥有该专长。"), cdatan(CDATAN_NAME, sc) + " already has that feat.")
 				snd SOUNDLIST_FAIL1
 				goto *com_home_SWEND1
 			}
@@ -1526,7 +1526,7 @@
 			cdata(CDATA_SALES_FEATS, sc)++
 			snd SOUNDLIST_PRAY1
 			txtef COLOR_GREEN
-			txt lang(cdatan(CDATAN_NAME, sc) + "はフィートを獲得した。", cdatan(CDATAN_NAME, sc) + " got a new feat.")
+			txt lang(cdatan(CDATAN_NAME, sc) + localText("はフィートを獲得した。", "获得了专长。"), cdatan(CDATAN_NAME, sc) + " got a new feat.")
 		}
 		goto *com_home_SWEND1
 	}
@@ -1578,22 +1578,22 @@
 		adata(ADATA_TILESET, gdata(GDATA_AREA)) = tilep
 		if ( tilep == 9 ) {
 			txtef COLOR_GREEN
-			txt lang("和風な扉が生成されるようになった。", "You changed door to Japan type.")
+			txt lang3("和風な扉が生成されるようになった。", "You changed door to Japan type.", "现在会生成和风门了。")
 		}
 		if ( tilep == 3 ) {
 			txtef COLOR_GREEN
-			txt lang("普通の扉が生成されるようになった。", "You changed door to normal type.")
+			txt lang3("普通の扉が生成されるようになった。", "You changed door to normal type.", "现在会生成普通门了。")
 		}
 		if ( tilep == 8 ) {
 			txtef COLOR_GREEN
-			txt lang("機械仕掛けの扉が生成されるようになった。", "You changed door to SF type.")
+			txt lang3("機械仕掛けの扉が生成されるようになった。", "You changed door to SF type.", "现在会生成机械门了。")
 		}
 		if ( tilep == 14 ) {
 			txtef COLOR_GREEN
-			txt lang("片開きの扉が生成されるようになった", "You changed door to EW type.")
+			txt lang3("片開きの扉が生成されるようになった", "You changed door to EW type.", "现在会生成单开门了")
 		}
 		txtef COLOR_GREEN
-		txt lang("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter the map again to apply the changes.")
+		txt lang3("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter the map again to apply the changes.", "要完全应用更改需重新进入地图。")
 		goto *com_home_SWEND1
 	}
 	if ( _switch_val == 16 | _switch_sw ) {
@@ -1616,28 +1616,28 @@
 		adata(ADATA_TILE_FILE, gdata(GDATA_AREA)) = tilep
 		if ( mdata(MDATA_TILE_FILE) == 0 ) {
 			txtef COLOR_GREEN
-			txt lang("タイルグループをmap0に変更した。", "You changed tile group to map0.")
+			txt lang3("タイルグループをmap0に変更した。", "You changed tile group to map0.", "已将图块组更改为map0。")
 		}
 		if ( mdata(MDATA_TILE_FILE) == 1 ) {
 			txtef COLOR_GREEN
-			txt lang("タイルグループをmap1に変更した。", "You changed tile group to map1.")
+			txt lang3("タイルグループをmap1に変更した。", "You changed tile group to map1.", "已将图块组更改为map1。")
 		}
 		if ( mdata(MDATA_TILE_FILE) == 2 ) {
 			txtef COLOR_GREEN
-			txt lang("タイルグループをmap2に変更した。", "You changed tile group to map2.")
+			txt lang3("タイルグループをmap2に変更した。", "You changed tile group to map2.", "已将图块组更改为map2。")
 		}
 		if ( mdata(MDATA_TILE_FILE) == 3 ) {
 			txtef COLOR_GREEN
-			txt lang("タイルグループをmap3に変更した。", "You changed tile group to map3.")
+			txt lang3("タイルグループをmap3に変更した。", "You changed tile group to map3.", "已将图块组更改为map3。")
 		}
 		txtef COLOR_GREEN
-		txt lang("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter the map again to apply the changes.")
+		txt lang3("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter the map again to apply the changes.", "要完全应用更改需重新进入地图。")
 		goto *com_home_SWEND1
 	}
 	if ( _switch_val == 28 | _switch_sw ) {
 		_switch_sw = 0
 		if ( cdata(CDATA_GOLD, CHARA_PLAYER) < mdata(MDATA_HEIGHT) * 500 ) {
-			txt lang("お金が足りない…", "You dont't have enough money...")
+			txt lang3("お金が足りない…", "You dont't have enough money...", "金钱不足…")
 			goto *com_home_SWEND1
 		}
 		cdata(CDATA_GOLD, CHARA_PLAYER) -= mdata(MDATA_HEIGHT) * 500
@@ -1645,14 +1645,14 @@
 		snd SOUNDLIST_BUILD1
 		mdata(MDATA_HEIGHT)++
 		txtef COLOR_GREEN
-		txt lang("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter map again to apply changes.")
+		txt lang3("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter map again to apply changes.", "要完全应用更改需重新进入地图。")
 		goto *com_home_SWEND1
 		_switch_sw++
 	}
 	if ( _switch_val == 29 | _switch_sw ) {
 		_switch_sw = 0
 		if ( cdata(CDATA_GOLD, CHARA_PLAYER) < mdata(MDATA_WIDTH) * 500 ) {
-			txt lang("お金が足りない…", "You dont't have enough money...")
+			txt lang3("お金が足りない…", "You dont't have enough money...", "金钱不足…")
 			goto *com_home_SWEND1
 		}
 		cdata(CDATA_GOLD, CHARA_PLAYER) -= mdata(MDATA_WIDTH) * 500
@@ -1660,7 +1660,7 @@
 		snd SOUNDLIST_BUILD1
 		mdata(MDATA_WIDTH)++
 		txtef COLOR_GREEN
-		txt lang("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter map again to apply changes.")
+		txt lang3("変更を完全に適用するにはマップに入りなおす必要がある。", "You have to enter map again to apply changes.", "要完全应用更改需重新进入地图。")
 		goto *com_home_SWEND1
 		_switch_sw++
 	}
@@ -1670,7 +1670,7 @@
 			adata(ADATA_ICON_ORG, gdata(GDATA_AREA)) = adata(ADATA_ICON, gdata(GDATA_AREA))
 		}
 		txtef COLOR_YELLOW
-		txt lang("対応する画像の番号は？（1～33で入力。0を入力するとデフォルトに。）", "Input the number of map_ . (1-33) / If input 0, undo.")
+		txt lang3("対応する画像の番号は？（1～33で入力。0を入力するとデフォルトに。）", "Input the number of map_ . (1-33) / If input 0, undo.", "对应图片编号是？（输入1～33。输入0则恢复默认。）")
 		val = (windoww - 100) / 2 + inf_screenx, winposy(90), 5, 0, 0
 		inputlog = ""
 		gosub *prompt_word
@@ -1678,7 +1678,7 @@
 			if ( adata(ADATA_ICON_ORG, gdata(GDATA_AREA)) != xy2pic(0, 0) ) {
 				adata(ADATA_ICON, gdata(GDATA_AREA)) = adata(ADATA_ICON_ORG, gdata(GDATA_AREA))
 				txtef COLOR_GREEN
-				txt lang("元の外装に戻した。", "You put back the original graphic.")
+				txt lang3("元の外装に戻した。", "You put back the original graphic.", "已恢复原本的外观。")
 			}
 			sekaikousin = 100
 		}
@@ -1802,12 +1802,12 @@
 		loop
 		if ( p >= 50 ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("この場所はすでに人であふれかえっている。", "You already have too many guests in this place.")
+			txt lang3("この場所はすでに人であふれかえっている。", "You already have too many guests in this place.", "此处已经人满为患。")
 			goto *com_home_SWEND1
 		}
 		if ( gdata(GDATA_HOUR) + gdata(GDATA_DAY) * 24 + gdata(GDATA_MONTH) * 24 * 30 + gdata(GDATA_YEAR) * 24 * 30 * 12 < mdata(MDATA_WEREWOLF_STAGE) ) {
 			snd SOUNDLIST_FAIL1
-			txt lang("次に応募者が集まるのは" + cnvdate(mdata(MDATA_WEREWOLF_STAGE), 1) + "だ。", "The next time you get applicants is " + cnvdate(mdata(MDATA_WEREWOLF_STAGE), 1) + ".")
+			txt lang(localText("次に応募者が集まるのは", "下次招募申请者是在") + cnvdate(mdata(MDATA_WEREWOLF_STAGE), 1) + localText("だ。", "。"), "The next time you get applicants is " + cnvdate(mdata(MDATA_WEREWOLF_STAGE), 1) + ".")
 			goto *com_home_SWEND1
 		}
 		repeat 16
@@ -1829,12 +1829,12 @@
 		loop
 		randomize
 		txtnew
-		txt lang("誰を雇用する？", "Who do you want to hire?")
+		txt lang3("誰を雇用する？", "Who do you want to hire?", "雇用谁？")
 		allyctrl = 7
 		gosub *com_listNpc
 		if ( stat != (-1) ) {
 			tc = stat
-			cdatan(CDATAN_NAME, tc) = lang("バイトの" + cdatan(CDATAN_NAME, tc), cdatan(CDATAN_NAME, tc) + " the part-time worker")
+			cdatan(CDATAN_NAME, tc) = lang(localText("バイトの", "打工的") + cdatan(CDATAN_NAME, tc), cdatan(CDATAN_NAME, tc) + " the part-time worker")
 			cdata(CDATA_ROLE, tc) = ROLE_PART_TIME_WORKER
 			cdata(CDATA_RELATION, tc) = RELATION_NEUTRAL
 			cbitmod CHARA_BIT_EVENT_TALK, tc, TRUE
@@ -1862,7 +1862,7 @@
 			}
 		loop
 		if ( p >= gdata(GDATA_HOME_LEVEL) + 2 ) {
-			txt lang("家はすでに人であふれかえっている。", "You already have too many guests in your home.")
+			txt lang3("家はすでに人であふれかえっている。", "You already have too many guests in your home.", "家中已经人满为患。")
 			goto *com_home_SWEND1
 		}
 		moreHireableHomeServants = 0
@@ -1947,14 +1947,14 @@
 		loop
 		randomize
 		txtnew
-		txt lang("誰を雇用する？", "Who do you want to hire?")
+		txt lang3("誰を雇用する？", "Who do you want to hire?", "雇用谁？")
 		allyctrl = 1
 		gosub *com_listNpc
 		if ( stat != (-1) ) {
 			tc = stat
 			txtnew
 			if ( cdata(CDATA_GOLD, CHARA_PLAYER) < calchirecost(tc) * 20 ) {
-				txt lang("お金が足りない…", "You don't have enough money...")
+				txt lang3("お金が足りない…", "You don't have enough money...", "金钱不足…")
 			}
 			else {
 				snd SOUNDLIST_PAYGOLD1
@@ -1962,7 +1962,7 @@
 				await 250
 				cdata(CDATA_EXIST, tc) = CHAR_STATE_ALIVE
 				txtef COLOR_GREEN
-				txt lang(cdatan(CDATAN_NAME, tc) + "を家に迎えた。", "You hire " + cdatan(CDATAN_NAME, tc) + ".")
+				txt lang(cdatan(CDATAN_NAME, tc) + localText("を家に迎えた。", "已迎入家中。"), "You hire " + cdatan(CDATAN_NAME, tc) + ".")
 				snd SOUNDLIST_PRAY1
 			}
 		}
@@ -2050,7 +2050,7 @@
 	yaca = 0
 	worker = getworker(area)
 	if ( worker == (-1) ) {
-		txt lang("[店]店には店番がいない。", "[Shop] Your shop doesn't have a shopkeeper.")
+		txt lang3("[店]店には店番がいない。", "[Shop] Your shop doesn't have a shopkeeper.", "[店]店里没有店员。")
 		return
 	}
 	sold = 0
@@ -2252,7 +2252,7 @@
 				cdata(CDATA_FAME, CHARA_PLAYER) += bookfame
 				if ( 0 ) {
 					txtef COLOR_GREEN
-					txt lang("" + bookfame + "の名声値を手に入れた。", "You gain " + bookfame + " fame.")
+					txt lang("" + bookfame + localText("の名声値を手に入れた。", "获得了名声值。"), "You gain " + bookfame + " fame.")
 				}
 			}
 		}
@@ -2370,7 +2370,7 @@
 	if ( sold == 0 ) {
 		yaca = 0
 		if ( cfg_hideshopresult == 0 ) {
-			txt lang("[店]" + customer + "人が来客したが、" + cdatan(CDATAN_NAME, worker) + "はアイテムを一つも売れなかった。", "[Shop]" + customer + " customers visited your shop but " + cdatan(CDATAN_NAME, worker) + " couldn't sell any item.")
+			txt lang("[店]" + customer + localText("人が来客したが、", "有人来访，但") + cdatan(CDATAN_NAME, worker) + localText("はアイテムを一つも売れなかった。", "一件物品也没卖出。"), "[Shop]" + customer + " customers visited your shop but " + cdatan(CDATAN_NAME, worker) + " couldn't sell any item.")
 		}
 	}
 	else {
@@ -2380,12 +2380,12 @@
 			}
 			s = "" + income + lang("gold", " gold pieces")
 			if ( income(1) != 0 ) {
-				s += lang("と" + income(1) + "個のアイテム", " and " + income(1) + " items")
+				s += lang(localText("と", "与") + income(1) + localText("個のアイテム", "个道具"), " and " + income(1) + " items")
 			}
 			snd SOUNDLIST_DING2
 			txtmore
 			txtef COLOR_YELLOW
-			txt lang("[店]" + customer + "人の来客があり、" + cdatan(CDATAN_NAME, worker) + "は" + sold + "個のアイテムを売却した。" + s + "が売り上げとして金庫に保管された。そして" + yaca + "ヤカポイントを獲得した。", "[Shop]" + customer + " customers visited your shop and " + cdatan(CDATAN_NAME, worker) + " sold " + sold + " items. " + cdatan(CDATAN_NAME, worker) + " put " + s + " in the shop strong box. You got " + yaca + " YacaPoints.")
+			txt lang("[店]" + customer + localText("人の来客があり、", "有客人来访，") + cdatan(CDATAN_NAME, worker) + localText("は", "是") + sold + localText("個のアイテムを売却した。", "卖出了{个}物品。") + s + localText("が売り上げとして金庫に保管された。そして", "作为销售额存入金库。然后") + yaca + localText("ヤカポイントを獲得した。", "获得了Yaka点数。"), "[Shop]" + customer + " customers visited your shop and " + cdatan(CDATAN_NAME, worker) + " sold " + sold + " items. " + cdatan(CDATAN_NAME, worker) + " put " + s + " in the shop strong box. You got " + yaca + " YacaPoints.")
 		}
 
 		/********** ORIGINAL - BEGINNING **********
@@ -2487,7 +2487,7 @@
 		yaca = 0
 	}
 	txtef COLOR_YELLOW
-	txt lang("[店]" + cdatan(CDATAN_NAME, worker) + "は独自に" + dokuzi + "gold稼ぎ、金庫に保管した。そして" + yaca + "ヤカポイントを獲得した。", "[Shop]" + cdatan(CDATAN_NAME, worker) + " imported and sold some goods for the shop, earning " + dokuzi + " gold and put them in the shop strong box. You got " + yaca + " yaca points.")
+	txt lang("[店]" + cdatan(CDATAN_NAME, worker) + localText("は独自に", "独自") + dokuzi + localText("gold稼ぎ、金庫に保管した。そして", "赚取gold，存入金库。然后") + yaca + localText("ヤカポイントを獲得した。", "获得了Yaka点数。"), "[Shop]" + cdatan(CDATAN_NAME, worker) + " imported and sold some goods for the shop, earning " + dokuzi + " gold and put them in the shop strong box. You got " + yaca + " yaca points.")
 	dokuzi = 0
 	gdata(GDATA_FLAG_YACA_POINTS) += yaca
 	if ( gdata(GDATA_FLAG_YACA_POINTS) >= 100000 ) {
@@ -2664,7 +2664,7 @@
 			txtef COLOR_PURPLE
 		}
 		txtnew
-		txt lang("ランク変動(" + rankn(10, 3) + " " + rankorg / 100 + "位 → " + rankcur / 100 + "位 )《" + ranktitle(3) + "》", "Museum Rank:" + cnvrank(rankorg / 100) + "->" + cnvrank(rankcur / 100) + " Your museum is now known as <" + ranktitle(3) + ">.")
+		txt lang(localText("ランク変動(", "排名变动(") + rankn(10, 3) + " " + rankorg / 100 + "位 → " + rankcur / 100 + "位 )《" + ranktitle(3) + "》", "Museum Rank:" + cnvrank(rankorg / 100) + "->" + cnvrank(rankcur / 100) + " Your museum is now known as <" + ranktitle(3) + ">.")
 	}
 	mdata(MDATA_MODERATE_CROWD) = (100 - gdata(GDATA_RANK_MUSEUM) / 100) / 2 + 1
 	rankorg = gdata(STARTING_GDATA_FLAG + 365)
@@ -2762,8 +2762,8 @@
 			txtef COLOR_PURPLE
 		}
 		txtnew
-		txt lang("ユニークレベル変動(" + rankorg + " → " + gdata(STARTING_GDATA_FLAG + 365) + ") ", "Unique Level:" + rankorg + "->" + gdata(STARTING_GDATA_FLAG + 365) + " ")
-		txt lang("[次の目標まであと" + nokori + "] ", "/ Next stage:" + nokori + " ")
+		txt lang(localText("ユニークレベル変動(", "独特等级变动(") + rankorg + " → " + gdata(STARTING_GDATA_FLAG + 365) + ") ", "Unique Level:" + rankorg + "->" + gdata(STARTING_GDATA_FLAG + 365) + " ")
+		txt lang(localText("[次の目標まであと", "距下一目标还差") + nokori + "] ", "/ Next stage:" + nokori + " ")
 	}
 	return
 
@@ -2845,7 +2845,7 @@
 			txtef COLOR_PURPLE
 		}
 		txtnew
-		txt lang("家具(" + gdata(GDATA_HOME_FURNITURE) / 100 + "点) 家宝(" + gdata(GDATA_HOME_VALUE) / 100 + "点) ランク変動(" + rankn(10, 4) + " " + rankorg / 100 + "位 → " + rankcur / 100 + "位 )《" + ranktitle(4) + "》", "Furniture Value:" + gdata(GDATA_HOME_FURNITURE) / 100 + " Heirloom Value:" + gdata(GDATA_HOME_VALUE) / 100 + " Home Rank:" + cnvrank(rankorg / 100) + "->" + cnvrank(rankcur / 100) + " Your home is now known as <" + ranktitle(4) + ">.")
+		txt lang("家具(" + gdata(GDATA_HOME_FURNITURE) / 100 + "点) 家宝(" + gdata(GDATA_HOME_VALUE) / 100 + localText("点) ランク変動(", "点) 排名变动(") + rankn(10, 4) + " " + rankorg / 100 + "位 → " + rankcur / 100 + "位 )《" + ranktitle(4) + "》", "Furniture Value:" + gdata(GDATA_HOME_FURNITURE) / 100 + " Heirloom Value:" + gdata(GDATA_HOME_VALUE) / 100 + " Home Rank:" + cnvrank(rankorg / 100) + "->" + cnvrank(rankcur / 100) + " Your home is now known as <" + ranktitle(4) + ">.")
 	}
 	return
 

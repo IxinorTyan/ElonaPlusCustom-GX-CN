@@ -332,7 +332,7 @@
 *random_titleInit
 	sdim randn1, 30, 20
 	notesel titlebuff
-	noteload exedir + lang("data\\ndata.csv", "data\\ndata-e.csv")
+	noteload exedir + lang3("data\\ndata.csv", "data\\ndata-e.csv", "data\\cn\\ndata.csv")
 	sdim rnlist, 20, 15, noteinfo(0)
 	repeat noteinfo(0)
 		noteget msgtemp, cnt
@@ -343,7 +343,7 @@
 		loop
 	loop
 	notesel titlebuff
-	noteload exedir + "data\\name.csv"
+	noteload exedir + localText("data\\name.csv", "data\\cn\\name.csv")
 	sdim rn1, 15, noteinfo(0)
 	sdim rn2, 15, noteinfo(0)
 	repeat noteinfo(0)
@@ -362,13 +362,13 @@
 	}
 	if ( jp ) {
 		if ( rnd(8) == 0 ) {
-			locvar_randomname_s += "ー"
+			locvar_randomname_s += localText("ー", "—")
 		}
 	}
 	if ( rnd(5) ) {
 		locvar_randomname_s += rn2(rnd(length(rn2)))
 	}
-	locvar_randomname_p = strlen(locvar_randomname_s)
+	locvar_randomname_p = textWidth(locvar_randomname_s)
 	if ( locvar_randomname_p < 4 ) {
 		goto *randomname_WHILE1_CONTINUE
 	}
@@ -383,7 +383,7 @@
 		}
 	}
 	if ( jp ) {
-		if ( strmid(locvar_randomname_s, 0, 2) == "ー" ) {
+		if ( textLeft(locvar_randomname_s, 2) == "ー" ) {
 			goto *randomname_WHILE1_CONTINUE
 		}
 		if ( instr(locvar_randomname_s, 0, "ーッ") != (-1) ) {
@@ -419,25 +419,25 @@
 					locvar_randomname_p(1) = 0
 					locvar_randomname_p(3) = rnd(2)
 					if ( locvar_randomname_p(3) == 0 ) {
-						locvar_random_title_randn2 += "の"
+						locvar_random_title_randn2 += localText("の", "的")
 					}
 					break
 				}
 				locvar_randomname_p = rnd(5)
 				if ( locvar_randomname_p == 0 ) {
-					locvar_random_title_randn2 += "・オブ・"
+					locvar_random_title_randn2 += localText("・オブ・", "·of·")
 				}
 				if ( locvar_randomname_p == 1 ) {
-					locvar_random_title_randn2 = "ザ・" + locvar_random_title_randn2
+					locvar_random_title_randn2 = localText("ザ・", "The·") + locvar_random_title_randn2
 					locvar_random_title_rtval = 1
 					break
 				}
 				if ( locvar_randomname_p == 2 ) {
-					locvar_random_title_randn2 += "・"
+					locvar_random_title_randn2 += localText("・", "·")
 				}
 			}
 			if ( locvar_randomname_p(1) == 0 | locvar_randomname_p(1) == 1 ) {
-				locvar_random_title_randn2 += "の"
+				locvar_random_title_randn2 += localText("の", "的")
 				locvar_randomname_p(3) = rnd(10)
 				if ( locvar_randomname_p(3) == 0 ) {
 					locvar_randomname_p(1) = 10
@@ -507,7 +507,7 @@
 *end_name
 	if ( random_title_arg1 == 2 ) {
 		if ( jp ) {
-			locvar_random_title_s2 = "団", "チーム", "パーティー", "の集い", "の軍", "アーミー", "隊", "の一家", "軍", "の隊", "の団"
+			locvar_random_title_s2 = localText("団", "团"), localText("チーム", "队伍"), localText("パーティー", "队伍"), localText("の集い", "的集会"), localText("の軍", "的军队"), localText("アーミー", "军队"), localText("隊", "队"), localText("の一家", "的一家"), localText("軍", "军"), localText("の隊", "的队伍"), localText("の団", "的团体")
 			if ( rnd(5) ) {
 				locvar_randomname_s += locvar_random_title_s2(rnd(10))
 			}
@@ -527,37 +527,37 @@
 
 *time_warn_talk
 	if ( hour_played == 1 ) {
-		s += lang("ラーネイレ「がんばれ〜」", "Larnneire cheers, " + cnvtalk("Way to go!"))
+		s += lang(localText("ラーネイレ「がんばれ～」", "拉内蕾「加油～」"), "Larnneire cheers, " + cnvtalk("Way to go!"))
 	}
 	if ( hour_played == 2 ) {
-		s += lang("ロミアス「陰ながら応援しているよ（ニヤリ）」", "Lomias grins, " + cnvtalk("Go for it."))
+		s += lang(localText("ロミアス「陰ながら応援しているよ（ニヤリ）」", "罗米亚斯「我在暗处支持你哦（奸笑）」"), "Lomias grins, " + cnvtalk("Go for it."))
 	}
 	if ( hour_played == 3 ) {
-		s += lang("クミロミ「…大丈夫…だよね？」", "Kumiromi worries, " + cnvtalk("Are you... okay...?"))
+		s += lang(localText("クミロミ「…大丈夫…だよね？」", "库米罗米「…没问题的…对吧？」"), "Kumiromi worries, " + cnvtalk("Are you... okay...?"))
 	}
 	if ( hour_played == 4 ) {
-		s += lang("ルルウィ「あら、思いの他がんばるのね」", "Lulwy sneers, " + cnvtalk("You're tougher than I thought, little kitty."))
+		s += lang(localText("ルルウィ「あら、思いの他がんばるのね」", "露露薇「哎呀，比想象中努力呢」"), "Lulwy sneers, " + cnvtalk("You're tougher than I thought, little kitty."))
 	}
 	if ( hour_played == 5 ) {
-		s += lang("ラーネイレ「いけない。このままでは…手遅れになってしまうわ…」", "Larnneire cries, " + cnvtalk("No... before it's too late..."))
+		s += lang(localText("ラーネイレ「いけない。このままでは…手遅れになってしまうわ…」", "拉内蕾「不行。这样下去…会来不及的…」"), "Larnneire cries, " + cnvtalk("No... before it's too late..."))
 	}
 	if ( hour_played == 6 ) {
-		s += lang("ロミアス「まだまだ、これからだろう（ニヤリ）」", "Lomias grins, " + cnvtalk("It hasn't even started yet... hasn't it?"))
+		s += lang(localText("ロミアス「まだまだ、これからだろう（ニヤリ）」", "罗米亚斯「还早着呢，接下来才是关键（奸笑）」"), "Lomias grins, " + cnvtalk("It hasn't even started yet... hasn't it?"))
 	}
 	if ( hour_played == 7 ) {
-		s += lang("ルルウィ「休憩しなさい。壊れちゃったら、私の役にたてないじゃない」", "Lulwy warns you, " + cnvtalk("Have a rest, kitty. If you are broken, you're no use to me."))
+		s += lang(localText("ルルウィ「休憩しなさい。壊れちゃったら、私の役にたてないじゃない」", "露露薇「休息一下吧。坏掉了的话，就没法为我效力了哦」"), "Lulwy warns you, " + cnvtalk("Have a rest, kitty. If you are broken, you're no use to me."))
 	}
 	if ( hour_played == 8 ) {
-		s += lang("ルルウィ「何を言っても無駄のようね。好きにするといいわ」", "Lulwy laughs, " + cnvtalk("I guess there's no use warning you. Alright. Do as you please, kitty."))
+		s += lang(localText("ルルウィ「何を言っても無駄のようね。好きにするといいわ」", "露露薇「说什么都没用呢。随你便吧」"), "Lulwy laughs, " + cnvtalk("I guess there's no use warning you. Alright. Do as you please, kitty."))
 	}
 	if ( hour_played == 9 ) {
-		s += lang("ヤカテクト「体を壊したら元も子もないんやで？」", "Yacatect wonders, " + cnvtalk("Don't you lose everything if you break your body?"))
+		s += lang(localText("ヤカテクト「体を壊したら元も子もないんやで？」", "亚卡特克特「搞坏身体就什么都没了哦？」"), "Yacatect wonders, " + cnvtalk("Don't you lose everything if you break your body?"))
 	}
 	if ( hour_played == 12 ) {
-		s += lang("オパートス「フハハハハッフハー」", "Opatos laughs, " + cnvtalk("Muwahahahahahaha!"))
+		s += lang(localText("オパートス「フハハハハッフハー」", "奥帕托斯「哈哈哈哈哈哈」"), "Opatos laughs, " + cnvtalk("Muwahahahahahaha!"))
 	}
 	if ( hour_played == 24 ) {
-		s += lang("エヘカトル「死なにゃいで！死なにゃいって約束して！して！」", "Ehekatl hugs you, " + cnvtalk("Don't die! Promise you won't die!"))
+		s += lang(localText("エヘカトル「死なにゃいで！死なにゃいって約束して！して！」", "埃赫卡特尔「不要死！答应我不要死！答应我！」"), "Ehekatl hugs you, " + cnvtalk("Don't die! Promise you won't die!"))
 	}
 	return
 

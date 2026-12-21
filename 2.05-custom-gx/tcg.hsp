@@ -1186,13 +1186,13 @@
 		if ( cs@tcg == (-1) ) {
 			if ( phase@tcg == 2 ) {
 				if ( selectmode@tcg == 0 ) {
-					cardhelp lang("メインフェイズを終了する。", "End your main phase.")
+					cardhelp lang3("メインフェイズを終了する。", "End your main phase.", "结束主阶段。")
 				}
 				if ( selectmode@tcg == 1 ) {
-					cardhelp lang("ブロックしない。", "No blocker.")
+					cardhelp lang3("ブロックしない。", "No blocker.", "不格挡。")
 				}
 				if ( selectmode@tcg == 2 ) {
-					cardhelp lang("ランダムに選ぶ。", "Choose Randomly.")
+					cardhelp lang3("ランダムに選ぶ。", "Choose Randomly.", "随机选择。")
 				}
 			}
 			pos holderix@tcg - holderspace@tcg - 5, holderiy@tcg - 5
@@ -1522,16 +1522,16 @@
 	}
 	if ( cardreftype == 20 ) {
 		cardrefbg = 5
-		rtvaln += lang(" <スペル>", " <Spell>")
+		rtvaln += lang3(" <スペル>", " <Spell>", " <法术>")
 	}
 	// rtvaln += lang("  ランク:", "  Rank:") + cardrefcost
 	rtvaln += " "
 	if ( cardrefsex != "random" ) { rtvaln += " " + cardrefsex }
 	rtvaln += " " + cardrefrace + " " + cardrefclass
-	rtvaln += lang("  レア度:", "  Rare:") + cnvrare(cardrefrare)
+	rtvaln += lang3("  レア度:", "  Rare:", "  稀有度:") + cnvrare(cardrefrare)
 	rtvaln2 = rtvaln
 	s@tcg = ""
-	s@tcg += lang("情報: ", "Data: " ) + cardrefdescription
+	s@tcg += lang3("情報: ", "Data: ", "信息: ") + cardrefdescription
 	if ( gdata(GDATA_QUICK_USE) == 1 ) {
 		talk_conv s@tcg, 95
 	}
@@ -2203,10 +2203,10 @@
 	sac@tcg++
 	// if ( dbg_tcg & saccard_arg2 == 0 ) { sac@tcg = 0 } 
 	if ( saccard_arg2 == 0 ) {
-		cardhelp lang("カードを捧げた。", "You sacrifice the card."), 40
+		cardhelp lang3("カードを捧げた。", "You sacrifice the card.", "献上了卡牌。"), 40
 	}
 	else {
-		cardhelp lang("相手はカードを捧げた。", "The opponent sacrifices the card."), 40
+		cardhelp lang3("相手はカードを捧げた。", "The opponent sacrifices the card.", "对方献上了卡牌。"), 40
 	}
 	repeat maxcard@tcg
 		if ( card@tcg(TCG_CARD_CONTROLLER, cnt) != saccard_arg2 ) {
@@ -2261,7 +2261,7 @@
 	if ( hasspotspace(putcard_arg2) == FALSE ) {
 		if ( putcard_arg2 == player@tcg ) {
 			snd SOUNDLIST_FAIL1
-			cardhelp lang("これ以上は場に出せない。", "Your field is full."), 40
+			cardhelp lang3("これ以上は場に出せない。", "Your field is full.", "无法再打出。"), 40
 		}
 		return -1
 	}
@@ -2287,7 +2287,7 @@
 				if ( hasspotspace(1 - card@tcg(TCG_CARD_CONTROLLER, putcard_arg1)) == FALSE ) {
 					if ( 1 - card@tcg(TCG_CARD_CONTROLLER, putcard_arg1) == player@tcg ) {
 						snd SOUNDLIST_FAIL1
-						cardhelp lang("これ以上は場に出せない。", "Your opponent's field is full."), 40
+						cardhelp lang3("これ以上は場に出せない。", "Your opponent's field is full.", "无法再打出。"), 40
 					}
 					return -1
 				}
@@ -2296,7 +2296,7 @@
 			if ( card@tcg(TCG_CARD_COST, putcard_arg1) > cpdata@tcg(TCG_PLAYER_MANA, putcard_arg2) ) {
 				if ( putcard_arg2 == player@tcg ) {
 					snd SOUNDLIST_FAIL1
-					cardhelp lang("マナが足りない。", "You don't have enough mana."), 40
+					cardhelp lang3("マナが足りない。", "You don't have enough mana.", "魔力不足。"), 40
 				}
 				if ( debug == 0 ) {
 					return -3
@@ -2504,13 +2504,13 @@
 	loop
 	*tcgDeck_loop
 	tcgdrawbg
-	s@tcg = lang("白", "White"), lang("青", "Blue"), lang("銀", "Silver"), lang("赤", "Red"), lang("黒", "Black")
+	s@tcg = lang("白", "White"), lang3("青", "Blue", "蓝"), lang3("銀", "Silver", "银"), lang3("赤", "Red", "红"), lang3("黒", "Black", "黑")
 	repeat 5
-		s@tcg(cnt) += lang("のデッキ", " Deck")
+		s@tcg(cnt) += lang3("のデッキ", " Deck", "的卡组")
 		file@tcg = "" + exedir + "tmp\\deck_" + cnt + ".s2"
 		existwrapper file@tcg
 		if ( strsize == (-1) ) {
-			s@tcg(cnt) += lang(" (新規作成)", " (New)")
+			s@tcg(cnt) += lang3(" (新規作成)", " (New)", "（新建）")
 		}
 		else {
 			if ( gdata(GDATA_DECK_SIZE + cnt) < MIN_CARD_DECK ) {
@@ -2533,8 +2533,8 @@
 		file = "" + exedir + "tmp\\deck_" + curdeck + ".s2"
 		existwrapper file
 		if ( strsize != (-1) ) {
-			promptAdd lang("デッキの構築", "Edit Deck")
-			promptAdd lang("メインデッキに設定", "Set as Main Deck")
+			promptAdd lang3("デッキの構築", "Edit Deck", "卡组构筑")
+			promptAdd lang3("メインデッキに設定", "Set as Main Deck", "设为主卡组")
 			val = basex@tcg + 400, basey@tcg + 230, 240, 1
 			gosub *prompt_key@
 			if ( rtval == (-1) ) {
@@ -2594,20 +2594,20 @@
 		}
 	loop
 	if ( gameresult@tcg == -2 ) {
-		s = lang("適切なデッキ", "a Proper Deck")
+		s = lang3("適切なデッキ", "a Proper Deck", "合适的卡组")
 		file = "bg_re8"
-		buff = lang("デュエルする前に、自分のデッキが少なくとも30枚はあることを確認する必要があるね。デッキに入れるカードを増やすべきかもしれないね。", "I should make sure my deck has at least 30 cards before a duel. May be I should get more cards to put them in my deck. ")
+		buff = lang3("デュエルする前に、自分のデッキが少なくとも30枚はあることを確認する必要があるね。デッキに入れるカードを増やすべきかもしれないね。", "I should make sure my deck has at least 30 cards before a duel. May be I should get more cards to put them in my deck. ", "决斗前需确认卡组至少有30张卡。或许该增加卡组中的卡牌。")
 		listmax = 0
 		if ( card(0, CREATURE_ID_USER) <= 0 ) {
 			buff += "Miches from Vernis loves to play all sorts of boardgames, maybe I should ask her about this,"
 		}
-		chatList 1, lang("また今度ね", "Maybe next time.")
+		chatList 1, lang3("また今度ね", "Maybe next time.", "下次吧")
 		gameresult@tcg = 0
 		gosub *re_select
 		return
 	}
 	if ( yaminogemu@tcg == 1 ) {
-		s = lang("適切なデッキ", "a Proper Deck (Lethal)")
+		s = lang3("適切なデッキ", "a Proper Deck (Lethal)", "合适的卡组")
 		file = "bg_re8"
 		buff = ""
 		listmax = 0
@@ -2641,7 +2641,7 @@
 		if ( gdata(GDATA_WIZARD) ) { buff = "" }
 
 		if ( buff != "" ) {
-			chatList 1, lang("また今度ね", "Maybe next time.")
+			chatList 1, lang3("また今度ね", "Maybe next time.", "下次吧")
 			gameresult@tcg = 0
 			gosub *re_select
 			return
@@ -2815,22 +2815,22 @@
 	if ( gameresult@tcg == -1 ) {
 		s = "Surrendered!"
 		file = "bg_re12"
-		chatList 1, lang("また今度ね", "Maybe next time.")
+		chatList 1, lang3("また今度ね", "Maybe next time.", "下次吧")
 	}
 	if ( gameresult@tcg == -2 ) {
 		s = "Escaped!"
 		file = "bg_re9"
-		chatList 1, lang("また今度ね", "Maybe next time.")
+		chatList 1, lang3("また今度ね", "Maybe next time.", "下次吧")
 	}
 	if ( gameresult@tcg > 0 & gameresult@tcg \ 2 == 1 ) {
 		s = "You Win!"
 		file = "bg_re15"
-		chatList 1, lang("また今度ね", "To the Amur-cage you go!")
+		chatList 1, lang3("また今度ね", "To the Amur-cage you go!", "下次吧")
 	}
 	if ( gameresult@tcg > 0 & gameresult@tcg \ 2 == 0 ) {
 		s = "You Lose!"
 		file = "bg_re7"
-		chatList 1, lang("また今度ね", "Noooooooooooooo!")
+		chatList 1, lang3("また今度ね", "Noooooooooooooo!", "下次吧")
 		repeat clistmax@tcg(0)
 			c@tcg = clist@tcg(cnt, 0)
 			if ( card@tcg(TCG_CARD_REF_DBID, c@tcg) == CREATURE_ID_RIANNA_THE_DAYDREAMER ) {
@@ -2840,7 +2840,7 @@
 		loop
 	}
 	if ( listmax == 0 ) {
-		chatList 1, lang("また今度ね", "Maybe next time.")
+		chatList 1, lang3("また今度ね", "Maybe next time.", "下次吧")
 	}
 	buff = "Unexpected outcome, report to developer."
 	if ( gameresult@tcg == -1 ) { buff = "You flipped the table and leave the game." }
@@ -2867,7 +2867,7 @@
 	gosub *refresh_bg
 	tcgdraw
 	*tcgmain_WEND2
-	cardhelp lang("ゲームオーバー！Enterキーで退出。", "Game Over! Press Enter to leave."), 40
+	cardhelp lang3("ゲームオーバー！Enterキーで退出。", "Game Over! Press Enter to leave.", "游戏结束！按Enter键退出。"), 40
 	tcgdraw
 	await 15
 	key_check
@@ -3409,7 +3409,7 @@
 		mes s@tcg
 	}
 	pos basex@tcg + 130, basey@tcg + 515
-	mes lang("" + key_next + "," + key_prev + ",Tab [フィルター切替]  決定ｷｰ [カード選択]  ｷｬﾝｾﾙｷｰ [終了]", "" + key_next + "," + key_prev + "[Filter] " + key_fire + "," + key_get + " [Type] " + key_search + " [Sort] " + key_charainfo + " [Info] Enter [Select] Cancel [Exit] F8 [Spec]")
+	mes lang("" + key_next + "," + key_prev + localText(",Tab [フィルター切替]  決定ｷｰ [カード選択]  ｷｬﾝｾﾙｷｰ [終了]", ",Tab [切换过滤器]  决定键 [选择卡片]  取消键 [结束]"), "" + key_next + "," + key_prev + "[Filter] " + key_fire + "," + key_get + " [Type] " + key_search + " [Sort] " + key_charainfo + " [Info] Enter [Select] Cancel [Exit] F8 [Spec]")
 	pos basex@tcg + 700, basey@tcg + 515
 	mes "Page " + ((dsc@tcg / 8 / 3) + 1) + "/" + (((dlistmax@tcg - 1) / 8 / 3) + 1)
 	return
@@ -3587,7 +3587,7 @@
 	dim dlist@tcg, 2, 400
 	dim cflist@tcg, 10
 	sdim cfname@tcg, 16, 10
-	cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), domname@tcg(0), domname@tcg(1), domname@tcg(2), domname@tcg(3), domname@tcg(4), domname@tcg(5), domname@tcg(6), domname@tcg(7), domname@tcg(8), domname@tcg(9)
+	cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), domname@tcg(0), domname@tcg(1), domname@tcg(2), domname@tcg(3), domname@tcg(4), domname@tcg(5), domname@tcg(6), domname@tcg(7), domname@tcg(8), domname@tcg(9)
 	cflist@tcg = 0
 	cfmax@tcg = 1
 	ccf@tcg = 0
@@ -3595,87 +3595,87 @@
 		cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9
 		cfmax@tcg = 9
 		if ( filtertype@tcg == 0 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "0-150", "151-300", "301-450", "451-600", "601-750", "751-900", "900+  ", "All" 
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "0-150", "151-300", "301-450", "451-600", "601-750", "751-900", "900+  ", "All"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 1 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "Blue", "Green", "White", "Black", "Neutral", "Legendary", "Gray", "Red", "All"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "Blue", "Green", "White", "Black", "Neutral", "Legendary", "Gray", "Red", "All"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 10
 		}
 		if ( filtertype@tcg == 2 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "Cost 0", "Cost 1", "Cost 2", "Cost 3", "Cost 4", "Cost 5", "Cost 6", "Cost 7", "Cost 8+"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "Cost 0", "Cost 1", "Cost 2", "Cost 3", "Cost 4", "Cost 5", "Cost 6", "Cost 7", "Cost 8+"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 10
 		}
 		if ( filtertype@tcg == 3 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "1- Atk", "2 Atk", "3 Atk", "4 Atk", "5 Atk", "6 Atk", "7 Atk", "8 Atk", "9+ Atk"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "1- Atk", "2 Atk", "3 Atk", "4 Atk", "5 Atk", "6 Atk", "7 Atk", "8 Atk", "9+ Atk"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 10
 		}
 		if ( filtertype@tcg == 4 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "1 HP", "2 HP", "3 HP", "4 HP", "5 HP", "6 HP", "7 HP", "8 HP", "9+ HP"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "1 HP", "2 HP", "3 HP", "4 HP", "5 HP", "6 HP", "7 HP", "8 HP", "9+ HP"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 10
 		}
 		if ( filtertype@tcg == 5 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "seamonster", "frog", "snail", "shell", "spirit", "slime", "bird", "mushroom"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "seamonster", "frog", "snail", "shell", "spirit", "slime", "bird", "mushroom"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 6 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "wisp", "bacteria", "wasp", "rabbit", "dinosaur", "largeanimal", "mandrake", "horse"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "wisp", "bacteria", "wasp", "rabbit", "dinosaur", "largeanimal", "mandrake", "horse"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 7 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "beast", "bear", "ent", "sheep", "dog", "fairy", "beetle"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "beast", "bear", "ent", "sheep", "dog", "fairy", "beetle"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 8
 		}
 		if ( filtertype@tcg == 8 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "minotaur", "lizardman", "orc", "goblin", "kobolt", "yeek", "medusa", "harpy"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "minotaur", "lizardman", "orc", "goblin", "kobolt", "yeek", "medusa", "harpy"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 9 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "snake", "rat", "mutant", "mazin", "imp", "hand", "yith", "giant"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "snake", "rat", "mutant", "mazin", "imp", "hand", "yith", "giant"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 10 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "drake", "eye", "asura", "rock", "dragon", "golem", "metal"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "drake", "eye", "asura", "rock", "dragon", "golem", "metal"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 8
 		}
 		if ( filtertype@tcg == 11 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "zombie", "ghost", "piece", "armor", "lich", "skeleton", "bat", "cat"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "zombie", "ghost", "piece", "armor", "lich", "skeleton", "bat", "cat"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 12 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "spider", "worm", "cupid", "eulderna", "roran", "karune", "dwarf", "elea"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "spider", "worm", "cupid", "eulderna", "roran", "karune", "dwarf", "elea"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 13 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "yerles", "juere", "norland", "zanan", "catsister", "quickling", "machine", "vehicle"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "yerles", "juere", "norland", "zanan", "catsister", "quickling", "machine", "vehicle"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 14 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "undeadgod", "machinegod", "catgod", "doggod", "servant", "god"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "undeadgod", "machinegod", "catgod", "doggod", "servant", "god"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 7
 		}
 		if ( filtertype@tcg == 15 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "warrior", "thief", "wizard", "claymore", "priest", "archer", "warmage", "gunner"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "warrior", "thief", "wizard", "claymore", "priest", "archer", "warmage", "gunner"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 9
 		}
 		if ( filtertype@tcg == 16 ) {
-			cfname@tcg = lang("候補", "List"), lang("デッキ", "Deck"), "predator", "farmer", "pianist", "tourist", "classless", "male", "female", "random", "other"
+			cfname@tcg = lang3("候補", "List", "候选人"), lang3("デッキ", "Deck", "卡组"), "predator", "farmer", "pianist", "tourist", "classless", "male", "female", "random", "other"
 			cflist@tcg = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 			cfmax@tcg = 10
 		}
@@ -4016,8 +4016,8 @@
 		goto *select_deck
 	}
 	if ( key == key_msglog & deckmode@tcg == 0 ) {
-		promptAdd lang("デッキのリセット", "Reset Your Deck"), "a"
-		promptAdd lang("キャンセル", "Cancel"), "b"
+		promptAdd lang3("デッキのリセット", "Reset Your Deck", "重置卡组"), "a"
+		promptAdd lang3("キャンセル", "Cancel", "取消"), "b"
 		val = basex@tcg + 420, basey@tcg + 230, 200, 1
 		gosub *prompt_key@
 		if ( rtval == 0 ) {
@@ -4105,25 +4105,25 @@
 			if ( f@tcg == 0 ) {
 				if ( act@tcg(0) ) {
 					if ( deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) >= 1 & card@tcg(TCG_CARD_REF_DOMAIN, cc@tcg) == 5 ) {
-						cardhelp lang("デッキに同じ伝説のカードを1枚しか入れることができない。", "You can only put 1 copy of the same Legendary Card in your deck."), 40
+						cardhelp lang3("デッキに同じ伝説のカードを1枚しか入れることができない。", "You can only put 1 copy of the same Legendary Card in your deck.", "卡组中同名的传说卡只能放1张。"), 40
 						deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) = 1
 						snd SOUNDLIST_FAIL1
 						goto *select_deck_loop_WEND2
 					}
 					if ( deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) >= 2 & card@tcg(TCG_CARD_REF_DOMAIN, cc@tcg) == 4 & cdbit(TCG_BIT_NOLIMIT, cc@tcg) != TRUE & card@tcg(TCG_CARD_EFFECT, cc@tcg) != TCG_EFF_NOLIMIT & card@tcg(TCG_CARD_EFFECT, cc@tcg) != TCG_EFF_POKER & card@tcg(TCG_CARD_EFFECT, cc@tcg) != TCG_EFF_NOVICE ) {
-						cardhelp lang("デッキに同じ中立のカードを1枚しか入れることができない。", "You can only put 2 copy of the same Neutral Card in your deck."), 40
+						cardhelp lang3("デッキに同じ中立のカードを1枚しか入れることができない。", "You can only put 2 copy of the same Neutral Card in your deck.", "卡组中同名的中立卡只能放1张。"), 40
 						deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) = 2
 						snd SOUNDLIST_FAIL1
 						goto *select_deck_loop_WEND2
 					}
 					if ( deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) >= 4                                              & cdbit(TCG_BIT_NOLIMIT, cc@tcg) != TRUE & card@tcg(TCG_CARD_EFFECT, cc@tcg) != TCG_EFF_NOLIMIT & card@tcg(TCG_CARD_EFFECT, cc@tcg) != TCG_EFF_POKER & card@tcg(TCG_CARD_EFFECT, cc@tcg) != TCG_EFF_NOVICE ) {
-						cardhelp lang("デッキに同じカードを4枚しか入れることができない。", "You can only put 4 copy of the same Card in your deck."), 40
+						cardhelp lang3("デッキに同じカードを4枚しか入れることができない。", "You can only put 4 copy of the same Card in your deck.", "卡组中同名的卡只能放4张。"), 40
 						deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) = 4
 						snd SOUNDLIST_FAIL1
 						goto *select_deck_loop_WEND2
 					}
 					if ( deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) >= 13                                              & card@tcg(TCG_CARD_EFFECT, cc@tcg) == TCG_EFF_POKER ) {
-						cardhelp lang("デッキに同じカードを13枚しか入れることができない。", "You can only put 13 copy of the same suit Card in your deck."), 40
+						cardhelp lang3("デッキに同じカードを13枚しか入れることができない。", "You can only put 13 copy of the same suit Card in your deck.", "卡组中同名的卡只能放13张。"), 40
 						deck(card@tcg(TCG_CARD_REF_DBID, cc@tcg)) = 13
 						snd SOUNDLIST_FAIL1
 						goto *select_deck_loop_WEND2
@@ -4162,8 +4162,8 @@
 	}
 	if ( key == key_cancel ) {
 		if ( deckmode@tcg == 0 ) {
-			promptAdd lang("セーブして終了", "Save & Exit")
-			promptAdd lang("セーブしないで終了", "Just Exit")
+			promptAdd lang3("セーブして終了", "Save & Exit", "保存并退出")
+			promptAdd lang3("セーブしないで終了", "Just Exit", "不保存退出")
 			val = basex@tcg + 420, basey@tcg + 230, 240, 1
 			gosub *prompt_key@
 			if ( rtval == 0 ) {
@@ -4239,7 +4239,7 @@
 	if ( selectmode@tcg == 2 ) {
 		csfix
 		if ( cs@tcg < 0 ) {
-			cardhelp lang("ランダムに選ぶ。", "Choose Randomly.")
+			cardhelp lang3("ランダムに選ぶ。", "Choose Randomly.", "随机选择。")
 		}
 		if ( targetlinenum@tcg <= 0 ) {
 			rtval@tcg = (-1)
@@ -4329,13 +4329,13 @@
 			if ( card@tcg(TCG_CARD_COST, cc@tcg) <= cpdata@tcg(TCG_PLAYER_MANA, cp@tcg) & cdbit(TCG_BIT_DRUGGED, cc@tcg) == FALSE ) {
 				if ( card@tcg(TCG_CARD_REF_TYPE, cc@tcg) == TCG_TYPE_SPELL | selectmode@tcg == 0 ) {
 					act@tcg(0) = 1
-					s@tcg += lang("↑   カードを出す。\n", "UP: Put the card.\n")
+					s@tcg += lang3("↑   カードを出す。\n", "UP: Put the card.\n", "↑   出牌。\n")
 				}
 			}
 			if ( sac@tcg == 0 ) {
 				if ( selectmode@tcg == 0 & cdbit(TCG_BIT_NOSACRIFICE, cc@tcg) == FALSE ) {
 					act@tcg(1) = 1
-					s@tcg += lang("↓   カードを捧げてマナを得る(1ターンに1回)。\n", "Down: Sacrifice the card.\n")
+					s@tcg += lang3("↓   カードを捧げてマナを得る(1ターンに1回)。\n", "Down: Sacrifice the card.\n", "↓   献祭卡牌获得法力（每回合1次）。\n")
 				}
 			}
 		}
@@ -4344,19 +4344,19 @@
 				if ( card@tcg(TCG_CARD_STATUS, cc@tcg) != TCG_ACTION_ATTACKING ) {
 					if ( cardcandeclareattack(cc@tcg) ) {
 						act@tcg(0) = 1
-						s@tcg += lang("↑   攻撃を宣言する。\n", "UP: Declare an attack.\n")
+						s@tcg += lang3("↑   攻撃を宣言する。\n", "UP: Declare an attack.\n", "↑   宣告攻击。\n")
 					}
 				}
 			}
 			if ( selectmode@tcg == 1 ) {
 				if ( cardcanblock(cc@tcg, attackingcard@tcg) ) {
 					act@tcg(0) = 1
-					s@tcg += lang("↑   ブロックする。\n", "UP: Block.\n")
+					s@tcg += lang3("↑   ブロックする。\n", "UP: Block.\n", "↑   格挡。\n")
 				}
 			}
 			if ( cardcanuseskill(cc@tcg) ) {
 				act@tcg(2) = 1
-				s@tcg += lang("決定 スキルを使用する。\n", "ENTER: Use the skill.\n")
+				s@tcg += lang3("決定 スキルを使用する。\n", "ENTER: Use the skill.\n", "确定 使用技能。\n")
 			}
 		}
 		f@tcg = 0
@@ -4369,7 +4369,7 @@
 		if ( f@tcg == 0 ) {
 			if ( debug == 0 ) {
 				snd SOUNDLIST_FAIL1
-				cardhelp lang("可能な行動はない。", "There is no action available."), 40
+				cardhelp lang3("可能な行動はない。", "There is no action available.", "无可用行动。"), 40
 				goto *card_player_WHILE1_CONTINUE
 			}
 		}
@@ -4469,8 +4469,8 @@
 		if ( selectmode@tcg != 0 ) {
 			goto *card_player_WEND1
 		}
-		promptAdd lang("ターンエンド", "End Turn"), "a"
-		promptAdd lang("いいえ", "No"), "b"
+		promptAdd lang3("ターンエンド", "End Turn", "结束回合"), "a"
+		promptAdd lang3("いいえ", "No", "否"), "b"
 		val = basex@tcg + 420, basey@tcg + 230, 200, 1
 		gosub *prompt_key@
 		if ( rtval == 0 ) {
@@ -4478,8 +4478,8 @@
 		}
 	}
 	if ( key == "s"  | key_escape ) {
-		promptAdd lang("降参する", "Surrender"), "a"
-		promptAdd lang("いいえ", "No"), "b"
+		promptAdd lang3("降参する", "Surrender", "投降"), "a"
+		promptAdd lang3("いいえ", "No", "否"), "b"
 		val = basex@tcg + 420, basey@tcg + 230, 200, 1
 		gosub *prompt_key@
 		if ( rtval == 0 ) {
@@ -4587,7 +4587,7 @@
 
 *DeckExportImportMenu
 	redraw 0
-	cardhelp lang("[カスタムDeck]何をする？", "[Deck] What do you want to do?"), 100
+	cardhelp lang3("[カスタムDeck]何をする？", "[Deck] What do you want to do?", "[自定义卡组]要做什么？"), 100
 	promptAdd "Export Deck", "null", 0
 	promptAdd "Import Deck", "null", 1
 	promptAdd "Reset Current Deck", "null", 2
@@ -4599,7 +4599,7 @@
 	gosub *tcg_drawInterface
 	gosub *tcg_drawDeck
 	if ( rtval == 0 ) {
-		cardhelp lang("どのファイル名で保存する？", "Enter file name."), 100
+		cardhelp lang3("どのファイル名で保存する？", "Enter file name.", "用什么文件名保存？"), 100
 		gosub *tcg_drawInterface
 		gosub *tcg_drawDeck
 		redraw 1
@@ -4620,7 +4620,7 @@
 		return
 	}
 	if ( rtval == 1 ) {
-		cardhelp lang("どのファイルからDeckを作成する？", "Choose the Deck file."), 100
+		cardhelp lang3("どのファイルからDeckを作成する？", "Choose the Deck file.", "从哪个文件创建卡组？"), 100
 		gosub *tcg_drawInterface
 		gosub *tcg_drawDeck
 		redraw 1

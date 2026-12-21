@@ -399,20 +399,20 @@
 			goto *random_eventProc_SWEND1
 		}
 		chatc@DP = tc
-		txt lang(name(tc) + "「ぎゃぁーー！」", name(tc) + " screams, " + cnvtalk("Ahhhhhhh!"))
+		txt lang(name(tc) + localText("「ぎゃぁーー！」", "「哇啊啊——！」"), name(tc) + " screams, " + cnvtalk("Ahhhhhhh!"))
 		dmghp tc, 44444, DAMAGE_FROM_EXECUTION
 		mdata(MDATA_WEREWOLF_STAGE) = 0
 		mdata(MDATA_CITY_PROPERTY_VALUE) += 5
 		txtef COLOR_GREEN
-		txt lang("街属性値が5上昇した（現在" + mdata(MDATA_CITY_PROPERTY_VALUE) + "）", "City property value was increased 5. (Total: " + mdata(MDATA_CITY_PROPERTY_VALUE) + ")")
+		txt lang(localText("街属性値が5上昇した（現在", "城镇属性值上升了5（当前") + mdata(MDATA_CITY_PROPERTY_VALUE) + "）", "City property value was increased 5. (Total: " + mdata(MDATA_CITY_PROPERTY_VALUE) + ")")
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("処刑の時間", "Time of execution")
+		s = lang3("処刑の時間", "Time of execution", "处刑时间")
 		file = "bg_re7"
-		buff = lang("街のどこかから、処刑対象の微かな悲鳴が聞こえてきた。", "From somewhere in the town, a faint painful shriek of execution could be heard.")
-		chatList 1, lang("南無", "Sorry for you.")
+		buff = lang3("街のどこかから、処刑対象の微かな悲鳴が聞こえてきた。", "From somewhere in the town, a faint painful shriek of execution could be heard.", "从城市的某处，传来了处刑对象微弱的惨叫声。")
+		chatList 1, lang3("南無", "Sorry for you.", "南无")
 		gosub *re_select
 		wolf = 0
 		repeat MAX_CHARA_TOTAL
@@ -437,9 +437,9 @@
 			mdata(MDATA_WEREWOLF_PROGRESS) = 0
 			snd SOUNDLIST_COMPLETE1
 			txtef COLOR_GREEN
-			txt lang("【人狼遊儀が失敗:" + mdata(MDATA_WEREWOLF_PROGRESS) + "/200】", "< Werewolf-RitualGame in progress: " + mdata(MDATA_WEREWOLF_PROGRESS) + "/200> ")
+			txt lang(localText("【人狼遊儀が失敗:", "【狼人游戏失败：") + mdata(MDATA_WEREWOLF_PROGRESS) + "/200】", "< Werewolf-RitualGame in progress: " + mdata(MDATA_WEREWOLF_PROGRESS) + "/200> ")
 			txtef COLOR_GREEN
-			txt lang("狼たちの儀式の失敗が確認されました。市民陣営の勝利です。", "The wolves' ritual failure was confirmed. It's a victory for the citizens.")
+			txt lang3("狼たちの儀式の失敗が確認されました。市民陣営の勝利です。", "The wolves' ritual failure was confirmed. It's a victory for the citizens.", "已确认狼群仪式失败。市民阵营胜利。")
 		}
 		wolf = 0
 		goto *random_eventProc_SWEND1
@@ -486,7 +486,7 @@
 				if ( cdata(CDATA_EXIST, p) == CHAR_STATE_ALIVE ) {
 					mdata(MDATA_WEREWOLF_PROGRESS) += limit(cdata(CDATA_LEVEL, p), 1, 50)
 					chatc@DP = p
-					txt lang(name(p) + "「ぎゃぁーー！」", name(p) + " screams, " + cnvtalk("Ahhhhhhh!"))
+					txt lang(name(p) + localText("「ぎゃぁーー！」", "「哇啊啊——！」"), name(p) + " screams, " + cnvtalk("Ahhhhhhh!"))
 					dmghp p, 99999, DAMAGE_FROM_UNSEEN
 					kitune = 10
 					break
@@ -506,19 +506,19 @@
 		snd SOUNDLIST_SCREAM
 		mdata(MDATA_WEREWOLF_STAGE) = 1
 		txtef COLOR_RED2
-		txt lang("[人狼による被害が出ました。有権者の皆さんは怪しい人物に処刑投票してください] ", "[A werewolf has caused havoc. People should vote on whom they suspect it being.] ")
+		txt lang3("[人狼による被害が出ました。有権者の皆さんは怪しい人物に処刑投票してください] ", "[A werewolf has caused havoc. People should vote on whom they suspect it being.] ", "[狼人造成了伤害。请有投票权的各位对可疑人物进行处刑投票] ")
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("狼の襲撃", "Werewolf")
+		s = lang3("狼の襲撃", "Werewolf", "狼的袭击")
 		file = "bg_re9"
-		buff = lang("街のどこかから、狼の遠吠えと微かな悲鳴が聞こえてきた。", "Suddenly, a painful shriek and the howling of a wolf rises from somewhere in the town. You see several guards hastily running by.")
-		chatList 1, lang("狼が出たぞー！", "The werewolf had murdered someone in cold blood!")
+		buff = lang3("街のどこかから、狼の遠吠えと微かな悲鳴が聞こえてきた。", "Suddenly, a painful shriek and the howling of a wolf rises from somewhere in the town. You see several guards hastily running by.", "从城市的某处，传来了狼的远吠和微弱的惨叫声。")
+		chatList 1, lang3("狼が出たぞー！", "The werewolf had murdered someone in cold blood!", "狼出来了！")
 		gosub *re_select
 		kitune = 0
 		txtef COLOR_RED
-		txt lang("【人狼遊儀が進行:" + mdata(MDATA_WEREWOLF_PROGRESS) + "/200】", "< Werewolf-RitualGame in progress: " + mdata(MDATA_WEREWOLF_PROGRESS) + "/200 > ")
+		txt lang(localText("【人狼遊儀が進行:", "【狼人游戏进行中：") + mdata(MDATA_WEREWOLF_PROGRESS) + "/200】", "< Werewolf-RitualGame in progress: " + mdata(MDATA_WEREWOLF_PROGRESS) + "/200 > ")
 		if ( mdata(MDATA_WEREWOLF_PROGRESS) >= 200 ) {
 			kitune = 0
 			repeat MAX_CHARA_TOTAL
@@ -541,7 +541,7 @@
 			loop
 			if ( kitune == 0 ) {
 				txtef COLOR_RED
-				txt lang("合計レベルが200以上になるように生贄が捧げられたことにより、神狼が降臨しました。狼陣営の勝利です。", "The sacrifice was made so that the total level was 200 or more, so a wolfgod descended. It's a victory for the wolves.")
+				txt lang3("合計レベルが200以上になるように生贄が捧げられたことにより、神狼が降臨しました。狼陣営の勝利です。", "The sacrifice was made so that the total level was 200 or more, so a wolfgod descended. It's a victory for the wolves.", "因献祭使合计等级达到200以上，神狼降临了。狼阵营获胜。")
 				snd SOUNDLIST_SIREN
 				flt
 				initlv = limit(85 + gdata(GDATA_DEEPEST_LEVEL) / 2, 85, 2000)
@@ -578,8 +578,8 @@
 								cdata(CDATA_PIC, cnt) = 760 + 6 * 1000
 							}
 						}
-						evname = lang("人狼探偵", "werewolf detective")
-						evold = lang("探偵", "detective")
+						evname = lang3("人狼探偵", "werewolf detective", "人狼侦探")
+						evold = lang3("探偵", "detective", "侦探")
 						if ( strmid(cdatan(CDATAN_NAME, cnt), 0, strlen(evold)) == evold ) {
 							cdatan(CDATAN_NAME, cnt) = evname + strmid(cdatan(CDATAN_NAME, cnt), strlen(evold), strlen(cdatan(CDATAN_NAME, cnt)) - strlen(evold))
 						}
@@ -594,7 +594,7 @@
 			}
 			if ( kitune > 0 ) {
 				txtef COLOR_RED
-				txt lang("潜伏していた妖狐が人狼遊儀を乗っ取ったことにより、九尾が降臨しました。狐陣営の勝利です。", "A fox that had been hiding out takes over Werewolf-RitualGame, so a foxgod descended. It's a victory for the fox.")
+				txt lang3("潜伏していた妖狐が人狼遊儀を乗っ取ったことにより、九尾が降臨しました。狐陣営の勝利です。", "A fox that had been hiding out takes over Werewolf-RitualGame, so a foxgod descended. It's a victory for the fox.", "潜伏的妖狐夺取了人狼游戏，九尾降临了。狐阵营获胜。")
 				snd SOUNDLIST_SIREN
 				flt
 				initlv = limit(90 + gdata(GDATA_DEEPEST_LEVEL) / 2, 90, 2000)
@@ -634,7 +634,7 @@
 			}
 			if ( cdata(CDATA_EXIST, p) == CHAR_STATE_ALIVE ) {
 				chatc@DP = p
-				txt lang(name(p) + "「ぎゃぁーー！」", name(p) + " screams, " + cnvtalk("Ahhhhhhh!"))
+				txt lang(name(p) + localText("「ぎゃぁーー！」", "「哇啊啊——！」"), name(p) + " screams, " + cnvtalk("Ahhhhhhh!"))
 				dmghp p, 99999, DAMAGE_FROM_UNSEEN
 				break
 			}
@@ -643,24 +643,24 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("殺人鬼", "Murderer")
+		s = lang3("殺人鬼", "Murderer", "杀人鬼")
 		file = "bg_re9"
-		buff = lang("街のどこかで悲鳴があがった。あなたはガードが慌しく走っていくのを目撃した。「人殺し、人殺しだ！！」", "Suddenly, a painful shriek rises from somewhere in the town. You see several guards hastily run by.")
-		chatList 1, lang("なむ…", "Sorry for you.")
+		buff = lang3("街のどこかで悲鳴があがった。あなたはガードが慌しく走っていくのを目撃した。「人殺し、人殺しだ！！」", "Suddenly, a painful shriek rises from somewhere in the town. You see several guards hastily run by.", "街上某处传来惨叫。你看见守卫慌忙跑去。「杀人啦，杀人啦！！」")
+		chatList 1, lang3("なむ…", "Sorry for you.", "南无…")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
 	if ( _switch_val == RANDOM_EVENT_BLOATED | _switch_sw ) {
 		_switch_sw = 0
-		s = lang("謎のご馳走", "Strange Feast")
+		s = lang3("謎のご馳走", "Strange Feast", "神秘佳肴")
 		file = "bg_re10"
-		buff = lang("あなたは目の前にご馳走をみつけた。", "You come across a strange feast.")
-		chatList 1, lang("食べる", "(Eat)")
-		chatList 2, lang("立ち去る", "(Leave)")
+		buff = lang3("あなたは目の前にご馳走をみつけた。", "You come across a strange feast.", "你发现眼前有一份佳肴。")
+		chatList 1, lang3("食べる", "(Eat)", "吃")
+		chatList 2, lang3("立ち去る", "(Leave)", "离开")
 		gosub *re_select
 		if ( rtval == 1 ) {
 			cdata(CDATA_HUNGER, CHARA_PLAYER) = 15000
-			txt lang("なかなか美味しかった。", "It was tasty."), lang("悪くない。", "Not bad at all."), lang("あなたは舌鼓をうった。", "You smack your lips.")
+			txt lang3("なかなか美味しかった。", "It was tasty.", "还挺好吃的。"), lang3("悪くない。", "Not bad at all.", "不错。"), lang3("あなたは舌鼓をうった。", "You smack your lips.", "你咂了咂嘴。")
 			gosub *eat_finish
 			chara_anorexia 0
 		}
@@ -705,23 +705,23 @@
 		if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 			chatc@DP = tc
 			txtef COLOR_SKY_BLUE
-			txt lang(cdatan(CDATAN_NAME, tc) + "は一仕事やりとげた顔をしている。", "Looks like " + cdatan(CDATAN_NAME, tc) + " had a job well done."), lang(cdatan(CDATAN_NAME, tc) + "はなんだかそわそわしている。", cdatan(CDATAN_NAME, tc) + " is some what nervous"), lang("「早く来ないとなくなる" + _yo(3) + "」", cnvtalk("If you don't come soon, it will be gone.")), lang("「一日の元気は朝食から" + _da(3) + "」", cnvtalk("The day's energy starts with breakfast."))
+			txt lang(cdatan(CDATAN_NAME, tc) + localText("は一仕事やりとげた顔をしている。", "露出一副完成了一件事的表情。"), "Looks like " + cdatan(CDATAN_NAME, tc) + " had a job well done."), lang(cdatan(CDATAN_NAME, tc) + localText("はなんだかそわそわしている。", "总觉得有些坐立不安。"), cdatan(CDATAN_NAME, tc) + " is some what nervous"), lang(localText("「早く来ないとなくなる", "「不快点来的话就没啦") + _yo(3) + "」", cnvtalk("If you don't come soon, it will be gone.")), lang(localText("「一日の元気は朝食から", "「一天的精气神从早餐开始") + _da(3) + "」", cnvtalk("The day's energy starts with breakfast."))
 		}
 		if ( sorg(SKILL_NORMAL_COOKING, tc) != 0 ) {
 			skillexp SKILL_NORMAL_COOKING, tc, 1000
 		}
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("朝のひととき", "Breakfast")
+		s = lang3("朝のひととき", "Breakfast", "清晨时光")
 		file = "bg_re10"
 		if ( mtc == 1 ) {
-			buff = lang("どうやら" + cdatan(CDATAN_NAME, tc) + "が朝食を準備しているようだ。", "Apparently, " + cdatan(CDATAN_NAME, tc) + " is preparing breakfast.")
+			buff = lang(localText("どうやら", "看来") + cdatan(CDATAN_NAME, tc) + localText("が朝食を準備しているようだ。", "好像正在准备早餐。"), "Apparently, " + cdatan(CDATAN_NAME, tc) + " is preparing breakfast.")
 		}
 		else {
-			buff = lang("どうやら" + cdatan(CDATAN_NAME, tc) + "たちが朝食を準備しているようだ。", "Apparently, " + cdatan(CDATAN_NAME, tc) + " and the others are preparing breakfast.")
+			buff = lang(localText("どうやら", "看来") + cdatan(CDATAN_NAME, tc) + localText("たちが朝食を準備しているようだ。", "们好像正在准备早餐。"), "Apparently, " + cdatan(CDATAN_NAME, tc) + " and the others are preparing breakfast.")
 		}
-		chatList 1, lang("食べる", "(Eat)")
-		chatList 2, lang("食べない", "(Leave)")
+		chatList 1, lang3("食べる", "(Eat)", "吃")
+		chatList 2, lang3("食べない", "(Leave)", "不吃")
 		gosub *re_select
 		if ( rtval == 1 ) {
 			cdata(CDATA_EMO_ICON, tc) = 6 + 100 * 3
@@ -753,27 +753,27 @@
 			loop
 			if ( umasa == 0 ) {
 				umai = 1
-				txt lang("目が覚めるようなまずさだ。", "Ugh! Yuk!"), lang("倒れて夢の中へ逆戻りしそうな味だ。", "Awful taste!!")
+				txt lang3("目が覚めるようなまずさだ。", "Ugh! Yuk!", "难吃得让人清醒。"), lang3("倒れて夢の中へ逆戻りしそうな味だ。", "Awful taste!!", "这味道让人想倒下重回梦中。")
 			}
 			if ( umasa >= 1 & umasa <= 10 ) {
 				umai = 2
-				txt lang("少し物足りない味だ。", "Uh-uh, the taste is so-so."), lang("…なんというか、発展途上の味だ。", "The taste is not bad.")
+				txt lang3("少し物足りない味だ。", "Uh-uh, the taste is so-so.", "味道有点不够。"), lang3("…なんというか、発展途上の味だ。", "The taste is not bad.", "…怎么说呢，是发展中的味道。")
 			}
 			if ( umasa >= 11 & umasa <= 20 ) {
 				umai = 3
-				txt lang("そつのない味だ。", "Uh-uh, the taste is so-so."), lang("悪くない味だ。", "The taste is not bad.")
+				txt lang3("そつのない味だ。", "Uh-uh, the taste is so-so.", "无可挑剔的味道。"), lang3("悪くない味だ。", "The taste is not bad.", "味道不错。")
 			}
 			if ( umasa >= 21 & umasa <= 40 ) {
 				umai = 4
-				txt lang("かなりいける。", "It tasted good."), lang("普通に美味しかった。", "Decent meal.")
+				txt lang3("かなりいける。", "It tasted good.", "相当可以。"), lang3("普通に美味しかった。", "Decent meal.", "普通地好吃。")
 			}
 			if ( umasa >= 41 & umasa <= 60 ) {
 				umai = 5
-				txt lang("これは美味しい！", "Delicious!"), lang("これはいける！", "Gee what a good taste!"), lang("いい味だ！", "It tasted pretty good!")
+				txt lang3("これは美味しい！", "Delicious!", "这个好吃！"), lang3("これはいける！", "Gee what a good taste!", "这个行！"), lang3("いい味だ！", "It tasted pretty good!", "好味道！")
 			}
 			if ( umasa >= 61 ) {
 				umai = 6
-				txt lang("最高に美味しい！", "Wow! Terrific food!"), lang("朝から幸せな気分だ！", "Yummy! Absolutely yummy!"), lang("身体に活力が湧いてくる！", "It tasted like seventh heaven!")
+				txt lang3("最高に美味しい！", "Wow! Terrific food!", "超级好吃！"), lang3("朝から幸せな気分だ！", "Yummy! Absolutely yummy!", "从早上开始就很幸福！"), lang3("身体に活力が湧いてくる！", "It tasted like seventh heaven!", "身体涌出活力！")
 			}
 			repeat MAX_CHARA_FOLLOWER
 				cdata(CDATA_HUNGER, cnt) = 12000
@@ -800,7 +800,7 @@
 			snd SOUNDLIST_ATK_DARK
 			cdata(CDATA_EMO_ICON, tc) = 13 + 100 * 3
 			txtef COLOR_PURPLE
-			txt lang(cdatan(CDATAN_NAME, tc) + "はしょんぼりしている…。", cdatan(CDATAN_NAME, tc) + " is sullen..."), lang(cdatan(CDATAN_NAME, tc) + "は超ショックを受けている！", cdatan(CDATAN_NAME, tc) + " is shocked with disbelief"), lang(cdatan(CDATAN_NAME, tc) + "は無言で食器を片づけ始めた。", cdatan(CDATAN_NAME, tc) + " put away the dishes in silence.")
+			txt lang(cdatan(CDATAN_NAME, tc) + localText("はしょんぼりしている…。", "垂头丧气的……"), cdatan(CDATAN_NAME, tc) + " is sullen..."), lang(cdatan(CDATAN_NAME, tc) + localText("は超ショックを受けている！", "受到了巨大打击！"), cdatan(CDATAN_NAME, tc) + " is shocked with disbelief"), lang(cdatan(CDATAN_NAME, tc) + localText("は無言で食器を片づけ始めた。", "默默地开始收拾餐具。"), cdatan(CDATAN_NAME, tc) + " put away the dishes in silence.")
 		}
 		mtc = 0
 		goto *random_eventProc_SWEND1
@@ -809,11 +809,11 @@
 		_switch_sw = 0
 		snd SOUNDLIST_CHIME
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
-		txt lang("インスピレーションを得た（現在" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "）", " You got inspired.[Currently:" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "]")
-		s = lang("ささやかな支援", "Small relief supplies")
+		txt lang(localText("インスピレーションを得た（現在", "获得了灵感（当前") + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "）", " You got inspired.[Currently:" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "]")
+		s = lang3("ささやかな支援", "Small relief supplies", "微薄的支援")
 		file = "bg_re4"
-		buff = lang("ガイドが支援物資を調達してきたようだ。", "It seems the guide has brought in some relief supplies.")
-		chatList 1, lang("サンキュー", "(Receive)")
+		buff = lang3("ガイドが支援物資を調達してきたようだ。", "It seems the guide has brought in some relief supplies.", "向导似乎筹集到了支援物资。")
+		chatList 1, lang3("サンキュー", "(Receive)", "多谢")
 		gosub *re_select
 		if ( gdata(GDATA_FLAG_MAIN) < 210 ) {
 			flt
@@ -884,7 +884,7 @@
 		if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 			chatc@DP = tc
 			txtef COLOR_SKY_BLUE
-			txt lang(cdatan(CDATAN_NAME, tc) + "は一仕事やりとげた顔をしている。", "Looks like " + cdatan(CDATAN_NAME, tc) + " had a job well done."),  lang(cdatan(CDATAN_NAME, tc) + "は誇らしげにお手製の品を取り出した。", cdatan(CDATAN_NAME, tc) + " took something out with a smug."), lang("「割と自信作" + _dana(3) + "」", cnvtalk("It's my magnus opus!")), lang("「どやぁ」", cnvtalk("Aha!"))
+			txt lang(cdatan(CDATAN_NAME, tc) + localText("は一仕事やりとげた顔をしている。", "露出一副完成了一件事的表情。"), "Looks like " + cdatan(CDATAN_NAME, tc) + " had a job well done."),  lang(cdatan(CDATAN_NAME, tc) + localText("は誇らしげにお手製の品を取り出した。", "得意地拿出了亲手做的东西。"), cdatan(CDATAN_NAME, tc) + " took something out with a smug."), lang(localText("「割と自信作", "「还挺有自信的") + _dana(3) + "」", cnvtalk("It's my magnus opus!")), lang(localText("「どやぁ」", "「怎么样」"), cnvtalk("Aha!"))
 		}
 		if ( sorg(SKILL_NORMAL_CARPENTRY, tc) != 0 ) {
 			skillexp SKILL_NORMAL_CARPENTRY, tc, 1000
@@ -910,16 +910,16 @@
 		loop
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("手作りのプレゼント", "Handmade gifts")
+		s = lang3("手作りのプレゼント", "Handmade gifts", "手工礼物")
 		file = "bg_re3"
 		if ( mtc == 1 ) {
-			buff = lang(cdatan(CDATAN_NAME, tc) + "が夜なべをして防具を作ってくれたようだ。", cdatan(CDATAN_NAME, tc) + " seems to have made armor for you during the night.")
+			buff = lang(cdatan(CDATAN_NAME, tc) + localText("が夜なべをして防具を作ってくれたようだ。", "似乎熬夜为你做了防具。"), cdatan(CDATAN_NAME, tc) + " seems to have made armor for you during the night.")
 		}
 		else {
-			buff = lang(cdatan(CDATAN_NAME, tc) + "たちが夜なべをして防具を作ってくれたようだ。", cdatan(CDATAN_NAME, tc) + " and the others seem to have made armor for you during the night.")
+			buff = lang(cdatan(CDATAN_NAME, tc) + localText("たちが夜なべをして防具を作ってくれたようだ。", "似乎她们熬夜为你做了防具。"), cdatan(CDATAN_NAME, tc) + " and the others seem to have made armor for you during the night.")
 		}
-		chatList 1, lang("助かる", "Thank you.")
-		chatList 2, lang("いらない", "I don't need it.")
+		chatList 1, lang3("助かる", "Thank you.", "帮大忙了")
+		chatList 2, lang3("いらない", "I don't need it.", "不需要")
 		gosub *re_select
 		if ( rtval == 1 ) {
 			cdata(CDATA_EMO_ICON, tc) = 6 + 100 * 3
@@ -968,13 +968,13 @@
 				nooracle = 0
 			}
 			txt_questitem
-			txt cdatan(CDATAN_NAME, tc) + lang("は嬉しそうだ。", " looks happy.")
+			txt cdatan(CDATAN_NAME, tc) + lang3("は嬉しそうだ。", " looks happy.", "显得很高兴。")
 		}
 		if ( rtval == 2 ) {
 			snd SOUNDLIST_ATK_DARK
 			cdata(CDATA_EMO_ICON, tc) = 13 + 100 * 3
 			txtef COLOR_PURPLE
-			txt cdatan(CDATAN_NAME, tc) + lang("は半泣きで防具をゴミに出した。", " throws the armor in the trash, almost crying.")
+			txt cdatan(CDATAN_NAME, tc) + lang3("は半泣きで防具をゴミに出した。", " throws the armor in the trash, almost crying.", "半哭着把防具扔进了垃圾堆。")
 		}
 		autosave = 1 * (gdata(GDATA_AREA) != AREA_SHOW_HOUSE)
 		goto *random_eventProc_SWEND1
@@ -1021,7 +1021,7 @@
 		if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 			chatc@DP = tc
 			txtef COLOR_SKY_BLUE
-			txt lang(cdatan(CDATAN_NAME, tc) + "は怪我を隠している。", cdatan(CDATAN_NAME, tc) + " is concealing their injuries"), lang("「頑張って作った" + _yo(3) + "」", cnvtalk("I- I tried my best..")), lang("「家計の足しにでも…」", cnvtalk("This should cut some budget..")), lang("「ちょっと不恰好だけど…」", cnvtalk("It's a bit awkward..."))
+			txt lang(cdatan(CDATAN_NAME, tc) + localText("は怪我を隠している。", "隐瞒着伤势。"), cdatan(CDATAN_NAME, tc) + " is concealing their injuries"), lang(localText("「頑張って作った", "「努力做出来的") + _yo(3) + "」", cnvtalk("I- I tried my best..")), lang(localText("「家計の足しにでも…」", "「至少能补贴点家用……」"), cnvtalk("This should cut some budget..")), lang(localText("「ちょっと不恰好だけど…」", "「虽然有点难看……」"), cnvtalk("It's a bit awkward..."))
 		}
 		if ( sorg(SKILL_NORMAL_TAILORING, tc) != 0 ) {
 			skillexp SKILL_NORMAL_TAILORING, tc, 1000
@@ -1047,16 +1047,16 @@
 		loop
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("手編みのプレゼント", "Hand-knitted gifts")
+		s = lang3("手編みのプレゼント", "Hand-knitted gifts", "手织礼物")
 		file = "bg_re14"
 		if ( mtc == 1 ) {
-			buff = lang(cdatan(CDATAN_NAME, tc) + "が夜なべをして防具を編んでくれたようだ。", cdatan(CDATAN_NAME, tc) + " seems to have knitted armor for you during the night.")
+			buff = lang(cdatan(CDATAN_NAME, tc) + localText("が夜なべをして防具を編んでくれたようだ。", "似乎熬夜为你编织了防具。"), cdatan(CDATAN_NAME, tc) + " seems to have knitted armor for you during the night.")
 		}
 		else {
-			buff = lang(cdatan(CDATAN_NAME, tc) + "たちが夜なべをして防具を編んでくれたようだ。", cdatan(CDATAN_NAME, tc) + " and the others seem to have knitted armor for you during the night.")
+			buff = lang(cdatan(CDATAN_NAME, tc) + localText("たちが夜なべをして防具を編んでくれたようだ。", "似乎她们熬夜为你编织了防具。"), cdatan(CDATAN_NAME, tc) + " and the others seem to have knitted armor for you during the night.")
 		}
-		chatList 1, lang("ありがとう", "Thank you")
-		chatList 2, lang("いらん", "I don't need it.")
+		chatList 1, lang3("ありがとう", "Thank you", "谢谢")
+		chatList 2, lang3("いらん", "I don't need it.", "不用")
 		gosub *re_select
 		if ( rtval == 1 ) {
 			cdata(CDATA_EMO_ICON, tc) = 6 + 100 * 3
@@ -1105,13 +1105,13 @@
 				nooracle = 0
 			}
 			txt_questitem
-			txt cdatan(CDATAN_NAME, tc) + lang("は上機嫌だ。", " is in a good mood.")
+			txt cdatan(CDATAN_NAME, tc) + lang3("は上機嫌だ。", " is in a good mood.", "心情很好。")
 		}
 		if ( rtval == 2 ) {
 			snd SOUNDLIST_STAB
 			cdata(CDATA_EMO_ICON, tc) = 13 + 100 * 3
 			txtef COLOR_PURPLE
-			txt cdatan(CDATAN_NAME, tc) + lang("は無言で防具を引き裂いた。", " tore the armor apart in silence.")
+			txt cdatan(CDATAN_NAME, tc) + lang3("は無言で防具を引き裂いた。", " tore the armor apart in silence.", "默默撕碎了防具。")
 		}
 		autosave = 1 * (gdata(GDATA_AREA) != AREA_SHOW_HOUSE)
 		goto *random_eventProc_SWEND1
@@ -1122,11 +1122,11 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("ご馳走の匂い", "Smell of Food")
+		s = lang3("ご馳走の匂い", "Smell of Food", "佳肴的香气")
 		file = "bg_re10"
-		buff = lang("どこからともなく漂うご馳走の匂いで、あなたの胃は不満を叫び始めた。", "A sweet smell of food floats from nowhere. Your stomach growls but you can't find out where it comes from.")
+		buff = lang3("どこからともなく漂うご馳走の匂いで、あなたの胃は不満を叫び始めた。", "A sweet smell of food floats from nowhere. Your stomach growls but you can't find out where it comes from.", "不知从何处飘来的佳肴香气，让你的胃开始抗议。")
 		cdata(CDATA_HUNGER, CHARA_PLAYER) -= 5000
-		chatList 1, lang("腹減った…", "I'm hungry now!")
+		chatList 1, lang3("腹減った…", "I'm hungry now!", "饿死了…")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -1136,10 +1136,10 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("不運の回避", "Avoiding Misfortune")
+		s = lang3("不運の回避", "Avoiding Misfortune", "避开厄运")
 		file = "bg_re8"
-		buff = lang("あなたは一瞬嫌な予感がしたが、それはやがて消えた。", "You sense a bad feeling for a moment but it fades away quickly.")
-		chatList 1, lang("よし", "Good.")
+		buff = lang3("あなたは一瞬嫌な予感がしたが、それはやがて消えた。", "You sense a bad feeling for a moment but it fades away quickly.", "你忽然有种不祥的预感，但很快便消散了。")
+		chatList 1, lang3("よし", "Good.", "好")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -1150,10 +1150,10 @@
 		gosub *effect
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("才能の開花", "Your Potential")
+		s = lang3("才能の開花", "Your Potential", "才能绽放")
 		file = "bg_re4"
-		buff = lang("突然あなたの才能は開花した！", "Suddenly you develop your gift!")
-		chatList 1, lang("ワァオー", "Woohoo!")
+		buff = lang3("突然あなたの才能は開花した！", "Suddenly you develop your gift!", "你的才能突然绽放了！")
+		chatList 1, lang3("ワァオー", "Woohoo!", "哇哦")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -1162,7 +1162,7 @@
 		skillexp SKILL_NORMAL_FAITH, CHARA_PLAYER, 1000, 6, 1000
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("信仰の深まり", "Gaining Faith")
+		s = lang3("信仰の深まり", "Gaining Faith", "信仰加深")
 		file = "bg_re12"
 		if ( cdata(CDATA_GOD, CHARA_PLAYER) == GOD_MANI ) {
 			file = "god1"
@@ -1189,8 +1189,8 @@
 			file = "god8"
 		}
 		txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_DREAM
-		buff = lang("夢の中で、あなたは偉大なる者の威光に触れた。", "In your dream, you received the blessings of your Divine God.")
-		chatList 1, lang("神よ", "I am grateful.")
+		buff = lang3("夢の中で、あなたは偉大なる者の威光に触れた。", "In your dream, you received the blessings of your Divine God.", "梦中，你触碰到了伟大者的威光。")
+		chatList 1, lang3("神よ", "I am grateful.", "神啊")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -1200,14 +1200,14 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("マテリアルの発見", "Small Luck")
+		s = lang3("マテリアルの発見", "Small Luck", "发现材料")
 		file = "bg_re3"
-		buff = lang("石ころにつまずいて転んだ拍子に、あなたは幾つかのマテリアルを見つけた。", "You stumble over a stone and find some materials on the ground.")
+		buff = lang3("石ころにつまずいて転んだ拍子に、あなたは幾つかのマテリアルを見つけた。", "You stumble over a stone and find some materials on the ground.", "被石头绊倒时，你发现了几份材料。")
 		efid = SKILL_EFFECT_CREATE_MATERIAL
 		efp = 100
 		tc = CHARA_PLAYER
 		gosub *effect
-		chatList 1, lang("よし", "Nice.")
+		chatList 1, lang3("よし", "Nice.", "好")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -1219,10 +1219,10 @@
 		efp = 200
 		tc = CHARA_PLAYER
 		gosub *effect
-		s = lang("夢の中の収穫", "Dream Harvest")
+		s = lang3("夢の中の収穫", "Dream Harvest", "梦中的收获")
 		file = "bg_re3"
-		buff = lang("夢の中で、あなたはのんきにマテリアルを採取していた", "In your dream, you harvest materials peacefully.")
-		chatList 1, lang("るん♪", "Sweet.")
+		buff = lang3("夢の中で、あなたはのんきにマテリアルを採取していた", "In your dream, you harvest materials peacefully.", "在梦中，你悠闲地采集着材料")
+		chatList 1, lang3("るん♪", "Sweet.", "噜♪")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -1241,13 +1241,13 @@
 		snd SOUNDLIST_CHANDLER23
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("原因は何だ？", "Cause Unknown")
+		s = lang3("原因は何だ？", "Cause Unknown", "原因是什么？")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "が突然泣き始めた！", cdatan(CDATAN_NAME, child) + " suddenly started crying out loud!")
-		chatList 1, lang("そっとしておく", "(Leave alone)")
-		chatList 2, lang("あやす", "(Soothe)")
-		chatList 3, lang("一緒に泣く", "(Cry together)")
-		chatList 4, lang("乳を与える（所持数" + milk + "）", "(Give a milk :" + milk + " possession)")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("が突然泣き始めた！", "突然开始哭了！"), cdatan(CDATAN_NAME, child) + " suddenly started crying out loud!")
+		chatList 1, lang3("そっとしておく", "(Leave alone)", "放着不管")
+		chatList 2, lang3("あやす", "(Soothe)", "哄一哄")
+		chatList 3, lang3("一緒に泣く", "(Cry together)", "一起哭")
+		chatList 4, lang(localText("乳を与える（所持数", "喂奶（持有数") + milk + "）", "(Give a milk :" + milk + " possession)")
 		seikai = 1
 		if ( cdata(CDATA_POWER_GAUGE, child) <= 0 ) {
 			seikai = 2
@@ -1262,14 +1262,14 @@
 		if ( rtval == 1 ) {
 			if ( seikai != 1 ) {
 				txtef COLOR_RED
-				txt lang(cdatan(CDATAN_NAME, child) + "は泣き疲れるまで泣き続けた…。", cdatan(CDATAN_NAME, child) + " kept crying until he was tired of crying...")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("は泣き疲れるまで泣き続けた…。", "一直哭到哭累了为止……。"), cdatan(CDATAN_NAME, child) + " kept crying until he was tired of crying...")
 				modimp2 child, -10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
 			}
 			if ( seikai == 1 ) {
 				txtef COLOR_GREEN
-				txt lang(cdatan(CDATAN_NAME, child) + "が突然泣き止んだ。結局何だったのだろう…？", cdatan(CDATAN_NAME, child) + " suddenly stopped crying. What was it...?")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("が突然泣き止んだ。結局何だったのだろう…？", "突然不哭了。到底是怎么回事……？"), cdatan(CDATAN_NAME, child) + " suddenly stopped crying. What was it...?")
 				modimp2 child, 10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
@@ -1278,14 +1278,14 @@
 		if ( rtval == 2 ) {
 			if ( seikai != 2 ) {
 				txtef COLOR_RED
-				txt lang(cdatan(CDATAN_NAME, child) + "を抱っこしようが子守歌を歌おうが、全然泣き止まなくて困った…。", "Hugs and lullaby songs had little effect on " + cdatan(CDATAN_NAME, child) + "...")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("を抱っこしようが子守歌を歌おうが、全然泣き止まなくて困った…。", "不管是抱起来还是唱摇篮曲，都完全不肯停止哭泣，真让人头疼……。"), "Hugs and lullaby songs had little effect on " + cdatan(CDATAN_NAME, child) + "...")
 				modimp2 child, -10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
 			}
 			if ( seikai == 2 ) {
 				txtef COLOR_GREEN
-				txt lang(cdatan(CDATAN_NAME, child) + "をあやし始めるとスッと泣き止んだ。…もう笑ってる！", cdatan(CDATAN_NAME, child) + " stopped crying when comforted!")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("をあやし始めるとスッと泣き止んだ。…もう笑ってる！", "一开始哄，就立刻不哭了。……已经在笑了！"), cdatan(CDATAN_NAME, child) + " stopped crying when comforted!")
 				modimp child, 10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
@@ -1294,14 +1294,14 @@
 		if ( rtval == 3 ) {
 			if ( seikai != 3 ) {
 				txtef COLOR_RED
-				txt lang(cdatan(CDATAN_NAME, child) + "は目を見開いて呆然としている。", cdatan(CDATAN_NAME, child) + " is dumbfounded...")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("は目を見開いて呆然としている。", "睁大眼睛发呆着。"), cdatan(CDATAN_NAME, child) + " is dumbfounded...")
 				modimp child, -10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
 			}
 			if ( seikai == 3 ) {
 				txtef COLOR_GREEN
-				txt lang(cdatan(CDATAN_NAME, child) + "はあなたをぺちぺち叩き始めた。…慰めているつもりなのだろうか？", cdatan(CDATAN_NAME, child) + " started stroking you..." + cdatan(CDATAN_NAME, child) + " seems to be trying to comfort you.")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("はあなたをぺちぺち叩き始めた。…慰めているつもりなのだろうか？", "开始轻轻拍打你。……是想安慰你吗？"), cdatan(CDATAN_NAME, child) + " started stroking you..." + cdatan(CDATAN_NAME, child) + " seems to be trying to comfort you.")
 				modimp child, 10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
@@ -1310,7 +1310,7 @@
 		if ( rtval == 4 ) {
 			if ( milk == 0 ) {
 				txtef COLOR_RED
-				txt lang("自前でなんとかしようとしたが、そんなに都合よく乳は出なかった。", "You tried to get your milk out, but it didn't work.")
+				txt lang3("自前でなんとかしようとしたが、そんなに都合よく乳は出なかった。", "You tried to get your milk out, but it didn't work.", "想自己想办法，但奶水没那么容易出来。")
 				modimp child, -10
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
@@ -1322,12 +1322,12 @@
 			snd SOUNDLIST_DRINK1
 			if ( seikai != 4 ) {
 				txtef COLOR_RED
-				txt lang("ちょっと飲んだが、特に乳がほしいわけではなかったようだ。", cdatan(CDATAN_NAME, child) + " drank some milk, but didn't seem to want it.")
+				txt lang(localText("ちょっと飲んだが、特に乳がほしいわけではなかったようだ。", "稍微喝了一点，但似乎并不是特别想喝奶。"), cdatan(CDATAN_NAME, child) + " drank some milk, but didn't seem to want it.")
 				goto *random_eventProc_SWEND1
 			}
 			if ( seikai == 4 ) {
 				txtef COLOR_GREEN
-				txt lang(cdatan(CDATAN_NAME, child) + "は乳を飲んで急に大人しくなった。…小さくげっぷしている。", cdatan(CDATAN_NAME, child) + " drank the milk and suddenly calmed down and let out a small burp.")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("は乳を飲んで急に大人しくなった。…小さくげっぷしている。", "喝了奶后突然安静下来。……轻轻打了个嗝。"), cdatan(CDATAN_NAME, child) + " drank the milk and suddenly calmed down and let out a small burp.")
 				modimp tc, 10
 				modimp2 child, 10
 				goto *random_eventProc_SWEND1
@@ -1342,16 +1342,16 @@
 		snd SOUNDLIST_CHANDLER23
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("子供の自己表現", "Child Self-Expression")
+		s = lang3("子供の自己表現", "Child Self-Expression", "孩子的自我表达")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "が突然座り込んで、駄々をこね始めた！", cdatan(CDATAN_NAME, child) + " suddenly sat down and started whining!")
-		chatList 1, lang("放置する", "(Leave alone)")
-		chatList 2, lang("話を聞く", "(Listen to feelings)")
-		chatList 3, lang("そのまま引きずっていく", "(Forcibly dragging)")
-		chatList 4, lang("お小遣い500goldを与える", "(Give 500 gold pieces)")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("が突然座り込んで、駄々をこね始めた！", "突然坐下开始耍赖！"), cdatan(CDATAN_NAME, child) + " suddenly sat down and started whining!")
+		chatList 1, lang3("放置する", "(Leave alone)", "放置不管")
+		chatList 2, lang3("話を聞く", "(Listen to feelings)", "听他说")
+		chatList 3, lang3("そのまま引きずっていく", "(Forcibly dragging)", "就这么拖走")
+		chatList 4, lang3("お小遣い500goldを与える", "(Give 500 gold pieces)", "给500gold零花钱")
 		gosub *re_select
 		if ( rtval == 1 ) {
-			txt lang(cdatan(CDATAN_NAME, child) + "はしばらく転げ回っていたが、無駄だと判断して動きを止めた。", cdatan(CDATAN_NAME, child) + " rolled around for a while, but decided it was useless and calmed down.")
+			txt lang(cdatan(CDATAN_NAME, child) + localText("はしばらく転げ回っていたが、無駄だと判断して動きを止めた。", "在地上滚了一会儿，但判断没用后就停下了。"), cdatan(CDATAN_NAME, child) + " rolled around for a while, but decided it was useless and calmed down.")
 			modimp child, -5
 			modimp2 child, 5
 			snd SOUNDLIST_GET1
@@ -1359,21 +1359,21 @@
 		}
 		if ( rtval == 2 ) {
 			txtef COLOR_GREEN
-			txt lang(cdatan(CDATAN_NAME, child) + "は乏しい語彙力で気持ちを懸命に伝えようとしている…。", cdatan(CDATAN_NAME, child) + " tries hard to convey feelings with limited vocabulary...")
+			txt lang(cdatan(CDATAN_NAME, child) + localText("は乏しい語彙力で気持ちを懸命に伝えようとしている…。", "正用贫乏的词汇拼命表达心情……。"), cdatan(CDATAN_NAME, child) + " tries hard to convey feelings with limited vocabulary...")
 			modimp child, 5
 			snd SOUNDLIST_GET1
 			goto *random_eventProc_SWEND1
 		}
 		if ( rtval == 3 ) {
 			txtef COLOR_GREEN
-			txt lang(cdatan(CDATAN_NAME, child) + "は泣きべそをかきながらも逆にあなたを引きずろうと頑張っている…。", cdatan(CDATAN_NAME, child) + " is crying and trying to drag you...")
+			txt lang(cdatan(CDATAN_NAME, child) + localText("は泣きべそをかきながらも逆にあなたを引きずろうと頑張っている…。", "虽然快哭了，却反过来努力想拉你走……。"), cdatan(CDATAN_NAME, child) + " is crying and trying to drag you...")
 			modimp2 child, -5
 			snd SOUNDLIST_GET1
 			goto *random_eventProc_SWEND1
 		}
 		if ( rtval == 4 ) {
 			if ( cdata(CDATA_GOLD, CHARA_PLAYER) < 500 ) {
-				txt lang(cdatan(CDATAN_NAME, child) + "はあなたの財布の中身が寂しいことに気づき、丁寧に断った。", cdatan(CDATAN_NAME, child) + " notices that you don't have much money and politely declines.")
+				txt lang(cdatan(CDATAN_NAME, child) + localText("はあなたの財布の中身が寂しいことに気づき、丁寧に断った。", "注意到你钱包空空，礼貌地拒绝了。"), cdatan(CDATAN_NAME, child) + " notices that you don't have much money and politely declines.")
 				modimp2 child, -5
 				snd SOUNDLIST_GET1
 				goto *random_eventProc_SWEND1
@@ -1381,7 +1381,7 @@
 			snd SOUNDLIST_PAYGOLD1
 			cdata(CDATA_GOLD, CHARA_PLAYER) -= 500
 			cdata(CDATA_GOLD, tc) += 500
-			txt lang(cdatan(CDATAN_NAME, child) + "は喜んで金貨を数え始めた！味を占めなければいいが…。", cdatan(CDATAN_NAME, child) + " happily began to count the coins!")
+			txt lang(cdatan(CDATAN_NAME, child) + localText("は喜んで金貨を数え始めた！味を占めなければいいが…。", "高兴地开始数金币！但愿别尝到甜头……。"), cdatan(CDATAN_NAME, child) + " happily began to count the coins!")
 			modimp child, 5
 			modimp2 child, -5
 			snd SOUNDLIST_GET1
@@ -1425,42 +1425,42 @@
 		}
 		bvar = 0
 		if ( pvar == 10 ) {
-			yume = lang("世界最強", "a world's strongest")
+			yume = lang3("世界最強", "a world's strongest", "世界最强")
 		}
 		if ( pvar == 11 ) {
-			yume = lang("機関車", "a locomotive")
+			yume = lang3("機関車", "a locomotive", "火车司机")
 		}
 		if ( pvar == 12 ) {
-			yume = lang("サブパイロット", "a co-pilot")
+			yume = lang3("サブパイロット", "a co-pilot", "副驾驶员")
 		}
 		if ( pvar == 13 ) {
-			yume = lang("サンタさん", "Santa Claus")
+			yume = lang3("サンタさん", "Santa Claus", "圣诞老人")
 		}
 		if ( pvar == 14 ) {
-			yume = lang("発明家", "an inventor")
+			yume = lang3("発明家", "an inventor", "发明家")
 		}
 		if ( pvar == 15 ) {
-			yume = lang("ヒーロー", "a hero")
+			yume = lang3("ヒーロー", "a hero", "英雄")
 		}
 		if ( pvar == 16 ) {
-			yume = lang("お花屋さん", "a florist")
+			yume = lang3("お花屋さん", "a florist", "花店店员")
 		}
 		if ( pvar == 17 ) {
-			yume = lang("カッパ巻き", "a california roll")
+			yume = lang3("カッパ巻き", "a california roll", "河童卷")
 		}
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("将来の夢", "Dream for the Future")
+		s = lang3("将来の夢", "Dream for the Future", "将来的梦想")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は将来、" + yume + "になりたいと言っている…。", cdatan(CDATAN_NAME, child) + " seems to want to be " + yume + " in the future.")
-		chatList 1, lang("素敵な夢だね", "Nice dream...")
-		chatList 2, lang("真面目に考えようね", "Please reconsider.")
-		chatList 3, lang("なれるように勉強しようね", "Let's study so that you can!")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は将来、", "将来，") + yume + localText("になりたいと言っている…。", "说想要成为…。"), cdatan(CDATAN_NAME, child) + " seems to want to be " + yume + " in the future.")
+		chatList 1, lang3("素敵な夢だね", "Nice dream...", "真是个好梦想呢")
+		chatList 2, lang3("真面目に考えようね", "Please reconsider.", "认真考虑一下吧")
+		chatList 3, lang3("なれるように勉強しようね", "Let's study so that you can!", "为了能实现而努力学习吧")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「へへへ…」", cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "の夢を真似してもいいよ！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「へへへ…」", "「嘿嘿嘿…」"), cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("の夢を真似してもいいよ！」", "也可以模仿你的梦想哦！」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Hehehe..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I don't mind if you imitate me!")
@@ -1472,7 +1472,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「真面目に考えてる" + _yo(3) + "！」", cdatan(CDATAN_NAME, child) + "「ダメ" + _ka(3) + "？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「真面目に考えてる", "「认真考虑着") + _yo(3) + "！」", cdatan(CDATAN_NAME, child) + localText("「ダメ", "「不行") + _ka(3) + "？」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I'm serious!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Is it no good?")
@@ -1483,7 +1483,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「じゃあやめとく」", cdatan(CDATAN_NAME, child) + "「ええ～？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「じゃあやめとく」", "「那就算了」"), cdatan(CDATAN_NAME, child) + localText("「ええ～？」", "「诶～？」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I'll stop then"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Huh?")
@@ -1529,42 +1529,42 @@
 		}
 		bvar = 0
 		if ( pvar == 10 ) {
-			yume = lang("ツルツルな石ころ", "a smooth stone")
+			yume = lang3("ツルツルな石ころ", "a smooth stone", "光滑的小石子")
 		}
 		if ( pvar == 11 ) {
-			yume = lang("何かのネジ", "a screw of something")
+			yume = lang3("何かのネジ", "a screw of something", "某种螺丝")
 		}
 		if ( pvar == 12 ) {
-			yume = lang("セミの抜け殻", "a cicada shell")
+			yume = lang3("セミの抜け殻", "a cicada shell", "蝉蜕")
 		}
 		if ( pvar == 13 ) {
-			yume = lang("鮮やかな落ち葉", "a vivid leave")
+			yume = lang3("鮮やかな落ち葉", "a vivid leave", "鲜艳的落叶")
 		}
 		if ( pvar == 14 ) {
-			yume = lang("謎の綿毛", "a mystery fluff")
+			yume = lang3("謎の綿毛", "a mystery fluff", "神秘绒毛")
 		}
 		if ( pvar == 15 ) {
-			yume = lang("抜け羽根", "a fallen feather")
+			yume = lang3("抜け羽根", "a fallen feather", "脱落的羽毛")
 		}
 		if ( pvar == 16 ) {
-			yume = lang("むしった花びら", "a small petal")
+			yume = lang3("むしった花びら", "a small petal", "揪下的花瓣")
 		}
 		if ( pvar == 17 ) {
-			yume = lang("ダンゴムシ", "a wood lousel")
+			yume = lang3("ダンゴムシ", "a wood lousel", "西瓜虫")
 		}
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("お宝発見", "Treasure Discovery")
+		s = lang3("お宝発見", "Treasure Discovery", "发现宝物")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は満面の笑みで" + yume + "を差し出してきた…。", cdatan(CDATAN_NAME, child) + " handed you " + yume + " with a big smile...")
-		chatList 1, lang("コレクションに加える", "I'll add it to my collection!")
-		chatList 2, lang("受け取ってこっそり捨てる", "(Receive and secretly throw away)")
-		chatList 3, lang("ゴミ拾ってないで勉強しろ", "Study without picking up junk!!")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は満面の笑みで", "满面笑容地") + yume + localText("を差し出してきた…。", "递了过来…。"), cdatan(CDATAN_NAME, child) + " handed you " + yume + " with a big smile...")
+		chatList 1, lang3("コレクションに加える", "I'll add it to my collection!", "加入收藏")
+		chatList 2, lang3("受け取ってこっそり捨てる", "(Receive and secretly throw away)", "收下后偷偷丢掉")
+		chatList 3, lang3("ゴミ拾ってないで勉強しろ", "Study without picking up junk!!", "别捡垃圾了去学习")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「あげないよ！？」", cdatan(CDATAN_NAME, child) + "「見せるだけ！見せるだけだから！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「あげないよ！？」", "「不给你哦！？」"), cdatan(CDATAN_NAME, child) + localText("「見せるだけ！見せるだけだから！」", "「只是看看！只是看看而已！」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I won't give it to you!?"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Just show! I just want to show you!")
@@ -1575,7 +1575,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「大事にしてね♪」", cdatan(CDATAN_NAME, child) + "「見つけるの大変だった" + _nda(3) + "！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「大事にしてね♪」", "「要好好珍惜哦♪」"), cdatan(CDATAN_NAME, child) + localText("「見つけるの大変だった", "「找得好辛苦") + _nda(3) + "！」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("You don't throw it away, do you?"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("It was hard to find...")
@@ -1586,7 +1586,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「ごめんなさい…」", cdatan(CDATAN_NAME, child) + "「ゴミじゃないのに…」"
+				txt cdatan(CDATAN_NAME, child) + localText("「ごめんなさい…」", "“对不起……”"), cdatan(CDATAN_NAME, child) + localText("「ゴミじゃないのに…」", "「明明不是垃圾…」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I am sorry..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("It's not junk...")
@@ -1604,17 +1604,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("自分のルーツ", "Roots")
+		s = lang3("自分のルーツ", "Roots", "自己的根源")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は、自分がどこから来たのかを知りたがっている…。", cdatan(CDATAN_NAME, child) + " wants to know where a baby came from...")
-		chatList 1, lang("遺伝子を組み合わせて産まれたんだよ", "It is produced by a combination of genes.")
-		chatList 2, lang("コウノトリさんが運んできた", "The white stork brings it.")
-		chatList 3, lang("橋の下から拾ってきた", "It can be picked up in a cabbage patch.")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は、自分がどこから来たのかを知りたがっている…。", "想知道自己是从哪里来的…。"), cdatan(CDATAN_NAME, child) + " wants to know where a baby came from...")
+		chatList 1, lang3("遺伝子を組み合わせて産まれたんだよ", "It is produced by a combination of genes.", "是基因组合生出来的哦")
+		chatList 2, lang3("コウノトリさんが運んできた", "The white stork brings it.", "是送子鸟送来的")
+		chatList 3, lang3("橋の下から拾ってきた", "It can be picked up in a cabbage patch.", "从桥下捡来的")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「遺伝子…？？？」", cdatan(CDATAN_NAME, child) + "「意味わからない！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「遺伝子…？？？」", "「基因…？？？」"), cdatan(CDATAN_NAME, child) + localText("「意味わからない！」", "「不明白什么意思！」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Gene...???"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I do not know the meaning!")
@@ -1624,7 +1624,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「コウノトリさんは" + _ore(3) + "をどこから運んで来たの" + _kana(3) + "」", cdatan(CDATAN_NAME, child) + "「絶対ウソだ～」"
+				txt cdatan(CDATAN_NAME, child) + localText("「コウノトリさんは", "「鹳鸟先生是") + _ore(3) + localText("をどこから運んで来たの", "从哪里把你送来的") + _kana(3) + "」", cdatan(CDATAN_NAME, child) + localText("「絶対ウソだ～」", "「绝对是骗人的～」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Where does the white stork bring the baby from?"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("It's a lie!")
@@ -1635,7 +1635,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「ショック！」", cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "、この家の子じゃない" + _noka(3) + "！？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「ショック！」", "「震惊！」"), cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("、この家の子じゃない", "、不是这家的孩子") + _noka(3) + "！？」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I am shocked!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Was I also a cabbage!?")
@@ -1653,17 +1653,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("脳内バトル", "Battle in the brain")
+		s = lang3("脳内バトル", "Battle in the brain", "脑内战斗")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は、空想上の敵と戦っているようだ…。", cdatan(CDATAN_NAME, child) + " seems to be fighting an imaginary enemy...")
-		chatList 1, lang("まぁイメトレの一種か…", "Image training?")
-		chatList 2, lang("もっと現実世界でがんばらなくちゃ", "Try harder in the real world.")
-		chatList 3, lang("するなら戦いの勉強をするべき", "If you do, you should study fighting.")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は、空想上の敵と戦っているようだ…。", "似乎正在与幻想中的敌人战斗…。"), cdatan(CDATAN_NAME, child) + " seems to be fighting an imaginary enemy...")
+		chatList 1, lang3("まぁイメトレの一種か…", "Image training?", "算是意象训练吧…")
+		chatList 2, lang3("もっと現実世界でがんばらなくちゃ", "Try harder in the real world.", "得在现实世界更努力才行")
+		chatList 3, lang3("するなら戦いの勉強をするべき", "If you do, you should study fighting.", "要做的话该学习战斗")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「とうっ！」", cdatan(CDATAN_NAME, child) + "「なかなかやるな！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「とうっ！」", "「嘿！」"), cdatan(CDATAN_NAME, child) + localText("「なかなかやるな！」", "「还挺厉害的！」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Huh!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("This guy is a formidable enemy!")
@@ -1673,7 +1673,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「いいところだったのに…」", cdatan(CDATAN_NAME, child) + "「し、しかし…」"
+				txt cdatan(CDATAN_NAME, child) + localText("「いいところだったのに…」", "「明明就差一点了…」"), cdatan(CDATAN_NAME, child) + localText("「し、しかし…」", "“但、但是……”")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Do not disturb..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("But...")
@@ -1684,7 +1684,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「つまらないからイヤ」", cdatan(CDATAN_NAME, child) + "「そういうのは戦術スキルの勉強だけで十分！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「つまらないからイヤ」", "“太无聊了，不要”"), cdatan(CDATAN_NAME, child) + localText("「そういうのは戦術スキルの勉強だけで十分！」", "“那种东西只要学战术技能就够了！”")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I hate it because it's boring!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Just studying tactical skills is enough!")
@@ -1702,17 +1702,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("この世はキャンバス", "This world is canvas")
+		s = lang3("この世はキャンバス", "This world is canvas", "这世界是画布")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は、黙々と地面に絵を描いている…。", cdatan(CDATAN_NAME, child) + " silently draws on the ground...")
-		chatList 1, lang("いいセンスだ", "You're pretty good.")
-		chatList 2, lang("最後はちゃんと消しておくように", "Erase it properly at the end.")
-		chatList 3, lang("本格的な絵の勉強してみる？", "Do you want to study painting?")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は、黙々と地面に絵を描いている…。", "默默地在地上画画……。"), cdatan(CDATAN_NAME, child) + " silently draws on the ground...")
+		chatList 1, lang3("いいセンスだ", "You're pretty good.", "品味不错")
+		chatList 2, lang3("最後はちゃんと消しておくように", "Erase it properly at the end.", "最后要好好擦掉")
+		chatList 3, lang3("本格的な絵の勉強してみる？", "Do you want to study painting?", "要不要正经学学画画？")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「恥ずかしい" + _na(3) + "」", cdatan(CDATAN_NAME, child) + "「勝手に見ないでー」"
+				txt cdatan(CDATAN_NAME, child) + localText("「恥ずかしい", "“好丢人") + _na(3) + "」", cdatan(CDATAN_NAME, child) + localText("「勝手に見ないでー」", "“别随便看啦——”")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I'm embarrassed..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Don't look at this...")
@@ -1723,7 +1723,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「そんなのわかってる" + _yo(3) + "」", cdatan(CDATAN_NAME, child) + "「じゃあもう今消す！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「そんなのわかってる", "“那种事我知道") + _yo(3) + "」", cdatan(CDATAN_NAME, child) + localText("「じゃあもう今消す！」", "“那我现在就删掉！”")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I know that!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I'll delete it now!")
@@ -1734,7 +1734,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「勉強？やめとく」", cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "は上手な絵が描きたいわけじゃない" + _nda(3) + "」"
+				txt cdatan(CDATAN_NAME, child) + localText("「勉強？やめとく」", "“学习？算了”"), cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("は上手な絵が描きたいわけじゃない", "并不是想画好看的画") + _nda(3) + "」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I will refrain from studying..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I don't want to draw a good picture...")
@@ -1752,17 +1752,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("勉強の意味", "Meaning of Study")
+		s = lang3("勉強の意味", "Meaning of Study", "学习的意义")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "が、どうして子供は勉強しないといけないのか問い詰めてきた！", cdatan(CDATAN_NAME, child) + " asked why children should study!")
-		chatList 1, lang("将来の選択肢を増やすため", "Studying increases future options.")
-		chatList 2, lang("大人になっても仕事の勉強が続く", "Even when you grow up, you need to study for a job.")
-		chatList 3, lang("子供が馬鹿だと親が恥ずかしいから", "Parents are embarrassed that their children are stupid.")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("が、どうして子供は勉強しないといけないのか問い詰めてきた！", "追问为什么小孩必须学习！"), cdatan(CDATAN_NAME, child) + " asked why children should study!")
+		chatList 1, lang3("将来の選択肢を増やすため", "Studying increases future options.", "为了增加将来的选择")
+		chatList 2, lang3("大人になっても仕事の勉強が続く", "Even when you grow up, you need to study for a job.", "长大成人后仍要继续学习工作")
+		chatList 3, lang3("子供が馬鹿だと親が恥ずかしいから", "Parents are embarrassed that their children are stupid.", "因为孩子愚蠢会让父母丢脸")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「意味がよくわからない…」", cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "はどうせ冒険者になるから関係ない" + _daro(3) + "」"
+				txt cdatan(CDATAN_NAME, child) + localText("「意味がよくわからない…」", "“不太明白什么意思……”"), cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("はどうせ冒険者になるから関係ない", "反正会成为冒险者，无所谓") + _daro(3) + "」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I don't know what you mean..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I'm going to be an adventurer anyway, so it doesn't matter!")
@@ -1772,7 +1772,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "、大人になったら勉強しなくていいと思ってい" + _ta(3) + "」", cdatan(CDATAN_NAME, child) + "「今のうちしか学べないことがあるの" + _ka(3) + "…」"
+				txt cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("、大人になったら勉強しなくていいと思ってい", "觉得长大以后就不用学习了") + _ta(3) + "」", cdatan(CDATAN_NAME, child) + localText("「今のうちしか学べないことがあるの", "“有些东西只有现在才能学”") + _ka(3) + "…」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I thought I wouldn't have to study when I grew up..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Does that mean that there are things I can learn only now?")
@@ -1783,7 +1783,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「大人っていつもそう" + _dana(3) + "…！子供たちのことなんだと思ってる" + _noka(3) + "！？」", cdatan(CDATAN_NAME, child) + "「そんな答えしか出せないことは恥ずかしくない" + _noka(3) + "？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「大人っていつもそう", "“大人总是这样”") + _dana(3) + localText("…！子供たちのことなんだと思ってる", "……！你把孩子们当什么了") + _noka(3) + "！？」", cdatan(CDATAN_NAME, child) + localText("「そんな答えしか出せないことは恥ずかしくない", "“只能给出这种答案，不觉得丢人吗”") + _noka(3) + "？」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("You think of children as decorations?"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Isn't it embarrassing that you can only answer like that?")
@@ -1801,17 +1801,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("自己顕示", "Self Revelation")
+		s = lang3("自己顕示", "Self Revelation", "自我展示")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は、自分の異名を自分で考えているようだ…。", cdatan(CDATAN_NAME, child) + " seems to be thinking of own aka...")
-		chatList 1, lang("呼ばれ方より先に自分を変えよう", "Change yourself before your aka.")
-		chatList 2, lang("一緒に考えてあげる", "I'll think about it with you.")
-		chatList 3, lang("勉強して語彙力つけなさい", "Study hard and improve your vocabulary.")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は、自分の異名を自分で考えているようだ…。", "似乎在给自己想外号……。"), cdatan(CDATAN_NAME, child) + " seems to be thinking of own aka...")
+		chatList 1, lang3("呼ばれ方より先に自分を変えよう", "Change yourself before your aka.", "与其在意称呼不如先改变自己")
+		chatList 2, lang3("一緒に考えてあげる", "I'll think about it with you.", "一起帮你想办法")
+		chatList 3, lang3("勉強して語彙力つけなさい", "Study hard and improve your vocabulary.", "学习提升词汇量吧")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「意味不明」", cdatan(CDATAN_NAME, child) + "「決めポーズの練習するからあっち行ってて" + _kure(3) + "」"
+				txt cdatan(CDATAN_NAME, child) + "「意味不明」", cdatan(CDATAN_NAME, child) + localText("「決めポーズの練習するからあっち行ってて", "“我要练决胜姿势，你走开”") + _kure(3) + "」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("I don't know what you mean..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I'll practice poses, so go over there!")
@@ -1821,7 +1821,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「センス古臭いから遠慮しておく" + _yo(3) + "」", cdatan(CDATAN_NAME, child) + "「鬱陶しいからあっち行って！」"
+				txt cdatan(CDATAN_NAME, child) + localText("「センス古臭いから遠慮しておく", "“品味太老土了，免了”") + _yo(3) + "」", cdatan(CDATAN_NAME, child) + localText("「鬱陶しいからあっち行って！」", "“太烦了，走开！”")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Your taste is so old-fashioned that I don't need it..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Annoying!")
@@ -1832,7 +1832,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「勉強、勉強ってうるさい" + _yo(3) + "」", cdatan(CDATAN_NAME, child) + "「お説教できるほどの語彙力がある" + _noka(3) + "？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「勉強、勉強ってうるさい", "“学习学习，吵死了”") + _yo(3) + "」", cdatan(CDATAN_NAME, child) + localText("「お説教できるほどの語彙力がある", "“有足够说教的词汇量”") + _noka(3) + "？」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Study, study, study! It's noisy!!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Do you have enough vocabulary to preach?")
@@ -1850,17 +1850,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("自意識", "Self Awareness")
+		s = lang3("自意識", "Self Awareness", "自我意识")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は、自分の格好が周りと比べてダサいのではないかと気にしている…。", cdatan(CDATAN_NAME, child) + " worried that own clothes aren't as good as those arounds...")
-		chatList 1, lang("そんなに変？", "Is it so weird?")
-		chatList 2, lang("個性的でいいと思う", "I think it's good to be individual.")
-		chatList 3, lang("オシャレの勉強する？", "Do you want to study fashion?")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は、自分の格好が周りと比べてダサいのではないかと気にしている…。", "在意自己的打扮是不是比周围人土……。"), cdatan(CDATAN_NAME, child) + " worried that own clothes aren't as good as those arounds...")
+		chatList 1, lang3("そんなに変？", "Is it so weird?", "有那么奇怪吗？")
+		chatList 2, lang3("個性的でいいと思う", "I think it's good to be individual.", "我觉得有个性挺好")
+		chatList 3, lang3("オシャレの勉強する？", "Do you want to study fashion?", "要学时尚吗？")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「もういい…」", cdatan(CDATAN_NAME, child) + "「相談する相手を間違えた" + _kana(3) + "」"
+				txt cdatan(CDATAN_NAME, child) + localText("「もういい…」", "「算了…」"), cdatan(CDATAN_NAME, child) + localText("「相談する相手を間違えた", "「找错商量对象了」") + _kana(3) + "」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("You don't know..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I took the wrong person for advice!")
@@ -1871,7 +1871,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「個性的じゃ馬鹿にされる" + _daro(3) + "！」", cdatan(CDATAN_NAME, child) + "「みんなと違いすぎるのは嫌" + _da(3) + "…」"
+				txt cdatan(CDATAN_NAME, child) + localText("「個性的じゃ馬鹿にされる", "「个性会被嘲笑」") + _daro(3) + "！」", cdatan(CDATAN_NAME, child) + localText("「みんなと違いすぎるのは嫌", "「不想太与众不同」") + _da(3) + "…」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("There is a risk in the individual appearance!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("I don't like being too different from everyone...")
@@ -1882,7 +1882,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "にできる" + _kana(3) + "…？」", cdatan(CDATAN_NAME, child) + "「そこまで言うならちょっとやってみてもいいかも」"
+				txt cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("にできる", "能做到") + _kana(3) + "…？」", cdatan(CDATAN_NAME, child) + localText("「そこまで言うならちょっとやってみてもいいかも」", "「既然你这么说，也许可以试试」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Can I do it?"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("It might be a good idea to try it for a while...")
@@ -1900,17 +1900,17 @@
 		snd SOUNDLIST_PORT
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("マージナルマン", "Marginal Man")
+		s = lang3("マージナルマン", "Marginal Man", "边缘人")
 		file = "bg_re21"
-		buff = lang(cdatan(CDATAN_NAME, child) + "は、子供扱いしないでほしいと強く主張している！", cdatan(CDATAN_NAME, child) + " doesn't like being treated like a child by you...")
-		chatList 1, lang("大人には相応の責任と義務が発生する", "Adults have responsibilities and obligations.")
-		chatList 2, lang("そんなこと言ってる間はまだまだ子供", "As long as you care about such things, you are still a child.")
-		chatList 3, lang("どうやら勉強が足りないようだな", "It seems that you haven't studied enough.")
+		buff = lang(cdatan(CDATAN_NAME, child) + localText("は、子供扱いしないでほしいと強く主張している！", "强烈主张不要把自己当小孩！"), cdatan(CDATAN_NAME, child) + " doesn't like being treated like a child by you...")
+		chatList 1, lang3("大人には相応の責任と義務が発生する", "Adults have responsibilities and obligations.", "成年人要承担相应的责任和义务")
+		chatList 2, lang3("そんなこと言ってる間はまだまだ子供", "As long as you care about such things, you are still a child.", "说这种话说明你还嫩")
+		chatList 3, lang3("どうやら勉強が足りないようだな", "It seems that you haven't studied enough.", "看来你学习不够啊")
 		gosub *re_select
 		chatc@DP = child
 		if ( rtval == 1 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「難しい言葉で誤魔化さないで…」", cdatan(CDATAN_NAME, child) + "「…大人もつらい" + _noka(3) + "？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「難しい言葉で誤魔化さないで…」", "「别用难懂的话糊弄我…」"), cdatan(CDATAN_NAME, child) + localText("「…大人もつらい", "「…大人也很辛苦」") + _noka(3) + "？」"
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Don't mislead me with difficult words..."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("...Are adults struggling too?")
@@ -1920,7 +1920,7 @@
 		}
 		if ( rtval == 2 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「" + _ore(3) + "を馬鹿にしないで" + _kure(3) + "！」", cdatan(CDATAN_NAME, child) + "「真の大人は子供扱いされても涼しい顔していられるってこと？」"
+				txt cdatan(CDATAN_NAME, child) + "「" + _ore(3) + localText("を馬鹿にしないで", "别小看") + _kure(3) + "！」", cdatan(CDATAN_NAME, child) + localText("「真の大人は子供扱いされても涼しい顔していられるってこと？」", "「所谓真正的大人，就是被当小孩也能面不改色？」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("Damn it!"), cdatan(CDATAN_NAME, child) + " " + cnvtalk("Does that mean that a true adult can keep a cool face even if he's treated like a child?")
@@ -1931,7 +1931,7 @@
 		}
 		if ( rtval == 3 ) {
 			if ( jp ) {
-				txt cdatan(CDATAN_NAME, child) + "「マージナルマンとは複数の集団の境界上に存在する者のこと。特に心理学では子供と大人の狭間、すなわち青年のことを指す」", cdatan(CDATAN_NAME, child) + "「どこまで勉強したら" + _ore(3) + "を大人と認めてくれるの？」"
+				txt cdatan(CDATAN_NAME, child) + localText("「マージナルマンとは複数の集団の境界上に存在する者のこと。特に心理学では子供と大人の狭間、すなわち青年のことを指す」", "「边缘人是指存在于多个群体边界上的人。尤其在心理学中，指介于小孩与大人之间，也就是青年」"), cdatan(CDATAN_NAME, child) + localText("「どこまで勉強したら", "「要学到什么程度」") + _ore(3) + localText("を大人と認めてくれるの？」", "才肯承认我是大人？」")
 			}
 			if ( en ) {
 				txt cdatan(CDATAN_NAME, child) + " " + cnvtalk("A marginal man is someone who exists on the border of multiple groups. Especially in psychology, it refers to the gap between children and adults, that is, adolescents."), cdatan(CDATAN_NAME, child) + " " + cnvtalk("How far do I have to study before you will recognize me as an adult?")
@@ -1949,11 +1949,11 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("野営跡の発見", "Camping Site")
+		s = lang3("野営跡の発見", "Camping Site", "发现野营痕迹")
 		file = "bg_re3"
-		buff = lang("あなたは何者かが野営した跡を見つけた。辺りには食べ残しやがらくたが散らばっている。もしかしたら、何か役に立つものがあるかもしれない。", "You discover a camping site someone left behind. Chunks of leftovers and junks remain here. You may possibly find some usefull items.")
-		chatList 1, lang("調べる", "(Search)")
-		chatList 2, lang("立ち去る", "(Leave)")
+		buff = lang3("あなたは何者かが野営した跡を見つけた。辺りには食べ残しやがらくたが散らばっている。もしかしたら、何か役に立つものがあるかもしれない。", "You discover a camping site someone left behind. Chunks of leftovers and junks remain here. You may possibly find some usefull items.", "你发现了某人野营过的痕迹。周围散落着吃剩的食物和杂物。说不定能找到些有用的东西。")
+		chatList 1, lang3("調べる", "(Search)", "调查")
+		chatList 2, lang3("立ち去る", "(Leave)", "离开")
 		gosub *re_select
 		if ( rtval == 1 ) {
 			repeat 1 + rnd(4)
@@ -2007,13 +2007,13 @@
 		}
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("不気味な夢", "Creepy Dream")
+		s = lang3("不気味な夢", "Creepy Dream", "诡异的梦")
 		file = "bg_re5"
-		buff = lang("あなたは不気味な夢をみた。陰気な幾つもの瞳があなたを凝視し、どこからともなく笑い声がこだました。「ケラケラケラ…ミツケタヨ…ケラケラ」あなたが二度寝返りをうった後、その夢は終わった。", "In your dreams, several pairs of gloomy eyes stare at you and laughter seemingly from nowhere echoes around you.  \"Keh-la keh-la keh-la I found you...I found you.. keh-la keh-la keh-la\" After tossing around a couple times, the dream is gone.")
-		chatList 1, lang("おかしな夢だ", "Strange...")
+		buff = lang3("あなたは不気味な夢をみた。陰気な幾つもの瞳があなたを凝視し、どこからともなく笑い声がこだました。「ケラケラケラ…ミツケタヨ…ケラケラ」あなたが二度寝返りをうった後、その夢は終わった。", "In your dreams, several pairs of gloomy eyes stare at you and laughter seemingly from nowhere echoes around you.  \"Keh-la keh-la keh-la I found you...I found you.. keh-la keh-la keh-la\" After tossing around a couple times, the dream is gone.", "你做了一个诡异的梦。几双阴森的眼睛凝视着你，不知从何处传来笑声回荡。「嘻嘻嘻…找到你了…嘻嘻」你翻了两次身后，梦结束了。")
+		chatList 1, lang3("おかしな夢だ", "Strange...", "真是个奇怪的梦")
 		gosub *re_select
 		if ( f == 0 ) {
-			txt lang("何も起こらなかったようだ。", "It seems like nothing happened.")
+			txt lang3("何も起こらなかったようだ。", "It seems like nothing happened.", "似乎什么都没发生。")
 			obvious = 0
 		}
 		else {
@@ -2032,10 +2032,10 @@
 		gosub *effect
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("怪物の夢", "Monster Dream")
+		s = lang3("怪物の夢", "Monster Dream", "怪物的梦")
 		file = "bg_re2"
-		buff = lang("あなたは怪物と戦っていた。醜い化け物に斬りかかろうとした時、怪物は悲鳴をあげた。「オレハオマエダ！オマエハオレダ！」あなたは自分の呻き声に起こされた。", "You are fighting an ugly monster. You are about to thrust a dagger into the neck of the monster. And the monster screams. \"You are me! I am you!\" You are awakened by your own low moan.")
-		chatList 1, lang("ううぅん…", "Urrgh..hh..")
+		buff = lang3("あなたは怪物と戦っていた。醜い化け物に斬りかかろうとした時、怪物は悲鳴をあげた。「オレハオマエダ！オマエハオレダ！」あなたは自分の呻き声に起こされた。", "You are fighting an ugly monster. You are about to thrust a dagger into the neck of the monster. And the monster screams. \"You are me! I am you!\" You are awakened by your own low moan.", "你正在与怪物战斗。当你正要砍向丑陋的怪物时，怪物发出了惨叫。「我就是你！你就是我！」你被自己的呻吟声惊醒了。")
+		chatList 1, lang3("ううぅん…", "Urrgh..hh..", "唔嗯…")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2044,115 +2044,115 @@
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
 		if ( gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM) == 0 ) {
-			s = lang("奇妙な階段の夢", "Strange Stairs Dream")
+			s = lang3("奇妙な階段の夢", "Strange Stairs Dream", "奇妙的楼梯之梦")
 			file = "bg_re18"
-			buff = lang("あなたは布一枚身に着けていない状態で、薄暗い階段の途中に一人立っていた。階段の上には闇が広がっておりその先は見えない…。階段のずっと下には、焔のような灯りが小さくゆらめいているのが見える。", "You were standing alone on the dim stairs without a piece of cloth. The darkness spreads on the top of the stairs and you cannot see beyond it. At the bottom of the stairs, you can see small flickering lights.")
-			chatList 1, lang("階段を下りてみよう", "I go down the stairs")
-			chatList 2, lang("近づかない方がいい気がする", "I feel that is better not to approach the light.")
-			chatList 3, lang("全裸最高！", "Naked is wonderful!")
+			buff = lang3("あなたは布一枚身に着けていない状態で、薄暗い階段の途中に一人立っていた。階段の上には闇が広がっておりその先は見えない…。階段のずっと下には、焔のような灯りが小さくゆらめいているのが見える。", "You were standing alone on the dim stairs without a piece of cloth. The darkness spreads on the top of the stairs and you cannot see beyond it. At the bottom of the stairs, you can see small flickering lights.", "你一丝不挂地独自站在昏暗的楼梯中段。楼梯上方一片漆黑，看不到尽头……楼梯下方很远的地方，能看到如火焰般的灯光在微微摇曳。")
+			chatList 1, lang3("階段を下りてみよう", "I go down the stairs", "下楼梯看看")
+			chatList 2, lang3("近づかない方がいい気がする", "I feel that is better not to approach the light.", "感觉还是别靠近为好")
+			chatList 3, lang3("全裸最高！", "Naked is wonderful!", "全裸最棒！")
 			gosub *re_select
 			msg_clear
 			if ( rtval == 1 ) {
-				txt lang("階段を下りきったところで洞窟を見つけた。そこであなたの意識は途切れた。", "You find a cave where you have gone down the stairs. At that time your consciousness was interrupted.")
+				txt lang3("階段を下りきったところで洞窟を見つけた。そこであなたの意識は途切れた。", "You find a cave where you have gone down the stairs. At that time your consciousness was interrupted.", "走下楼梯后，你发现了一个洞窟。在那里你的意识中断了。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)++
 			}
 			if ( rtval == 2 ) {
-				txt lang("あなたは警戒してその場から動けなかった…。", "You did not move from the spot on alert ....")
+				txt lang3("あなたは警戒してその場から動けなかった…。", "You did not move from the spot on alert ....", "你保持警惕，无法动弹……")
 			}
 			if ( rtval == 3 ) {
-				txt lang("あなたは解放感に任せて踊り狂った！", "You danced madly with a feeling of liberation!")
+				txt lang3("あなたは解放感に任せて踊り狂った！", "You danced madly with a feeling of liberation!", "你任由解放感驱使，疯狂地跳起舞来！")
 			}
 			skillexp SKILL_ATTR_PER, CHARA_PLAYER, 300
 			goto *random_eventProc_SWEND1
 		}
 		if ( gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM) == 1 ) {
-			s = lang("奇妙な洞窟の夢", "Strange Cave Dream")
+			s = lang3("奇妙な洞窟の夢", "Strange Cave Dream", "奇妙洞窟之梦")
 			file = "bg_re20"
-			buff = lang("あなたは布一枚身に着けていない状態で、奇妙な洞窟の前に立っていた。背後には薄暗い階段がある。洞窟の両脇には、焔が怪しくゆらめている。", "You were standing in front of a strange cave, without a piece of cloth. There is a dim stairs behind. Flames are shaking on both sides of the cave.")
-			chatList 1, lang("入ってみよう", "I enter the cave.")
-			chatList 2, lang("他の所も探してみよう", "I will look elsewhere.")
-			chatList 3, lang("全裸万歳！", "Naked is great!")
+			buff = lang3("あなたは布一枚身に着けていない状態で、奇妙な洞窟の前に立っていた。背後には薄暗い階段がある。洞窟の両脇には、焔が怪しくゆらめている。", "You were standing in front of a strange cave, without a piece of cloth. There is a dim stairs behind. Flames are shaking on both sides of the cave.", "你一丝不挂地站在奇妙洞窟前。背后是昏暗的楼梯。洞窟两侧，火焰诡异地摇曳着。")
+			chatList 1, lang3("入ってみよう", "I enter the cave.", "进去看看")
+			chatList 2, lang3("他の所も探してみよう", "I will look elsewhere.", "去别处找找")
+			chatList 3, lang3("全裸万歳！", "Naked is great!", "全裸万岁！")
 			gosub *re_select
 			msg_clear
 			if ( rtval == 1 ) {
-				txt lang("おそるおそる洞窟を進んでいく。その途中であなたの意識は途切れた。", "You go through the cave. On the way, your consciousness was interrupted.")
+				txt lang3("おそるおそる洞窟を進んでいく。その途中であなたの意識は途切れた。", "You go through the cave. On the way, your consciousness was interrupted.", "你小心翼翼地走进洞窟。途中你的意识中断了。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)++
 			}
 			if ( rtval == 2 ) {
-				txt lang("あなたは階段を戻りながら、他に何かないか探した。…特に何も見つけられなかった。", "While return the stairs, you looked for something else...You couldn't find anything.")
+				txt lang3("あなたは階段を戻りながら、他に何かないか探した。…特に何も見つけられなかった。", "While return the stairs, you looked for something else...You couldn't find anything.", "你一边返回楼梯，一边寻找其他东西……什么也没找到。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)--
 			}
 			if ( rtval == 3 ) {
-				txt lang("あなたは解放感に任せて飛び跳ね、転げまわった！", "You jumped around  with a feeling of liberation!")
+				txt lang3("あなたは解放感に任せて飛び跳ね、転げまわった！", "You jumped around  with a feeling of liberation!", "你任由解放感驱使，又蹦又跳、满地打滚！")
 			}
 			skillexp SKILL_ATTR_PER, CHARA_PLAYER, 300
 			goto *random_eventProc_SWEND1
 		}
 		if ( gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM) == 2 ) {
-			s = lang("奇妙な二人組の夢", "Strange Twosome Dream")
+			s = lang3("奇妙な二人組の夢", "Strange Twosome Dream", "奇妙二人组之梦")
 			file = "bg_re20"
-			buff = lang("あなたは布一枚身に着けていない状態で、洞窟を進んでいる。しかし見慣れない格好の二人組が現れ、あなたの前に立ちはだかった。二人組はあなたを品定めするように見ている。", "You are traveling in a cave without a piece of cloth. But an unfamiliar looking duo appeared and stood in front of you. The duo are staring at you.")
-			chatList 1, lang("服が欲しい", "I want clothes.")
-			chatList 2, lang("は、恥ずかしすぎる", "I'm embarrassed!")
-			chatList 3, lang("お前らも裸になれ！", "You guys also Take off your clothes!")
+			buff = lang3("あなたは布一枚身に着けていない状態で、洞窟を進んでいる。しかし見慣れない格好の二人組が現れ、あなたの前に立ちはだかった。二人組はあなたを品定めするように見ている。", "You are traveling in a cave without a piece of cloth. But an unfamiliar looking duo appeared and stood in front of you. The duo are staring at you.", "你一丝不挂地在洞窟中前进。然而一对打扮陌生的二人组出现，挡在你面前。二人组像在打量你一样看着你。")
+			chatList 1, lang3("服が欲しい", "I want clothes.", "想要衣服")
+			chatList 2, lang3("は、恥ずかしすぎる", "I'm embarrassed!", "太、太羞耻了")
+			chatList 3, lang3("お前らも裸になれ！", "You guys also Take off your clothes!", "你们也脱光吧！")
 			gosub *re_select
 			msg_clear
 			if ( rtval == 1 ) {
-				txt lang("慣れた手つきで服や道具を渡され、先に進むように促された。そのまま進み、洞窟の出口に辿り着いたところであなたの意識は途切れた。", "You have been given clothes and utensils from them and have been prompted to proceed. Proceed as it is and when you reach the exit of the cave, your consciousness is interrupted.")
+				txt lang3("慣れた手つきで服や道具を渡され、先に進むように促された。そのまま進み、洞窟の出口に辿り着いたところであなたの意識は途切れた。", "You have been given clothes and utensils from them and have been prompted to proceed. Proceed as it is and when you reach the exit of the cave, your consciousness is interrupted.", "他们熟练地递来衣服和道具，催促你继续前进。你继续走，抵达洞窟出口时意识中断了。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)++
 			}
 			if ( rtval == 2 ) {
-				txt lang("あなたは顔を隠し、背を向けて逃げ出した。洞窟の入口まで戻ったが、特に二人組が追ってくる気配はなかった。", "You hid your face, turned away and ran away. You returned to the cave entrance, but there was no sign of the duo pursuing.")
+				txt lang3("あなたは顔を隠し、背を向けて逃げ出した。洞窟の入口まで戻ったが、特に二人組が追ってくる気配はなかった。", "You hid your face, turned away and ran away. You returned to the cave entrance, but there was no sign of the duo pursuing.", "你遮住脸，转身逃跑。回到洞窟入口，但二人组似乎没有追来。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)--
 			}
 			if ( rtval == 3 ) {
-				txt lang("あなたは二人組の服をつかみ、強引に脱がせようとした！「なんだこいつ…」「帰れ変態」", "You grabbed the duo's clothes and tried to forcibly undress them. The duo thought you were a pervert.")
+				txt lang3("あなたは二人組の服をつかみ、強引に脱がせようとした！「なんだこいつ…」「帰れ変態」", "You grabbed the duo's clothes and tried to forcibly undress them. The duo thought you were a pervert.", "你抓住二人组的衣服，强行要脱掉！「这家伙怎么回事……」「滚吧变态」")
 			}
 			skillexp SKILL_ATTR_PER, CHARA_PLAYER, 300
 			goto *random_eventProc_SWEND1
 		}
 		if ( gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM) == 3 ) {
-			s = lang("奇妙な長い階段の夢", "Strange Long Stairs Dream")
+			s = lang3("奇妙な長い階段の夢", "Strange Long Stairs Dream", "奇妙长楼梯之梦")
 			file = "bg_re18"
-			buff = lang("洞窟の出口にあなたは立っていた。洞窟の先には見るからに長い階段があり、下にずっと続いている…。", "You stood at the exit of the cave. There is a long stairs to see from the cave...")
-			chatList 1, lang("階段を下りてみよう", "I go down the stairs.")
-			chatList 2, lang("二人組に聞きたいことがある", "There are several things I want to ask the duo.")
-			chatList 3, lang("服などいらぬ！", "I don't need clothes!")
+			buff = lang3("洞窟の出口にあなたは立っていた。洞窟の先には見るからに長い階段があり、下にずっと続いている…。", "You stood at the exit of the cave. There is a long stairs to see from the cave...", "你站在洞窟出口。洞窟前方有一条看起来很长的阶梯，一直向下延伸……。")
+			chatList 1, lang3("階段を下りてみよう", "I go down the stairs.", "下楼梯看看")
+			chatList 2, lang3("二人組に聞きたいことがある", "There are several things I want to ask the duo.", "有事想问那两人")
+			chatList 3, lang3("服などいらぬ！", "I don't need clothes!", "不需要衣服！")
 			gosub *re_select
 			msg_clear
 			if ( rtval == 1 ) {
-				txt lang("階段は何百段も続いた。下りきったところであなたの意識は途切れた。", "The stairs continued for hundreds of steps. At the end of the stairs your consciousness was interrupted.")
+				txt lang3("階段は何百段も続いた。下りきったところであなたの意識は途切れた。", "The stairs continued for hundreds of steps. At the end of the stairs your consciousness was interrupted.", "阶梯绵延数百级。走到最下方时，你的意识中断了。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)++
 			}
 			if ( rtval == 2 ) {
-				txt lang("あなたは洞窟に戻り二人組を探した。しかし見つからず、入口にたどり着くこともなく、洞窟内を彷徨い続けた…。", "You return to the cave and seek for the duo. However, the duo were not found, without ever reaching the entrance, you continued wandering inside the cave...")
+				txt lang3("あなたは洞窟に戻り二人組を探した。しかし見つからず、入口にたどり着くこともなく、洞窟内を彷徨い続けた…。", "You return to the cave and seek for the duo. However, the duo were not found, without ever reaching the entrance, you continued wandering inside the cave...", "你回到洞窟寻找那两人。却找不到他们，也没能抵达入口，只能在洞窟内不断徘徊……。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)--
 			}
 			if ( rtval == 3 ) {
-				txt lang("あなたは二人組から渡された服を捨て、全身で解放感にひたった！", "You throw away the clothes passed by the duo, you felt a feeling of liberation in your whole body!")
+				txt lang3("あなたは二人組から渡された服を捨て、全身で解放感にひたった！", "You throw away the clothes passed by the duo, you felt a feeling of liberation in your whole body!", "你扔掉两人递来的衣服，全身沉浸在解放感中！")
 			}
 			skillexp SKILL_ATTR_PER, CHARA_PLAYER, 300
 			goto *random_eventProc_SWEND1
 		}
 		if ( gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM) == 4 ) {
-			s = lang("奇妙な門の夢", "Strange Gate Dream")
+			s = lang3("奇妙な門の夢", "Strange Gate Dream", "奇妙之门的梦")
 			file = "bg_re19"
-			buff = lang("あなたは閉ざされた門の前に立っていた。背後には長い階段がある。あなたはぼんやりとする意識の中、この門が何か大きな境界であることを感じとった。", "You were standing in front of the closed gate. There are long stairs behind. You felt in a hazy consciousness that this gate is some big boundary.")
-			chatList 1, lang("門の先へ進もう", "I will open this gate.") 
-			chatList 2, lang("これ以上は危険な気がする", "It is dangerous to proceed.") 
-			chatList 3, lang("門を破壊する！", "I will destroy this gate!") 
+			buff = lang3("あなたは閉ざされた門の前に立っていた。背後には長い階段がある。あなたはぼんやりとする意識の中、この門が何か大きな境界であることを感じとった。", "You were standing in front of the closed gate. There are long stairs behind. You felt in a hazy consciousness that this gate is some big boundary.", "你站在紧闭的门前。背后是长长的阶梯。在朦胧的意识中，你感觉到这扇门是某种巨大的境界。")
+			chatList 1, lang3("門の先へ進もう", "I will open this gate.", "试着前进到门后")
+			chatList 2, lang3("これ以上は危険な気がする", "It is dangerous to proceed.", "再往前似乎很危险")
+			chatList 3, lang3("門を破壊する！", "I will destroy this gate!", "破坏门！")
 			gosub *re_select
 			msg_clear
 			if ( rtval == 1 ) {
-				txt lang("あなたは意を決し、門に手をかけた。開いた先の光景は…。", "You are ready and pushed the gate with your hand.")
+				txt lang3("あなたは意を決し、門に手をかけた。開いた先の光景は…。", "You are ready and pushed the gate with your hand.", "你下定决心，把手放在门上。打开后的光景是……。")
 				txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_WIP
 			}
 			if ( rtval == 2 ) {
-				txt lang("警戒したあなたは階段に戻った。上がりきったところであなたの意識は途切れた。", "You are alert and return to the stairs. When you have gone up the stairs, your consciousness has ceased.")
+				txt lang3("警戒したあなたは階段に戻った。上がりきったところであなたの意識は途切れた。", "You are alert and return to the stairs. When you have gone up the stairs, your consciousness has ceased.", "警惕的你回到了阶梯。走到最上方时，你的意识中断了。")
 				gdata(GDATA_FLAG_STRANGE_STAIRS_DREAM)--
 			}
 			if ( rtval == 3 ) {
-				txt lang("事態に気づいたのか、門の先から武装した人々が駆けつけてきた。取り押さえようとする人々に抵抗し、取っ組み合いを始めたところであなたの意識は途切れた。", "Armed people rushed from behind the gate, noticing the situation. Your consciousness was cut off when you started resistance.")
+				txt lang3("事態に気づいたのか、門の先から武装した人々が駆けつけてきた。取り押さえようとする人々に抵抗し、取っ組み合いを始めたところであなたの意識は途切れた。", "Armed people rushed from behind the gate, noticing the situation. Your consciousness was cut off when you started resistance.", "似乎察觉到了事态，门后赶来了一群武装的人。你抵抗着试图制服你的人，就在扭打开始时，你的意识中断了。")
 			}
 			skillexp SKILL_ATTR_PER, CHARA_PLAYER, 300
 			goto *random_eventProc_SWEND1
@@ -2164,34 +2164,34 @@
 		_switch_sw = 0
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("羊の悪夢", "Sheep Nightmare")
+		s = lang3("羊の悪夢", "Sheep Nightmare", "羊的噩梦")
 		file = "bg_re5"
-		buff = lang("あなたは羊の群れに取り囲まれていた。辺りは見渡す限り、妙にカラフルな羊で埋め尽くされている。あちこちでメェメェと鳴き声が響き、死ぬほどうるさい…。", "You were surrounded by a flock of sheep.As far as the eye can see, filled with strangely colorful sheeps. Here and there in the noisy echoing the sheep cry...")
-		chatList 1, lang("羊を数える", "(Counting sheeps)") 
-		chatList 2, lang("羊に襲いかかる", "(Attacking sheeps)") 
+		buff = lang3("あなたは羊の群れに取り囲まれていた。辺りは見渡す限り、妙にカラフルな羊で埋め尽くされている。あちこちでメェメェと鳴き声が響き、死ぬほどうるさい…。", "You were surrounded by a flock of sheep.As far as the eye can see, filled with strangely colorful sheeps. Here and there in the noisy echoing the sheep cry...", "你被羊群包围了。四周放眼望去，尽是奇妙而色彩斑斓的羊。到处响着咩咩的叫声，吵得要命……。")
+		chatList 1, lang3("羊を数える", "(Counting sheeps)", "数羊")
+		chatList 2, lang3("羊に襲いかかる", "(Attacking sheeps)", "袭击羊")
 		gosub *re_select
 		msg_clear
 		if ( rtval == 1 ) {
-			txt lang("羊が一匹…羊が二匹…", "One sheep...two sheep...")
+			txt lang3("羊が一匹…羊が二匹…", "One sheep...two sheep...", "一只羊……两只羊……")
 			if ( rnd(25) == 0 ) {
-				txt lang("数えている内に、あなたは紫色の羊と目が合った。", "Within that are counting, you saw the eyes of purple sheep.")
+				txt lang3("数えている内に、あなたは紫色の羊と目が合った。", "Within that are counting, you saw the eyes of purple sheep.", "数着数着，你和一只紫色的羊对上了眼。")
 				txtef COLOR_RED2
-				txt lang("目が合ってしまった。", "You saw the eyes of purple sheep.")
+				txt lang3("目が合ってしまった。", "You saw the eyes of purple sheep.", "对上眼了。")
 				snd SOUNDLIST_CURSE2
 				addbuff tc, BUFF_NIGHTMARE, 99999, 666
 			}
 			else {
-				txt lang("数えている内に、あなたは深い眠りへ落ちていった…。", "Within that are counting, you went down to the deep sleep...")
+				txt lang3("数えている内に、あなたは深い眠りへ落ちていった…。", "Within that are counting, you went down to the deep sleep...", "数着数着，你陷入了深深的睡眠……。")
 				skillexp SKILL_NORMAL_EVASION, CHARA_PLAYER, 1000
 			}
 		}
 		if ( rtval == 2 ) {
 			if ( rnd(2) == 0 ) {
-				txt lang("襲われた羊たちは…突然風に乗って舞い上がり、タンポポの綿毛のように飛んでいってしまった。", "Sheeps suddenly soar in the wind, flew like a dandelion fluff.")
+				txt lang3("襲われた羊たちは…突然風に乗って舞い上がり、タンポポの綿毛のように飛んでいってしまった。", "Sheeps suddenly soar in the wind, flew like a dandelion fluff.", "被袭击的羊们……突然乘风飘起，像蒲公英的绒毛一样飞走了。")
 			}
 			else {
 				txtef COLOR_BLUE
-				txt lang("襲いかかろうとした瞬間、横から巨大な獏が現れた。獏は逃げる羊たちをバクバク食べて、食べ終わると消えてしまった。…辺りにはもう何もない。", "At the moment of the attack, a huge baku appeared from the side. Baku eats the fleeing sheeps, disappeared after eating...there is nothing around here.")
+				txt lang3("襲いかかろうとした瞬間、横から巨大な獏が現れた。獏は逃げる羊たちをバクバク食べて、食べ終わると消えてしまった。…辺りにはもう何もない。", "At the moment of the attack, a huge baku appeared from the side. Baku eats the fleeing sheeps, disappeared after eating...there is nothing around here.", "正要扑上去的瞬间，旁边出现了一只巨大的貘。貘大口吃掉了逃跑的羊们，吃完后就消失了。……周围已经什么都没有了。")
 			}
 		}
 		goto *random_eventProc_SWEND1
@@ -2223,10 +2223,10 @@
 		modimp tc, 20
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("繋がる夢廻廊", "Dream Connect")
+		s = lang3("繋がる夢廻廊", "Dream Connect", "相连的梦回廊")
 		file = "bg_re14"
-		buff = lang("あなたの夢に、" + cdatan(CDATAN_AKA, tc) + cdatan(CDATAN_NAME, tc) + "が出てきた。夢なので、普段は話せないようなことを話したり、普段はできないようなことをして盛り上がった。", cdatan(CDATAN_AKA, tc) + cdatan(CDATAN_NAME, tc) + " came out in your dream. Because it was your dream, You talked about things you couldn't usually talk about, and did something that you couldn't usually do.")
-		chatList 1, lang("楽しい！", "Fun!") 
+		buff = lang(localText("あなたの夢に、", "你的梦中，") + cdatan(CDATAN_AKA, tc) + cdatan(CDATAN_NAME, tc) + localText("が出てきた。夢なので、普段は話せないようなことを話したり、普段はできないようなことをして盛り上がった。", "出现了。因为是梦，你们聊了平时无法说出口的事，做了平时做不到的事，气氛热烈。"), cdatan(CDATAN_AKA, tc) + cdatan(CDATAN_NAME, tc) + " came out in your dream. Because it was your dream, You talked about things you couldn't usually talk about, and did something that you couldn't usually do.")
+		chatList 1, lang3("楽しい！", "Fun!", "好开心！")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 		_switch_sw++
@@ -2235,12 +2235,12 @@
 		_switch_sw = 0
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("胡蝶の夢", "Dream?")
+		s = lang3("胡蝶の夢", "Dream?", "蝴蝶之梦")
 		file = "bg_re17"
-		buff = lang("夢の中のあなたは違う姿をしていた。あなたがあなたの生活を眺めていた。夢の中のあなたは、今いる場所が現実だと思い込んでいた。あなたはコンピュータの画面を見て文章を読んでいる…。それを見ている、もう一人のあなたには気づかずに。", "In the dream you had a different appearance. You were watching your life. In a dream you convinced that it is reality. You are reading the text on the computer screen. You are unaware that you are being seen by another you.")
-		chatList 1, lang("これは現実だ", "This is reality.") 
-		chatList 2, lang("これは夢だ", "This is dream.") 
-		chatList 3, lang("あなたは誰？", "Who are you?") 
+		buff = lang3("夢の中のあなたは違う姿をしていた。あなたがあなたの生活を眺めていた。夢の中のあなたは、今いる場所が現実だと思い込んでいた。あなたはコンピュータの画面を見て文章を読んでいる…。それを見ている、もう一人のあなたには気づかずに。", "In the dream you had a different appearance. You were watching your life. In a dream you convinced that it is reality. You are reading the text on the computer screen. You are unaware that you are being seen by another you.", "梦中的你有着不同的模样。你正注视着自己的生活。梦中的你深信此刻所在之处便是现实。你看着电脑屏幕读着文字……却没有察觉另一个正在注视这一切的你。")
+		chatList 1, lang3("これは現実だ", "This is reality.", "这是现实")
+		chatList 2, lang3("これは夢だ", "This is dream.", "这是梦")
+		chatList 3, lang3("あなたは誰？", "Who are you?", "你是谁？")
 		gosub *re_select
 		snd SOUNDLIST_ATK_MIND
 		dmgsan CHARA_PLAYER, 50
@@ -2294,16 +2294,16 @@
 		}
 		cdata(CDATA_POWER_GAUGE, tc) = 0
 		cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) = 0
-		txt lang("あなたはふと目を覚ました。隣に" + cdatan(CDATAN_NAME, tc) + "が寝ている…。", "You wake up suddenly.")
+		txt lang(localText("あなたはふと目を覚ました。隣に", "你忽然醒来。身旁") + cdatan(CDATAN_NAME, tc) + localText("が寝ている…。", "正在睡觉…。"), "You wake up suddenly.")
 		customtalk tc, DBMODE_FLAVOR_NIGHT
 		gosub *convert_word
 		if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 			txtef COLOR_SKY_BLUE
-			txt lang("「むにゃ…もう食べられない…」", cnvtalk("Mmmm... can't eat any more...")), lang("「怖い夢、見ちゃった…」", cnvtalk("I had a scary dream...")), lang("「お邪魔してます」", cnvtalk("Sorry to bother you.")), lang("…" + cdatan(CDATAN_NAME, tc) + "はすやすやと寝息をたてている。", "..." + cdatan(CDATAN_NAME, tc) + " is sleeping peacefully.")
+			txt lang(localText("「むにゃ…もう食べられない…」", "「唔喵…吃不下了…」"), cnvtalk("Mmmm... can't eat any more...")), lang(localText("「怖い夢、見ちゃった…」", "「做了可怕的梦…」"), cnvtalk("I had a scary dream...")), lang(localText("「お邪魔してます」", "「打扰了」"), cnvtalk("Sorry to bother you.")), lang("…" + cdatan(CDATAN_NAME, tc) + localText("はすやすやと寝息をたてている。", "正发出均匀的呼吸声。"), "..." + cdatan(CDATAN_NAME, tc) + " is sleeping peacefully.")
 		}
 		customtalk tc, DBMODE_FLAVOR_EX_ACT
 		if ( iroiro == "" ) {
-			iroiro = lang("色々する", "(Various things)")
+			iroiro = lang3("色々する", "(Various things)", "做各种事")
 		}
 		if ( cdata(CDATA_ID, tc) == CREATURE_ID_JURE | cdata(CDATA_ID, tc) == CREATURE_ID_BLESSED_JURE ) {
 			repeat MAX_CHARA_TOTAL
@@ -2311,95 +2311,95 @@
 					continue
 				}
 				if ( cdata(CDATA_ID, cnt) == CREATURE_ID_ROVID ) {
-					txt cdatan(CDATAN_NAME, cnt) + lang("「ぐぬぬ…」", " says: \"Grr...\"")
+					txt cdatan(CDATAN_NAME, cnt) + lang3("「ぐぬぬ…」", " says: \"Grr...\"", "“唔奴奴……”")
 					break
 				}
 			loop
 		}
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("添い寝", "Sleep Sharing")
+		s = lang3("添い寝", "Sleep Sharing", "陪睡")
 		file = "bg_re16"
-		buff = lang("添い寝中だ…。", "You notice that " + name(tc) + " " + is(tc) + " laying down beside you...")
-		chatList 1, lang("気にせず寝る", "(Go to sleep)")
-		chatList 2, lang("追い出す", "(Kick out)")
-		chatList 3, lang("優しく撫でる", "(Gently stroke)")
-		chatList 4, lang("そっと抱きしめる", "(Gently hug)")
-		chatList 5, lang("耳元でささやく", "(Whisper)")
-		chatList 6, lang("甘えてみる", "(Behave like a spoiled child)")
+		buff = lang(localText("添い寝中だ…。", "正在陪睡…。"), "You notice that " + name(tc) + " " + is(tc) + " laying down beside you...")
+		chatList 1, lang3("気にせず寝る", "(Go to sleep)", "不管了继续睡")
+		chatList 2, lang3("追い出す", "(Kick out)", "赶出去")
+		chatList 3, lang3("優しく撫でる", "(Gently stroke)", "温柔抚摸")
+		chatList 4, lang3("そっと抱きしめる", "(Gently hug)", "轻轻抱住")
+		chatList 5, lang3("耳元でささやく", "(Whisper)", "在耳边低语")
+		chatList 6, lang3("甘えてみる", "(Behave like a spoiled child)", "试着撒娇")
 		chatList 7, lang(iroiro + " ", "(" + iroiro + ")")
 		repeat 20
 			chatesc = -1
 			gosub *re_select
 			if ( rtval == 1 ) {
 				txtef COLOR_YELLOW
-				txt lang(cdatan(CDATAN_NAME, tc) + "にぺしぺし叩かれているような感覚がしたが、気にせず寝た。", cdatan(CDATAN_NAME, tc) + " slaps you lightly on the cheek several times, but you go to sleep anyways.")
+				txt lang(cdatan(CDATAN_NAME, tc) + localText("にぺしぺし叩かれているような感覚がしたが、気にせず寝た。", "感觉被啪啪拍了几下，但没在意继续睡了。"), cdatan(CDATAN_NAME, tc) + " slaps you lightly on the cheek several times, but you go to sleep anyways.")
 				break
 			}
 			if ( rtval == 2 ) {
 				txtef COLOR_YELLOW
-				txt lang(cdatan(CDATAN_NAME, tc) + "はごろごろ転がってどこかへ行った。", cdatan(CDATAN_NAME, tc) + " rolled out of the bed and went somewhere else.")
+				txt lang(cdatan(CDATAN_NAME, tc) + localText("はごろごろ転がってどこかへ行った。", "滚来滚去跑到别处去了。"), cdatan(CDATAN_NAME, tc) + " rolled out of the bed and went somewhere else.")
 				break
 			}
 			if ( rtval == 3 ) {
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 80 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 15
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 20
-					txt cdatan(CDATAN_NAME, tc) + lang("は自分から身体をこすりつけてきた。", " rubs " + yourself(tc) + ".")
+					txt cdatan(CDATAN_NAME, tc) + lang(localText("は自分から身体をこすりつけてきた。", "主动把身体蹭了过来。"), " rubs " + yourself(tc) + ".")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 50 & cdata(CDATA_POWER_GAUGE, tc) <= 80 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 20
-					txt cdatan(CDATAN_NAME, tc) + lang("はくすぐったそうにモゾモゾしている。", " squirms restlessly.")
+					txt cdatan(CDATAN_NAME, tc) + lang3("はくすぐったそうにモゾモゾしている。", " squirms restlessly.", "痒痒地扭动着。")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) <= 50 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 25
-					txt cdatan(CDATAN_NAME, tc) + lang("は嬉しがっているようだ。", " seems overjoyed.")
+					txt cdatan(CDATAN_NAME, tc) + lang3("は嬉しがっているようだ。", " seems overjoyed.", "似乎很高兴。")
 				}
 			}
 			if ( rtval == 4 ) {
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 70 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 20
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 25
-					txt cdatan(CDATAN_NAME, tc) + lang("の身体がとても熱い…。", "'s body is very warm...")
+					txt cdatan(CDATAN_NAME, tc) + lang3("の身体がとても熱い…。", "'s body is very warm...", "的身体好烫…。")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 30 & cdata(CDATA_POWER_GAUGE, tc) <= 70 ) {
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 15
-					txt cdatan(CDATAN_NAME, tc) + lang("は逆にあなたに抱きついて離れない！", " is hugging you tightly and won't let go!")
+					txt cdatan(CDATAN_NAME, tc) + lang3("は逆にあなたに抱きついて離れない！", " is hugging you tightly and won't let go!", "反而紧紧抱住你不放！")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) <= 30 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 10
-					txt cdatan(CDATAN_NAME, tc) + lang("はちょっと慌てている！", " is a little flustered!")
+					txt cdatan(CDATAN_NAME, tc) + lang3("はちょっと慌てている！", " is a little flustered!", "有点慌张！")
 				}
 			}
 			if ( rtval == 5 ) {
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 90 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 10
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 20
-					txt cdatan(CDATAN_NAME, tc) + lang("は蕩けた表情であなたの言葉を聞いている。", " is captivated by your words.")
+					txt cdatan(CDATAN_NAME, tc) + lang3("は蕩けた表情であなたの言葉を聞いている。", " is captivated by your words.", "一脸陶醉地听着你的话。")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 40 & cdata(CDATA_POWER_GAUGE, tc) <= 90 ) {
 					cdata(CDATA_POWER_GAUGE, tc) += 10
-					txt cdatan(CDATAN_NAME, tc) + lang("は黙ってあなたの言葉に耳を傾けている…。", " silently listens to you.")
+					txt cdatan(CDATAN_NAME, tc) + lang3("は黙ってあなたの言葉に耳を傾けている…。", " silently listens to you.", "默默地倾听着你的话…。")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) <= 40 ) {
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 10
-					txt cdatan(CDATAN_NAME, tc) + lang("は冗談ぽく笑った。", " laughs at the joke.")
+					txt cdatan(CDATAN_NAME, tc) + lang3("は冗談ぽく笑った。", " laughs at the joke.", "开玩笑似的笑了。")
 				}
 			}
 			if ( rtval == 6 ) {
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 70 ) {
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 25
 					cdata(CDATA_POWER_GAUGE, tc) += 10
-					txt cdatan(CDATAN_NAME, tc) + lang("はあなたを抱きしめ、耳元で何かささやいた…。", " hugs you and whispers something to your ear...")
+					txt cdatan(CDATAN_NAME, tc) + lang3("はあなたを抱きしめ、耳元で何かささやいた…。", " hugs you and whispers something to your ear...", "抱住你，在耳边低语了些什么…。")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) > 30 & cdata(CDATA_POWER_GAUGE, tc) <= 70 ) {
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 20
 					cdata(CDATA_POWER_GAUGE, tc) += 5
-						txt cdatan(CDATAN_NAME, tc) + lang("はあなたをきつく抱きしめた…。", " hugs you tightly...")
+						txt cdatan(CDATAN_NAME, tc) + lang3("はあなたをきつく抱きしめた…。", " hugs you tightly...", "紧紧抱住了你…。")
 				}
 				if ( cdata(CDATA_POWER_GAUGE, tc) <= 30 ) {
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 15
-					txt cdatan(CDATAN_NAME, tc) + lang("はあなたを挑発している…。", " is provoking you...")
+					txt cdatan(CDATAN_NAME, tc) + lang3("はあなたを挑発している…。", " is provoking you...", "正在挑衅你…。")
 				}
 			}
 			if ( rtval == 7 ) {
@@ -2409,19 +2409,19 @@
 				gosub *convert_word
 				if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 					txtef COLOR_YELLOW
-					txt lang("「なんて大胆な」", cnvtalk("How bold.")), lang("「なっ…！？」", cnvtalk("Wow...!?")), lang("…" + cdatan(CDATAN_NAME, tc) + "はすごく恥ずかしそうだ。", "..." + cdatan(CDATAN_NAME, tc) + " seems very embarrassed.")
+					txt lang(localText("「なんて大胆な」", "「真大胆啊」"), cnvtalk("How bold.")), lang(localText("「なっ…！？」", "「什么…！？」"), cnvtalk("Wow...!?")), lang("…" + cdatan(CDATAN_NAME, tc) + localText("はすごく恥ずかしそうだ。", "显得非常害羞。"), "..." + cdatan(CDATAN_NAME, tc) + " seems very embarrassed.")
 						txtef COLOR_YELLOW
 				}
-				buff = lang("添い寝中だ…。", "You notice that " + name(tc) + " " + is(tc) + " laying down beside you...")
+				buff = lang(localText("添い寝中だ…。", "正在陪睡…。"), "You notice that " + name(tc) + " " + is(tc) + " laying down beside you...")
 			}
 			txtef COLOR_YELLOW
-			txt lang("あなた" + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%　相手" + cdata(CDATA_POWER_GAUGE, tc) + "% ", "You" + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%-Partner" + cdata(CDATA_POWER_GAUGE, tc) + "% ")
+			txt lang(localText("あなた", "你") + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%　相手" + cdata(CDATA_POWER_GAUGE, tc) + "% ", "You" + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%-Partner" + cdata(CDATA_POWER_GAUGE, tc) + "% ")
 			if ( cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) >= 100 ) {
 				if ( cdata(CDATA_POWER_GAUGE, tc) < 100 ) {
 					txtmore
 					txtef COLOR_RED
 					txtmore
-					txt lang("あなたは限界に達した！…そこであなたの意識は途切れた。", "You have reached the limit! So... your consciousness is interrupted.")
+					txt lang3("あなたは限界に達した！…そこであなたの意識は途切れた。", "You have reached the limit! So... your consciousness is interrupted.", "你已到达极限！…随后你的意识中断了。")
 					snd SOUNDLIST_ATK_FIRE
 					if ( cdata(CDATA_MASTER_SERVANT2, tc) < 10 ) {
 						cdata(CDATA_MASTER_SERVANT2, tc)++
@@ -2438,13 +2438,13 @@
 				if ( cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) >= 100 ) {
 					txtef COLOR_RED
 					txtmore
-					txt lang(cdatan(CDATAN_NAME, tc) + "とあなたは限界に達した！", "You have reached the limit with " + cdatan(CDATAN_NAME, tc) + "!")
+					txt lang(cdatan(CDATAN_NAME, tc) + localText("とあなたは限界に達した！", "你到达了极限！"), "You have reached the limit with " + cdatan(CDATAN_NAME, tc) + "!")
 					modimp tc, 15
 				}
 				else {
 					txtef COLOR_RED
 					txtmore
-					txt lang(cdatan(CDATAN_NAME, tc) + "は限界に達した！", cdatan(CDATAN_NAME, tc) + " reached the limit!")
+					txt lang(cdatan(CDATAN_NAME, tc) + localText("は限界に達した！", "到达了极限！"), cdatan(CDATAN_NAME, tc) + " reached the limit!")
 					modimp tc, 5
 				}
 				snd SOUNDLIST_ATK_FIRE
@@ -2459,10 +2459,10 @@
 				}
 				if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 					if ( cdata(CDATA_MASTER_SERVANT2, tc) < 5 ) {
-						txt lang(cdatan(CDATAN_NAME, tc) + "はあなたに抱きついて目を閉じた…。", cdatan(CDATAN_NAME, tc) + " hugged you and closed " + his(tc, 1) + " eyes...")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("はあなたに抱きついて目を閉じた…。", "抱住了你，闭上了眼睛…。"), cdatan(CDATAN_NAME, tc) + " hugged you and closed " + his(tc, 1) + " eyes...")
 					}
 					if ( cdata(CDATA_MASTER_SERVANT2, tc) >= 5 ) {
-						txt lang(cdatan(CDATAN_NAME, tc) + "はあなたをがっちり押さえつけ、満面の笑みを浮かべた。", cdatan(CDATAN_NAME, tc) + " pins you down firmly and grins from ear to ear.")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("はあなたをがっちり押さえつけ、満面の笑みを浮かべた。", "紧紧按住你，满脸笑容。"), cdatan(CDATAN_NAME, tc) + " pins you down firmly and grins from ear to ear.")
 					}
 				}
 				await 800
@@ -2498,10 +2498,10 @@
 		cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) = 0
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("強制添い寝", "Force Sleep Sharing")
+		s = lang3("強制添い寝", "Force Sleep Sharing", "强制陪睡")
 		file = "bg_re16"
-		buff = lang("どうしてやろうか。", "What do you try...")
-		txt lang("ベッドに" + cdatan(CDATAN_NAME, tc) + "を無理矢理寝かせている。", "You forcibly laid " + cdatan(CDATAN_NAME, tc) + " to bed.")
+		buff = lang3("どうしてやろうか。", "What do you try...", "要怎么处置呢。")
+		txt lang(localText("ベッドに", "在床上") + cdatan(CDATAN_NAME, tc) + localText("を無理矢理寝かせている。", "被强行按倒躺着。"), "You forcibly laid " + cdatan(CDATAN_NAME, tc) + " to bed.")
 		if ( cdata(CDATA_MASTER_SERVANT, tc) < 200 ) {
 			modimp tc, -10
 			cdata(CDATA_MASTER_SERVANT, tc)++
@@ -2521,41 +2521,41 @@
 				continue
 			}
 			if ( cdata(cnt, CHARA_PLAYER) / EXT_EQUIP_SLOTS == EQUIP_SLOT_BACK ) {
-				bui = lang("背中", "back")
+				bui = lang3("背中", "back", "背部")
 				break
 			}
 			if ( cdata(cnt, CHARA_PLAYER) / EXT_EQUIP_SLOTS == EQUIP_SLOT_BODY ) {
-				bui = lang("腰", "chest")
+				bui = lang3("腰", "chest", "腰部")
 				break
 			}
 			if ( cdata(cnt, CHARA_PLAYER) / EXT_EQUIP_SLOTS == EQUIP_SLOT_ARM ) {
-				bui = lang("腕", "arm")
+				bui = lang3("腕", "arm", "手臂")
 				break
 			}
 			if ( cdata(cnt, CHARA_PLAYER) / EXT_EQUIP_SLOTS == EQUIP_SLOT_LEG ) {
-				bui = lang("足", "leg")
+				bui = lang3("足", "leg", "腿")
 				break
 			}
 			if ( cdata(cnt, CHARA_PLAYER) / EXT_EQUIP_SLOTS == EQUIP_SLOT_RING ) {
-				bui = lang("指", "finger")
+				bui = lang3("指", "finger", "手指")
 				break
 			}
 		loop
-		chatList 1, lang("放置して寝る", "(Leave them alone)")
-		chatList 2, lang("土下座させる", "(Forced Dogeza)")
-		chatList 3, lang(bui + "を舐めさせる", "(Lick your " + bui + ")")
-		chatList 4, lang("ひっぱたく", "(Slap)")
-		chatList 5, lang("撫でまわす", "(Rub)")
+		chatList 1, lang3("放置して寝る", "(Leave them alone)", "放着不管去睡")
+		chatList 2, lang3("土下座させる", "(Forced Dogeza)", "让其下跪")
+		chatList 3, lang(bui + localText("を舐めさせる", "让其舔"), "(Lick your " + bui + ")")
+		chatList 4, lang3("ひっぱたく", "(Slap)", "扇耳光")
+		chatList 5, lang3("撫でまわす", "(Rub)", "来回抚摸")
 		repeat 20
 			customtalk tc, DBMODE_FLAVOR_MIDNIGHT
 			gosub *convert_word
 			if ( gdata(GDATA_CUSTOM_TALK) == 100 ) {
 				if ( jp ) {
 					if ( cdata(CDATA_MASTER_SERVANT, tc) < 200 ) {
-						txt name(tc) + "は静かに泣いている…。", name(tc) + "は悲しそうな目でどこか遠くを見ている…。", name(tc) + "はあなたのやり方を非難している。", name(tc) + "はあなたを鋭く睨みつけている。"
+						txt name(tc) + localText("は静かに泣いている…。", "静静地哭泣着…。"), name(tc) + localText("は悲しそうな目でどこか遠くを見ている…。", "用悲伤的眼神望向远方…。"), name(tc) + localText("はあなたのやり方を非難している。", "在指责你的做法。"), name(tc) + localText("はあなたを鋭く睨みつけている。", "正狠狠地瞪着你。")
 					}
 					else {
-						txt name(tc) + "は大人しくしている。", name(tc) + "はあなたの顔色をうかがっている…。", name(tc) + "はびくりと震えた。"
+						txt name(tc) + localText("は大人しくしている。", "很老实。"), name(tc) + localText("はあなたの顔色をうかがっている…。", "在窥探你的脸色…。"), name(tc) + localText("はびくりと震えた。", "猛地一颤。")
 					}
 				}
 			}
@@ -2563,39 +2563,39 @@
 			gosub *re_select
 			if ( rtval == 1 ) {
 				txtef COLOR_YELLOW
-				txt lang("あなたは" + cdatan(CDATAN_NAME, tc) + "を放置して、そのまま寝た。", "You shove " + cdatan(CDATAN_NAME, tc) + " away and go back to sleeping.")
+				txt lang(localText("あなたは", "你") + cdatan(CDATAN_NAME, tc) + localText("を放置して、そのまま寝た。", "被放置不管，就这样睡了。"), "You shove " + cdatan(CDATAN_NAME, tc) + " away and go back to sleeping.")
 				break
 			}
 			if ( rtval == 2 ) {
 				if ( cdata(CDATA_MASTER_SERVANT, tc) >= 200 | rnd(sdata(SKILL_ATTR_CHA, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_WIL, tc)) ) {
-					txt lang(cdatan(CDATAN_NAME, tc) + "はわけもわからないまま、ひたすら土下座をした。", "Without knowing apparent reason, " + cdatan(CDATAN_NAME, tc) + " started to prostrate earnestly.")
+					txt lang(cdatan(CDATAN_NAME, tc) + localText("はわけもわからないまま、ひたすら土下座をした。", "不明所以地一个劲磕头道歉。"), "Without knowing apparent reason, " + cdatan(CDATAN_NAME, tc) + " started to prostrate earnestly.")
 					modimp2 tc, 5
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 10
 				}
 				else {
 					if ( rnd(sdata(SKILL_ATTR_STR, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_STR, tc)) ) {
-						txt lang(cdatan(CDATAN_NAME, tc) + "が拒絶したので、力づくで土下座させた。", "" + cdatan(CDATAN_NAME, tc) + " refuses, so you make them Dogeza by force.")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("が拒絶したので、力づくで土下座させた。", "因为拒绝，被强行按着磕头。"), "" + cdatan(CDATAN_NAME, tc) + " refuses, so you make them Dogeza by force.")
 						modimp2 tc, 3
 						cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 10
 						cdata(CDATA_POWER_GAUGE, tc) += 15
 						modimp tc, -5
 					}
 					else {
-						txt lang(cdatan(CDATAN_NAME, tc) + "は目に涙を浮かべて拒絶した。", cdatan(CDATAN_NAME, tc) + " refuses, with tears in their eyes.")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("は目に涙を浮かべて拒絶した。", "眼含泪水地拒绝了。"), cdatan(CDATAN_NAME, tc) + " refuses, with tears in their eyes.")
 						cdata(CDATA_POWER_GAUGE, tc) += 10
 					}
 				}
 			}
 			if ( rtval == 3 ) {
 				if ( cdata(CDATA_MASTER_SERVANT, tc) >= 200 | rnd(sdata(SKILL_ATTR_CHA, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_WIL, tc) * 2) ) {
-					txt lang(cdatan(CDATAN_NAME, tc) + "はおずおずとあなたの" + bui + "を舐めはじめた。", cdatan(CDATAN_NAME, tc) + " began to lick your " + bui + " sheepishly.")
+					txt lang(cdatan(CDATAN_NAME, tc) + localText("はおずおずとあなたの", "战战兢兢地开始舔你的") + bui + localText("を舐めはじめた。", "。"), cdatan(CDATAN_NAME, tc) + " began to lick your " + bui + " sheepishly.")
 					snd SOUNDLIST_WATER2
 					modimp2 tc, 8
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 15
 				}
 				else {
 					if ( rnd(sdata(SKILL_ATTR_STR, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_STR, tc) * 2) ) {
-						txt lang(cdatan(CDATAN_NAME, tc) + "が拒絶したので、無理矢理" + bui + "を舐めさせた。", "" + cdatan(CDATAN_NAME, tc) + " refuses, so you forced them to lick your " + bui + ".")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("が拒絶したので、無理矢理", "因为拒绝，被强行") + bui + localText("を舐めさせた。", "让其舔了。"), "" + cdatan(CDATAN_NAME, tc) + " refuses, so you forced them to lick your " + bui + ".")
 						snd SOUNDLIST_WATER2
 						modimp2 tc, 8
 						cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 20
@@ -2603,7 +2603,7 @@
 						modimp tc, -2
 					}
 					else {
-						txt lang(cdatan(CDATAN_NAME, tc) + "は隙を見て噛みついてきた！", cdatan(CDATAN_NAME, tc) + " has bite!")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("は隙を見て噛みついてきた！", "趁隙咬了过来！"), cdatan(CDATAN_NAME, tc) + " has bite!")
 						cdata(CDATA_MASTER_SERVANT, tc) -= 10
 						cdata(CDATA_POWER_GAUGE, tc) += 5
 						snd SOUNDLIST_EAT1
@@ -2616,24 +2616,24 @@
 				await 400
 				snd SOUNDLIST_SLAP
 				if ( cdata(CDATA_MASTER_SERVANT, tc) >= 200 | cdata(CDATA_MASTER_SERVANT2, tc) <= (-5) ) {
-					txt lang(cdatan(CDATAN_NAME, tc) + "はあなたのなすがまま、黙って耐えている…。", "At your mercy, " + cdatan(CDATAN_NAME, tc) + " endured the pain in silence...")
+					txt lang(cdatan(CDATAN_NAME, tc) + localText("はあなたのなすがまま、黙って耐えている…。", "随你摆布，默默忍受着……。"), "At your mercy, " + cdatan(CDATAN_NAME, tc) + " endured the pain in silence...")
 					modimp2 tc, 10
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 35
 					if ( cdata(CDATA_MASTER_SERVANT2, tc) <= (-5) ) {
-						txt lang(cdatan(CDATAN_NAME, tc) + "は何故かちょっと嬉しそうだ。", cdatan(CDATAN_NAME, tc) + " is a little happy for some reason.")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("は何故かちょっと嬉しそうだ。", "不知为何有点高兴。"), cdatan(CDATAN_NAME, tc) + " is a little happy for some reason.")
 						cdata(CDATA_MASTER_SERVANT, tc)++
 					}
 				}
 				else {
 					if ( rnd(sdata(SKILL_ATTR_STR, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_STR, tc)) ) {
-						txt lang("あなたは" + cdatan(CDATAN_NAME, tc) + "が大人しくなるまでひっぱたいた。", cdatan(CDATAN_NAME, tc) + " were beaten up until they were quiet.")
+						txt lang(localText("あなたは", "你") + cdatan(CDATAN_NAME, tc) + localText("が大人しくなるまでひっぱたいた。", "直到安静下来才停手。"), cdatan(CDATAN_NAME, tc) + " were beaten up until they were quiet.")
 						modimp2 tc, 15
 						cdata(CDATA_POWER_GAUGE, tc) += 30
 						cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 30
 						modimp tc, -15
 					}
 					else {
-						txt lang(cdatan(CDATAN_NAME, tc) + "は必死で抵抗した！", cdatan(CDATAN_NAME, tc) + " resisted desperately!")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("は必死で抵抗した！", "拼命抵抗了！"), cdatan(CDATAN_NAME, tc) + " resisted desperately!")
 						modimp2 tc, 5
 						cdata(CDATA_POWER_GAUGE, tc) += 15
 					}
@@ -2641,34 +2641,34 @@
 			}
 			if ( rtval == 5 ) {
 				if ( cdata(CDATA_MASTER_SERVANT, tc) >= 200 ) {
-					txt lang(cdatan(CDATAN_NAME, tc) + "は大人しく身体を撫でられている…。", cdatan(CDATAN_NAME, tc) + " is quietly stroked.")
+					txt lang(cdatan(CDATAN_NAME, tc) + localText("は大人しく身体を撫でられている…。", "乖乖被抚摸身体……。"), cdatan(CDATAN_NAME, tc) + " is quietly stroked.")
 					modimp2 tc, 2
 					cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 10
 				}
 				else {
 					if ( rnd(sdata(SKILL_ATTR_STR, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_STR, tc)) ) {
-						txt lang(cdatan(CDATAN_NAME, tc) + "が暴れるので、しっかりと押さえつけてから撫でまわした。", "" + cdatan(CDATAN_NAME, tc) + " resisted furiously, you have to hold " + cdatan(CDATAN_NAME, tc) + " down while stroking.")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("が暴れるので、しっかりと押さえつけてから撫でまわした。", "因为乱动，牢牢按住后才抚摸。"), "" + cdatan(CDATAN_NAME, tc) + " resisted furiously, you have to hold " + cdatan(CDATAN_NAME, tc) + " down while stroking.")
 						modimp2 tc, 2
 						cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) += 10
 						cdata(CDATA_POWER_GAUGE, tc) += 15
 						modimp tc, -2
 					}
 					else {
-						txt lang(cdatan(CDATAN_NAME, tc) + "は嫌がって暴れた！", cdatan(CDATAN_NAME, tc) + " was disgusted and furious!")
+						txt lang(cdatan(CDATAN_NAME, tc) + localText("は嫌がって暴れた！", "厌恶地挣扎了！"), cdatan(CDATAN_NAME, tc) + " was disgusted and furious!")
 						cdata(CDATA_POWER_GAUGE, tc) += 5
 					}
 				}
 			}
 			txtef COLOR_YELLOW
-			txt lang("あなた" + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%　相手" + cdata(CDATA_POWER_GAUGE, tc) + "% ", "You" + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%-Opponent" + cdata(CDATA_POWER_GAUGE, tc) + "% ")
+			txt lang(localText("あなた", "你") + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%　相手" + cdata(CDATA_POWER_GAUGE, tc) + "% ", "You" + cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) + "%-Opponent" + cdata(CDATA_POWER_GAUGE, tc) + "% ")
 			if ( cdata(CDATA_POWER_GAUGE, tc) >= 100 ) {
 				txtef COLOR_RED
 				txtmore
-				txt lang(cdatan(CDATAN_NAME, tc) + "はこれ以上耐えられなくなり、逃げ出した！", cdatan(CDATAN_NAME, tc) + " can no longer endure any more, and ran away!")
+				txt lang(cdatan(CDATAN_NAME, tc) + localText("はこれ以上耐えられなくなり、逃げ出した！", "再也受不了，逃走了！"), cdatan(CDATAN_NAME, tc) + " can no longer endure any more, and ran away!")
 				modimp tc, -5
 				if ( cdata(CDATA_POWER_GAUGE, CHARA_PLAYER) >= 100 | rnd(sdata(SKILL_ATTR_SPD, CHARA_PLAYER)) > rnd(sdata(SKILL_ATTR_SPD, tc)) ) {
 					await 400
-					txt lang("しかし、あなたは逃げ出す" + cdatan(CDATAN_NAME, tc) + "を捕まえると容赦なくベッドに引き戻した…。", "But you caught " + cdatan(CDATAN_NAME, tc) + " without mercy, and pulled them back to bed.")
+					txt lang(localText("しかし、あなたは逃げ出す", "然而，你抓住逃跑的") + cdatan(CDATAN_NAME, tc) + localText("を捕まえると容赦なくベッドに引き戻した…。", "毫不留情地拖回床上……。"), "But you caught " + cdatan(CDATAN_NAME, tc) + " without mercy, and pulled them back to bed.")
 					modimp2 tc, 20
 					snd SOUNDLIST_GET1
 				}
@@ -2684,7 +2684,7 @@
 				snd SOUNDLIST_ATK_FIRE
 				txtef COLOR_RED
 				txtmore
-				txt lang("あなたはこれ以上我慢できない！", "You cannot withstand any more!")
+				txt lang3("あなたはこれ以上我慢できない！", "You cannot withstand any more!", "你已经无法再忍耐了！")
 				customtalk 0, DBMODE_FLAVOR_LIMIT
 				gosub *convert_word
 				await 800
@@ -2702,13 +2702,13 @@
 		_switch_sw = 0
 		flt
 		itemcreate 0, ITEM_ID_TREASURE_MAP, -1, -1, 0
-		txt lang(itemname(ci, 1) + "をバックパックに入れた。", "You put " + itemname(ci, 1) + " in your backpack.")
+		txt lang(itemname(ci, 1) + localText("をバックパックに入れた。", "放进了背包。"), "You put " + itemname(ci, 1) + " in your backpack.")
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("宝を埋める夢", "Treasure of Dream")
+		s = lang3("宝を埋める夢", "Treasure of Dream", "埋藏宝物的梦")
 		file = "bg_re15"
-		buff = lang("あなたは夢の中で宝を埋めた。あなたはすぐに飛び起き、その場所を紙に書き留めた", "You buried treasure in your dream. You quickly get up and write down the location.")
-		chatList 1, lang("ワァオー", "Woohoo!")
+		buff = lang3("あなたは夢の中で宝を埋めた。あなたはすぐに飛び起き、その場所を紙に書き留めた", "You buried treasure in your dream. You quickly get up and write down the location.", "你在梦中埋下了宝物。你立刻跳起来，把那个地点写在了纸上")
+		chatList 1, lang3("ワァオー", "Woohoo!", "哇哦")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2717,10 +2717,10 @@
 		addbuff tc, BUFF_LUCK, 777, 1500
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("幸運の日", "Lucky Day")
+		s = lang3("幸運の日", "Lucky Day", "幸运日")
 		file = "bg_re12"
-		buff = lang("うみみゃぁ！", "Mewmewmew!")
-		chatList 1, lang("ワァオー", "Woohoo!")
+		buff = lang3("うみみゃぁ！", "Mewmewmew!", "呜喵！")
+		chatList 1, lang3("ワァオー", "Woohoo!", "哇哦")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2728,27 +2728,27 @@
 		_switch_sw = 0
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("運命の気まぐれ", "Quirk of Fate")
+		s = lang3("運命の気まぐれ", "Quirk of Fate", "命运的反复无常")
 		file = "bg_re15"
-		buff = lang("うみみゃっ、見つけたね！", "Mewmew? You've found me!")
-		chatList 1, lang("ワァオー", "Woohoo!")
+		buff = lang3("うみみゃっ、見つけたね！", "Mewmew? You've found me!", "呜喵，找到了呢！")
+		chatList 1, lang3("ワァオー", "Woohoo!", "哇哦")
 		gosub *re_select
 		flt
 		itemcreate 0, ITEM_ID_STATUE_EHEKATL, -1, -1, 0
-		txt lang(itemname(ci, 1) + "をバックパックに入れた。", "You put " + itemname(ci, 1) + " in your backpack.")
+		txt lang(itemname(ci, 1) + localText("をバックパックに入れた。", "放进了背包。"), "You put " + itemname(ci, 1) + " in your backpack.")
 		goto *random_eventProc_SWEND1
 	}
 	if ( _switch_val == RANDOM_EVENT_DREAM_CURSE | _switch_sw ) {
 		_switch_sw = 0
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("呪いのつぶやき", "Cursed Whispering")
+		s = lang3("呪いのつぶやき", "Cursed Whispering", "诅咒的低语")
 		file = "bg_re5"
-		buff = lang("どこからともなく聞こえる呪いのつぶやきが、あなたの眠りを妨げた。", "Your sleep is disturbed by harsh whispers that seem to come from nowhere.")
-		chatList 1, lang("眠れない…", "Can't... sleep...")
+		buff = lang3("どこからともなく聞こえる呪いのつぶやきが、あなたの眠りを妨げた。", "Your sleep is disturbed by harsh whispers that seem to come from nowhere.", "不知从何处传来的诅咒低语，妨碍了你的睡眠。")
+		chatList 1, lang3("眠れない…", "Can't... sleep...", "睡不着…")
 		gosub *re_select
 		if ( trait(TRAIT_NORMAL_OTHER_RES_CURSE) ) {
-			txt lang("あなたは祈祷を捧げ呪いのつぶやきを無効にした。", "Your prayer nullifies the curse.")
+			txt lang3("あなたは祈祷を捧げ呪いのつぶやきを無効にした。", "Your prayer nullifies the curse.", "你献上祈祷，无效化了诅咒的低语。")
 		}
 		else {
 			f = 0
@@ -2780,21 +2780,21 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("悪意ある手", "Malicious Hand")
+		s = lang3("悪意ある手", "Malicious Hand", "恶意之手")
 		file = "bg_re9"
-		buff = lang("悪意のある手が忍び寄り、あなたが気付かない間に金貨を奪って逃げた。", "A malicious hand slips and steals your money.")
-		chatList 1, lang("盗人め…", "Bloody thieves...")
+		buff = lang3("悪意のある手が忍び寄り、あなたが気付かない間に金貨を奪って逃げた。", "A malicious hand slips and steals your money.", "恶意之手悄悄靠近，趁你不备夺走金币逃走了。")
+		chatList 1, lang3("盗人め…", "Bloody thieves...", "可恶的盗贼……")
 		gosub *re_select
 		p = rnd(cdata(CDATA_GOLD, CHARA_PLAYER) / 8 + 1)
 		if ( cbit(CHARA_BIT_RES_STEAL, CHARA_PLAYER) ) {
 			p = 0
 		}
 		if ( p > 0 ) {
-			txt lang("金貨" + p + "枚を失った。", "You lose " + p + " gold pieces.")
+			txt lang(localText("金貨", "金币") + p + localText("枚を失った。", "失去了枚。"), "You lose " + p + " gold pieces.")
 			cdata(CDATA_GOLD, CHARA_PLAYER) -= p
 		}
 		else {
-			txt lang("損害はなかった。", "The thief fails to steal money from you.")
+			txt lang3("損害はなかった。", "The thief fails to steal money from you.", "没有损失。")
 		}
 		goto *random_eventProc_SWEND1
 	}
@@ -2804,14 +2804,14 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("冒険者の遺骸", "Corpse")
+		s = lang3("冒険者の遺骸", "Corpse", "冒险者的遗骸")
 		file = "bg_re7"
-		buff = lang("この場所で力尽きた冒険者の遺骸を見つけた。既に朽ちかけている骨と、身に着けていたと思われる幾つかの装備が散らばっている。", "You find a corpse of an adventurer. There're bones and equipment scatters on the ground waiting to decay.")
-		chatList 1, lang("あさる", "(Loot)")
-		chatList 2, lang("埋葬する", "(Bury)")
+		buff = lang3("この場所で力尽きた冒険者の遺骸を見つけた。既に朽ちかけている骨と、身に着けていたと思われる幾つかの装備が散らばっている。", "You find a corpse of an adventurer. There're bones and equipment scatters on the ground waiting to decay.", "你在此地发现了力竭而亡的冒险者遗骸。已经腐朽的骨头和几件看似随身装备的物品散落一地。")
+		chatList 1, lang3("あさる", "(Loot)", "搜刮")
+		chatList 2, lang3("埋葬する", "(Bury)", "埋葬")
 		gosub *re_select
 		if ( rtval == 1 ) {
-			txt lang("あなたは遺留品をあさった。", "You loot the remains.")
+			txt lang3("あなたは遺留品をあさった。", "You loot the remains.", "你搜刮了遗留物。")
 			modkarma CHARA_PLAYER, -2
 			repeat 1 + rnd(3)
 				flt 0, calcfixlv(FIX_QUALITY_GREAT)
@@ -2826,7 +2826,7 @@
 			txt_questitem
 		}
 		else {
-			txt lang("あなたは骨と遺留品を埋葬した。", "You bury the corpse with respect.")
+			txt lang3("あなたは骨と遺留品を埋葬した。", "You bury the corpse with respect.", "你埋葬了骨头和遗留物。")
 			modkarma CHARA_PLAYER, 5
 		}
 		goto *random_eventProc_SWEND1
@@ -2835,10 +2835,10 @@
 		_switch_sw = 0
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("魔法使いの夢", "Wizard's Dream")
+		s = lang3("魔法使いの夢", "Wizard's Dream", "魔法师的梦")
 		file = "bg_re6"
-		buff = lang("夢の中であなたは赤い髪の魔法使いに出会った。「誰じゃ、お主は？ふむ、間違った者の夢に現れてしまったようじゃ。すまぬな。お詫びといってはなんじゃが…」魔法使いは指をくるりと回した。あなたは軽い頭痛を覚えた。", "In your dream, you meet a wizard with a red mustache. \"Who are you? Hmm, I guess I picked the wrong person's dream. My apologies for disturbing your sleep. To make up for this...\" The wizard draws a circle in the air and vanishes. You feel the effects of a faint headache.")
-		chatList 1, lang("おかしな夢だ", "A weird dream.")
+		buff = lang3("夢の中であなたは赤い髪の魔法使いに出会った。「誰じゃ、お主は？ふむ、間違った者の夢に現れてしまったようじゃ。すまぬな。お詫びといってはなんじゃが…」魔法使いは指をくるりと回した。あなたは軽い頭痛を覚えた。", "In your dream, you meet a wizard with a red mustache. \"Who are you? Hmm, I guess I picked the wrong person's dream. My apologies for disturbing your sleep. To make up for this...\" The wizard draws a circle in the air and vanishes. You feel the effects of a faint headache.", "梦中你遇见了一位红发魔法师。「汝是何人？嗯，似乎现身在了错误之人的梦中。抱歉了。作为赔礼……」魔法师转了转手指。你感到一阵轻微头痛。")
+		chatList 1, lang3("おかしな夢だ", "A weird dream.", "真是个奇怪的梦")
 		gosub *re_select
 		efid = SKILL_EFFECT_GAIN_SPELL
 		efp = 100
@@ -2859,15 +2859,15 @@
 		loop
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("成長のきざし", "Development")
+		s = lang3("成長のきざし", "Development", "成长的征兆")
 		file = "bg_re4"
-		buff = lang("長年の鍛錬の成果が実ったようだ。なかなか眠りにつけず考えごとをしていたあなたは、ふと、自らの技術に関する新しいアイデアを思いついた。", "You lie awake, sunk deep into thought. As memories of your journey flow from one into another, you chance upon a new theory to improve one of your skills.")
-		chatList 1, lang("よし！", "Good!")
+		buff = lang3("長年の鍛錬の成果が実ったようだ。なかなか眠りにつけず考えごとをしていたあなたは、ふと、自らの技術に関する新しいアイデアを思いついた。", "You lie awake, sunk deep into thought. As memories of your journey flow from one into another, you chance upon a new theory to improve one of your skills.", "长年锻炼的成果似乎显现了。难以入眠、正在思考的你，忽然想到了关于自身技术的新点子。")
+		chatList 1, lang3("よし！", "Good!", "好！")
 		gosub *re_select
 		if ( synccheck(tc, -1) ) {
 			snd SOUNDLIST_DING2
 			txtef COLOR_GREEN
-			txt lang(name(CHARA_PLAYER) + "のスキルの潜在能力が上昇した。", "The potentials of your skills increase.")
+			txt lang(name(CHARA_PLAYER) + localText("のスキルの潜在能力が上昇した。", "的技能潜力提升了。"), "The potentials of your skills increase.")
 		}
 		r1 = CHARA_PLAYER
 		gosub *charaRefresh
@@ -2878,10 +2878,10 @@
 		skillexp SKILL_NORMAL_HEALING, CHARA_PLAYER, 1000
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("自然治癒力の向上", "Regeneration")
+		s = lang3("自然治癒力の向上", "Regeneration", "自然治愈力提升")
 		file = "bg_re4"
-		buff = lang("身体が妙に火照ってあなたは目を覚ました。気がつくと、腕にあった傷跡が完全に消えていた。", "You suddenly awaken to find your entire body strangely flushed. You also notice a scar on your arm is gone.")
-		chatList 1, lang("よし", "Good.")
+		buff = lang3("身体が妙に火照ってあなたは目を覚ました。気がつくと、腕にあった傷跡が完全に消えていた。", "You suddenly awaken to find your entire body strangely flushed. You also notice a scar on your arm is gone.", "身体莫名发热，你醒了过来。回过神时，手臂上的伤痕已完全消失。")
+		chatList 1, lang3("よし", "Good.", "好")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2890,10 +2890,10 @@
 		skillexp SKILL_NORMAL_MEDITATION, CHARA_PLAYER, 1000
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS)++
 		txt_inspired
-		s = lang("瞑想力の向上", "Meditation")
+		s = lang3("瞑想力の向上", "Meditation", "冥想力提升")
 		file = "bg_re4"
-		buff = lang("あなたは、夢の中でも驚くほど理性を保っていた。まるで瞑想を行っている時のように、あなたは心の平和を感じた。", "In your dream, you meditate and feel inner peace.")
-		chatList 1, lang("よし", "Good.")
+		buff = lang3("あなたは、夢の中でも驚くほど理性を保っていた。まるで瞑想を行っている時のように、あなたは心の平和を感じた。", "In your dream, you meditate and feel inner peace.", "你在梦中仍保持着惊人的理性。宛如冥想之时，你感受到了内心的平静。")
+		chatList 1, lang3("よし", "Good.", "好")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2904,10 +2904,10 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("路上に転がる幸運", "Great Luck")
+		s = lang3("路上に転がる幸運", "Great Luck", "路上滚落的幸运")
 		file = "bg_re1"
-		buff = lang("下を向いて歩いていると、幸運にもプラチナ硬貨を見つけた。", "You stumble over a stone and find a platinum coin.")
-		chatList 1, lang("ラッキー！", "Lucky!")
+		buff = lang3("下を向いて歩いていると、幸運にもプラチナ硬貨を見つけた。", "You stumble over a stone and find a platinum coin.", "低头走路时，你幸运地发现了一枚白金硬币。")
+		chatList 1, lang3("ラッキー！", "Lucky!", "幸运！")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2917,14 +2917,14 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("発狂した金持ち", "Mad Millionaire")
+		s = lang3("発狂した金持ち", "Mad Millionaire", "发狂的富人")
 		file = "bg_re1"
-		buff = lang("発狂した金持ちが、何か叫びながら金貨をばらまいている…", "A rich mad man is scattering his money all over the ground.")
-		chatList 1, lang("ラッキー！", "Lucky!")
+		buff = lang3("発狂した金持ちが、何か叫びながら金貨をばらまいている…", "A rich mad man is scattering his money all over the ground.", "发狂的富人一边叫喊一边撒着金币……")
+		chatList 1, lang3("ラッキー！", "Lucky!", "幸运！")
 		gosub *re_select
 		p = limit(rnd((cdata(CDATA_GOLD, CHARA_PLAYER) + 1) / 10 + 1), 100, 99999) + 20 * sdata(SKILL_ATTR_LUC, CHARA_PLAYER)
 		cdata(CDATA_GOLD, CHARA_PLAYER) += p
-		txt lang("金貨" + p + "枚を手に入れた。", "You pick up " + p + " gold pieces.")
+		txt lang(localText("金貨", "金币") + p + localText("枚を手に入れた。", "获得了枚。"), "You pick up " + p + " gold pieces.")
 		goto *random_eventProc_SWEND1
 	}
 	if ( _switch_val == RANDOM_EVENT_PRIEST | _switch_sw ) {
@@ -2937,10 +2937,10 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("辻プリースト", "Wandering Priest")
+		s = lang3("辻プリースト", "Wandering Priest", "辻祭司")
 		file = "bg_re11"
-		buff = lang("突然、向かいからやって来た一人の神官が、すれ違いざまにあなたに魔法をかけた。「ノープロブレム」", "A priest comes up to you and casts a spell on you. \"No problem.\"")
-		chatList 1, lang("ありがとう", "Thanks.")
+		buff = lang3("突然、向かいからやって来た一人の神官が、すれ違いざまにあなたに魔法をかけた。「ノープロブレム」", "A priest comes up to you and casts a spell on you. \"No problem.\"", "突然，迎面走来的一位神官在擦肩而过时对你施了魔法。「没问题」")
+		chatList 1, lang3("ありがとう", "Thanks.", "谢谢")
 		gosub *re_select
 		goto *random_eventProc_SWEND1
 	}
@@ -2948,41 +2948,41 @@
 		_switch_sw = 0
 		txtef COLOR_ORANGE
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) += 7
-		txt lang("多めにインスピレーションを得た（現在" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "）", "You gained a good amount of inspiration for publishing. [Currently:" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "]")
+		txt lang(localText("多めにインスピレーションを得た（現在", "获得了较多灵感（当前") + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "）", "You gained a good amount of inspiration for publishing. [Currently:" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "]")
 		txtef COLOR_LIGHT_GREEN
 		gdata(GDATA_TRAVEL_DISTANCE) += 7
-		txt lang("多めに旅経験を得た（現在" + gdata(GDATA_TRAVEL_DISTANCE) + "）", "You gained a good amount of travel experience. [Currently:" + gdata(GDATA_TRAVEL_DISTANCE) + "]")
+		txt lang(localText("多めに旅経験を得た（現在", "获得了较多旅经验（当前") + gdata(GDATA_TRAVEL_DISTANCE) + "）", "You gained a good amount of travel experience. [Currently:" + gdata(GDATA_TRAVEL_DISTANCE) + "]")
 		if ( gdata(GDATA_AREA) == AREA_OCEAN ) {
 			kaiwa = rnd(10)
 			if ( kaiwa == 0 ) {
-				hito = lang("水夫", "sailor")
+				hito = lang3("水夫", "sailor", "水手")
 			}
 			if ( kaiwa == 1 ) {
-				hito = lang("船長", "captain")
+				hito = lang3("船長", "captain", "船长")
 			}
 			if ( kaiwa == 2 ) {
 				hito = lang("海水浴客", "swimmer")
 			}
 			if ( kaiwa == 3 ) {
-				hito = lang("街の子供", "town child")
+				hito = lang3("街の子供", "town child", "街头小孩")
 			}
 			if ( kaiwa == 4 ) {
-				hito = lang("観光客", "tourist")
+				hito = lang3("観光客", "tourist", "观光客")
 			}
 			if ( kaiwa == 5 ) {
-				hito = lang("海賊", "pirate")
+				hito = lang3("海賊", "pirate", "海盗")
 			}
 			if ( kaiwa == 6 ) {
 				hito = lang("老人", "old person")
 			}
 			if ( kaiwa == 7 ) {
-				hito = lang("敗残兵", "fallen soldier")
+				hito = lang3("敗残兵", "fallen soldier", "残兵")
 			}
 			if ( kaiwa == 8 ) {
-				hito = lang("荒くれ海賊", "rough pirate")
+				hito = lang3("荒くれ海賊", "rough pirate", "粗野海盗")
 			}
 			if ( kaiwa == 9 ) {
-				hito = lang("海賊銃士", "pirate musketeer")
+				hito = lang3("海賊銃士", "pirate musketeer", "海盗枪手")
 			}
 		}
 		else {
@@ -2995,28 +2995,28 @@
 					hito = lang("学者", "scholar")
 				}
 				if ( kaiwa == 2 ) {
-					hito = lang("丘の子", "hill child")
+					hito = lang3("丘の子", "hill child", "山丘之子")
 				}
 				if ( kaiwa == 3 ) {
-					hito = lang("アルケー", "arkhai")
+					hito = lang3("アルケー", "arkhai", "权天使")
 				}
 				if ( kaiwa == 4 ) {
-					hito = lang("傭兵戦士", "mercenary warrior")
+					hito = lang3("傭兵戦士", "mercenary warrior", "佣兵战士")
 				}
 				if ( kaiwa == 5 ) {
-					hito = lang("傭兵射手", "mercenary archer")
+					hito = lang3("傭兵射手", "mercenary archer", "佣兵射手")
 				}
 				if ( kaiwa == 6 ) {
-					hito = lang("傭兵魔術士", "mercenary wizard")
+					hito = lang3("傭兵魔術士", "mercenary wizard", "佣兵魔道士")
 				}
 				if ( kaiwa == 7 ) {
-					hito = lang("盗賊団の用心棒", "rogue warrior")
+					hito = lang3("盗賊団の用心棒", "rogue warrior", "盗贼团的保镖")
 				}
 				if ( kaiwa == 8 ) {
-					hito = lang("盗賊団の殺し屋", "rogue archer")
+					hito = lang3("盗賊団の殺し屋", "rogue archer", "盗贼团的杀手")
 				}
 				if ( kaiwa == 9 ) {
-					hito = lang("盗賊団の術士", "rogue wizard")
+					hito = lang3("盗賊団の術士", "rogue wizard", "盗贼团的术士")
 				}
 			}
 			else {
@@ -3025,556 +3025,556 @@
 					hito = lang("市民", "citizen")
 				}
 				if ( kaiwa == 1 ) {
-					hito = lang("貴族", "noble")
+					hito = lang3("貴族", "noble", "贵族")
 				}
 				if ( kaiwa == 2 ) {
-					hito = lang("街の子供", "town child")
+					hito = lang3("街の子供", "town child", "街头小孩")
 				}
 				if ( kaiwa == 3 ) {
-					hito = lang("パンク", "punk")
+					hito = lang3("パンク", "punk", "朋克")
 				}
 				if ( kaiwa == 4 ) {
-					hito = lang("傭兵", "mercenary")
+					hito = lang3("傭兵", "mercenary", "佣兵")
 				}
 				if ( kaiwa == 5 ) {
-					hito = lang("乞食", "beggar")
+					hito = lang3("乞食", "beggar", "乞丐")
 				}
 				if ( kaiwa == 6 ) {
 					hito = lang("老人", "old person")
 				}
 				if ( kaiwa == 7 ) {
-					hito = lang("敗残兵", "fallen soldier")
+					hito = lang3("敗残兵", "fallen soldier", "残兵")
 				}
 				if ( kaiwa == 8 ) {
-					hito = lang("農夫", "farmer")
+					hito = lang3("農夫", "farmer", "农夫")
 				}
 				if ( kaiwa == 9 ) {
-					hito = lang("鉱夫", "miner")
+					hito = lang3("鉱夫", "miner", "矿工")
 				}
 				if ( kaiwa == 10 ) {
-					hito = lang("清掃員", "cleaner")
+					hito = lang3("清掃員", "cleaner", "清洁工")
 				}
 				if ( kaiwa == 11 ) {
-					hito = lang("ならずもの", "rogue")
+					hito = lang3("ならずもの", "rogue", "混混")
 				}
 				if ( kaiwa == 12 ) {
-					hito = lang("娼婦", "prostitue")
+					hito = lang3("娼婦", "prostitue", "娼妇")
 				}
 				if ( kaiwa == 13 ) {
-					hito = lang("芸術家", "artist")
+					hito = lang3("芸術家", "artist", "艺术家")
 				}
 				if ( kaiwa == 14 ) {
-					hito = lang("ガード", "guard")
+					hito = lang3("ガード", "guard", "守卫")
 				}
 				if ( kaiwa == 15 ) {
-					hito = lang("温泉マニア", "citizen")
+					hito = lang3("温泉マニア", "citizen", "温泉狂")
 				}
 				if ( kaiwa == 16 ) {
-					hito = lang("情報屋", "informer")
+					hito = lang3("情報屋", "informer", "情报商")
 				}
 				if ( kaiwa == 17 ) {
-					hito = lang("吟遊詩人", "bard")
+					hito = lang3("吟遊詩人", "bard", "吟游诗人")
 				}
 				if ( kaiwa == 18 ) {
-					hito = lang("観光客", "tourist")
+					hito = lang3("観光客", "tourist", "观光客")
 				}
 				if ( kaiwa == 19 ) {
-					hito = lang("セールスマン", "sales person")
+					hito = lang3("セールスマン", "sales person", "推销员")
 				}
 			}
 		}
 		if ( gdata(GDATA_AREA) == AREA_OCEAN ) {
 			kaiwa = rnd(8)
 			if ( kaiwa == 0 ) {
-				mon = lang("ナイトメアシャーク", "nightmare shark")
+				mon = lang3("ナイトメアシャーク", "nightmare shark", "梦魇鲨")
 			}
 			if ( kaiwa == 1 ) {
-				mon = lang("クラーゲン", "jellyfish kraken")
+				mon = lang3("クラーゲン", "jellyfish kraken", "克拉肯")
 			}
 			if ( kaiwa == 2 ) {
-				mon = lang("ガンマンボウ", "gunfish")
+				mon = lang3("ガンマンボウ", "gunfish", "枪曼波")
 			}
 			if ( kaiwa == 3 ) {
-				mon = lang("タカトビウオ", "flight fish")
+				mon = lang3("タカトビウオ", "flight fish", "高飞鱼")
 			}
 			if ( kaiwa == 4 ) {
-				mon = lang("イトマキシビレエイ", "manta rayarn")
+				mon = lang3("イトマキシビレエイ", "manta rayarn", "卷纸电鳐")
 			}
 			if ( kaiwa == 5 ) {
-				mon = lang("煽りイカ", "provocasquid")
+				mon = lang3("煽りイカ", "provocasquid", "挑衅乌贼")
 			}
 			if ( kaiwa == 6 ) {
-				mon = lang("ドルフィンソルジャー", "dolphin soldier")
+				mon = lang3("ドルフィンソルジャー", "dolphin soldier", "海豚士兵")
 			}
 			if ( kaiwa == 7 ) {
-				mon = lang("ドスケベイソギンチャク", "dosukebe sea anemone")
+				mon = lang3("ドスケベイソギンチャク", "dosukebe sea anemone", "超色情海葵")
 			}
 		}
 		else {
 			kaiwa = rnd(35)
 			if ( kaiwa == 0 ) {
-				mon = lang("かたつむり", "snail")
+				mon = lang3("かたつむり", "snail", "蜗牛")
 			}
 			if ( kaiwa == 1 ) {
-				mon = lang("やどかり", "hermit crab")
+				mon = lang3("やどかり", "hermit crab", "寄居蟹")
 			}
 			if ( kaiwa == 2 ) {
-				mon = lang("コウモリ", "bat")
+				mon = lang3("コウモリ", "bat", "蝙蝠")
 			}
 			if ( kaiwa == 3 ) {
-				mon = lang("うりぼう", "child boar")
+				mon = lang3("うりぼう", "child boar", "瓜坊")
 			}
 			if ( kaiwa == 4 ) {
-				mon = lang("野うさぎ", "rabbit")
+				mon = lang3("野うさぎ", "rabbit", "野兔")
 			}
 			if ( kaiwa == 5 ) {
 				mon = lang("羊", "wild sheep")
 			}
 			if ( kaiwa == 6 ) {
-				mon = lang("飛び蛙", "flying frog")
+				mon = lang3("飛び蛙", "flying frog", "跳蛙")
 			}
 			if ( kaiwa == 7 ) {
-				mon = lang("猟犬", "hound")
+				mon = lang3("猟犬", "hound", "猎犬")
 			}
 			if ( kaiwa == 8 ) {
-				mon = lang("巨大リス", "giant squirrel")
+				mon = lang3("巨大リス", "giant squirrel", "巨大松鼠")
 			}
 			if ( kaiwa == 9 ) {
-				mon = lang("殺人リス", "killer squirrel")
+				mon = lang3("殺人リス", "killer squirrel", "杀人松鼠")
 			}
 			if ( kaiwa == 10 ) {
-				mon = lang("コブラ", "cobra")
+				mon = lang3("コブラ", "cobra", "眼镜蛇")
 			}
 			if ( kaiwa == 11 ) {
-				mon = lang("サソリ", "scorpion")
+				mon = lang3("サソリ", "scorpion", "蝎子")
 			}
 			if ( kaiwa == 12 ) {
-				mon = lang("まだら蜘蛛", "spider")
+				mon = lang3("まだら蜘蛛", "spider", "斑纹蜘蛛")
 			}
 			if ( kaiwa == 13 ) {
 				mon = lang("猫", "cat")
 			}
 			if ( kaiwa == 14 ) {
-				mon = lang("犬", "dog")
+				mon = lang3("犬", "dog", "狗")
 			}
 			if ( kaiwa == 15 ) {
-				mon = lang("ネズミ", "rat")
+				mon = lang3("ネズミ", "rat", "老鼠")
 			}
 			if ( kaiwa == 16 ) {
-				mon = lang("鶏", "chicken")
+				mon = lang3("鶏", "chicken", "鸡")
 			}
 			if ( kaiwa == 17 ) {
-				mon = lang("野生馬", "wild horse")
+				mon = lang3("野生馬", "wild horse", "野马")
 			}
 			if ( kaiwa == 18 ) {
-				mon = lang("ごろつき", "gangster")
+				mon = lang3("ごろつき", "gangster", "小混混")
 			}
 			if ( kaiwa == 19 ) {
 				mon = lang("牧羊犬", "sheepdog")
 			}
 			if ( kaiwa == 20 ) {
-				mon = lang("プチ", "putit")
+				mon = lang3("プチ", "putit", "普奇")
 			}
 			if ( kaiwa == 21 ) {
-				mon = lang("ベスプチ", "red putit")
+				mon = lang3("ベスプチ", "red putit", "贝斯普奇")
 			}
 			if ( kaiwa == 22 ) {
-				mon = lang("コボルト", "kobold")
+				mon = lang3("コボルト", "kobold", "狗头人")
 			}
 			if ( kaiwa == 23 ) {
-				mon = lang("イーク", "yeek")
+				mon = lang3("イーク", "yeek", "伊克")
 			}
 			if ( kaiwa == 24 ) {
-				mon = lang("オーク", "orc")
+				mon = lang3("オーク", "orc", "兽人")
 			}
 			if ( kaiwa == 25 ) {
-				mon = lang("マンドレイク", "mandrake")
+				mon = lang3("マンドレイク", "mandrake", "曼德拉草")
 			}
 			if ( kaiwa == 26 ) {
-				mon = lang("かぶと虫", "beetle")
+				mon = lang3("かぶと虫", "beetle", "独角仙")
 			}
 			if ( kaiwa == 27 ) {
-				mon = lang("餓鬼", "hungry demon")
+				mon = lang3("餓鬼", "hungry demon", "饿鬼")
 			}
 			if ( kaiwa == 28 ) {
-				mon = lang("フローティングアイ", "floating eye")
+				mon = lang3("フローティングアイ", "floating eye", "浮游眼")
 			}
 			if ( kaiwa == 29 ) {
-				mon = lang("亡霊", "ghost")
+				mon = lang3("亡霊", "ghost", "亡灵")
 			}
 			if ( kaiwa == 30 ) {
-				mon = lang("ゴブリン", "goblin")
+				mon = lang3("ゴブリン", "goblin", "哥布林")
 			}
 			if ( kaiwa == 31 ) {
-				mon = lang("ブラウンベア", "brown bear")
+				mon = lang3("ブラウンベア", "brown bear", "棕熊")
 			}
 			if ( kaiwa == 32 ) {
-				mon = lang("大道芸人", "public performer")
+				mon = lang3("大道芸人", "public performer", "街头艺人")
 			}
 			if ( kaiwa == 33 ) {
-				mon = lang("ハリねずみ", "hedgehog")
+				mon = lang3("ハリねずみ", "hedgehog", "刺猬鼠")
 			}
 			if ( kaiwa == 34 ) {
-				mon = lang("ゴールドベル", "gold bell")
+				mon = lang3("ゴールドベル", "gold bell", "黄金钟")
 			}
 		}
 		kaiwa = rnd(11)
 		if ( kaiwa == 0 ) {
-			nagara = lang("ガタガタ震えながら", "shaking with fear")
+			nagara = lang3("ガタガタ震えながら", "shaking with fear", "一边瑟瑟发抖")
 		}
 		if ( kaiwa == 1 ) {
-			nagara = lang("号泣しながら", "crying")
+			nagara = lang3("号泣しながら", "crying", "一边放声大哭")
 		}
 		if ( kaiwa == 2 ) {
-			nagara = lang("頭から血を噴き出しながら", "blood gushing from the head")
+			nagara = lang3("頭から血を噴き出しながら", "blood gushing from the head", "一边从头喷血")
 		}
 		if ( kaiwa == 3 ) {
-			nagara = lang("絶叫しながら", "screaming")
+			nagara = lang3("絶叫しながら", "screaming", "一边尖叫")
 		}
 		if ( kaiwa == 4 ) {
-			nagara = lang("必死に", "desperately")
+			nagara = lang3("必死に", "desperately", "拼命地")
 		}
 		if ( kaiwa == 5 ) {
-			nagara = lang("絶望した顔で", "with despair on the face")
+			nagara = lang3("絶望した顔で", "with despair on the face", "一脸绝望地")
 		}
 		if ( kaiwa == 6 ) {
-			nagara = lang("踊りながら", "dancing")
+			nagara = lang3("踊りながら", "dancing", "一边跳舞")
 		}
 		if ( kaiwa == 7 ) {
-			nagara = lang("鼻をほじりながら", "while picking their nose")
+			nagara = lang3("鼻をほじりながら", "while picking their nose", "一边挖鼻孔")
 		}
 		if ( kaiwa == 8 ) {
-			nagara = lang("尻をかきながら", "while scratching their buttocks")
+			nagara = lang3("尻をかきながら", "while scratching their buttocks", "一边挠屁股")
 		}
 		if ( kaiwa == 9 ) {
-			nagara = lang("鼻血を流しながら", "while having a nosebleed")
+			nagara = lang3("鼻血を流しながら", "while having a nosebleed", "一边流鼻血")
 		}
 		if ( kaiwa == 10 ) {
-			nagara = lang("七色に光りながら", "glimmering like a rainbow")
+			nagara = lang3("七色に光りながら", "glimmering like a rainbow", "一边闪着七色光")
 		}
 		kaiwa = rnd(19)
 		if ( kaiwa == 0 ) {
-			item = lang("クラムベリー", "crimberry")
+			item = lang3("クラムベリー", "crimberry", "克拉姆莓")
 		}
 		if ( kaiwa == 1 ) {
-			item = lang("栗", "chestnut")
+			item = lang3("栗", "chestnut", "栗子")
 		}
 		if ( kaiwa == 2 ) {
-			item = lang("動物の骨", "animal bone")
+			item = lang3("動物の骨", "animal bone", "动物骨头")
 		}
 		if ( kaiwa == 3 ) {
-			item = lang("魚の死骸", "dead fish")
+			item = lang3("魚の死骸", "dead fish", "鱼尸骸")
 		}
 		if ( kaiwa == 4 ) {
-			item = lang("頑丈なロープ", "tight rope")
+			item = lang3("頑丈なロープ", "tight rope", "结实的绳子")
 		}
 		if ( kaiwa == 5 ) {
-			item = lang("鉱石の欠片", "ore piece")
+			item = lang3("鉱石の欠片", "ore piece", "矿石碎片")
 		}
 		if ( kaiwa == 6 ) {
-			item = lang("薬草", "healthy leaf")
+			item = lang3("薬草", "healthy leaf", "药草")
 		}
 		if ( kaiwa == 7 ) {
-			item = lang("アピの実", "api nut")
+			item = lang3("アピの実", "api nut", "阿皮果")
 		}
 		if ( kaiwa == 8 ) {
 			item = lang("山菜", "edible wild plant")
 		}
 		if ( kaiwa == 9 ) {
-			item = lang("花で飾られた墓", "ornamented with flowers")
+			item = lang3("花で飾られた墓", "ornamented with flowers", "饰花墓碑")
 		}
 		if ( kaiwa == 10 ) {
-			item = lang("崩れた墓", "crumbled grave")
+			item = lang3("崩れた墓", "crumbled grave", "崩塌墓碑")
 		}
 		if ( kaiwa == 11 ) {
-			item = lang("風化した墓", "collapsed grave")
+			item = lang3("風化した墓", "collapsed grave", "风化墓碑")
 		}
 		if ( kaiwa == 12 ) {
-			item = lang("空のバスケット", "empty basket")
+			item = lang3("空のバスケット", "empty basket", "空篮子")
 		}
 		if ( kaiwa == 13 ) {
-			item = lang("骨", "bone fragment")
+			item = lang3("骨", "bone fragment", "骨头")
 		}
 		if ( kaiwa == 14 ) {
-			item = lang("折れた刃", "broken sword")
+			item = lang3("折れた刃", "broken sword", "折断的刀刃")
 		}
 		if ( kaiwa == 15 ) {
-			item = lang("割れたつぼ", "broken vase")
+			item = lang3("割れたつぼ", "broken vase", "破碎的壶")
 		}
 		if ( kaiwa == 16 ) {
-			item = lang("クズ", "garbage")
+			item = lang3("クズ", "garbage", "垃圾")
 		}
 		if ( kaiwa == 17 ) {
-			item = lang("クズ石", "junk stone")
+			item = lang3("クズ石", "junk stone", "废石")
 		}
 		if ( kaiwa == 18 ) {
 			item = lang("木片", "wood piece")
 		}
 		kaiwa = rnd(8)
 		if ( kaiwa == 0 ) {
-			tree = lang("モミの木", "fir tree")
+			tree = lang3("モミの木", "fir tree", "冷杉")
 		}
 		if ( kaiwa == 1 ) {
-			tree = lang("トネリコの木", "ash tree")
+			tree = lang3("トネリコの木", "ash tree", "梣树")
 		}
 		if ( kaiwa == 2 ) {
-			tree = lang("ヤシの木", "palm tree")
+			tree = lang3("ヤシの木", "palm tree", "椰子树")
 		}
 		if ( kaiwa == 3 ) {
-			tree = lang("ケヤキの木", "zelkova tree")
+			tree = lang3("ケヤキの木", "zelkova tree", "榉树")
 		}
 		if ( kaiwa == 4 ) {
-			tree = lang("枯れ木", "dead tree")
+			tree = lang3("枯れ木", "dead tree", "枯树")
 		}
 		if ( kaiwa == 5 ) {
-			tree = lang("果実の木", "fruits tree")
+			tree = lang3("果実の木", "fruits tree", "果树")
 		}
 		if ( kaiwa == 6 ) {
-			tree = lang("スギの木", "cedar tree")
+			tree = lang3("スギの木", "cedar tree", "杉树")
 		}
 		if ( kaiwa == 7 ) {
-			tree = lang("ブナの木", "beech tree")
+			tree = lang3("ブナの木", "beech tree", "山毛榉")
 		}
 		kaiwa = rnd(11)
 		if ( kaiwa == 0 ) {
-			drink = lang("コーラ", "cola")
+			drink = lang3("コーラ", "cola", "可乐")
 		}
 		if ( kaiwa == 1 ) {
 			drink = lang("麦茶", "mugi tea")
 		}
 		if ( kaiwa == 2 ) {
-			drink = lang("緑茶", "green tea")
+			drink = lang3("緑茶", "green tea", "绿茶")
 		}
 		if ( kaiwa == 3 ) {
-			drink = lang("揮発油", "gasoline")
+			drink = lang3("揮発油", "gasoline", "挥发油")
 		}
 		if ( kaiwa == 4 ) {
-			drink = lang("食塩水", "salt solution")
+			drink = lang3("食塩水", "salt solution", "盐水")
 		}
 		if ( kaiwa == 5 ) {
-			drink = lang("媚薬", "love potion")
+			drink = lang3("媚薬", "love potion", "媚药")
 		}
 		if ( kaiwa == 6 ) {
-			drink = lang("乳", "milk")
+			drink = lang3("乳", "milk", "奶")
 		}
 		if ( kaiwa == 7 ) {
-			drink = lang("ビア", "beer")
+			drink = lang3("ビア", "beer", "啤酒")
 		}
 		if ( kaiwa == 8 ) {
-			drink = lang("ウィスキー", "whisky")
+			drink = lang3("ウィスキー", "whisky", "威士忌")
 		}
 		if ( kaiwa == 9 ) {
-			drink = lang("クリムエール", "crim ale")
+			drink = lang3("クリムエール", "crim ale", "克里姆艾尔")
 		}
 		if ( kaiwa == 10 ) {
-			drink = lang("汚水", "dirty water")
+			drink = lang3("汚水", "dirty water", "污水")
 		}
 		kaiwa = rnd(14)
 		if ( kaiwa == 0 ) {
-			tori = lang("グリーンドラゴン", "green dragon")
+			tori = lang3("グリーンドラゴン", "green dragon", "绿龙")
 		}
 		if ( kaiwa == 1 ) {
-			tori = lang("レッドドラゴン", "red dragon")
+			tori = lang3("レッドドラゴン", "red dragon", "红龙")
 		}
 		if ( kaiwa == 2 ) {
-			tori = lang("ホワイトドラゴン", "white dragon")
+			tori = lang3("ホワイトドラゴン", "white dragon", "白龙")
 		}
 		if ( kaiwa == 3 ) {
-			tori = lang("エレキドラゴン", "elec dragon")
+			tori = lang3("エレキドラゴン", "elec dragon", "电龙")
 		}
 		if ( kaiwa == 4 ) {
-			tori = lang("冥界ドラゴン", "nether dragon")
+			tori = lang3("冥界ドラゴン", "nether dragon", "冥界龙")
 		}
 		if ( kaiwa == 5 ) {
-			tori = lang("カオスドラゴン", "chaos dragon")
+			tori = lang3("カオスドラゴン", "chaos dragon", "混沌龙")
 		}
 		if ( kaiwa == 6 ) {
-			tori = lang("ハシビロコウさん", "shoebill")
+			tori = lang3("ハシビロコウさん", "shoebill", "鲸头鹳先生")
 		}
 		if ( kaiwa == 7 ) {
-			tori = lang("ストライクイーグル", "strike eagle")
+			tori = lang3("ストライクイーグル", "strike eagle", "强袭之鹫")
 		}
 		if ( kaiwa == 8 ) {
-			tori = lang("ハーピー", "harpy")
+			tori = lang3("ハーピー", "harpy", "哈比")
 		}
 		if ( kaiwa == 9 ) {
-			tori = lang("弓矢ガモ", "arrow duck")
+			tori = lang3("弓矢ガモ", "arrow duck", "过去曾被人类用弓箭射中，孩子被杀，自己也遭箭矢贯穿身受重伤。为复仇学会了弓箭之术，四处杀戮人类。身边带着的是模仿孩子的人偶。")
 		}
 		if ( kaiwa == 10 ) {
-			tori = lang("邪エナガ", "yokoshima enaga")
+			tori = lang3("邪エナガ", "yokoshima enaga", "外表可爱，本性却纯属邪恶，别名雪之妖怪。以可爱让猎物松懈后将其惨杀，钻进体内贪食最爱的肥肉。动歪脑筋时会有歪头的习惯。不过很可爱。")
 		}
 		if ( kaiwa == 11 ) {
-			tori = lang("ワイバーン", "wyvern")
+			tori = lang3("ワイバーン", "wyvern", "飞龙")
 		}
 		if ( kaiwa == 12 ) {
-			tori = lang("ブラックグリフォン", "black gryffon")
+			tori = lang3("ブラックグリフォン", "black gryffon", "黑狮鹫")
 		}
 		if ( kaiwa == 13 ) {
 			tori = lang("朱雀", "suzaku")
 		}
 		kaiwa = rnd(12)
 		if ( kaiwa == 0 ) {
-			donna = lang("変な髪形の", "strange hairstyled")
+			donna = lang3("変な髪形の", "strange hairstyled", "发型奇怪的")
 		}
 		if ( kaiwa == 1 ) {
-			donna = lang("様子のおかしい", "suspicious")
+			donna = lang3("様子のおかしい", "suspicious", "样子异常的")
 		}
 		if ( kaiwa == 2 ) {
-			donna = lang("瀕死の", "dying")
+			donna = lang3("瀕死の", "dying", "濒死的")
 		}
 		if ( kaiwa == 3 ) {
-			donna = lang("傷だらけの", "wounded")
+			donna = lang3("傷だらけの", "wounded", "伤痕累累的")
 		}
 		if ( kaiwa == 4 ) {
-			donna = lang("血まみれの", "bloody")
+			donna = lang3("血まみれの", "bloody", "浑身是血的")
 		}
 		if ( kaiwa == 5 ) {
-			donna = lang("美しい", "beautiful")
+			donna = lang3("美しい", "beautiful", "美丽")
 		}
 		if ( kaiwa == 6 ) {
-			donna = lang("顔面蒼白の", "pale-faced")
+			donna = lang3("顔面蒼白の", "pale-faced", "面色苍白的")
 		}
 		if ( kaiwa == 7 ) {
-			donna = lang("矢の刺さった", "arrows stucked")
+			donna = lang3("矢の刺さった", "arrows stucked", "中箭的")
 		}
 		if ( kaiwa == 8 ) {
-			donna = lang("鼻水を垂らした", "runny nosed")
+			donna = lang3("鼻水を垂らした", "runny nosed", "流着鼻涕的")
 		}
 		if ( kaiwa == 9 ) {
-			donna = lang("痩せこけた", "skinny")
+			donna = lang3("痩せこけた", "skinny", "瘦骨嶙峋的")
 		}
 		if ( kaiwa == 10 ) {
-			donna = lang("疲れきった", "tired")
+			donna = lang3("疲れきった", "tired", "筋疲力尽的")
 		}
 		if ( kaiwa == 11 ) {
-			donna = lang("もう死んでいる", "dead")
+			donna = lang3("もう死んでいる", "dead", "已经死了的")
 		}
 		if ( gdata(GDATA_AREA) == AREA_OCEAN ) {
-			s = lang("海の波間に", "Between the waves")
+			s = lang3("海の波間に", "Between the waves", "在海浪间")
 			file = "bg_re25"
 		}
 		else {
-			s = lang("旅の途中で", "Adventure Days")
+			s = lang3("旅の途中で", "Adventure Days", "旅途中")
 			file = "bg_re13"
 		}
 		if ( gdata(GDATA_AREA) == AREA_OCEAN ) {
 			kaiwa = rnd(12)
 			if ( kaiwa == 0 ) {
-				buff = lang("イルカの群れが" + donna + "" + hito + "を投げ飛ばして遊んでいるのを見かけた…。", "You saw a group of dolphins tossing a " + donna + " " + hito + " back and forth for fun...")
+				buff = lang(localText("イルカの群れが", "看到一群海豚把") + donna + "" + hito + localText("を投げ飛ばして遊んでいるのを見かけた…。", "抛来抛去玩耍……。"), "You saw a group of dolphins tossing a " + donna + " " + hito + " back and forth for fun...")
 			}
 			if ( kaiwa == 1 ) {
-				buff = lang("暴れる" + mon + "に" + hito + "がかぶりついているのを見かけた…。", "You saw an enraged " + mon + " with a " + hito + " latched onto it's teeth...")
+				buff = lang(localText("暴れる", "乱动的") + mon + localText("に", "对") + hito + localText("がかぶりついているのを見かけた…。", "看到被咬住了……。"), "You saw an enraged " + mon + " with a " + hito + " latched onto it's teeth...")
 			}
 			if ( kaiwa == 2 ) {
-				buff = lang("海面から" + hito + "の脚だけが突き出ているのを" + tori + "が二度見しているのを見かけた…。", "You saw a " + tori + " looking back in disbelief at a " + hito + " with only its leg protruding from the water...")
+				buff = lang(localText("海面から", "海面上只有") + hito + localText("の脚だけが突き出ているのを", "的腿伸出来，") + tori + localText("が二度見しているのを見かけた…。", "看了两眼……。"), "You saw a " + tori + " looking back in disbelief at a " + hito + " with only its leg protruding from the water...")
 			}
 			if ( kaiwa == 3 ) {
-				buff = lang("頭に" + hito + "が刺さったクジラが" + nagara + "潮を吹いているのを見かけた…。", "You saw a whale with a " + hito + " stuck on its head blowing, " + nagara + " into the tide...")
+				buff = lang(localText("頭に", "看到头上插着") + hito + localText("が刺さったクジラが", "的鲸鱼在") + nagara + localText("潮を吹いているのを見かけた…。", "喷水……。"), "You saw a whale with a " + hito + " stuck on its head blowing, " + nagara + " into the tide...")
 			}
 			if ( kaiwa == 4 ) {
-				buff = lang("フグをくわえた" + mon + "が" + hito + "にウザがらみしているのを見かけた…。", "You saw a puffer fish-clutching " + mon + " harassing a " + hito + "...")
+				buff = lang(localText("フグをくわえた", "叼着河豚") + mon + localText("が", "被") + hito + localText("にウザがらみしているのを見かけた…。", "被纠缠骚扰的情景……"), "You saw a puffer fish-clutching " + mon + " harassing a " + hito + "...")
 			}
 			if ( kaiwa == 5 ) {
-				buff = lang("" + mon + "にまたがった" + hito + "が剣を振り回しているのを見かけた…。", "You saw a " + hito + " riding a " + mon + ", frantically waving a sword around...")
+				buff = lang("" + mon + localText("にまたがった", "骑上了") + hito + localText("が剣を振り回しているのを見かけた…。", "挥舞着剑的情景……"), "You saw a " + hito + " riding a " + mon + ", frantically waving a sword around...")
 			}
 			if ( kaiwa == 6 ) {
-				buff = lang("" + nagara + "イルカにまたがろうとした" + hito + "が尾で股間を強打されているのを見かけた…。", "You saw a " + hito + " trying to mount a dolphin, " + nagara + ", but having their crotch violently whipped by its tail...")
+				buff = lang("" + nagara + localText("イルカにまたがろうとした", "试图骑上海豚") + hito + localText("が尾で股間を強打されているのを見かけた…。", "被尾巴猛击裆部的情景……"), "You saw a " + hito + " trying to mount a dolphin, " + nagara + ", but having their crotch violently whipped by its tail...")
 			}
 			if ( kaiwa == 7 ) {
-				buff = lang("" + hito + "がよく分からない団体と一緒に" + nagara + "サメを殴っているのを見かけた…。", "You saw a " + hito + " punching a shark, " + nagara + ", with some unclear group...")
+				buff = lang("" + hito + localText("がよく分からない団体と一緒に", "和不明团体一起") + nagara + localText("サメを殴っているのを見かけた…。", "殴打鲨鱼的情景……"), "You saw a " + hito + " punching a shark, " + nagara + ", with some unclear group...")
 			}
 			if ( kaiwa == 8 ) {
-				buff = lang("ラッコから貝を奪おうとした" + hito + "が石で殴られているのを見かけた…。", "You saw an otter hitting a greedy " + hito + "with a rock as they tried to steal a shell...")
+				buff = lang(localText("ラッコから貝を奪おうとした", "试图从海獭那里抢贝壳") + hito + localText("が石で殴られているのを見かけた…。", "被石头砸的情景……"), "You saw an otter hitting a greedy " + hito + "with a rock as they tried to steal a shell...")
 			}
 			if ( kaiwa == 9 ) {
-				buff = lang("海面を走っていたニンジャが浮上してきた" + mon + "につまづいて沈んでいくのを見かけた…。", "You saw a ninja running on water trip over a surfacing " + mon + " and sink into the sea...")
+				buff = lang(localText("海面を走っていたニンジャが浮上してきた", "在海面奔跑的忍者浮了上来") + mon + localText("につまづいて沈んでいくのを見かけた…。", "绊倒后沉了下去的情景……"), "You saw a ninja running on water trip over a surfacing " + mon + " and sink into the sea...")
 			}
 			if ( kaiwa == 10 ) {
-				buff = lang("ジャンプした" + mon + "が飛んでいた" + tori + "を撃墜するのを見かけた…。", "You witnessed a " + hito + " jumping up and shooting down a flying " + tori + "...")
+				buff = lang(localText("ジャンプした", "跳了起来") + mon + localText("が飛んでいた", "飞在空中") + tori + localText("を撃墜するのを見かけた…。", "被击落的情景……"), "You witnessed a " + hito + " jumping up and shooting down a flying " + tori + "...")
 			}
 			if ( kaiwa == 11 ) {
-				buff = lang("" + donna + "" + hito + "が白い手に引きずり込まれて海中に消えていくのが見えた…。", "You saw a " + donna + " " + hito + " being dragged into the sea by a pale hand...")
+				buff = lang("" + donna + "" + hito + localText("が白い手に引きずり込まれて海中に消えていくのが見えた…。", "被白手拖入海中消失不见……"), "You saw a " + donna + " " + hito + " being dragged into the sea by a pale hand...")
 			}
 		}
 		else {
 			kaiwa = rnd(19)
 			if ( kaiwa == 0 ) {
-				buff = lang("道端で、" + hito + "が" + mon + "に" + nagara + "命乞いをしているのを見かけた…。", "You saw a pleading " + hito + ", begging a " + mon + ", " + nagara + ", for mercy...")
+				buff = lang(localText("道端で、", "在路边，") + hito + localText("が", "被") + mon + localText("に", "对") + nagara + localText("命乞いをしているのを見かけた…。", "求饶的情景……"), "You saw a pleading " + hito + ", begging a " + mon + ", " + nagara + ", for mercy...")
 			}
 			if ( kaiwa == 1 ) {
-				buff = lang("こっそり" + item + "を盗もうとした" + hito + "を、" + mon + "が通報しているのを見かけた…。", "You saw a " + mon + " reporting a sneakily stealing " + hito + ", trying to plifer a " + item + "..")
+				buff = lang(localText("こっそり", "偷偷") + item + localText("を盗もうとした", "试图偷走") + hito + localText("を、", "，") + mon + localText("が通報しているのを見かけた…。", "正在举报的情景……"), "You saw a " + mon + " reporting a sneakily stealing " + hito + ", trying to plifer a " + item + "..")
 			}
 			if ( kaiwa == 2 ) {
-				buff = lang("" + hito + "が、" + nagara + "" + item + "を投げ捨てているのを見かけた…。", "You saw " + hito + " throw away a " + tori + ", " + nagara + "...")
+				buff = lang("" + hito + localText("が、", "，") + nagara + "" + item + localText("を投げ捨てているのを見かけた…。", "扔掉的情景……"), "You saw " + hito + " throw away a " + tori + ", " + nagara + "...")
 			}
 			if ( kaiwa == 3 ) {
-				buff = lang("" + mon + "がなぜか" + item + "に向かって" + nagara + "威嚇しているのを見かけた…。", "You saw a " + mon + ", " + nagara + ", trying to intimidate " + item + " for some reason...")
+				buff = lang("" + mon + localText("がなぜか", "不知为何") + item + localText("に向かって", "朝着") + nagara + localText("威嚇しているのを見かけた…。", "看到它在威吓……"), "You saw a " + mon + ", " + nagara + ", trying to intimidate " + item + " for some reason...")
 			}
 			if ( kaiwa == 4 ) {
-				buff = lang("" + mon + "と" + hito + "が" + drink + "を飲みながら一緒に踊っているのを見かけた…。", "You saw " + mon + " and " + hito + " drinking " + drink + " and dancing together...")
+				buff = lang("" + mon + localText("と", "与") + hito + localText("が", "被") + drink + localText("を飲みながら一緒に踊っているのを見かけた…。", "看到它一边喝一边跳舞……"), "You saw " + mon + " and " + hito + " drinking " + drink + " and dancing together...")
 			}
 			if ( kaiwa == 5 ) {
-				buff = lang("" + donna + "" + hito + "が" + tree + "にしがみついてセミの鳴きまねをしているのを見かけた…。", "You saw a " + donna + " " + hito + " clinging to a " + tree + ", mimicking a cicada's noise...")
+				buff = lang("" + donna + "" + hito + localText("が", "被") + tree + localText("にしがみついてセミの鳴きまねをしているのを見かけた…。", "看到它紧贴着模仿蝉鸣……"), "You saw a " + donna + " " + hito + " clinging to a " + tree + ", mimicking a cicada's noise...")
 			}
 			if ( kaiwa == 6 ) {
-				buff = lang("" + donna + "" + hito + "が四つん這いで" + mon + "と一緒に雄たけびをあげているのを見かけた…。", "You saw a " + donna + " " + hito + " on all fours, roaring with " + mon + "...")
+				buff = lang("" + donna + "" + hito + localText("が四つん這いで", "四肢着地") + mon + localText("と一緒に雄たけびをあげているのを見かけた…。", "看到它和一起发出吼叫……"), "You saw a " + donna + " " + hito + " on all fours, roaring with " + mon + "...")
 			}
 			if ( kaiwa == 7 ) {
-				buff = lang("" + donna + "" + hito + "が" + nagara + "猛烈な勢いでスキップしているのを見かけた…。", "You witnessed a " + donna + " " + hito + ", " + nagara + ", frantically skipping with intense energy...")
+				buff = lang("" + donna + "" + hito + localText("が", "被") + nagara + localText("猛烈な勢いでスキップしているのを見かけた…。", "看到它以猛烈势头蹦跳……"), "You witnessed a " + donna + " " + hito + ", " + nagara + ", frantically skipping with intense energy...")
 			}
 			if ( kaiwa == 8 ) {
-				buff = lang("道端で" + drink + "を飲んでいた" + hito + "が突然光りだした後に、爆発四散するのを見かけた…。", "You saw a " + hito + " drinking " + drink + " on the sidewalk suddenly glow then explode into pieces...")
+				buff = lang(localText("道端で", "在路边") + drink + localText("を飲んでいた", "喝了") + hito + localText("が突然光りだした後に、爆発四散するのを見かけた…。", "看到它突然发光后爆炸四散……"), "You saw a " + hito + " drinking " + drink + " on the sidewalk suddenly glow then explode into pieces...")
 			}
 			if ( kaiwa == 9 ) {
-				buff = lang("" + mon + "が" + tree + "の上から" + hito + "に" + drink + "をかけられて騒いでいるのを見かけた…。", "Saw " + mon + " getting upset after being poured " + drink + " by a " + hito + " from a " + tree + "..")
+				buff = lang("" + mon + localText("が", "被") + tree + localText("の上から", "从上面") + hito + localText("に", "对") + drink + localText("をかけられて騒いでいるのを見かけた…。", "被泼了一身而闹腾……"), "Saw " + mon + " getting upset after being poured " + drink + " by a " + hito + " from a " + tree + "..")
 			}
 			if ( kaiwa == 10 ) {
-				buff = lang("" + donna + "" + hito + "たちが" + nagara + "あなたの前を横切っていくのを見かけた…。", "You saw a " + donna + " " + hito + ", " + nagara + ", trying to cross in front of you...")
+				buff = lang("" + donna + "" + hito + localText("たちが", "们") + nagara + localText("あなたの前を横切っていくのを見かけた…。", "看到它们从你面前横穿而过……"), "You saw a " + donna + " " + hito + ", " + nagara + ", trying to cross in front of you...")
 			}
 			if ( kaiwa == 11 ) {
-				buff = lang("" + donna + "" + hito + "が" + nagara + "地面にわりばしを植えているのを見かけた…。", "You saw " + donna + " " + hito + ", " + nagara + ", planting chopsticks in the ground...")
+				buff = lang("" + donna + "" + hito + localText("が", "被") + nagara + localText("地面にわりばしを植えているのを見かけた…。", "看到它把筷子插在地上……"), "You saw " + donna + " " + hito + ", " + nagara + ", planting chopsticks in the ground...")
 			}
 			if ( kaiwa == 12 ) {
-				buff = lang("" + donna + "" + hito + "が" + nagara + "人肉をむさぼり食っているのを見かけた…。", "You saw " + donna + " " + hito + ", " + nagara + ", devouring human flesh....")
+				buff = lang("" + donna + "" + hito + localText("が", "被") + nagara + localText("人肉をむさぼり食っているのを見かけた…。", "看到它贪婪地吃人肉……"), "You saw " + donna + " " + hito + ", " + nagara + ", devouring human flesh....")
 			}
 			if ( kaiwa == 13 ) {
-				buff = lang("寝そべった" + mon + "が" + nagara + "" + item + "に噛みついているのを見かけた…。", "You saw a " + mon + " lying down biting a " + item + ", " + nagara + "...")
+				buff = lang(localText("寝そべった", "趴着的") + mon + localText("が", "被") + nagara + "" + item + localText("に噛みついているのを見かけた…。", "看到它在咬……"), "You saw a " + mon + " lying down biting a " + item + ", " + nagara + "...")
 			}
 			if ( kaiwa == 14 ) {
-				buff = lang("骨をくわえた" + mon + "を骸骨戦士が必死に追いかけているのを見かけた…。", "You saw a skeleton warrior desperately chasing a " + mon + " with its bones in mouth...")
+				buff = lang(localText("骨をくわえた", "叼着骨头的") + mon + localText("を骸骨戦士が必死に追いかけているのを見かけた…。", "看到骷髅战士拼命追赶……"), "You saw a skeleton warrior desperately chasing a " + mon + " with its bones in mouth...")
 			}
 			if ( kaiwa == 15 ) {
-				buff = lang("" + hito + "が" + item + "を尻にはさみ、右手の指を鼻の穴に入れ、左手でボクシングをしているのを見かけた…。", "You saw a " + hito + " with " + item + " between buttocks, the fingers of right hand in nostrils, and boxing with left hand...")
+				buff = lang("" + hito + localText("が", "被") + item + localText("を尻にはさみ、右手の指を鼻の穴に入れ、左手でボクシングをしているのを見かけた…。", "屁股夹着，右手手指插鼻孔，左手打拳击……"), "You saw a " + hito + " with " + item + " between buttocks, the fingers of right hand in nostrils, and boxing with left hand...")
 			}
 			if ( kaiwa == 16 ) {
-				buff = lang("" + hito + "が全裸で自分の尻を両手でバンバン叩きながら白目をむき、" + nagara + "昇降運動しているのを見かけた…。", "You saw a " + hito + ", completely naked, eyes rolling back, banging on own buttocks with both hands, " + nagara + ", going up and down...")
+				buff = lang("" + hito + localText("が全裸で自分の尻を両手でバンバン叩きながら白目をむき、", "看到它全裸双手拍打自己屁股翻白眼，") + nagara + localText("昇降運動しているのを見かけた…。", "看到它在做升降运动……"), "You saw a " + hito + ", completely naked, eyes rolling back, banging on own buttocks with both hands, " + nagara + ", going up and down...")
 			}
 			if ( kaiwa == 17 ) {
-				buff = lang("" + hito + "が" + mon + "のモノマネの練習をしているのを見かけた…かなりクオリティが高い。", "You saw a " + hito + " practicing their imitation of " + mon + "... and the authenticity is pretty good.")
+				buff = lang("" + hito + localText("が", "被") + mon + localText("のモノマネの練習をしているのを見かけた…かなりクオリティが高い。", "看到它在练习模仿……水平相当高。"), "You saw a " + hito + " practicing their imitation of " + mon + "... and the authenticity is pretty good.")
 			}
 			if ( kaiwa == 18 ) {
-				buff = lang("頭にパンティーをかぶった" + donna + "" + hito + "がガードに連行されているのを見かけた…。", "You saw a " + donna + " " + hito + " with panties on their head, being taken away by guards...")
+				buff = lang(localText("頭にパンティーをかぶった", "头上套着内裤的") + donna + "" + hito + localText("がガードに連行されているのを見かけた…。", "看到被警卫带走了…。"), "You saw a " + donna + " " + hito + " with panties on their head, being taken away by guards...")
 			}
 			if ( gdata(GDATA_AREA) == AREA_LOST_YLVA ) {
 				if ( kaiwa == 15 ) {
-					buff = lang("大陸の結界にぶつかった" + tori + "が弾かれて墜落していくのを見かけた…。", "You witnessed a " + tori + " bounce off the continental barrier of lost ylva and fall...")
+					buff = lang(localText("大陸の結界にぶつかった", "撞上了大陆的结界") + tori + localText("が弾かれて墜落していくのを見かけた…。", "看到被弹飞坠落了…。"), "You witnessed a " + tori + " bounce off the continental barrier of lost ylva and fall...")
 				}
 				if ( kaiwa == 16 ) {
-					buff = lang("" + donna + "" + hito + "が" + tori + "にわしづかみにされてどこかへ連れていかれるのを見かけた…。", "You saw a " + donna + " " + hito + " being forcefully grabbed by a " + tori + " and taken somewhere...")
+					buff = lang("" + donna + "" + hito + localText("が", "被") + tori + localText("にわしづかみにされてどこかへ連れていかれるのを見かけた…。", "看到被一把抓住带去了某处…。"), "You saw a " + donna + " " + hito + " being forcefully grabbed by a " + tori + " and taken somewhere...")
 				}
 				if ( kaiwa == 17 ) {
-					buff = lang("下半身が地面に埋まった" + hito + "を" + mon + "と" + tori + "がつついているのを見かけた…。", "You saw a " + mon + " and a " + tori + " poking a " + hito + " half-buried in the ground...")
+					buff = lang(localText("下半身が地面に埋まった", "下半身埋进了地面") + hito + localText("を", "把") + mon + localText("と", "与") + tori + localText("がつついているのを見かけた…。", "看到在啄食…。"), "You saw a " + mon + " and a " + tori + " poking a " + hito + " half-buried in the ground...")
 				}
 				if ( kaiwa == 18 ) {
-					buff = lang("" + tori + "にウンコ爆撃された" + hito + "が負傷しているのを見かけた…。", "You saw a " + hito + ", badly injured after being hit by a pile of " + tori + "'s meteoric shit...")
+					buff = lang("" + tori + localText("にウンコ爆撃された", "被大便轰炸了") + hito + localText("が負傷しているのを見かけた…。", "看到受伤了…。"), "You saw a " + hito + ", badly injured after being hit by a pile of " + tori + "'s meteoric shit...")
 				}
 			}
 		}
 		if ( gdata(GDATA_AREA) == AREA_OCEAN ) {
-			chatList 1, lang("海は広いな", "The sea is so wide.")
+			chatList 1, lang3("海は広いな", "The sea is so wide.", "大海真宽广")
 		}
 		else {
-			chatList 1, lang("関わらないでおこう", "I don't want to get involved.")
+			chatList 1, lang3("関わらないでおこう", "I don't want to get involved.", "还是别掺和了")
 		}
 		gosub *re_select
 		goto *random_eventProc_SWEND1
@@ -3586,14 +3586,14 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("荒れ狂う海", "Raging Sea")
+		s = lang3("荒れ狂う海", "Raging Sea", "狂暴的大海")
 		file = "bg_re22"
-		buff = lang("悲鳴のような轟音、身体をゆさぶる波の振動…まるで悪魔がもたらしたような突風の中であなたは呟いた。", "The sound of sky-shattering thunder and violent waves slam you... You mutter a faint curse under your breath.")
+		buff = lang3("悲鳴のような轟音、身体をゆさぶる波の振動…まるで悪魔がもたらしたような突風の中であなたは呟いた。", "The sound of sky-shattering thunder and violent waves slam you... You mutter a faint curse under your breath.", "如惨叫般的轰鸣、撼动身体的波浪震动……仿佛恶魔带来的狂风之中，你喃喃自语。")
 		if ( gdata(GDATA_WEATHER) != WEATHER_ETHER ) {
-			chatlist 1, lang("ひどい雷雨だ", "The hard rain descends upon us...")
+			chatlist 1, lang3("ひどい雷雨だ", "The hard rain descends upon us...", "猛烈的雷雨")
 		}
 		if ( gdata(GDATA_WEATHER) == WEATHER_ETHER ) {
-			chatlist 1, lang("エーテルの風だ", "The ether wind descends upon us...")
+			chatlist 1, lang3("エーテルの風だ", "The ether wind descends upon us...", "以太之风")
 		}
 		gosub *re_select
 		snd SOUNDLIST_BOLT1
@@ -3601,7 +3601,7 @@
 			cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)--
 			if ( cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER) <= CHARACTER_TIER_NONE ) {
 				txtef COLOR_RED
-				txt lang("波の重壁が何もかもを押しつぶし、あなたが祈る間もなく船は海にのまれていった。", "Then... without so much as a moment's warning, the hull and you are swept into the oceans.")
+				txt lang3("波の重壁が何もかもを押しつぶし、あなたが祈る間もなく船は海にのまれていった。", "Then... without so much as a moment's warning, the hull and you are swept into the oceans.", "重重波浪压碎了一切，你还没来得及祈祷，船便被大海吞没了。")
 				snd SOUNDLIST_CRUSH1
 				snd SOUNDLIST_CRUSH1
 				snd SOUNDLIST_CRUSH1
@@ -3629,11 +3629,11 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("大漁の予感", "Premonition of a big catch")
+		s = lang3("大漁の予感", "Premonition of a big catch", "丰收的预感")
 		file = "bg_re23"
-		buff = lang("魚群が見える…今なら魚が大量に獲れそうだ！", "You saw schools of fish... you can catch a lot of fish now!")
-		chatList 1, lang("漁を始める", "(Start fishing)")
-		chatList 2, lang("立ち去る", "(Leave)")
+		buff = lang3("魚群が見える…今なら魚が大量に獲れそうだ！", "You saw schools of fish... you can catch a lot of fish now!", "能看到鱼群……现在的话能捕到大量鱼！")
+		chatList 1, lang3("漁を始める", "(Start fishing)", "开始捕鱼")
+		chatList 2, lang3("立ち去る", "(Leave)", "离开")
 		chatesc = -1
 		gosub *re_select
 		msg_clear
@@ -3647,10 +3647,10 @@
 			kazu = rnd(6) + 8
 			if ( gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_FISHING_SHIP ) {
 				kazu = rnd(11) + 16
-				txt lang("あなたは漁船の網を使った。", "You used the net of fishing ship.")
+				txt lang3("あなたは漁船の網を使った。", "You used the net of fishing ship.", "你使用了渔船的渔网。")
 			}
 			txtef COLOR_GREEN
-			txt lang("あっという間に魚が" + kazu + "匹獲れたが、残りには逃げられてしまった。", "You caught " + kazu + " fishs in no time, but the rest of them got away.")
+			txt lang(localText("あっという間に魚が", "转眼间鱼") + kazu + localText("匹獲れたが、残りには逃げられてしまった。", "条到手，但其余的逃掉了。"), "You caught " + kazu + " fishs in no time, but the rest of them got away.")
 			if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) \ 100 == 11 ) {
 				if ( kaiwa == 0 ) {
 					flt
@@ -3722,14 +3722,14 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("謎の船影", "Shadow of a Ship")
+		s = lang3("謎の船影", "Shadow of a Ship", "神秘船影")
 		file = "bg_re24"
-		buff = lang("前方に船影を発見した。ここからでは何の船かよく分からない。", "You spot a ship's shadow ahead. You don't quite know what ship it is from here.")
-		chatList 1, lang("近づいてみる", "(Get closer)")
+		buff = lang3("前方に船影を発見した。ここからでは何の船かよく分からない。", "You spot a ship's shadow ahead. You don't quite know what ship it is from here.", "前方发现船影。距离太远，看不清是什么船。")
+		chatList 1, lang3("近づいてみる", "(Get closer)", "靠近看看")
 		if ( gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_PIRATE_SHIP | gdata(GDATA_FLAG_SHIP_TYPE) >= SHIP_WARSHIP ) {
-			chatList 2, lang("とりあえず先制攻撃", "(Strike first)")
+			chatList 2, lang3("とりあえず先制攻撃", "(Strike first)", "总之先发制人")
 		}
-		chatList 3, lang("立ち去る", "(Leave)")
+		chatList 3, lang3("立ち去る", "(Leave)", "离开")
 		chatesc = -1
 		gosub *re_select
 		msg_clear
@@ -3764,16 +3764,16 @@
 		if ( rtval == 2 ) {
 			snd SOUNDLIST_BALL1
 			if ( kaiwa == 0 ) {
-				txt lang("攻撃に驚き、船は慌てて逃げていった。", "Surprised by the attack, the ship fled in a panic.")
+				txt lang3("攻撃に驚き、船は慌てて逃げていった。", "Surprised by the attack, the ship fled in a panic.", "船被攻击惊吓，慌忙逃走了。")
 				goto *random_eventProc_SWEND1
 			}
 			if ( gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_PIRATE_SHIP | gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_WARSHIP ) {
 				txtef COLOR_GREEN
-				txt lang("砲撃が命中！相手の船耐久が減少した。", "Artillery hit! Opponent's ship durability has decreased.")
+				txt lang3("砲撃が命中！相手の船耐久が減少した。", "Artillery hit! Opponent's ship durability has decreased.", "炮击命中！对方船只耐久下降。")
 			}
 			if ( gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_SUBMARINE ) {
 				txtef COLOR_GREEN
-				txt lang("魚雷が命中！相手の船耐久が減少した。", "Torpedoes hit! Opponent's ship durability has decreased.")
+				txt lang3("魚雷が命中！相手の船耐久が減少した。", "Torpedoes hit! Opponent's ship durability has decreased.", "鱼雷命中！对方船只耐久下降。")
 			}
 			enemyhp--
 			if ( kaiwa == 1 ) {
@@ -3807,33 +3807,33 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("流される者", "Swept Away")
+		s = lang3("流される者", "Swept Away", "漂流者")
 		file = "bg_re4"
-		buff = lang("波間にもがいている漂流者を発見した。「高波にさらわれてこんなところまで流されてしまったよ！」", "You found a drifter drowning in the waves.")
-		chatlist 1, lang("見捨てる", "(Abandon)")
+		buff = lang3("波間にもがいている漂流者を発見した。「高波にさらわれてこんなところまで流されてしまったよ！」", "You found a drifter drowning in the waves.", "发现波浪中挣扎的漂流者。「被大浪卷走，竟漂到了这里！」")
+		chatlist 1, lang3("見捨てる", "(Abandon)", "弃之不顾")
 		if ( gdata(GDATA_FLAG_SAVED_DRIFTERS) < maxship ) {
-			chatlist 2, lang("乗せてあげる", "(Put on your ship)")
+			chatlist 2, lang3("乗せてあげる", "(Put on your ship)", "让他上船")
 		}
 		if ( tabikate == 1 ) {
-			chatlist 3, lang("浮き輪を１つ投げて去る", "(Throw 1 life buoy and leave)")
+			chatlist 3, lang3("浮き輪を１つ投げて去る", "(Throw 1 life buoy and leave)", "扔一个救生圈后离开")
 		}
 		chatesc = -1
 		gosub *re_select
 		msg_clear
 		chatc@DP = (-1)
 		if ( rtval == 1 ) {
-			txt lang("「そんなぁ…」", cnvtalk("You are terrible...")), lang("「ごぼぼぼぼ…」", "*grlbg!brlbgrlb*"), lang("「乗せてよー！」", cnvtalk("Let me on! Let me onnnn!!!"))
+			txt lang(localText("「そんなぁ…」", "「怎么这样…」"), cnvtalk("You are terrible...")), lang3("「ごぼぼぼぼ…」", "*grlbg!brlbgrlb*", "「咕噜噜噜噜……」"), lang(localText("「乗せてよー！」", "「载我一程吧！」"), cnvtalk("Let me on! Let me onnnn!!!"))
 			snd SOUNDLIST_ATK_DARK
 			modkarma 0, -1
 		}
 		if ( rtval == 2 ) {
-			txt lang("「ありがとう！」", cnvtalk("Thanks!"))
+			txt lang(localText("「ありがとう！」", "「谢谢！」"), cnvtalk("Thanks!"))
 			snd SOUNDLIST_GET1
 			gdata(GDATA_FLAG_SAVED_DRIFTERS) += 1
-			txt lang("無事に陸まで連れて行ってあげよう。", "You should get the drifter to shore safely.")
+			txt lang3("無事に陸まで連れて行ってあげよう。", "You should get the drifter to shore safely.", "平安送他到陆地吧。")
 		}
 		if ( rtval == 3 ) {
-			txt lang("「助かるけども！？」", cnvtalk("It's helpful but it's not!"))
+			txt lang(localText("「助かるけども！？」", "「虽然得救了！？」"), cnvtalk("It's helpful but it's not!"))
 			snd SOUNDLIST_THROW1
 			inv(INV_ITEM_NUM, ci) -= 1
 		}
@@ -3854,33 +3854,33 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("脱出、その後", "After Escape")
+		s = lang3("脱出、その後", "After Escape", "脱逃之后")
 		file = "bg_re4"
-		buff = lang("小さなイカダに乗った漂流者を発見した。「無人島から自力で脱出してきたけれど、もう限界…」", "You found a drifter on a small raft that escaped from an uninhabited island.")
-		chatlist 1, lang("見捨てる", "(Abandon)")
+		buff = lang3("小さなイカダに乗った漂流者を発見した。「無人島から自力で脱出してきたけれど、もう限界…」", "You found a drifter on a small raft that escaped from an uninhabited island.", "发现乘小木筏的漂流者。「从无人岛自力逃出，但已到极限……」")
+		chatlist 1, lang3("見捨てる", "(Abandon)", "弃之不顾")
 		if ( gdata(GDATA_FLAG_SAVED_DRIFTERS) < maxship ) {
-			chatlist 2, lang("乗せてあげる", "(Put on your ship)")
+			chatlist 2, lang3("乗せてあげる", "(Put on your ship)", "让他上船")
 		}
 		if ( tabikate == 1 ) {
-			chatlist 3, lang("旅糧を１つ投げて去る", "(Throw 1 traveler's food and leave)")
+			chatlist 3, lang3("旅糧を１つ投げて去る", "(Throw 1 traveler's food and leave)", "扔一份旅粮后离开")
 		}
 		chatesc = -1
 		gosub *re_select
 		msg_clear
 		chatc@DP = (-1)
 		if ( rtval == 1 ) {
-			txt lang("「ひ、ひどい」", cnvtalk("How cruel...")), lang("「おーい！？」", cnvtalk("Help!")), lang("「乗せてぇえ…！」", cnvtalk("Get me on your ship!!!"))
+			txt lang(localText("「ひ、ひどい」", "「太、太过分了」"), cnvtalk("How cruel...")), lang(localText("「おーい！？」", "「喂——！？」"), cnvtalk("Help!")), lang(localText("「乗せてぇえ…！」", "「载我一下啊…！」"), cnvtalk("Get me on your ship!!!"))
 			snd SOUNDLIST_ATK_DARK
 			modkarma 0, -1
 		}
 		if ( rtval == 2 ) {
-			txt lang("「ありがとう！」", cnvtalk("Thanks!"))
+			txt lang(localText("「ありがとう！」", "「谢谢！」"), cnvtalk("Thanks!"))
 			snd SOUNDLIST_GET1
 			gdata(GDATA_FLAG_SAVED_DRIFTERS) += 1
-			txt lang("無事に陸まで連れて行ってあげよう。", "You should get the drifter to shore safely.")
+			txt lang3("無事に陸まで連れて行ってあげよう。", "You should get the drifter to shore safely.", "平安送他到陆地吧。")
 		}
 		if ( rtval == 3 ) {
-			txt lang("「これで頑張れと！？」", cnvtalk("Are you telling me to do my best with this!?"))
+			txt lang(localText("「これで頑張れと！？」", "「就让我这样加油！？」"), cnvtalk("Are you telling me to do my best with this!?"))
 			snd SOUNDLIST_THROW1
 			inv(INV_ITEM_NUM, ci) -= 1
 		}
@@ -3901,15 +3901,15 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("漂流者たち", "Drifters")
+		s = lang3("漂流者たち", "Drifters", "漂流者们")
 		file = "bg_re4"
-		buff = lang("漂流者複数名を発見した。「船が沈んでこのザマです…」", "You found drifters thrown out of the wrecked ship.")
-		chatlist 1, lang("まとめて見捨てる", "(Abandon all)")
+		buff = lang3("漂流者複数名を発見した。「船が沈んでこのザマです…」", "You found drifters thrown out of the wrecked ship.", "发现多名漂流者。「船沉了才落得这般田地……」")
+		chatlist 1, lang3("まとめて見捨てる", "(Abandon all)", "全部弃之不顾")
 		if ( gdata(GDATA_FLAG_SAVED_DRIFTERS) < maxship ) {
-			chatlist 2, lang("乗せられるだけ乗せる", "(Put on your ship as much as you can)")
+			chatlist 2, lang3("乗せられるだけ乗せる", "(Put on your ship as much as you can)", "能载多少载多少")
 		}
 		if ( tabikate == 1 ) {
-			chatlist 3, lang("浮き輪を１つ投げて去る", "(Throw 1 inner tube and leave)")
+			chatlist 3, lang3("浮き輪を１つ投げて去る", "(Throw 1 inner tube and leave)", "扔一个救生圈后离开")
 		}
 		chatesc = -1
 		gosub *re_select
@@ -3917,21 +3917,21 @@
 		kazu = 3 + rnd(8)
 		chatc@DP = (-1)
 		if ( rtval == 1 ) {
-			txt lang("「鬼だ…」", cnvtalk("You.. demon!")), lang("「ウソだろ！？」", cnvtalk("You're kidding..")), lang("「子供だけでも乗せてやってくれー！」", cnvtalk("At least you can do is save the kids!!?"))
+			txt lang(localText("「鬼だ…」", "「魔鬼…」"), cnvtalk("You.. demon!")), lang(localText("「ウソだろ！？」", "「不会吧！？」"), cnvtalk("You're kidding..")), lang(localText("「子供だけでも乗せてやってくれー！」", "「至少让孩子上来吧——！」"), cnvtalk("At least you can do is save the kids!!?"))
 			snd SOUNDLIST_ATK_DARK
 			modkarma 0, -kazu
 		}
 		if ( rtval == 2 ) {
-			txt lang("「ありがとう！ありがとう！」", cnvtalk("Thank you! Thank you!!"))
+			txt lang(localText("「ありがとう！ありがとう！」", "「谢谢！谢谢！」"), cnvtalk("Thank you! Thank you!!"))
 			if ( kazu > maxship - gdata(GDATA_FLAG_SAVED_DRIFTERS) ) {
-				txt lang("「これ以上は乗れないか…残念だ」", cnvtalk("It looks like I can't get on this ship..."))
+				txt lang(localText("「これ以上は乗れないか…残念だ」", "「不能再载了吗…真遗憾」"), cnvtalk("It looks like I can't get on this ship..."))
 			}
 			snd SOUNDLIST_GET1
 			gdata(GDATA_FLAG_SAVED_DRIFTERS) += limit(kazu, 0, maxship - gdata(GDATA_FLAG_SAVED_DRIFTERS))
-			txt lang("無事に陸まで連れて行ってあげよう。", "You should get drifters to shore safely.")
+			txt lang3("無事に陸まで連れて行ってあげよう。", "You should get drifters to shore safely.", "平安送他到陆地吧。")
 		}
 		if ( rtval == 3 ) {
-			txt lang("「どけ！俺のだ！」「子供もいるのよ！？」", "\"That life buoy is mine!!\" \"What about the kids!?\"")
+			txt lang3("「どけ！俺のだ！」「子供もいるのよ！？」", "\"That life buoy is mine!!\" \"What about the kids!?\"", "「让开！这是我的！」「还有孩子呢！？」")
 			snd SOUNDLIST_THROW1
 			inv(INV_ITEM_NUM, ci) -= 1
 		}
@@ -3944,40 +3944,40 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("上空の脅威", "Aerial Threat")
+		s = lang3("上空の脅威", "Aerial Threat", "空中的威胁")
 		file = "bg_re5"
-		buff = lang("急に空が薄暗くなり、船が何度も衝撃を受ける…。外を見たあなたの視界に飛び込んできたのは…海鳥だ。巨大な海鳥達が、群れをなして船を襲ってきたのだ！", "The sky suddenly darkens, and your ship receives repeated shocks... When you look outside, what jumps into your sight is...seabirds. A flock of giant seabirds is attacking your ship!")
-		chatlist 1, lang("うむっ、緊急離脱だ", "(Emergency withdrawal)")
-		chatlist 2, lang("やさしく迎えてくれ", "(Drive away)")
+		buff = lang3("急に空が薄暗くなり、船が何度も衝撃を受ける…。外を見たあなたの視界に飛び込んできたのは…海鳥だ。巨大な海鳥達が、群れをなして船を襲ってきたのだ！", "The sky suddenly darkens, and your ship receives repeated shocks... When you look outside, what jumps into your sight is...seabirds. A flock of giant seabirds is attacking your ship!", "天空突然变暗，船屡遭冲击……。向外望去，映入你眼帘的是……海鸟。巨大的海鸟成群袭击船只！")
+		chatlist 1, lang3("うむっ、緊急離脱だ", "(Emergency withdrawal)", "嗯，紧急撤离！")
+		chatlist 2, lang3("やさしく迎えてくれ", "(Drive away)", "温柔地迎接我吧")
 		chatesc = -1
 		gosub *re_select
 		msg_clear
 		chatc@DP = (-1)
 		if ( rtval == 1 ) {
 			if ( rnd(gdata(GDATA_FLAG_SHIP_TYPE) * 2) > rnd(10) ) {
-				txt lang("大きな損傷を受ける前に逃げ切ることができた。", "Your ship was able to escape before it was severely damaged.")
+				txt lang3("大きな損傷を受ける前に逃げ切ることができた。", "Your ship was able to escape before it was severely damaged.", "在受到重大损伤前成功逃脱了。")
 				snd SOUNDLIST_EXITMAP1
 			}
 			else {
-				txt lang("どうにか逃げきれたが、船がそれなりに損傷を受けた。", "Your ship managed to escape, but suffered some damage...")
+				txt lang3("どうにか逃げきれたが、船がそれなりに損傷を受けた。", "Your ship managed to escape, but suffered some damage...", "好歹逃掉了，但船受损不小。")
 				snd SOUNDLIST_PUNISH1
 				cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)--
 			}
 		}
 		if ( rtval == 2 ) {
 			if ( gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_PIRATE_SHIP | gdata(GDATA_FLAG_SHIP_TYPE) == SHIP_WARSHIP ) {
-				txt lang("大きな損傷を受ける前に大砲で追い払うことができた。", "Your ship was able to drive off the seabirds with its cannon before it was severely damaged.")
+				txt lang3("大きな損傷を受ける前に大砲で追い払うことができた。", "Your ship was able to drive off the seabirds with its cannon before it was severely damaged.", "在受到重大损伤前用大炮击退了。")
 				snd SOUNDLIST_BALL1
 			}
 			else {
-				txt lang("どうにか追い払えたが、船がそれなりに損傷を受けた。", "Your ship managed to drive off the seabirds, but suffered some damage...")
+				txt lang3("どうにか追い払えたが、船がそれなりに損傷を受けた。", "Your ship managed to drive off the seabirds, but suffered some damage...", "好歹击退了，但船受损不小。")
 				snd SOUNDLIST_PUNISH1
 				cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)--
 			}
 		}
 		if ( cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER) <= CHARACTER_TIER_NONE ) {
 			txtef COLOR_RED
-			txt lang("度重なる損傷により、あなたの船は大破した。", "Your ship is wrecked due to repeated damage...")
+			txt lang3("度重なる損傷により、あなたの船は大破した。", "Your ship is wrecked due to repeated damage...", "因接连受损，你的船彻底损毁了。")
 			snd SOUNDLIST_CRUSH1
 			snd SOUNDLIST_CRUSH1
 			snd SOUNDLIST_CRUSH1
@@ -3993,40 +3993,40 @@
 		txt_inspired
 		gdata(GDATA_TRAVEL_DISTANCE)++
 		txt_travelxp
-		s = lang("海中の脅威", "Undersea Threat")
+		s = lang3("海中の脅威", "Undersea Threat", "海中威胁")
 		file = "bg_re23"
-		buff = lang("突如、海中から突き上げられるように船が大きく揺れた…。何事かと海中に目を凝らしたあなたは、サメが船底に体当たりしているのを目撃した！", "Suddenly, your ship shook violently as if it was pushed up from the sea... As you peek into the sea, you see a shark ramming the bottom of the ship!")
-		chatlist 1, lang("シャクだが逃げよう", "(Emergency withdrawal)")
-		chatlist 2, lang("フカヒレにしてやりたい", "(Kill the shark)")
+		buff = lang3("突如、海中から突き上げられるように船が大きく揺れた…。何事かと海中に目を凝らしたあなたは、サメが船底に体当たりしているのを目撃した！", "Suddenly, your ship shook violently as if it was pushed up from the sea... As you peek into the sea, you see a shark ramming the bottom of the ship!", "突然，船仿佛被从海中顶起般剧烈摇晃……你凝神望向海中，目睹鲨鱼正撞击船底！")
+		chatlist 1, lang3("シャクだが逃げよう", "(Emergency withdrawal)", "虽然可惜，还是逃吧")
+		chatlist 2, lang3("フカヒレにしてやりたい", "(Kill the shark)", "真想把它做成鱼翅")
 		chatesc = -1
 		gosub *re_select
 		msg_clear
 		chatc@DP = (-1)
 		if ( rtval == 1 ) {
 			if ( rnd(gdata(GDATA_FLAG_SHIP_TYPE) * 2) > rnd(10) ) {
-				txt lang("大きな損傷を受ける前に逃げ切ることができた。", "Your ship was able to escape before it was severely damaged.")
+				txt lang3("大きな損傷を受ける前に逃げ切ることができた。", "Your ship was able to escape before it was severely damaged.", "在受到重大损伤前成功逃脱了。")
 				snd SOUNDLIST_EXITMAP1
 			}
 			else {
-				txt lang("どうにか逃げきれたが、船がそれなりに損傷を受けた。", "Your ship managed to escape, but suffered some damage...")
+				txt lang3("どうにか逃げきれたが、船がそれなりに損傷を受けた。", "Your ship managed to escape, but suffered some damage...", "好歹逃掉了，但船受损不小。")
 				snd SOUNDLIST_PUNISH1
 				cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)--
 			}
 		}
 		if ( rtval == 2 ) {
 			if ( gdata(GDATA_FLAG_SHIP_TYPE) >= SHIP_WARSHIP ) {
-				txt lang("大きな損傷を受ける前に魚雷でサメを爆殺した。", "Your ship was able to kill the shark with torpedoes before it was severely damaged.")
+				txt lang3("大きな損傷を受ける前に魚雷でサメを爆殺した。", "Your ship was able to kill the shark with torpedoes before it was severely damaged.", "在受到重大损伤前用鱼雷炸死了鲨鱼。")
 				snd SOUNDLIST_BALL1
 			}
 			else {
-				txt lang("どうにかサメを仕留めたが、船がそれなりに損傷を受けた。", "Your ship managed to kill the shark, but suffered some damage...")
+				txt lang3("どうにかサメを仕留めたが、船がそれなりに損傷を受けた。", "Your ship managed to kill the shark, but suffered some damage...", "好歹解决了鲨鱼，但船受损不小。")
 				snd SOUNDLIST_PUNISH1
 				cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER)--
 			}
 		}
 		if ( cdata(CDATA_SHIP_HULL_HP, CHARA_PLAYER) <= CHARACTER_TIER_NONE ) {
 			txtef COLOR_RED
-			txt lang("度重なる損傷により、あなたの船は大破した。", "Your ship is wrecked due to repeated damage...")
+			txt lang3("度重なる損傷により、あなたの船は大破した。", "Your ship is wrecked due to repeated damage...", "因接连受损，你的船彻底损毁了。")
 			snd SOUNDLIST_CRUSH1
 			snd SOUNDLIST_CRUSH1
 			snd SOUNDLIST_CRUSH1
@@ -4388,13 +4388,13 @@
 	}
 	s = "" + income + lang("gold", " gold pieces")
 	if ( income(1) != 0 ) {
-		s += lang("と" + income(1) + "個のアイテム", " and " + income(1) + " items")
+		s += lang(localText("と", "与") + income(1) + localText("個のアイテム", "个道具"), " and " + income(1) + " items")
 	}
 	if ( income != 0 | income(1) != 0 ) {
 		snd SOUNDLIST_DING2
 		txtmore
 		txtef COLOR_YELLOW
-		txt lang(s + "が給料として振り込まれた。", "As a salary, " + s + " have been sent to your house.")
+		txt lang(s + localText("が給料として振り込まれた。", "作为工资汇入了。"), "As a salary, " + s + " have been sent to your house.")
 		autosave = 1 * (gdata(GDATA_AREA) != AREA_SHOW_HOUSE)
 	}
 	if ( gdata(GDATA_DAY) == 1 ) {
@@ -4409,7 +4409,7 @@
 			locvar_event_income_is_taxed = TRUE
 			txtmore
 			txtef COLOR_RED
-			txt lang("冒険者になれば、誰もが税金を払う。", "Everyone will pay for their taxes, you become an adventurer, you become the one who pays.")
+			txt lang3("冒険者になれば、誰もが税金を払う。", "Everyone will pay for their taxes, you become an adventurer, you become the one who pays.", "成为冒险者后，人人都要缴税。")
 		}
 		/********** JAMES CUSTOM - CHALLENGE - DOUBLE TAX EACH MONTH - ENDING **********/
 		if ( locvar_event_income_is_taxed ) {
@@ -4424,19 +4424,19 @@
 						gdata(STARTING_GDATA_FLAG + 359) = 0
 						txtmore
 						txtef COLOR_RED
-						txt lang("先払い分が今月でなくなった。", "Your prepaid balance of tax payment has disappeared this month.")
+						txt lang3("先払い分が今月でなくなった。", "Your prepaid balance of tax payment has disappeared this month.", "预付的份额本月已用完。")
 					} else {
 						TweakData(TWEAK_CHALLENGE_DOUBLE_TAX_EACH_MONTH, TWEAK_CATEGORY_CHALLENGE) += 1
-						s = lang("毎月2倍の税金", "Double Tax Each Month")
+						s = lang3("毎月2倍の税金", "Double Tax Each Month", "每月双倍税金")
 						file = "bg_re1"
-						buff = lang("信じられない！あなたは" + (TweakData(TWEAK_CHALLENGE_DOUBLE_TAX_EACH_MONTH, TWEAK_CATEGORY_CHALLENGE) - 1) + "ヶ月間税金を払った！", "Unbelievable! You paid your taxes for " + (TweakData(TWEAK_CHALLENGE_DOUBLE_TAX_EACH_MONTH, TWEAK_CATEGORY_CHALLENGE) - 1) + " month!")
+						buff = lang(localText("信じられない！あなたは", "难以置信！你") + (TweakData(TWEAK_CHALLENGE_DOUBLE_TAX_EACH_MONTH, TWEAK_CATEGORY_CHALLENGE) - 1) + localText("ヶ月間税金を払った！", "已缴纳税款{xxx}个月！"), "Unbelievable! You paid your taxes for " + (TweakData(TWEAK_CHALLENGE_DOUBLE_TAX_EACH_MONTH, TWEAK_CATEGORY_CHALLENGE) - 1) + " month!")
 						listmax = 0
-						chatList 1, lang("遂に…！", "Finally!")
-						chatList 2, lang("当然の結果だ", "Just the natural outcome.")
-						chatList 3, lang("おぉぉぉぉ！", "Woooooo!")
-						chatList 4, lang("ふっ", "Heh.")
-						chatList 5, lang("今日は眠れないな", "I can't sleep tonight.")
-						chatList 6, lang("またそんな冗談を", "You're kidding.")
+						chatList 1, lang3("遂に…！", "Finally!", "终于…！")
+						chatList 2, lang3("当然の結果だ", "Just the natural outcome.", "理所当然的结果")
+						chatList 3, lang3("おぉぉぉぉ！", "Woooooo!", "哦哦哦哦哦！")
+						chatList 4, lang3("ふっ", "Heh.", "呵")
+						chatList 5, lang3("今日は眠れないな", "I can't sleep tonight.", "今晚睡不着了")
+						chatList 6, lang3("またそんな冗談を", "You're kidding.", "又开这种玩笑")
 						gosub *re_select
 					}
 				}
@@ -4467,19 +4467,19 @@
 				mode = MODELIST_MAIN
 				gdata(GDATA_BILL)++
 				txtmore
-				txt lang("請求書が送られてきた。", "A bill has been sent to your house.")
+				txt lang3("請求書が送られてきた。", "A bill has been sent to your house.", "账单寄来了。")
 			}
 			else {
 				nouzei = gdata(GDATA_COST_HIRE) + calccostbuilding() + calccosttax()
 				gdata(STARTING_GDATA_FLAG + 359) -= nouzei
 				if ( gdata(STARTING_GDATA_FLAG + 359) > 0 ) {
 					txtmore
-					txt lang("今月分は既に納税している。", "Your prepaid balance covered the tax this month.")
+					txt lang3("今月分は既に納税している。", "Your prepaid balance covered the tax this month.", "本月税款已缴纳。")
 				}
 				if ( gdata(STARTING_GDATA_FLAG + 359) <= 0 ) {
 					gdata(STARTING_GDATA_FLAG + 359) = 0
 					txtmore
-					txt lang("先払い分が今月でなくなった。", "Your prepaid balance of tax payment has disappeared this month.")
+					txt lang3("先払い分が今月でなくなった。", "Your prepaid balance of tax payment has disappeared this month.", "预付的份额本月已用完。")
 				}
 			}
 			if ( gdata(GDATA_BILL) > 1 ) {
@@ -4495,28 +4495,28 @@
 					txtmore
 					txtef COLOR_RED
 					if ( gdata(GDATA_BILL) > 3 ) {
-						s = lang("警告！！", "Warning!! "), lang("早急にパルミア大使館まで行き、税金を納めなければならない。", "You have to go to the Embassy of Palmia and pay tax at once.")
+						s = lang("警告！！", "Warning!! "), lang3("早急にパルミア大使館まで行き、税金を納めなければならない。", "You have to go to the Embassy of Palmia and pay tax at once.", "必须尽快前往帕罗米亚大使馆缴税。")
 					}
 					else {
 						s = lang("注意！", "Caution! "), ""
 					}
-					txt s + lang("税金を" + (gdata(GDATA_BILL) - 1) + "ヶ月分滞納している。", "You are in arrears with your tax for " + (gdata(GDATA_BILL) - 1) + " months.") + s(1)
+					txt s + lang(localText("税金を", "税金") + (gdata(GDATA_BILL) - 1) + localText("ヶ月分滞納している。", "拖欠了数月。"), "You are in arrears with your tax for " + (gdata(GDATA_BILL) - 1) + " months.") + s(1)
 				}
 			}
 			if ( gdata(GDATA_BILL) > 4 ) {
 				txtmore
 				txtef COLOR_RED
-				txt lang("あなたは税金を" + (gdata(GDATA_BILL) - 1) + "ヶ月滞納した罪で訴えられた。", "You have been accused for being in arrears with your tax for" + (gdata(GDATA_BILL) - 1) + " months.")
+				txt lang(localText("あなたは税金を", "你因拖欠税金") + (gdata(GDATA_BILL) - 1) + localText("ヶ月滞納した罪で訴えられた。", "数月而被起诉。"), "You have been accused for being in arrears with your tax for" + (gdata(GDATA_BILL) - 1) + " months.")
 				decfame CHARA_PLAYER, 50
 				p = stat
 				txtmore
 				txtef COLOR_RED
-				txt lang("名声値を" + p + "失った。", "You lose " + p + " fame.")
+				txt lang(localText("名声値を", "名声值") + p + localText("失った。", "。"), "You lose " + p + " fame.")
 				txtmore
 				modkarma CHARA_PLAYER, (-30) * 2
 			}
 			if ( gdata(GDATA_FLAG_MOST_EXPENSIVE_WORLD_MAP_VEHICLE_THIS_MONTH) != 0 | gdata(GDATA_FLAG_MOST_EXPENSIVE_SHIP_THIS_MONTH) != 0 ) {
-				txt lang("陸と海の乗り物の維持費がリセットされた。それぞれ今月使った中で一番高額のものが次の税金に適用される。", "Ship and vehicle maintenance costs have been reset. The most expensive ship and vehicle maintenance cost incurred this month will be applied to the next tax.")
+				txt lang3("陸と海の乗り物の維持費がリセットされた。それぞれ今月使った中で一番高額のものが次の税金に適用される。", "Ship and vehicle maintenance costs have been reset. The most expensive ship and vehicle maintenance cost incurred this month will be applied to the next tax.", "陆上与海上载具的维护费已重置。本月各自使用过的最高额将计入下次税款。")
 				gdata(GDATA_FLAG_MOST_EXPENSIVE_WORLD_MAP_VEHICLE_THIS_MONTH) = 0
 				gdata(GDATA_FLAG_MOST_EXPENSIVE_SHIP_THIS_MONTH) = 0
 			}
@@ -4524,10 +4524,10 @@
 		else {
 			txtmore
 			if ( TweakData(TWEAK_GAMEPLAY_REVERT_POST_213_EXP_CHANGES, TWEAK_CATEGORY_GAMEPLAY) == TRUE ) {
-				txt lang("レベルが10に達していないので納税の義務はない。", "You don't have to pay tax until you hit level 10.")
+				txt lang3("レベルが10に達していないので納税の義務はない。", "You don't have to pay tax until you hit level 10.", "等级未达10，无纳税义务。")
 			}
 			else {
-				txt lang("初年度は納税の義務がない。", "You don't have to pay tax until New Year's.")
+				txt lang3("初年度は納税の義務がない。", "You don't have to pay tax until New Year's.", "第一年无纳税义务。")
 			}
 		}
 	}
@@ -4607,7 +4607,7 @@
 	snd SOUNDLIST_DING2
 	txtmore
 	txtef COLOR_SKY_BLUE
-	txt lang("デイリークエストの報酬アイテムが給料として振り込まれた。", "As a salary, daily quest reward have been sent to your house.")
+	txt lang3("デイリークエストの報酬アイテムが給料として振り込まれた。", "As a salary, daily quest reward have been sent to your house.", "每日任务奖励物品已作为薪水汇入。")
 	file = "shop" + invfile + ".s2"
 	fmode = 4
 	gosub *game_ctrlFile

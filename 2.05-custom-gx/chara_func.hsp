@@ -1077,13 +1077,13 @@
 	}
 	if ( locvar_modimp_p > locvar_modimp_p(1) ) {
 		txtef COLOR_PURPLE
-		txt lang(cdatan(CDATAN_NAME, modimp_charid) + "との関係が<" + locvar_modimp_pp + ">になった…", "Your relation with " + cdatan(CDATAN_NAME, modimp_charid) + " becomes <" + locvar_modimp_pp + ">...")
+		txt lang(cdatan(CDATAN_NAME, modimp_charid) + localText("との関係が<", "与的关系变成了<") + locvar_modimp_pp + localText(">になった…", ">了…"), "Your relation with " + cdatan(CDATAN_NAME, modimp_charid) + " becomes <" + locvar_modimp_pp + ">...")
 		return
 	}
 	if ( locvar_modimp_p(1) > locvar_modimp_p ) {
 		if ( cdata(CDATA_RELATION, modimp_charid) != RELATION_ENEMY ) {
 			txtef COLOR_GREEN
-			txt lang(cdatan(CDATAN_NAME, modimp_charid) + "との関係が<" + locvar_modimp_pp + ">になった！", "Your relation with " + cdatan(CDATAN_NAME, modimp_charid) + " becomes <" + locvar_modimp_pp + ">!")
+			txt lang(cdatan(CDATAN_NAME, modimp_charid) + localText("との関係が<", "与的关系变成了<") + locvar_modimp_pp + localText(">になった！", ">了！"), "Your relation with " + cdatan(CDATAN_NAME, modimp_charid) + " becomes <" + locvar_modimp_pp + ">!")
 		}
 		return
 	}
@@ -1166,7 +1166,7 @@
 			if ( inv(INV_ITEM_NUM, stat) >= 1 ) {
 				snd SOUNDLIST_WATER2
 				txtef COLOR_RED
-				txt lang(cdatan(CDATAN_NAME, modimp2_charid) + "に媚赤蝋燭を垂らした。「あちち♪」", "You drip wax on " + cdatan(CDATAN_NAME, modimp2_charid) + " from the Candle of Lulwy. \"Hot hot hot~\"")
+				txt lang(cdatan(CDATAN_NAME, modimp2_charid) + localText("に媚赤蝋燭を垂らした。「あちち♪」", "滴下了媚红蜡烛。“烫烫♪”"), "You drip wax on " + cdatan(CDATAN_NAME, modimp2_charid) + " from the Candle of Lulwy. \"Hot hot hot~\"")
 				if ( cdata(CDATA_IMPRESSION, modimp2_charid) < 150 ) {
 					modimp modimp2_charid, 4
 				}
@@ -1180,13 +1180,13 @@
 	}
 	if ( locvar_modimp2_p > locvar_modimp2_p(1) ) {
 		txtef COLOR_YELLOW
-		txt lang(cdatan(CDATAN_NAME, modimp2_charid) + "との主従関係が<" + locvar_modimp2_pp + ">になった。", "Your master/servant relation with " + cdatan(CDATAN_NAME, modimp2_charid) + " becomes <" + locvar_modimp2_pp + ">.")
+		txt lang(cdatan(CDATAN_NAME, modimp2_charid) + localText("との主従関係が<", "与的主从关系变成了<") + locvar_modimp2_pp + localText(">になった。", ">了。"), "Your master/servant relation with " + cdatan(CDATAN_NAME, modimp2_charid) + " becomes <" + locvar_modimp2_pp + ">.")
 		return
 	}
 	if ( locvar_modimp2_p(1) > locvar_modimp2_p ) {
 		if ( cdata(CDATA_RELATION, modimp2_charid) != (-3) ) {
 			txtef COLOR_YELLOW
-			txt lang(cdatan(CDATAN_NAME, modimp2_charid) + "との主従関係が<" + locvar_modimp2_pp + ">になった。！", "Your master/servant relationship with " + cdatan(CDATAN_NAME, modimp2_charid) + " becomes <" + locvar_modimp2_pp + ">.")
+			txt lang(cdatan(CDATAN_NAME, modimp2_charid) + localText("との主従関係が<", "与的主从关系变成了<") + locvar_modimp2_pp + localText(">になった。！", ">了！"), "Your master/servant relationship with " + cdatan(CDATAN_NAME, modimp2_charid) + " becomes <" + locvar_modimp2_pp + ">.")
 		}
 		return
 	}
@@ -1291,7 +1291,7 @@
 				if ( gdata(GDATA_FLAG_SUB_THE_RESULT_OF_REVENGE) < 1002 ) {
 					gdata(GDATA_FLAG_SUB_THE_RESULT_OF_REVENGE) = 1002
 					snd SOUNDLIST_WRITE1
-					txt lang("マーチは壊滅した。", "March was destroyed.")
+					txt lang3("マーチは壊滅した。", "March was destroyed.", "马奇已毁灭。")
 				}
 			}
 		}
@@ -1320,7 +1320,7 @@
 				if ( gdata(GDATA_FLAG_SUB_LAW_OF_NINJAS) < 3 ) {
 					gdata(GDATA_FLAG_SUB_LAW_OF_NINJAS) = 3
 					txt_questupdate
-					txt lang("？？？「あいつ…ここまで本気とはな。多少荒っぽい手を使わざるを得ないか」", "??? says: \"You.. you really made it this far, huh. We're going to have to get serious.\"")
+					txt lang3("？？？「あいつ…ここまで本気とはな。多少荒っぽい手を使わざるを得ないか」", "??? says: \"You.. you really made it this far, huh. We're going to have to get serious.\"", "？？？「那家伙……竟认真到这种地步。看来不得不用些粗暴手段了。」")
 				}
 			}
 		}
@@ -1377,7 +1377,7 @@
 				if ( gdata(GDATA_TIME_STOP_TIME) > 0 ) {
 					gdata(GDATA_TIME_STOP_TIME) = 0
 					txtef COLOR_SKY_BLUE
-					txt lang("時は再び動き出した。", "Time starts to run again.")
+					txt lang3("時は再び動き出した。", "Time starts to run again.", "时间再次开始流动。")
 				}
 				if ( gdata(GDATA_FLAG_STOP_TIME_OTHER) > 0 ) {
 					gdata(GDATA_FLAG_STOP_TIME_OTHER) = 0
@@ -1389,7 +1389,7 @@
 				if ( locvar_check_quest_p != locvar_check_quest_pbk ) {
 					txtmore
 					txtef COLOR_BLUE
-					txt lang("[殲滅依頼]残り" + locvar_check_quest_p + "体" + "] ", "" + locvar_check_quest_p + " more to go.")
+					txt lang(localText("[殲滅依頼]残り", "[歼灭委托]剩余") + locvar_check_quest_p + "体" + "] ", "" + locvar_check_quest_p + " more to go.")
 				}
 			}
 		}
@@ -1398,7 +1398,7 @@
 				if ( gdata(GDATA_TIME_STOP_TIME) > 0 ) {
 					gdata(GDATA_TIME_STOP_TIME) = 0
 					txtef COLOR_SKY_BLUE
-					txt lang("時は再び動き出した。", "Time starts to run again.")
+					txt lang3("時は再び動き出した。", "Time starts to run again.", "时间再次开始流动。")
 				}
 				if ( gdata(GDATA_FLAG_STOP_TIME_OTHER) > 0 ) {
 					gdata(GDATA_FLAG_STOP_TIME_OTHER) = 0
@@ -1624,7 +1624,7 @@
 
 #deffunc tag_begin int tag_begin_arg1, int tag_begin_arg2
 	txtef COLOR_YELLOW
-	txt lang(cdatan(CDATAN_NAME, tag_begin_arg1) + "は" + cdatan(CDATAN_NAME, tag_begin_arg2) + "とタッグを組んだ。", cdatan(CDATAN_NAME, tag_begin_arg1) + " and " + cdatan(CDATAN_NAME, tag_begin_arg2) + " form a tag-team.")
+	txt lang(cdatan(CDATAN_NAME, tag_begin_arg1) + localText("は", "是") + cdatan(CDATAN_NAME, tag_begin_arg2) + localText("とタッグを組んだ。", "组队了。"), cdatan(CDATAN_NAME, tag_begin_arg1) + " and " + cdatan(CDATAN_NAME, tag_begin_arg2) + " form a tag-team.")
 	map(cdata(CDATA_X, tag_begin_arg2), cdata(CDATA_Y, tag_begin_arg2), 1) = 0
 	cdata(CDATA_TAGTEAM_PARTNER, tag_begin_arg2) = tag_begin_arg1
 	cdata(CDATA_IN_TAGTEAM, tag_begin_arg2) = 1
@@ -1638,7 +1638,7 @@
 
 #deffunc tag_end int tag_end_arg1
 	locvar_tag_end_ttc = cdata(CDATA_TAGTEAM_PARTNER, tag_end_arg1)
-	txt lang(cdatan(CDATAN_NAME, tag_end_arg1) + "と" + cdatan(CDATAN_NAME, locvar_tag_end_ttc) + "は解散した。", "You were disbanded " + cdatan(CDATAN_NAME, tag_end_arg1) + " with " + cdatan(CDATAN_NAME, locvar_tag_end_ttc) + ".")
+	txt lang(cdatan(CDATAN_NAME, tag_end_arg1) + localText("と", "与") + cdatan(CDATAN_NAME, locvar_tag_end_ttc) + localText("は解散した。", "解散了。"), "You were disbanded " + cdatan(CDATAN_NAME, tag_end_arg1) + " with " + cdatan(CDATAN_NAME, locvar_tag_end_ttc) + ".")
 	cdata(CDATA_TAGTEAM_PARTNER, locvar_tag_end_ttc) = -1
 	cdata(CDATA_IN_TAGTEAM, locvar_tag_end_ttc) = 0
 	cdata(CDATA_TAGTEAM_PARTNER, tag_end_arg1) = -1
@@ -1651,10 +1651,10 @@
 
 #deffunc ride_begin int ride_begin_arg1
 	if ( cdata(CDATA_RIDING, ride_begin_arg1) == 0 ) {
-		txt lang(name(ride_begin_arg1) + "に騎乗した(" + name(ride_begin_arg1) + "の速度: " + cdata(CDATA_SPEED, ride_begin_arg1) + "→", "You ride " + name(ride_begin_arg1) + ". (" + name(ride_begin_arg1) + "'s speed: " + cdata(CDATA_SPEED, ride_begin_arg1) + "->")
+		txt lang(name(ride_begin_arg1) + localText("に騎乗した(", "骑上了(") + name(ride_begin_arg1) + localText("の速度: ", "的速度: ") + cdata(CDATA_SPEED, ride_begin_arg1) + "→", "You ride " + name(ride_begin_arg1) + ". (" + name(ride_begin_arg1) + "'s speed: " + cdata(CDATA_SPEED, ride_begin_arg1) + "->")
 	}
 	if ( cdata(CDATA_RIDING, ride_begin_arg1) == 1 ) {
-		txt lang(name(ride_begin_arg1) + "を乗せた(" + name(ride_begin_arg1) + "の速度: " + cdata(CDATA_SPEED, ride_begin_arg1) + "→", name(ride_begin_arg1) + " rides you. (" + name(ride_begin_arg1) + "'s speed: " + cdata(CDATA_SPEED, ride_begin_arg1) + "->")
+		txt lang(name(ride_begin_arg1) + localText("を乗せた(", "载着(") + name(ride_begin_arg1) + localText("の速度: ", "的速度: ") + cdata(CDATA_SPEED, ride_begin_arg1) + "→", name(ride_begin_arg1) + " rides you. (" + name(ride_begin_arg1) + "'s speed: " + cdata(CDATA_SPEED, ride_begin_arg1) + "->")
 	}
 	cbitmod CHARA_BIT_RIDE, ride_begin_arg1, 1
 	map(cdata(CDATA_X, ride_begin_arg1), cdata(CDATA_Y, ride_begin_arg1), 1) = 0
@@ -1665,12 +1665,12 @@
 	txt "" + cdata(CDATA_SPEED, ride_begin_arg1) + ") "
 	if ( cdata(CDATA_RIDING, gdata(GDATA_RIDER)) == 0 ) {
 		if ( cbit(CHARA_BIT_SUPERIOR_RIDING, gdata(GDATA_RIDER)) ) {
-			txt lang("この生物は乗馬用にちょうどいい！", "You feel comfortable.")
+			txt lang3("この生物は乗馬用にちょうどいい！", "You feel comfortable.", "这只生物正适合骑乘！")
 		}
 	}
 	if ( cdata(CDATA_RIDING, gdata(GDATA_RIDER)) == 0 ) {
 		if ( cbit(CHARA_BIT_INFERIOR_RIDING, gdata(GDATA_RIDER)) ) {
-			txt lang("この生物はあなたを乗せるには非力すぎる。", "This creature is too weak to carry you.")
+			txt lang3("この生物はあなたを乗せるには非力すぎる。", "This creature is too weak to carry you.", "这只生物太弱，载不动你。")
 		}
 	}
 	return
@@ -1742,7 +1742,7 @@
 				if ( cdata(CDATA_CONDITION_SLEEP, cnt) != 0 ) {
 					cdata(CDATA_CONDITION_SLEEP, cnt) = 0
 					if ( synccheck(cnt, -1) ) {
-						txt lang(name(cnt) + "は物音に気付き目を覚ました。", name(cnt) + " notice" + _s(cnt) + " the sound and wake" + _s(cnt) + " up.")
+						txt lang(name(cnt) + localText("は物音に気付き目を覚ました。", "被声响惊醒。"), name(cnt) + " notice" + _s(cnt) + " the sound and wake" + _s(cnt) + " up.")
 					}
 					cdata(CDATA_EMO_ICON, cnt) = 21 + 100 * 2
 					if ( make_sound_arg5 ) {
@@ -1750,9 +1750,9 @@
 							if ( rnd(500) == 0 ) {
 								if ( synccheck(cnt, -1) ) {
 									txtef COLOR_SKY_BLUE
-									txt lang(name(cnt) + "はキレた。", name(cnt) + " can no longer put up with it.")
+									txt lang(name(cnt) + localText("はキレた。", "发火了。"), name(cnt) + " can no longer put up with it.")
 									chatc@DP = cnt
-									txt lang("「もう我慢できない」", cnvtalk("That's it."))
+									txt lang(localText("「もう我慢できない」", "「我再也忍不住了」"), cnvtalk("That's it."))
 								}
 								turn_aggro cnt, make_sound_arg6, 80
 							}
@@ -2030,7 +2030,7 @@
 	if ( cdata(CDATA_RELATION, hostileaction_target) == 10 ) {
 		txtmore
 		txtef COLOR_PURPLE
-		txt lang(name(hostileaction_target) + "は嫌な顔をした。", name(hostileaction_target) + " glares at you.")
+		txt lang(name(hostileaction_target) + localText("は嫌な顔をした。", "露出了不悦的表情。"), name(hostileaction_target) + " glares at you.")
 	}
 	else {
 		if ( hostileaction_source <= MAX_CHARA_FOLLOWER ) {
@@ -2042,21 +2042,21 @@
 			if ( gdata(GDATA_FLAG_FIRE_GIANT) == 0 ) {
 				txtmore
 				txtef COLOR_PURPLE
-				txt lang(name(hostileaction_target) + "は嫌な顔をした。", name(hostileaction_target) + " glares at you.")
+				txt lang(name(hostileaction_target) + localText("は嫌な顔をした。", "露出了不悦的表情。"), name(hostileaction_target) + " glares at you.")
 				return
 			}
 		}
 		if ( cdata(CDATA_RELATION, hostileaction_target) > (-2) ) {
 			txtmore
 			txtef COLOR_PURPLE
-			txt lang(name(hostileaction_target) + "は嫌な顔をした。", name(hostileaction_target) + " glares at you.")
+			txt lang(name(hostileaction_target) + localText("は嫌な顔をした。", "露出了不悦的表情。"), name(hostileaction_target) + " glares at you.")
 			cdata(CDATA_RELATION, hostileaction_target) = -2
 		}
 		else {
 			if ( cdata(CDATA_RELATION, hostileaction_target) != (-3) ) {
 				txtef COLOR_PURPLE
 				txtmore
-				txt lang(name(hostileaction_target) + "は激怒した。", name(hostileaction_target) + " gets furious!")
+				txt lang(name(hostileaction_target) + localText("は激怒した。", "勃然大怒。"), name(hostileaction_target) + " gets furious!")
 			}
 			if ( cdata(CDATA_AI_AGGRO, hostileaction_target) <= 0 | cdata(CDATA_RELATION, hostileaction_target) == (-2) ) {
 				cdata(CDATA_RELATION, hostileaction_target) = -3
@@ -2076,7 +2076,7 @@
 	if ( cbit(CHARA_BIT_LIVESTOCK, hostileaction_target) == 1 & gdata(GDATA_AREA) != AREA_DOJO ) {
 		if ( rnd(50) == 0 ) {
 			txtef COLOR_RED
-			txt lang("家畜は興奮した！", "The livestock got excited!")
+			txt lang3("家畜は興奮した！", "The livestock got excited!", "家畜兴奋起来了！")
 			repeat MAX_CHARA_TOTAL
 				if ( cbit(CHARA_BIT_LIVESTOCK, cnt) == 1 ) {
 					cdata(CDATA_TARGET, cnt) = 0
@@ -2110,7 +2110,7 @@
 		if ( cdata(CDATA_ROW_ACT, cnt) == ACTION_EAT | cdata(CDATA_ROW_ACT, cnt) == ACTION_READ ) {
 			if ( cdata(CDATA_ITEM_USING, cnt) == rowact_item_arg1 ) {
 				rowactend cnt
-				txt lang(name(cnt) + "は行動を中断した。", name(cnt) + " cancel" + _s(cnt) + " " + his(cnt) + " action.")
+				txt lang(name(cnt) + localText("は行動を中断した。", "中断了行动。"), name(cnt) + " cancel" + _s(cnt) + " " + his(cnt) + " action.")
 			}
 		}
 	loop
@@ -2131,7 +2131,7 @@
 #deffunc incognitobegin
 	if ( gdata(GDATA_FLAG_DUEL_TARGET) > 0 ) {
 		snd SOUNDLIST_FAIL1
-		txt lang("決闘中は変装が効かない。", "Incognito does not work for the duel opponent.")
+		txt lang3("決闘中は変装が効かない。", "Incognito does not work for the duel opponent.", "决斗中变装无效。")
 		return
 	}
 	repeat MAX_CHARA_TOTAL - MAX_CHARA_FOLLOWER, MAX_CHARA_FOLLOWER
@@ -2257,7 +2257,7 @@
 	if ( locvar_addbuff_p == (-2) ) {
 		if ( synccheck(addbuff_charid, -1) ) {
 			txtmore
-			txt lang("しかし、効果はなかった。", "But it produces no effect.")
+			txt lang3("しかし、効果はなかった。", "But it produces no effect.", "然而，没有效果。")
 			return 0
 		}
 	}
@@ -2269,7 +2269,7 @@
 			locvar_addbuff_bpower = addbuff_arg3 / 4
 		}
 		if ( debug ) {
-			txt lang("パワー" + locvar_addbuff_bpower + "。", "Buff Power:" + locvar_addbuff_bpower + ".")
+			txt lang(localText("パワー", "力量") + locvar_addbuff_bpower + "。", "Buff Power:" + locvar_addbuff_bpower + ".")
 		}
 		if ( sdata(SKILL_NORMAL_FAITH, addbuff_charid) * 2 + 100 > rnd(locvar_addbuff_bpower * 2 + 100) ) {
 			if ( addbuff_buffid != BUFF_PUNISHMENT ) {
@@ -2289,7 +2289,7 @@
 		if ( findbuff(addbuff_charid, BUFF_HOLY_VEIL) != (-1) ) {
 			if ( addbuff_buffid != BUFF_PUNISHMENT ) {
 				if ( cdata(STARTING_CDATA_BUFF + findbuff(addbuff_charid, BUFF_HOLY_VEIL) * ARRAY_CDATA_BUFF + 1, addbuff_charid) + 50 > locvar_addbuff_bpower * 5 / 2 | rnd(cdata(STARTING_CDATA_BUFF + findbuff(addbuff_charid, BUFF_HOLY_VEIL) * ARRAY_CDATA_BUFF + 1, addbuff_charid) + 50) > rnd(locvar_addbuff_bpower + 1) ) {
-					txt lang("ホーリーヴェイルが呪いを防いだ。", "The holy veil repels the hex.")
+					txt lang3("ホーリーヴェイルが呪いを防いだ。", "The holy veil repels the hex.", "神圣之幕防住了诅咒。")
 					return
 				}
 			}
@@ -2297,7 +2297,7 @@
 		if ( locvar_addbuff_f == 1 ) {
 			if ( synccheck(addbuff_charid, -1) ) {
 				txtmore
-				txt lang(cnven(name(addbuff_charid)) + "は抵抗した。", name(addbuff_charid) + " resist" + _s(addbuff_charid) + " the hex.")
+				txt lang(cnven(name(addbuff_charid)) + localText("は抵抗した。", "抵抗了。"), name(addbuff_charid) + " resist" + _s(addbuff_charid) + " the hex.")
 			}
 			return
 		}
@@ -2307,7 +2307,7 @@
 				if ( addbuff_buffid != BUFF_DEATH_WORD ) {
 					locvar_addbuff_fixeddur = limit(addbuff_arg4 - locvar_addbuff_vpower, addbuff_arg4 / 1000 + 1, locvar_addbuff_fixeddur)
 				}
-				txt lang("ホーリーヴェイルが呪いを弱めた。", "The holy veil repels the hex.")
+				txt lang3("ホーリーヴェイルが呪いを弱めた。", "The holy veil repels the hex.", "神圣之幕削弱了诅咒。")
 			}
 		}
 		if ( cc == CHARA_PLAYER ) {
@@ -2413,7 +2413,7 @@
 	delbuff_buffid = cdata(STARTING_CDATA_BUFF + delbuff_buffindex * ARRAY_CDATA_BUFF, delbuff_charid)
 	if ( delbuff_charid == CHARA_PLAYER ) {
 		txtef COLOR_PURPLE
-		txt lang("" + buffname(delbuff_buffid) + "の効果が切れた。", "The effect of " + buffname(delbuff_buffid) + " ends.")
+		txt lang("" + buffname(delbuff_buffid) + localText("の効果が切れた。", "的效果消失了。"), "The effect of " + buffname(delbuff_buffid) + " ends.")
 	}
 	if ( cdata(STARTING_CDATA_BUFF + delbuff_buffindex * ARRAY_CDATA_BUFF, delbuff_charid) == BUFF_INCOGNITO ) {
 		if ( delbuff_charid == CHARA_PLAYER ) {
@@ -2684,73 +2684,73 @@
 		if ( resistmod_arg3 >= 50 ) {
 			txtef COLOR_GREEN
 			if ( resistmod_ele == SKILL_RES_FIRE ) {
-				txt lang(name(resistmod_charid) + "の身体は急に火照りだした。", "Suddenly, " + name(resistmod_charid) + " feel" + _s(resistmod_charid) + " very hot.")
+				txt lang(name(resistmod_charid) + localText("の身体は急に火照りだした。", "的身体突然发热。"), "Suddenly, " + name(resistmod_charid) + " feel" + _s(resistmod_charid) + " very hot.")
 			}
 			if ( resistmod_ele == SKILL_RES_COLD ) {
-				txt lang(name(resistmod_charid) + "の身体は急に冷たくなった。", "Suddenly, " + name(resistmod_charid) + " feel" + _s(resistmod_charid) + " cool.")
+				txt lang(name(resistmod_charid) + localText("の身体は急に冷たくなった。", "的身体突然变冷。"), "Suddenly, " + name(resistmod_charid) + " feel" + _s(resistmod_charid) + " cool.")
 			}
 			if ( resistmod_ele == SKILL_RES_LIGHTNING ) {
-				txt lang(name(resistmod_charid) + "の身体に電気が走った。", name(resistmod_charid) + " " + is(resistmod_charid) + " struck by an electric shock.")
+				txt lang(name(resistmod_charid) + localText("の身体に電気が走った。", "的身体有电流窜过。"), name(resistmod_charid) + " " + is(resistmod_charid) + " struck by an electric shock.")
 			}
 			if ( resistmod_ele == SKILL_RES_MIND ) {
-				txt lang(name(resistmod_charid) + "は急に明晰になった。", "Suddenly, " + name(resistmod_charid) + your(resistmod_charid) + " mind becomes very clear.")
+				txt lang(name(resistmod_charid) + localText("は急に明晰になった。", "突然变得头脑清晰。"), "Suddenly, " + name(resistmod_charid) + your(resistmod_charid) + " mind becomes very clear.")
 			}
 			if ( resistmod_ele == SKILL_RES_NERVE ) {
-				txt lang(name(resistmod_charid) + "は急に神経が図太くなった。", name(resistmod_charid) + your(resistmod_charid) + " nerve is sharpened.")
+				txt lang(name(resistmod_charid) + localText("は急に神経が図太くなった。", "突然变得胆大包天。"), name(resistmod_charid) + your(resistmod_charid) + " nerve is sharpened.")
 			}
 			if ( resistmod_ele == SKILL_RES_DARKNESS ) {
-				txt lang(name(resistmod_charid) + "は急に暗闇が怖くなくなった。", name(resistmod_charid) + " no longer fear" + _s(resistmod_charid) + " darkness.")
+				txt lang(name(resistmod_charid) + localText("は急に暗闇が怖くなくなった。", "突然不再害怕黑暗。"), name(resistmod_charid) + " no longer fear" + _s(resistmod_charid) + " darkness.")
 			}
 			if ( resistmod_ele == SKILL_RES_SOUND ) {
-				txt lang(name(resistmod_charid) + "は騒音を気にしなくなった。", name(resistmod_charid) + your(resistmod_charid) + " eardrums get thick.")
+				txt lang(name(resistmod_charid) + localText("は騒音を気にしなくなった。", "不再在意噪音。"), name(resistmod_charid) + your(resistmod_charid) + " eardrums get thick.")
 			}
 			if ( resistmod_ele == SKILL_RES_CHAOS ) {
-				txt lang(name(resistmod_charid) + "は急にカオスを理解した。", "Suddenly, " + name(resistmod_charid) + " understand" + _s(resistmod_charid) + " chaos.")
+				txt lang(name(resistmod_charid) + localText("は急にカオスを理解した。", "突然理解了混沌。"), "Suddenly, " + name(resistmod_charid) + " understand" + _s(resistmod_charid) + " chaos.")
 			}
 			if ( resistmod_ele == SKILL_RES_POISON ) {
-				txt lang(name(resistmod_charid) + "の毒への耐性は強くなった。", name(resistmod_charid) + " now " + have(resistmod_charid) + " antibodies to poisons.")
+				txt lang(name(resistmod_charid) + localText("の毒への耐性は強くなった。", "的毒素抗性增强了。"), name(resistmod_charid) + " now " + have(resistmod_charid) + " antibodies to poisons.")
 			}
 			if ( resistmod_ele == SKILL_RES_NETHER ) {
-				txt lang(name(resistmod_charid) + "の魂は地獄に近づいた。", name(resistmod_charid) + " " + is(resistmod_charid) + " no longer afraid of hell.")
+				txt lang(name(resistmod_charid) + localText("の魂は地獄に近づいた。", "的灵魂接近了地狱。"), name(resistmod_charid) + " " + is(resistmod_charid) + " no longer afraid of hell.")
 			}
 			if ( resistmod_ele == SKILL_RES_MAGIC ) {
-				txt lang(name(resistmod_charid) + "の皮膚は魔力のオーラに包まれた。", name(resistmod_charid) + your(resistmod_charid) + " body is covered by a magical aura.")
+				txt lang(name(resistmod_charid) + localText("の皮膚は魔力のオーラに包まれた。", "的皮肤被魔力光环包裹。"), name(resistmod_charid) + your(resistmod_charid) + " body is covered by a magical aura.")
 			}
 		}
 		if ( resistmod_arg3 <= -50 ) {
 			txtef COLOR_PURPLE
 			if ( resistmod_ele == SKILL_RES_FIRE ) {
-				txt lang(name(resistmod_charid) + "は急に汗をかきだした。", name(resistmod_charid) + " sweat" + _s(resistmod_charid) + ".")
+				txt lang(name(resistmod_charid) + localText("は急に汗をかきだした。", "突然开始出汗。"), name(resistmod_charid) + " sweat" + _s(resistmod_charid) + ".")
 			}
 			if ( resistmod_ele == SKILL_RES_COLD ) {
-				txt lang(name(resistmod_charid) + "は急に寒気を感じた。", name(resistmod_charid) + " shiver" + _s(resistmod_charid) + ".")
+				txt lang(name(resistmod_charid) + localText("は急に寒気を感じた。", "突然感到寒意。"), name(resistmod_charid) + " shiver" + _s(resistmod_charid) + ".")
 			}
 			if ( resistmod_ele == SKILL_RES_LIGHTNING ) {
-				txt lang(name(resistmod_charid) + "は急に電気に敏感になった。", name(resistmod_charid) + " " + is(resistmod_charid) + " shocked.")
+				txt lang(name(resistmod_charid) + localText("は急に電気に敏感になった。", "突然对电变得敏感了。"), name(resistmod_charid) + " " + is(resistmod_charid) + " shocked.")
 			}
 			if ( resistmod_ele == SKILL_RES_MIND ) {
-				txt lang(name(resistmod_charid) + "は以前ほど明晰ではなくなった。", name(resistmod_charid) + your(resistmod_charid) + " mind becomes slippery.")
+				txt lang(name(resistmod_charid) + localText("は以前ほど明晰ではなくなった。", "不如以前清晰了。"), name(resistmod_charid) + your(resistmod_charid) + " mind becomes slippery.")
 			}
 			if ( resistmod_ele == SKILL_RES_NERVE ) {
-				txt lang(name(resistmod_charid) + "の神経は急に萎縮した。", name(resistmod_charid) + " become" + _s(resistmod_charid) + " dull.")
+				txt lang(name(resistmod_charid) + localText("の神経は急に萎縮した。", "的神经突然萎缩了。"), name(resistmod_charid) + " become" + _s(resistmod_charid) + " dull.")
 			}
 			if ( resistmod_ele == SKILL_RES_DARKNESS ) {
-				txt lang(name(resistmod_charid) + "は急に暗闇が怖くなった。", "Suddenly, " + name(resistmod_charid) + " fear" + _s(resistmod_charid) + " darkness.")
+				txt lang(name(resistmod_charid) + localText("は急に暗闇が怖くなった。", "突然害怕黑暗了。"), "Suddenly, " + name(resistmod_charid) + " fear" + _s(resistmod_charid) + " darkness.")
 			}
 			if ( resistmod_ele == SKILL_RES_SOUND ) {
-				txt lang(name(resistmod_charid) + "は急に辺りをうるさく感じた。", name(resistmod_charid) + " become" + _s(resistmod_charid) + " very sensitive to noises.")
+				txt lang(name(resistmod_charid) + localText("は急に辺りをうるさく感じた。", "突然觉得周围很吵。"), name(resistmod_charid) + " become" + _s(resistmod_charid) + " very sensitive to noises.")
 			}
 			if ( resistmod_ele == SKILL_RES_CHAOS ) {
-				txt lang(name(resistmod_charid) + "はカオスへの理解を失った。", name(resistmod_charid) + " no longer understand" + _s(resistmod_charid) + " chaos.")
+				txt lang(name(resistmod_charid) + localText("はカオスへの理解を失った。", "失去了对混沌的理解。"), name(resistmod_charid) + " no longer understand" + _s(resistmod_charid) + " chaos.")
 			}
 			if ( resistmod_ele == SKILL_RES_POISON ) {
-				txt lang(name(resistmod_charid) + "の毒への耐性は薄れた。", name(resistmod_charid) + " lose" + _s(resistmod_charid, 1) + " antibodies to poisons.")
+				txt lang(name(resistmod_charid) + localText("の毒への耐性は薄れた。", "的毒素抗性减弱了。"), name(resistmod_charid) + " lose" + _s(resistmod_charid, 1) + " antibodies to poisons.")
 			}
 			if ( resistmod_ele == SKILL_RES_NETHER ) {
-				txt lang(name(resistmod_charid) + "の魂は地獄から遠ざかった。", name(resistmod_charid) + " " + is(resistmod_charid) + " afraid of hell.")
+				txt lang(name(resistmod_charid) + localText("の魂は地獄から遠ざかった。", "的灵魂远离了地狱。"), name(resistmod_charid) + " " + is(resistmod_charid) + " afraid of hell.")
 			}
 			if ( resistmod_ele == SKILL_RES_MAGIC ) {
-				txt lang(name(resistmod_charid) + "の皮膚から魔力のオーラが消えた。", "The magical aura disappears from " + name(resistmod_charid) + your(resistmod_charid) + " body.")
+				txt lang(name(resistmod_charid) + localText("の皮膚から魔力のオーラが消えた。", "皮肤上的魔力光环消失了。"), "The magical aura disappears from " + name(resistmod_charid) + your(resistmod_charid) + " body.")
 			}
 		}
 		sdata(resistmod_ele + STARTING_SKILL_SPACT, resistmod_charid) = limit(locvar_resistmod_lv, 0, 2000) * 1000000 + sexp(resistmod_ele, resistmod_charid) * 1000 + sgrowth(resistmod_ele, resistmod_charid)
@@ -2778,73 +2778,73 @@
 		if ( resistmodh_arg3 >= 25 ) {
 			txtef COLOR_GREEN
 			if ( resistmodh_ele == SKILL_RES_FIRE ) {
-				txt lang(name(resistmodh_charid) + "の身体は急に火照りだした。", "Suddenly, " + name(resistmodh_charid) + " feel" + _s(resistmodh_charid) + " very hot.")
+				txt lang(name(resistmodh_charid) + localText("の身体は急に火照りだした。", "的身体突然发热。"), "Suddenly, " + name(resistmodh_charid) + " feel" + _s(resistmodh_charid) + " very hot.")
 			}
 			if ( resistmodh_ele == SKILL_RES_COLD ) {
-				txt lang(name(resistmodh_charid) + "の身体は急に冷たくなった。", "Suddenly, " + name(resistmodh_charid) + " feel" + _s(resistmodh_charid) + " cool.")
+				txt lang(name(resistmodh_charid) + localText("の身体は急に冷たくなった。", "的身体突然变冷。"), "Suddenly, " + name(resistmodh_charid) + " feel" + _s(resistmodh_charid) + " cool.")
 			}
 			if ( resistmodh_ele == SKILL_RES_LIGHTNING ) {
-				txt lang(name(resistmodh_charid) + "の身体に電気が走った。", name(resistmodh_charid) + " " + is(resistmodh_charid) + " struck by an electric shock.")
+				txt lang(name(resistmodh_charid) + localText("の身体に電気が走った。", "的身体有电流窜过。"), name(resistmodh_charid) + " " + is(resistmodh_charid) + " struck by an electric shock.")
 			}
 			if ( resistmodh_ele == SKILL_RES_MIND ) {
-				txt lang(name(resistmodh_charid) + "は急に明晰になった。", "Suddenly, " + name(resistmodh_charid) + your(resistmodh_charid) + " mind becomes very clear.")
+				txt lang(name(resistmodh_charid) + localText("は急に明晰になった。", "突然变得头脑清晰。"), "Suddenly, " + name(resistmodh_charid) + your(resistmodh_charid) + " mind becomes very clear.")
 			}
 			if ( resistmodh_ele == SKILL_RES_NERVE ) {
-				txt lang(name(resistmodh_charid) + "は急に神経が図太くなった。", name(resistmodh_charid) + your(resistmodh_charid) + " nerve is sharpened.")
+				txt lang(name(resistmodh_charid) + localText("は急に神経が図太くなった。", "突然变得胆大包天。"), name(resistmodh_charid) + your(resistmodh_charid) + " nerve is sharpened.")
 			}
 			if ( resistmodh_ele == SKILL_RES_DARKNESS ) {
-				txt lang(name(resistmodh_charid) + "は急に暗闇が怖くなくなった。", name(resistmodh_charid) + " no longer fear" + _s(resistmodh_charid) + " darkness.")
+				txt lang(name(resistmodh_charid) + localText("は急に暗闇が怖くなくなった。", "突然不再害怕黑暗。"), name(resistmodh_charid) + " no longer fear" + _s(resistmodh_charid) + " darkness.")
 			}
 			if ( resistmodh_ele == SKILL_RES_SOUND ) {
-				txt lang(name(resistmodh_charid) + "は騒音を気にしなくなった。", name(resistmodh_charid) + your(resistmodh_charid) + " eardrums get thick.")
+				txt lang(name(resistmodh_charid) + localText("は騒音を気にしなくなった。", "不再在意噪音。"), name(resistmodh_charid) + your(resistmodh_charid) + " eardrums get thick.")
 			}
 			if ( resistmodh_ele == SKILL_RES_CHAOS ) {
-				txt lang(name(resistmodh_charid) + "は急にカオスを理解した。", "Suddenly, " + name(resistmodh_charid) + " understand" + _s(resistmodh_charid) + " chaos.")
+				txt lang(name(resistmodh_charid) + localText("は急にカオスを理解した。", "突然理解了混沌。"), "Suddenly, " + name(resistmodh_charid) + " understand" + _s(resistmodh_charid) + " chaos.")
 			}
 			if ( resistmodh_ele == SKILL_RES_POISON ) {
-				txt lang(name(resistmodh_charid) + "の毒への耐性は強くなった。", name(resistmodh_charid) + " now " + have(resistmodh_charid) + " antibodies to poisons.")
+				txt lang(name(resistmodh_charid) + localText("の毒への耐性は強くなった。", "的毒素抗性增强了。"), name(resistmodh_charid) + " now " + have(resistmodh_charid) + " antibodies to poisons.")
 			}
 			if ( resistmodh_ele == SKILL_RES_NETHER ) {
-				txt lang(name(resistmodh_charid) + "の魂は地獄に近づいた。", name(resistmodh_charid) + " " + is(resistmodh_charid) + " no longer afraid of hell.")
+				txt lang(name(resistmodh_charid) + localText("の魂は地獄に近づいた。", "的灵魂接近了地狱。"), name(resistmodh_charid) + " " + is(resistmodh_charid) + " no longer afraid of hell.")
 			}
 			if ( resistmodh_ele == SKILL_RES_MAGIC ) {
-				txt lang(name(resistmodh_charid) + "の皮膚は魔力のオーラに包まれた。", name(resistmodh_charid) + your(resistmodh_charid) + " body is covered by a magical aura.")
+				txt lang(name(resistmodh_charid) + localText("の皮膚は魔力のオーラに包まれた。", "的皮肤被魔力光环包裹。"), name(resistmodh_charid) + your(resistmodh_charid) + " body is covered by a magical aura.")
 			}
 		}
 		if ( resistmodh_arg3 <= -50 ) {
 			txtef COLOR_PURPLE
 			if ( resistmodh_ele == SKILL_RES_FIRE ) {
-				txt lang(name(resistmodh_charid) + "は急に汗をかきだした。", name(resistmodh_charid) + " sweat" + _s(resistmodh_charid) + ".")
+				txt lang(name(resistmodh_charid) + localText("は急に汗をかきだした。", "突然开始出汗。"), name(resistmodh_charid) + " sweat" + _s(resistmodh_charid) + ".")
 			}
 			if ( resistmodh_ele == SKILL_RES_COLD ) {
-				txt lang(name(resistmodh_charid) + "は急に寒気を感じた。", name(resistmodh_charid) + " shiver" + _s(resistmodh_charid) + ".")
+				txt lang(name(resistmodh_charid) + localText("は急に寒気を感じた。", "突然感到寒意。"), name(resistmodh_charid) + " shiver" + _s(resistmodh_charid) + ".")
 			}
 			if ( resistmodh_ele == SKILL_RES_LIGHTNING ) {
-				txt lang(name(resistmodh_charid) + "は急に電気に敏感になった。", name(resistmodh_charid) + " " + is(resistmodh_charid) + " shocked.")
+				txt lang(name(resistmodh_charid) + localText("は急に電気に敏感になった。", "突然对电变得敏感了。"), name(resistmodh_charid) + " " + is(resistmodh_charid) + " shocked.")
 			}
 			if ( resistmodh_ele == SKILL_RES_MIND ) {
-				txt lang(name(resistmodh_charid) + "は以前ほど明晰ではなくなった。", name(resistmodh_charid) + your(resistmodh_charid) + " mind becomes slippery.")
+				txt lang(name(resistmodh_charid) + localText("は以前ほど明晰ではなくなった。", "不如以前清晰了。"), name(resistmodh_charid) + your(resistmodh_charid) + " mind becomes slippery.")
 			}
 			if ( resistmodh_ele == SKILL_RES_NERVE ) {
-				txt lang(name(resistmodh_charid) + "の神経は急に萎縮した。", name(resistmodh_charid) + " become" + _s(resistmodh_charid) + " dull.")
+				txt lang(name(resistmodh_charid) + localText("の神経は急に萎縮した。", "的神经突然萎缩了。"), name(resistmodh_charid) + " become" + _s(resistmodh_charid) + " dull.")
 			}
 			if ( resistmodh_ele == SKILL_RES_DARKNESS ) {
-				txt lang(name(resistmodh_charid) + "は急に暗闇が怖くなった。", "Suddenly, " + name(resistmodh_charid) + " fear" + _s(resistmodh_charid) + " darkness.")
+				txt lang(name(resistmodh_charid) + localText("は急に暗闇が怖くなった。", "突然害怕黑暗了。"), "Suddenly, " + name(resistmodh_charid) + " fear" + _s(resistmodh_charid) + " darkness.")
 			}
 			if ( resistmodh_ele == SKILL_RES_SOUND ) {
-				txt lang(name(resistmodh_charid) + "は急に辺りをうるさく感じた。", name(resistmodh_charid) + " become" + _s(resistmodh_charid) + " very sensitive to noises.")
+				txt lang(name(resistmodh_charid) + localText("は急に辺りをうるさく感じた。", "突然觉得周围很吵。"), name(resistmodh_charid) + " become" + _s(resistmodh_charid) + " very sensitive to noises.")
 			}
 			if ( resistmodh_ele == SKILL_RES_CHAOS ) {
-				txt lang(name(resistmodh_charid) + "はカオスへの理解を失った。", name(resistmodh_charid) + " no longer understand" + _s(resistmodh_charid) + " chaos.")
+				txt lang(name(resistmodh_charid) + localText("はカオスへの理解を失った。", "失去了对混沌的理解。"), name(resistmodh_charid) + " no longer understand" + _s(resistmodh_charid) + " chaos.")
 			}
 			if ( resistmodh_ele == SKILL_RES_POISON ) {
-				txt lang(name(resistmodh_charid) + "の毒への耐性は薄れた。", name(resistmodh_charid) + " lose" + _s(resistmodh_charid, 1) + " antibodies to poisons.")
+				txt lang(name(resistmodh_charid) + localText("の毒への耐性は薄れた。", "的毒素抗性减弱了。"), name(resistmodh_charid) + " lose" + _s(resistmodh_charid, 1) + " antibodies to poisons.")
 			}
 			if ( resistmodh_ele == SKILL_RES_NETHER ) {
-				txt lang(name(resistmodh_charid) + "の魂は地獄から遠ざかった。", name(resistmodh_charid) + " " + is(resistmodh_charid) + " afraid of hell.")
+				txt lang(name(resistmodh_charid) + localText("の魂は地獄から遠ざかった。", "的灵魂远离了地狱。"), name(resistmodh_charid) + " " + is(resistmodh_charid) + " afraid of hell.")
 			}
 			if ( resistmodh_ele == SKILL_RES_MAGIC ) {
-				txt lang(name(resistmodh_charid) + "の皮膚から魔力のオーラが消えた。", "The magical aura disappears from " + name(resistmodh_charid) + your(resistmodh_charid) + " body.")
+				txt lang(name(resistmodh_charid) + localText("の皮膚から魔力のオーラが消えた。", "皮肤上的魔力光环消失了。"), "The magical aura disappears from " + name(resistmodh_charid) + your(resistmodh_charid) + " body.")
 			}
 		}
 		sdata(resistmodh_ele + STARTING_SKILL_SPACT, resistmodh_charid) = limit(locvar_resistmod_lv, 0, 2000) * 1000000 + sexp(resistmodh_ele, resistmodh_charid) * 1000 + sgrowth(resistmodh_ele, resistmodh_charid)
@@ -2873,7 +2873,7 @@
 	if ( locvar_modcorrupt_mod > 0 ) {
 		if ( locvar_modcorrupt_org == 0 ) {
 			txtef COLOR_PURPLE
-			txt lang("エーテルの病が発症した。", "You show signs of Ether Disease.")
+			txt lang3("エーテルの病が発症した。", "You show signs of Ether Disease.", "以太病发作了。")
 			if ( cfg_extrahelp ) {
 				if ( gdata(STARTING_GDATA_HELP + 15) == 0 ) {
 					if ( mode == MODELIST_MAIN ) {
@@ -2912,7 +2912,7 @@
 				locvar_modcorrupt_i = 700 + locvar_modcorrupt_org + locvar_modcorrupt_cnt2
 				gdata(locvar_modcorrupt_i) = tid
 				txtef COLOR_PURPLE
-				txt lang("あなたはエーテルに侵食された。", "Your disease is getting worse.")
+				txt lang3("あなたはエーテルに侵食された。", "Your disease is getting worse.", "你被以太侵蚀了。")
 				txtmore
 				txtef COLOR_RED
 				txt traitrefn(1)
@@ -3000,7 +3000,7 @@
 				}
 				trait(tid)++
 				txtef COLOR_GREEN
-				txt lang("あなたのエーテルの侵食はやわらいだ。", "The symptoms of the Ether Disease seem to calm down.")
+				txt lang3("あなたのエーテルの侵食はやわらいだ。", "The symptoms of the Ether Disease seem to calm down.", "你的以太侵蚀减轻了。")
 				txtmore
 				txtef COLOR_GREEN
 				txt traitrefn(0)
@@ -3021,10 +3021,10 @@
 	cdata(CDATA_CONDITION_WET, wet_arg1) += wet_arg2
 	if ( synccheck(wet_arg1, -1) ) {
 		txtmore
-		txt lang(name(wet_arg1) + "は濡れた。", name(wet_arg1) + " get" + _s(wet_arg1) + " wet.")
+		txt lang(name(wet_arg1) + localText("は濡れた。", "湿了。"), name(wet_arg1) + " get" + _s(wet_arg1) + " wet.")
 		if ( cbit(CHARA_BIT_INVISIBLE, wet_arg1) == 1 ) {
 			txtmore
-			txt lang(name(wet_arg1) + "の姿があらわになった。", name(wet_arg1) + " " + is(wet_arg1) + " revealed " + his(wet_arg1) + " shape.")
+			txt lang(name(wet_arg1) + localText("の姿があらわになった。", "的伪装暴露了。"), name(wet_arg1) + " " + is(wet_arg1) + " revealed " + his(wet_arg1) + " shape.")
 			txtmore
 		}
 	}
@@ -3032,10 +3032,10 @@
 		ttc@con = cdata(CDATA_TAGTEAM_PARTNER, wet_arg1)
 		cdata(CDATA_CONDITION_WET, ttc@con) += wet_arg2
 		txtmore
-		txt lang(name(ttc@con) + "は濡れた。", name(ttc@con) + " get" + _s(ttc@con) + " wet.")
+		txt lang(name(ttc@con) + localText("は濡れた。", "湿了。"), name(ttc@con) + " get" + _s(ttc@con) + " wet.")
 		if ( cbit(CHARA_BIT_INVISIBLE, ttc@con) == 1 ) {
 			txtmore
-			txt lang(name(ttc@con) + "の姿があらわになった。", name(ttc@con) + " " + is(ttc@con) + " revealed " + his(ttc@con) + " shape.")
+			txt lang(name(ttc@con) + localText("の姿があらわになった。", "的伪装暴露了。"), name(ttc@con) + " " + is(ttc@con) + " revealed " + his(ttc@con) + " shape.")
 			txtmore
 		}
 	}
@@ -3043,10 +3043,10 @@
 		if ( gdata(GDATA_RIDER) != 0 ) {
 			cdata(CDATA_CONDITION_WET, gdata(GDATA_RIDER)) += wet_arg2
 			txtmore
-			txt lang(name(gdata(GDATA_RIDER)) + "は濡れた。", name(gdata(GDATA_RIDER)) + " get" + _s(gdata(GDATA_RIDER)) + " wet.")
+			txt lang(name(gdata(GDATA_RIDER)) + localText("は濡れた。", "湿了。"), name(gdata(GDATA_RIDER)) + " get" + _s(gdata(GDATA_RIDER)) + " wet.")
 			if ( cbit(CHARA_BIT_INVISIBLE, gdata(GDATA_RIDER)) == 1 ) {
 				txtmore
-				txt lang(name(gdata(GDATA_RIDER)) + "の姿があらわになった。", name(ttc@con) + " " + is(gdata(GDATA_RIDER)) + " revealed " + his(gdata(GDATA_RIDER)) + " shape.")
+				txt lang(name(gdata(GDATA_RIDER)) + localText("の姿があらわになった。", "的伪装暴露了。"), name(ttc@con) + " " + is(gdata(GDATA_RIDER)) + " revealed " + his(gdata(GDATA_RIDER)) + " shape.")
 				txtmore
 			}
 		}
@@ -3087,7 +3087,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は盲目になった。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " blinded.")
+					txt lang(name(dmgcon_charid) + localText("は盲目になった。", "失明了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " blinded.")
                     DamagePopupAdd "" + _conblind, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_BLIND
 				}
 			}
@@ -3116,7 +3116,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は怯んだ。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " faltered.")
+					txt lang(name(dmgcon_charid) + localText("は怯んだ。", "畏缩了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " faltered.")
                     DamagePopupAdd "" + _conkaen, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_WINCE
 				}
 			}
@@ -3145,7 +3145,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は震え始めた。", name(dmgcon_charid) + " began trembling.")
+					txt lang(name(dmgcon_charid) + localText("は震え始めた。", "开始颤抖了。"), name(dmgcon_charid) + " began trembling.")
                     DamagePopupAdd "" + _conreiki, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_CHILLS
 				}
 			}
@@ -3161,7 +3161,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は転倒した。", name(dmgcon_charid) + " " + was(dmgcon_charid) + " knocked down.")
+					txt lang(name(dmgcon_charid) + localText("は転倒した。", "摔倒了。"), name(dmgcon_charid) + " " + was(dmgcon_charid) + " knocked down.")
                     DamagePopupAdd "" + _coninvert, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_INVERT
 				}
 			}
@@ -3202,7 +3202,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は混乱した。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " confused.")
+					txt lang(name(dmgcon_charid) + localText("は混乱した。", "混乱了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " confused.")
                     DamagePopupAdd "" + _conconfuse, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_CONFUSE
 				}
 			}
@@ -3237,7 +3237,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は麻痺した。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " paralyzed.")
+					txt lang(name(dmgcon_charid) + localText("は麻痺した。", "麻痹了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " paralyzed.")
                     DamagePopupAdd "" + _conparalyze, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_PARALYZE
 				}
 			}
@@ -3271,7 +3271,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は冥界の冷気に侵蝕された。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " eroded by the netherworld energy.")
+					txt lang(name(dmgcon_charid) + localText("は冥界の冷気に侵蝕された。", "被冥界的冷气侵蚀了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " eroded by the netherworld energy.")
                     DamagePopupAdd "" + _conmpoison, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_MPOISON
 				}
 			}
@@ -3306,7 +3306,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は毒におかされた。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " poisoned.")
+					txt lang(name(dmgcon_charid) + localText("は毒におかされた。", "中毒了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " poisoned.")
                     DamagePopupAdd "" + _conpoison, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_POISON
 				}
 			}
@@ -3341,7 +3341,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は眠りにおちた。", name(dmgcon_charid) + " fall" + _s(dmgcon_charid) + " asleep.")
+					txt lang(name(dmgcon_charid) + localText("は眠りにおちた。", "睡着了。"), name(dmgcon_charid) + " fall" + _s(dmgcon_charid) + " asleep.")
                     DamagePopupAdd "" + _consleep, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_SLEEP
 				}
 			}
@@ -3379,17 +3379,17 @@
 			}
 			if ( synccheck(dmgcon_charid, -1) ) {
 				txtmore
-				txt lang(name(dmgcon_charid) + "は恐怖に侵された。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " frightened.")
+				txt lang(name(dmgcon_charid) + localText("は恐怖に侵された。", "被恐惧侵蚀了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " frightened.")
                 DamagePopupAdd "" + _confear, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_FEAR
 			}
 			if ( TweakData(TWEAK_GAMEPLAY_CG_DISABLE_THIRST, TWEAK_CATEGORY_GAMEPLAY) == FALSE & TweakData(TWEAK_GAMEPLAY_DISABLE_URINATION_FROM_FEAR, TWEAK_CATEGORY_GAMEPLAY) == FALSE ) {
 				if ( cdata(CDATA_THIRST, dmgcon_charid) > 12000 ) {
 					if ( synccheck(dmgcon_charid, -1) ) {
 						snd SOUNDLIST_WATERM
-						txt lang(name(dmgcon_charid) + "は漏らした。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " incontinent.")
+						txt lang(name(dmgcon_charid) + localText("は漏らした。", "漏出来了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " incontinent.")
 						if ( dmgcon_charid != CHARA_PLAYER ) {
 							chatc@DP = dmgcon_charid
-							txt lang("「…スッキリ！」", cnvtalk("Don't look at me!"))
+							txt lang(localText("「…スッキリ！」", "「……清爽！」"), cnvtalk("Don't look at me!"))
 						}
 					}
 					if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
@@ -3435,7 +3435,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は朦朧とした。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " dimmed.")
+					txt lang(name(dmgcon_charid) + localText("は朦朧とした。", "变得朦胧了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " dimmed.")
                     DamagePopupAdd "" + _condim, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_DIM
 				}
 			}
@@ -3450,7 +3450,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は朦朧とした。", name(dmgcon_charid) + " " + is(dmgcon_charid) + " dimmed.")
+					txt lang(name(dmgcon_charid) + localText("は朦朧とした。", "变得朦胧了。"), name(dmgcon_charid) + " " + is(dmgcon_charid) + " dimmed.")
                     DamagePopupAdd "" + _condim, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_DIM
 				}
 			}
@@ -3474,7 +3474,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は血を流し始めた。", name(dmgcon_charid) + " begin" + _s(dmgcon_charid) + " to bleed.")
+					txt lang(name(dmgcon_charid) + localText("は血を流し始めた。", "开始流血了。"), name(dmgcon_charid) + " begin" + _s(dmgcon_charid) + " to bleed.")
                     DamagePopupAdd "" + _conbleed, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_BLEED
 				}
 			}
@@ -3493,7 +3493,7 @@
 				cdata(CDATA_CONDITION_DRUNK, dmgcon_charid) = p@con
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
-					txt lang(name(dmgcon_charid) + "は酔っ払った。", name(dmgcon_charid) + " get" + _s(dmgcon_charid) + " drunk.")
+					txt lang(name(dmgcon_charid) + localText("は酔っ払った。", "喝醉了。"), name(dmgcon_charid) + " get" + _s(dmgcon_charid) + " drunk.")
                     DamagePopupAdd "" + _condrunk, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_DRUNK
 				}
 			}
@@ -3523,7 +3523,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は気が狂った。", name(dmgcon_charid) + " become" + _s(dmgcon_charid) + " insane.")
+					txt lang(name(dmgcon_charid) + localText("は気が狂った。", "发疯了。"), name(dmgcon_charid) + " become" + _s(dmgcon_charid) + " insane.")
                     DamagePopupAdd "" + _coninsane, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_INSANE
 				}
 			}
@@ -3542,7 +3542,7 @@
 				if ( synccheck(dmgcon_charid, -1) ) {
 					txtmore
 					txtef COLOR_PURPLE
-					txt lang(name(dmgcon_charid) + "は病気になった。", name(dmgcon_charid) + " get" + _s(dmgcon_charid) + " sick.")
+					txt lang(name(dmgcon_charid) + localText("は病気になった。", "生病了。"), name(dmgcon_charid) + " get" + _s(dmgcon_charid) + " sick.")
                     DamagePopupAdd "" + _consick, dmgcon_charid, DMGPOPUP_ADD_CONDITION, CONDITION_SICK
 				}
 				if ( dmgcon_charid == CHARA_PLAYER ) {
@@ -3552,7 +3552,7 @@
 							if ( rnd(64) >= 1 ) {
 								snd SOUNDLIST_PRAY2
 								txtef COLOR_GREEN
-								txt lang("しかし健康のお守りが輝き、瞬く間に病気が完治した。", "But the Amulet of Jure shines brightly for a moment, instantly curing the sickness.")
+								txt lang3("しかし健康のお守りが輝き、瞬く間に病気が完治した。", "But the Amulet of Jure shines brightly for a moment, instantly curing the sickness.", "然而健康护符闪耀，疾病瞬间痊愈。")
 								cdata(CDATA_CONDITION_SICK, dmgcon_charid) = 0
                                 DamagePopupAdd "" + _consick, dmgcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_SICK
 							}
@@ -3662,7 +3662,7 @@
 			if ( cdata(CDATA_CONDITION_WINCE, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_WINCE, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は怯みから回復した。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from faltering.")
+					txt lang(name(healcon_charid) + localText("は怯みから回復した。", "从畏缩中恢复了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from faltering.")
                     DamagePopupAdd "" + _conkaen, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_WINCE
 				}
 			}
@@ -3680,7 +3680,7 @@
 			if ( cdata(CDATA_CONDITION_CHILLS, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_CHILLS, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "の震えが止まった。", name(healcon_charid) + " suppressed " + his(healcon_charid) + " trembling.")
+					txt lang(name(healcon_charid) + localText("の震えが止まった。", "的颤抖停止了。"), name(healcon_charid) + " suppressed " + his(healcon_charid) + " trembling.")
                     DamagePopupAdd "" + _conreiki, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_CHILLS
 				}
 			}
@@ -3698,7 +3698,7 @@
 			if ( cdata(CDATA_CONDITION_FEAR, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_FEAR, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は恐怖から立ち直った。", name(healcon_charid) + " shake" + _s(healcon_charid) + " off " + his(healcon_charid) + " fear.")
+					txt lang(name(healcon_charid) + localText("は恐怖から立ち直った。", "从恐惧中恢复过来了。"), name(healcon_charid) + " shake" + _s(healcon_charid) + " off " + his(healcon_charid) + " fear.")
                     DamagePopupAdd "" + _confear, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_FEAR
 				}
 			}
@@ -3716,7 +3716,7 @@
 			if ( cdata(CDATA_CONDITION_BLIND, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_BLIND, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は盲目から回復した。", name(healcon_charid) + " can see again.")
+					txt lang(name(healcon_charid) + localText("は盲目から回復した。", "从失明中恢复了。"), name(healcon_charid) + " can see again.")
                     DamagePopupAdd "" + _conblind, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_BLIND
 				}
 			}
@@ -3734,7 +3734,7 @@
 			if ( cdata(CDATA_CONDITION_CONFUSE, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_CONFUSE, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は混乱から回復した。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from confusion.")
+					txt lang(name(healcon_charid) + localText("は混乱から回復した。", "从混乱中恢复了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from confusion.")
                     DamagePopupAdd "" + _conconfuse, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_CONFUSE
 				}
 			}
@@ -3752,7 +3752,7 @@
 			if ( cdata(CDATA_CONDITION_PARALYZE, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_PARALYZE, healcon_charid) = -1
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は麻痺から回復した。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from paralysis.")
+					txt lang(name(healcon_charid) + localText("は麻痺から回復した。", "从麻痹中恢复了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from paralysis.")
                     DamagePopupAdd "" + _conparalyze, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_PARALYZE
 				}
 			}
@@ -3770,7 +3770,7 @@
 			if ( cdata(CDATA_CONDITION_OIL, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_OIL, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "のオイルが全て蒸発した。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from oil.")
+					txt lang(name(healcon_charid) + localText("のオイルが全て蒸発した。", "的油全部蒸发了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from oil.")
                     DamagePopupAdd "" + _conoil, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_OIL
 				}
 			}
@@ -3788,7 +3788,7 @@
 			if ( cdata(CDATA_CONDITION_MPOISON, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_MPOISON, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "の魔力の漏れが収まった。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from MP leak.")
+					txt lang(name(healcon_charid) + localText("の魔力の漏れが収まった。", "的魔力泄漏平息了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from MP leak.")
                     DamagePopupAdd "" + _conmpoison, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_MPOISON
 				}
 			}
@@ -3806,7 +3806,7 @@
 			if ( cdata(CDATA_CONDITION_POISON, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_POISON, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は毒から回復した。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from poison.")
+					txt lang(name(healcon_charid) + localText("は毒から回復した。", "从中毒中恢复了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from poison.")
                     DamagePopupAdd "" + _conpoison, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_POISON
 				}
 			}
@@ -3824,7 +3824,7 @@
 			if ( cdata(CDATA_CONDITION_SLEEP, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_SLEEP, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は心地よい眠りから覚めた。", name(healcon_charid) + " awake" + _s(healcon_charid) + " from " + his(healcon_charid) + " sleep.")
+					txt lang(name(healcon_charid) + localText("は心地よい眠りから覚めた。", "从舒适的睡眠中醒来了。"), name(healcon_charid) + " awake" + _s(healcon_charid) + " from " + his(healcon_charid) + " sleep.")
                     DamagePopupAdd "" + _consleep, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_SLEEP
 				}
 			}
@@ -3842,7 +3842,7 @@
 			if ( cdata(CDATA_CONDITION_DIM, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_DIM, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "の意識ははっきりした。", name(healcon_charid) + your(healcon_charid) + " conciousness becomes clear.")
+					txt lang(name(healcon_charid) + localText("の意識ははっきりした。", "的意识清醒了。"), name(healcon_charid) + your(healcon_charid) + " conciousness becomes clear.")
                     DamagePopupAdd "" + _condim, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_DIM
 				}
 			}
@@ -3859,7 +3859,7 @@
 			if ( cdata(CDATA_CONDITION_BLEED, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_BLEED, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "の出血は止まった。", name(healcon_charid) + your(healcon_charid) + " bleeding stops.")
+					txt lang(name(healcon_charid) + localText("の出血は止まった。", "的出血止住了。"), name(healcon_charid) + your(healcon_charid) + " bleeding stops.")
                     DamagePopupAdd "" + _conbleed, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_BLEED
 				}
 			}
@@ -3876,7 +3876,7 @@
 			if ( cdata(CDATA_CONDITION_DRUNK, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_DRUNK, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "の酔いは覚めた。", name(healcon_charid) + " get" + _s(healcon_charid) + " sober.")
+					txt lang(name(healcon_charid) + localText("の酔いは覚めた。", "的酒醒了。"), name(healcon_charid) + " get" + _s(healcon_charid) + " sober.")
                     DamagePopupAdd "" + _condrunk, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_DRUNK
 				}
 			}
@@ -3893,7 +3893,7 @@
 			if ( cdata(CDATA_CONDITION_INSANE, healcon_charid) <= 0 ) {
 				cdata(CDATA_CONDITION_INSANE, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "は正気に戻った。", name(healcon_charid) + " come" + _s(healcon_charid) + " to " + yourself(healcon_charid) + " again.")
+					txt lang(name(healcon_charid) + localText("は正気に戻った。", "恢复了理智。"), name(healcon_charid) + " come" + _s(healcon_charid) + " to " + yourself(healcon_charid) + " again.")
                     DamagePopupAdd "" + _coninsane, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_INSANE
 				}
 			}
@@ -3911,7 +3911,7 @@
 				snd SOUNDLIST_PRAY1
 				cdata(CDATA_CONDITION_SICK, healcon_charid) = 0
 				if ( synccheck(healcon_charid, -1) ) {
-					txt lang(name(healcon_charid) + "の病気は治った。", name(healcon_charid) + " recover" + _s(healcon_charid) + " from " + his(healcon_charid) + " illness.")
+					txt lang(name(healcon_charid) + localText("の病気は治った。", "的病治好了。"), name(healcon_charid) + " recover" + _s(healcon_charid) + " from " + his(healcon_charid) + " illness.")
                     DamagePopupAdd "" + _consick, healcon_charid, DMGPOPUP_REMOVE_CONDITION, CONDITION_SICK
 				}
 			}
@@ -4205,7 +4205,7 @@
 	txtmore
 	if ( ibit(ITEM_BIT_ACIDPROOF, locvar_item_acid_ci) == 0 ) {
 		txtef COLOR_PURPLE
-		txt lang(name(item_acid_arg1) + "の" + itemname(locvar_item_acid_ci) + "は酸で傷ついた。", name(item_acid_arg1) + your(item_acid_arg1) + " " + itemname(locvar_item_acid_ci, , 1) + " is damaged by acid.")
+		txt lang(name(item_acid_arg1) + localText("の", "的") + itemname(locvar_item_acid_ci) + localText("は酸で傷ついた。", "被酸腐蚀受伤了。"), name(item_acid_arg1) + your(item_acid_arg1) + " " + itemname(locvar_item_acid_ci, , 1) + " is damaged by acid.")
 		inv(INV_ITEM_LEVEL, locvar_item_acid_ci)--
 		snd SOUNDLIST_CRACK
 		if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_ABNORMAL ) {
@@ -4218,7 +4218,7 @@
 			if ( inv(INV_ITEM_LEVEL, locvar_item_acid_ci) < (-10) ) {
 				snd SOUNDLIST_ATK_POISON
 				txtef COLOR_RED
-				txt lang(name(item_acid_arg1) + "の" + itemname(locvar_item_acid_ci) + "は酸でドロドロに溶けてしまった。", name(item_acid_arg1) + your(item_acid_arg1) + " " + itemname(locvar_item_acid_ci, , 1) + " is melted by acid.")
+				txt lang(name(item_acid_arg1) + localText("の", "的") + itemname(locvar_item_acid_ci) + localText("は酸でドロドロに溶けてしまった。", "被酸溶得黏糊糊的。"), name(item_acid_arg1) + your(item_acid_arg1) + " " + itemname(locvar_item_acid_ci, , 1) + " is melted by acid.")
 				inv(INV_ITEM_NUM, locvar_item_acid_ci)--
 				cdata(inv(INV_ITEM_EQUIP, locvar_item_acid_ci), item_acid_arg1) = cdata(inv(INV_ITEM_EQUIP, locvar_item_acid_ci), item_acid_arg1) / 10000 * 10000
 				inv(INV_ITEM_EQUIP, locvar_item_acid_ci) = 0
@@ -4228,7 +4228,7 @@
 		}
 	}
 	else {
-		txt lang(name(item_acid_arg1) + "の" + itemname(locvar_item_acid_ci) + "は酸では傷つかない。", name(item_acid_arg1) + your(item_acid_arg1) + " " + itemname(locvar_item_acid_ci, , 1) + " is immune to acid.")
+		txt lang(name(item_acid_arg1) + localText("の", "的") + itemname(locvar_item_acid_ci) + localText("は酸では傷つかない。", "不会被酸腐蚀。"), name(item_acid_arg1) + your(item_acid_arg1) + " " + itemname(locvar_item_acid_ci, , 1) + " is immune to acid.")
 	}
 	return
 
@@ -4279,13 +4279,13 @@
 						if ( item_fire_arg1 == (-1) ) {
 							if ( synccheck(inv(INV_ITEM_X, locvar_item_acid_ci), inv(INV_ITEM_Y, locvar_item_acid_ci)) ) {
 								txtef COLOR_ORANGE
-								txt lang("地面の" + itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci)) + "はこんがりと焼き上がった。", itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci)) + " on the ground get" + _s2(inv(INV_ITEM_NUM, locvar_item_acid_ci)) + " perfectly broiled.")
+								txt lang(localText("地面の", "地面的") + itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci)) + localText("はこんがりと焼き上がった。", "烤得焦黄了。"), itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci)) + " on the ground get" + _s2(inv(INV_ITEM_NUM, locvar_item_acid_ci)) + " perfectly broiled.")
 							}
 						}
 						if ( item_fire_arg1 != (-1) ) {
 							if ( synccheck(item_fire_arg1, -1) ) {
 								txtef COLOR_ORANGE
-								txt lang(name(item_fire_arg1) + "の" + itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci)) + "はこんがりと焼き上がった。", name(item_fire_arg1) + your(item_fire_arg1) + " " + itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci), 1) + " get" + _s2(inv(INV_ITEM_NUM, locvar_item_acid_ci)) + " perfectly broiled.")
+								txt lang(name(item_fire_arg1) + localText("の", "的") + itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci)) + localText("はこんがりと焼き上がった。", "烤得焦黄了。"), name(item_fire_arg1) + your(item_fire_arg1) + " " + itemname(locvar_item_acid_ci, inv(INV_ITEM_NUM, locvar_item_acid_ci), 1) + " get" + _s2(inv(INV_ITEM_NUM, locvar_item_acid_ci)) + " perfectly broiled.")
 							}
 						}
 						make_dish locvar_item_acid_ci, rnd(5) + 1
@@ -4321,7 +4321,7 @@
 				if ( locvar_item_fire_ti != (-1) ) {
 					if ( inv(INV_ITEM_NUM, locvar_item_fire_ti) > 0 ) {
 						if ( synccheck(item_fire_arg1, -1) ) {
-							txt lang(itemname(locvar_item_fire_ti, 1) + "が" + name(item_fire_arg1) + "の持ち物を炎から守った。", itemname(locvar_item_fire_ti, 1) + " protects " + name(item_fire_arg1) + your(item_fire_arg1) + " stuff from fire.")
+							txt lang(itemname(locvar_item_fire_ti, 1) + localText("が", "被") + name(item_fire_arg1) + localText("の持ち物を炎から守った。", "的持有物免受火焰侵袭。"), itemname(locvar_item_fire_ti, 1) + " protects " + name(item_fire_arg1) + your(item_fire_arg1) + " stuff from fire.")
 						}
 						if ( inv(INV_ITEM_CHARGE, locvar_item_fire_ti) > 0 ) {
 							inv(INV_ITEM_CHARGE, locvar_item_fire_ti)--
@@ -4329,7 +4329,7 @@
 						else {
 							inv(INV_ITEM_NUM, locvar_item_fire_ti)--
 							if ( synccheck(item_fire_arg1, -1) ) {
-								txt lang(itemname(locvar_item_fire_ti, 1) + "は灰と化した。", itemname(locvar_item_fire_ti, 1) + " turns to dust.")
+								txt lang(itemname(locvar_item_fire_ti, 1) + localText("は灰と化した。", "化为灰烬了。"), itemname(locvar_item_fire_ti, 1) + " turns to dust.")
 								break
 							}
 						}
@@ -4342,7 +4342,7 @@
 						locvar_item_acid_p = 1
 						cbitmod CHARA_BIT_FLAG_BOMB_BARREL, CHARA_PLAYER, TRUE
 						txtef COLOR_RED
-						txt lang("引火した" + itemname(locvar_item_acid_ci, locvar_item_acid_p) + "が爆発した。", itemname(locvar_item_acid_ci, locvar_item_acid_p) + " exploded.")
+						txt lang(localText("引火した", "起火了") + itemname(locvar_item_acid_ci, locvar_item_acid_p) + localText("が爆発した。", "爆炸了。"), itemname(locvar_item_acid_ci, locvar_item_acid_p) + " exploded.")
 						locvar_item_fire_range = 3
 						aniref = locvar_item_fire_range
 						animeid = ANIMATION_BALL_NUKE
@@ -4392,7 +4392,7 @@
 					if ( inv(INV_ITEM_EQUIP, locvar_item_acid_ci) != 0 ) {
 						if ( synccheck(item_fire_arg1, -1) ) {
 							txtef COLOR_PURPLE
-							txt lang(name(item_fire_arg1) + "の装備している" + itemname(locvar_item_acid_ci, locvar_item_acid_p) + "は灰と化した。", itemname(locvar_item_acid_ci, locvar_item_acid_p) + " " + name(item_fire_arg1) + " equip" + _s(item_fire_arg1) + " turn" + _s2(locvar_item_acid_p) + " to dust.")
+							txt lang(name(item_fire_arg1) + localText("の装備している", "所装备的") + itemname(locvar_item_acid_ci, locvar_item_acid_p) + localText("は灰と化した。", "化为灰烬了。"), itemname(locvar_item_acid_ci, locvar_item_acid_p) + " " + name(item_fire_arg1) + " equip" + _s(item_fire_arg1) + " turn" + _s2(locvar_item_acid_p) + " to dust.")
 						}
 						cdata(inv(INV_ITEM_EQUIP, locvar_item_acid_ci), item_fire_arg1) = cdata(inv(INV_ITEM_EQUIP, locvar_item_acid_ci), item_fire_arg1) / 10000 * 10000
 						inv(INV_ITEM_EQUIP, locvar_item_acid_ci) = 0
@@ -4402,14 +4402,14 @@
 					else {
 						if ( synccheck(item_fire_arg1, -1) ) {
 							txtef COLOR_PURPLE
-							txt lang(name(item_fire_arg1) + "の" + itemname(locvar_item_acid_ci, locvar_item_acid_p) + "は灰と化した。", name(item_fire_arg1) + your(item_fire_arg1) + " " + itemname(locvar_item_acid_ci, locvar_item_acid_p, 1) + " turn" + _s2(locvar_item_acid_p) + " to dust.")
+							txt lang(name(item_fire_arg1) + localText("の", "的") + itemname(locvar_item_acid_ci, locvar_item_acid_p) + localText("は灰と化した。", "化为灰烬了。"), name(item_fire_arg1) + your(item_fire_arg1) + " " + itemname(locvar_item_acid_ci, locvar_item_acid_p, 1) + " turn" + _s2(locvar_item_acid_p) + " to dust.")
 						}
 					}
 				}
 				else {
 					if ( synccheck(inv(INV_ITEM_X, locvar_item_acid_ci), inv(INV_ITEM_Y, locvar_item_acid_ci)) ) {
 						txtef COLOR_PURPLE
-						txt lang("地面の" + itemname(locvar_item_acid_ci, locvar_item_acid_p) + "は灰と化した。", itemname(locvar_item_acid_ci, locvar_item_acid_p) + " on the ground turn" + _s(locvar_item_acid_p) + " to dust.")
+						txt lang(localText("地面の", "地面的") + itemname(locvar_item_acid_ci, locvar_item_acid_p) + localText("は灰と化した。", "化为灰烬了。"), itemname(locvar_item_acid_ci, locvar_item_acid_p) + " on the ground turn" + _s(locvar_item_acid_p) + " to dust.")
 					}
 				}
 				inv(INV_ITEM_NUM, locvar_item_acid_ci) -= locvar_item_acid_p
@@ -4496,7 +4496,7 @@
 					locvar_item_cold_s = ""
 				}
 				else {
-					locvar_item_cold_s = name(item_cold_arg1) + lang("の", your(item_cold_arg1))
+					locvar_item_cold_s = name(item_cold_arg1) + lang(localText("の", "的"), your(item_cold_arg1))
 				}
 				if ( locvar_item_fire_a == FILTER_CONTAINER | locvar_item_fire_a == FILTER_ITEM_TOOL | locvar_item_fire_a == FILTER_GOLD ) {
 					continue
@@ -4511,12 +4511,12 @@
 				}
 				if ( locvar_item_fire_ti != (-1) ) {
 					if ( inv(INV_ITEM_NUM, locvar_item_fire_ti) > 0 ) {
-						txt lang(itemname(locvar_item_fire_ti, 1) + "が" + name(item_cold_arg1) + "の持ち物を冷気から守った。", itemname(locvar_item_fire_ti, 1) + " protects " + name(item_cold_arg1) + your(item_cold_arg1) + " stuff from cold.")
+						txt lang(itemname(locvar_item_fire_ti, 1) + localText("が", "被") + name(item_cold_arg1) + localText("の持ち物を冷気から守った。", "的物品免受寒气侵袭。"), itemname(locvar_item_fire_ti, 1) + " protects " + name(item_cold_arg1) + your(item_cold_arg1) + " stuff from cold.")
 						if ( inv(INV_ITEM_CHARGE, locvar_item_fire_ti) > 0 ) {
 							inv(INV_ITEM_CHARGE, locvar_item_fire_ti)--
 						}
 						else {
-							txt lang(itemname(locvar_item_fire_ti, 1) + "は粉々に砕けた。", itemname(locvar_item_fire_ti, 1) + " is broken to pieces.")
+							txt lang(itemname(locvar_item_fire_ti, 1) + localText("は粉々に砕けた。", "粉碎了。"), itemname(locvar_item_fire_ti, 1) + " is broken to pieces.")
 							inv(INV_ITEM_NUM, locvar_item_fire_ti)--
 							break
 						}
@@ -4525,7 +4525,7 @@
 				}
 				locvar_item_acid_p = rnd(inv(INV_ITEM_NUM, locvar_item_acid_ci)) / 2 + 1
 				txtef COLOR_PURPLE
-				txt lang(locvar_item_cold_s + itemname(locvar_item_acid_ci, locvar_item_acid_p) + "は粉々に砕けた。", locvar_item_cold_s + itemname(locvar_item_acid_ci, locvar_item_acid_p) + " break" + _s2(locvar_item_acid_p) + " to pieces.")
+				txt lang(locvar_item_cold_s + itemname(locvar_item_acid_ci, locvar_item_acid_p) + localText("は粉々に砕けた。", "粉碎了。"), locvar_item_cold_s + itemname(locvar_item_acid_ci, locvar_item_acid_p) + " break" + _s2(locvar_item_acid_p) + " to pieces.")
 				inv(INV_ITEM_NUM, locvar_item_acid_ci) -= locvar_item_acid_p
 				locvar_item_fire_f = 1
 			}
@@ -4619,241 +4619,241 @@
 	if ( txteledmg_ele == SKILL_RES_FIRE ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は燃え上がった。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " burnt.")
+				txt lang(name(txteledmg_arg3) + localText("は燃え上がった。", "燃烧起来了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " burnt.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("燃やし尽くした。", "burn" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to death.")
+			txt lang(localText("燃やし尽くした。", "烧尽了。"), "burn" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to death.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は燃え尽きて灰になった。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " burnt to ashes.")
+			txt lang(name(txteledmg_arg3) + localText("は燃え尽きて灰になった。", "烧尽化为灰烬。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " burnt to ashes.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_COLD ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は凍えた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " frozen.")
+				txt lang(name(txteledmg_arg3) + localText("は凍えた。", "冻僵了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " frozen.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("氷の塊に変えた。", "transform" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to an ice sculpture.")
+			txt lang(localText("氷の塊に変えた。", "变成了冰块。"), "transform" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to an ice sculpture.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は氷の彫像になった。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " frozen and turn" + _s(txteledmg_arg3) + " into an ice sculpture.")
+			txt lang(name(txteledmg_arg3) + localText("は氷の彫像になった。", "变成了冰雕。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " frozen and turn" + _s(txteledmg_arg3) + " into an ice sculpture.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_LIGHTNING ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "に電流が走った。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " shocked.")
+				txt lang(name(txteledmg_arg3) + localText("に電流が走った。", "被电流穿过。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " shocked.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("焦げカスにした。", "electrocute" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to death.")
+			txt lang(localText("焦げカスにした。", "烧成了焦炭。"), "electrocute" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to death.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は雷に打たれ死んだ。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " struck by lightning and die" + _s(txteledmg_arg3) + ".")
+			txt lang(name(txteledmg_arg3) + localText("は雷に打たれ死んだ。", "被雷劈死了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " struck by lightning and die" + _s(txteledmg_arg3) + ".")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_DARKNESS ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は闇の力で傷ついた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " struck by dark force.")
+				txt lang(name(txteledmg_arg3) + localText("は闇の力で傷ついた。", "被暗之力所伤。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " struck by dark force.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("闇に飲み込んだ。", "let" + _s(txteledmg_arg2) + " the depths swallow " + him(txteledmg_arg3) + ".")
+			txt lang(localText("闇に飲み込んだ。", "吞入了黑暗。"), "let" + _s(txteledmg_arg2) + " the depths swallow " + him(txteledmg_arg3) + ".")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は闇に蝕まれて死んだ。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " consumed by darkness.")
+			txt lang(name(txteledmg_arg3) + localText("は闇に蝕まれて死んだ。", "被黑暗侵蚀而死。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " consumed by darkness.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_NERVE ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "の神経は傷ついた。", name(txteledmg_arg3) + your(txteledmg_arg3) + " nerves are hurt.")
+				txt lang(name(txteledmg_arg3) + localText("の神経は傷ついた。", "的神经受损了。"), name(txteledmg_arg3) + your(txteledmg_arg3) + " nerves are hurt.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("神経を破壊した。", "destroy" + _s(txteledmg_arg2) + " " + his(txteledmg_arg3) + " nerves.")
+			txt lang(localText("神経を破壊した。", "破坏了神经。"), "destroy" + _s(txteledmg_arg2) + " " + his(txteledmg_arg3) + " nerves.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は神経を蝕まれて死んだ。", name(txteledmg_arg3) + " die" + _s(txteledmg_arg3) + " from neurofibroma.")
+			txt lang(name(txteledmg_arg3) + localText("は神経を蝕まれて死んだ。", "神经被侵蚀而死。"), name(txteledmg_arg3) + " die" + _s(txteledmg_arg3) + " from neurofibroma.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_MIND ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は狂気に襲われた。", name(txteledmg_arg3) + " suffer" + _s(txteledmg_arg3) + " a splitting headache.")
+				txt lang(name(txteledmg_arg3) + localText("は狂気に襲われた。", "被疯狂侵袭了。"), name(txteledmg_arg3) + " suffer" + _s(txteledmg_arg3) + " a splitting headache.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("再起不能にした。", "completely disable" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + ".")
+			txt lang(localText("再起不能にした。", "使其无法再起。"), "completely disable" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + ".")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は発狂して死んだ。", name(txteledmg_arg3) + " lose" + _s(txteledmg_arg3) + " " + his(txteledmg_arg3) + " mind and commit" + _s(txteledmg_arg3) + " suicide.")
+			txt lang(name(txteledmg_arg3) + localText("は発狂して死んだ。", "发狂而死。"), name(txteledmg_arg3) + " lose" + _s(txteledmg_arg3) + " " + his(txteledmg_arg3) + " mind and commit" + _s(txteledmg_arg3) + " suicide.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_CHAOS ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は混沌の渦で傷ついた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " hurt by chaotic force.")
+				txt lang(name(txteledmg_arg3) + localText("は混沌の渦で傷ついた。", "被混沌漩涡所伤。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " hurt by chaotic force.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("混沌の渦に吸い込んだ。", "let" + _s(txteledmg_arg2) + " the chaos consume " + him(txteledmg_arg3) + ".")
+			txt lang(localText("混沌の渦に吸い込んだ。", "吸入了混沌漩涡。"), "let" + _s(txteledmg_arg2) + " the chaos consume " + him(txteledmg_arg3) + ".")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は混沌の渦に吸収された。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " drawn into a chaotic vortex.")
+			txt lang(name(txteledmg_arg3) + localText("は混沌の渦に吸収された。", "被混沌漩涡吞噬了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " drawn into a chaotic vortex.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_NETHER ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は冥界の冷気で傷ついた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " chilled by infernal squall.")
+				txt lang(name(txteledmg_arg3) + localText("は冥界の冷気で傷ついた。", "被冥界冷气所伤。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " chilled by infernal squall.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("冥界に墜とした。", "entrap" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " into the inferno.")
+			txt lang(localText("冥界に墜とした。", "坠入了冥界。"), "entrap" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " into the inferno.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は冥界に墜ちた。", name(txteledmg_arg3) + " go" + _s(txteledmg_arg3, 1) + " to hell.")
+			txt lang(name(txteledmg_arg3) + localText("は冥界に墜ちた。", "坠入了冥界。"), name(txteledmg_arg3) + " go" + _s(txteledmg_arg3, 1) + " to hell.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_POISON ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は吐き気を催した。", name(txteledmg_arg3) + " suffer" + _s(txteledmg_arg3) + " from venom.")
+				txt lang(name(txteledmg_arg3) + localText("は吐き気を催した。", "感到恶心。"), name(txteledmg_arg3) + " suffer" + _s(txteledmg_arg3) + " from venom.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("毒殺した。", "kill" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " with poison.")
+			txt lang(localText("毒殺した。", "毒杀了。"), "kill" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " with poison.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は毒に蝕まれて死んだ。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " poisoned to death.")
+			txt lang(name(txteledmg_arg3) + localText("は毒に蝕まれて死んだ。", "被毒侵蚀而死。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " poisoned to death.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RES_SOUND ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は轟音の衝撃を受けた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " shocked by a shrill sound")
+				txt lang(name(txteledmg_arg3) + localText("は轟音の衝撃を受けた。", "受到轰鸣冲击。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " shocked by a shrill sound")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("聴覚を破壊し殺した。", "shatter" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to atoms.")
+			txt lang(localText("聴覚を破壊し殺した。", "破坏听觉并杀死了。"), "shatter" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " to atoms.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は朦朧となって死んだ。", name(txteledmg_arg3) + " resonate" + _s(txteledmg_arg3) + " and break up.")
+			txt lang(name(txteledmg_arg3) + localText("は朦朧となって死んだ。", "神志不清而死。"), name(txteledmg_arg3) + " resonate" + _s(txteledmg_arg3) + " and break up.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RESDMG_ACID ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は酸に焼かれた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " burnt by acid.")
+				txt lang(name(txteledmg_arg3) + localText("は酸に焼かれた。", "被酸灼烧了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " burnt by acid.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("ドロドロに溶かした。", "melt" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " away.")
+			txt lang(localText("ドロドロに溶かした。", "溶成了泥浆。"), "melt" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " away.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は酸に焼かれ溶けた。", name(txteledmg_arg3) + " melt" + _s(txteledmg_arg3) + ".")
+			txt lang(name(txteledmg_arg3) + localText("は酸に焼かれ溶けた。", "被酸灼烧熔化了。"), name(txteledmg_arg3) + " melt" + _s(txteledmg_arg3) + ".")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RESDMG_CUT ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は切り傷を負った。", name(txteledmg_arg3) + " get" + _s(txteledmg_arg3) + " a cut.")
+				txt lang(name(txteledmg_arg3) + localText("は切り傷を負った。", "受了割伤。"), name(txteledmg_arg3) + " get" + _s(txteledmg_arg3) + " a cut.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("千切りにした。", "cut" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " into thin strips.")
+			txt lang(localText("千切りにした。", "切成了碎片。"), "cut" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + " into thin strips.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は千切りになった。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " cut into thin strips.")
+			txt lang(name(txteledmg_arg3) + localText("は千切りになった。", "被切成了丝。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " cut into thin strips.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RESDMG_CHESTNUT ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は栗で抉られた。", name(txteledmg_arg3) + " was beaten with chestnuts.")
+				txt lang(name(txteledmg_arg3) + localText("は栗で抉られた。", "被栗子剜开。"), name(txteledmg_arg3) + " was beaten with chestnuts.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("栗で抉り殺した。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " gouged to death with chestnuts.")
+			txt lang(localText("栗で抉り殺した。", "用栗子剜死了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " gouged to death with chestnuts.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は栗に体を抉られて死んだ。", name(txteledmg_arg3) + " " + was(txteledmg_arg3) + " gouged by chestnuts and died.")
+			txt lang(name(txteledmg_arg3) + localText("は栗に体を抉られて死んだ。", "被栗子剜开身体而死。"), name(txteledmg_arg3) + " " + was(txteledmg_arg3) + " gouged by chestnuts and died.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RESDMG_BRAIN ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "は脳を揺さぶられた。", name(txteledmg_arg3) + " received a shock to the brain.")
+				txt lang(name(txteledmg_arg3) + localText("は脳を揺さぶられた。", "脑部受到震荡。"), name(txteledmg_arg3) + " received a shock to the brain.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("脳破裂させた。", name(txteledmg_arg2) + " burst " + his(txteledmg_arg3) + " brain.")
+			txt lang(localText("脳破裂させた。", "使脑部破裂了。"), name(txteledmg_arg2) + " burst " + his(txteledmg_arg3) + " brain.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は脳が破裂して死んだ。", name(txteledmg_arg3) + " die" + _s(txteledmg_arg3) + " from brain rupture.")
+			txt lang(name(txteledmg_arg3) + localText("は脳が破裂して死んだ。", "脑部破裂而死。"), name(txteledmg_arg3) + " die" + _s(txteledmg_arg3) + " from brain rupture.")
 		}
 		return
 	}
 	if ( txteledmg_ele == SKILL_RESDMG_TOFU ) {
 		if ( txteledmg_arg1 == 0 ) {
 			if ( synccheck(txteledmg_arg3, -1) ) {
-				txt lang(name(txteledmg_arg3) + "の頭に豆腐のかどがぶつかった。", name(txteledmg_arg3) + your(txteledmg_arg3) + " head was hit with tofu.")
+				txt lang(name(txteledmg_arg3) + localText("の頭に豆腐のかどがぶつかった。", "豆腐的棱角撞到了头上。"), name(txteledmg_arg3) + your(txteledmg_arg3) + " head was hit with tofu.")
 			}
 		}
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("豆腐のかどで粉砕した。", name(txteledmg_arg2) + " crush" + _s(txteledmg_arg2, 1) + " " + name(txteledmg_arg3) + your(txteledmg_arg3) + " head with tofu.")
+			txt lang(localText("豆腐のかどで粉砕した。", "用豆腐的棱角粉碎了。"), name(txteledmg_arg2) + " crush" + _s(txteledmg_arg2, 1) + " " + name(txteledmg_arg3) + your(txteledmg_arg3) + " head with tofu.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は豆腐のかどが頭にぶつかって死んだ。", name(txteledmg_arg3) + " die" + _s(txteledmg_arg3) + " from being hit in the head with tofu.")
+			txt lang(name(txteledmg_arg3) + localText("は豆腐のかどが頭にぶつかって死んだ。", "豆腐的棱角撞到头上而死。"), name(txteledmg_arg3) + " die" + _s(txteledmg_arg3) + " from being hit in the head with tofu.")
 		}
 		return
 	}
 	if ( gdata(GDATA_FLAG_FLESH_DOLL_LOOT_SPAWN) == 100 ) {
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("人形に変えて事実上殺した。", "change" + _s(txteledmg_arg2) + " " + name(txteledmg_arg3) + " into a doll.")
+			txt lang(localText("人形に変えて事実上殺した。", "变成了人偶，实质杀死了。"), "change" + _s(txteledmg_arg2) + " " + name(txteledmg_arg3) + " into a doll.")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は自由を奪われ人形になった。", name(txteledmg_arg3) + " change" + _s(txteledmg_arg3) + " into a doll.")
+			txt lang(name(txteledmg_arg3) + localText("は自由を奪われ人形になった。", "被剥夺自由变成了人偶。"), name(txteledmg_arg3) + " change" + _s(txteledmg_arg3) + " into a doll.")
 		}
 		return
 	}
 	if ( gdata(GDATA_FLAG_FLESH_DOLL_LOOT_SPAWN) == (-1) ) {
 		if ( txteledmg_arg1 == 1 ) {
-			txt lang("内部から崩壊させて殺した。", "burst" + _s(txteledmg_arg2) + " the body of " + him(txteledmg_arg3) + ".")
+			txt lang(localText("内部から崩壊させて殺した。", "从内部崩坏杀死了。"), "burst" + _s(txteledmg_arg2) + " the body of " + him(txteledmg_arg3) + ".")
 		}
 		if ( txteledmg_arg1 == 2 ) {
-			txt lang(name(txteledmg_arg3) + "は身体が耐え切れずに崩壊した。", name(txteledmg_arg3) + " burst" + _s(txteledmg_arg3) + " and die" + _s(txteledmg_arg3) + ".")
+			txt lang(name(txteledmg_arg3) + localText("は身体が耐え切れずに崩壊した。", "身体承受不住而崩坏了。"), name(txteledmg_arg3) + " burst" + _s(txteledmg_arg3) + " and die" + _s(txteledmg_arg3) + ".")
 		}
 		return
 	}
 	if ( txteledmg_arg1 == 0 ) {
 		if ( synccheck(txteledmg_arg3, -1) ) {
-			txt lang(name(txteledmg_arg3) + "は傷ついた。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " wounded.")
+			txt lang(name(txteledmg_arg3) + localText("は傷ついた。", "受伤了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " wounded.")
 		}
 	}
 	if ( txteledmg_arg1 == 1 ) {
-		txt lang("殺した。", "kill" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + ".")
+		txt lang(localText("殺した。", "杀死了。"), "kill" + _s(txteledmg_arg2) + " " + him(txteledmg_arg3) + ".")
 	}
 	if ( txteledmg_arg1 == 2 ) {
-		txt lang(name(txteledmg_arg3) + "は死んだ。", name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " killed.")
+		txt lang(name(txteledmg_arg3) + localText("は死んだ。", "死了。"), name(txteledmg_arg3) + " " + is(txteledmg_arg3) + " killed.")
 	}
 	return
 
@@ -5484,7 +5484,7 @@
 					continue cnt
 				loop
 				txtef COLOR_PURPLE
-				txt lang(name(dmghp_charid) + "の契約が切れた。", name(dmghp_charid) + " lost the effect of contingency.")
+				txt lang(name(dmghp_charid) + localText("の契約が切れた。", "的契约断了。"), name(dmghp_charid) + " lost the effect of contingency.")
 			}
 		}
 	}
@@ -5869,7 +5869,7 @@
 				locvar_dmghp_dmg = 0
 				snd SOUNDLIST_AMMO
 				chatc@DP = cnt
-				txt lang("＊絶対防衛＊", "*Absolute protect*")
+				txt lang3("＊絶対防衛＊", "*Absolute protect*", "＊绝对防卫＊")
 				cdata(CDATA_HP, cnt) -= locvar_dmghp_dmgpro
 				/********** JAMES CUSTOM - DAMAGE METER - BEGINNING **********/
 				txtmore
@@ -6164,7 +6164,7 @@
 		if ( cbit(CHARA_BIT_QUICK_RESTORE, dmghp_charid) ) {
 			if ( dmghp_charid != CHARA_PLAYER ) {
 				if ( cbit(CHARA_BIT_EXCLUSIVE_SKILL_CHARGE, dmghp_charid) ) {
-					txt lang(name(dmghp_charid) + "の身体が急速に復元した！", name(dmghp_charid) + " " + is(dmghp_charid) + " quickly restored!")
+					txt lang(name(dmghp_charid) + localText("の身体が急速に復元した！", "的身体迅速复原了！"), name(dmghp_charid) + " " + is(dmghp_charid) + " quickly restored!")
 					snd SOUNDLIST_PRAY2
 					animeload 42, dmghp_charid
 					cdata(CDATA_HP, dmghp_charid) = cdata(CDATA_MAX_HP, dmghp_charid)
@@ -6178,7 +6178,7 @@
 	}
 	if ( cdata(CDATA_HP, dmghp_charid) < 0 ) {
 		if ( cdata(CDATA_PIC_MIMIRROCRY, dmghp_charid) != 0 ) {
-			txt lang("" + name(dmghp_charid) + "の姿が元に戻った。", name(dmghp_charid) + " returned to the original form.")
+			txt lang("" + name(dmghp_charid) + localText("の姿が元に戻った。", "恢复了原样。"), name(dmghp_charid) + " returned to the original form.")
 			cdata(CDATA_PIC, dmghp_charid) = cdata(CDATA_PIC_MIMIRROCRY, dmghp_charid)
 			cdata(CDATA_CHARA_PIC, dmghp_charid) = cdata(CDATA_CHARA_PIC_ORG, dmghp_charid)
 			cdata(CDATA_PIC_MIMIRROCRY, dmghp_charid) = 0
@@ -6198,7 +6198,7 @@
 					txtef COLOR_RED
 					txt lang("＜大破＞", "<Medium damaged>")
 				}
-				txt lang("「わらわの船体がまた引き裂かれた…！」", cnvtalk("My ship's hull has been torn apart again...!"))
+				txt lang(localText("「わらわの船体がまた引き裂かれた…！」", "「吾的船体又被撕裂了…！」"), cnvtalk("My ship's hull has been torn apart again...!"))
 			}
 		}
 	}
@@ -6208,13 +6208,13 @@
 	if ( cdata(CDATA_HP, dmghp_charid) < 0 ) {
 		if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_THE_CHAOS_CHILD ) {
 			if ( cdata(CDATA_ALLIED, dmghp_charid) == 0 & gdata(GDATA_AREA) == AREA_CHAOS_CRADLE ) {
-				txt lang(name(dmghp_charid) + "は再生した。", name(dmghp_charid) + " " + is(dmghp_charid) + " healed.")
+				txt lang(name(dmghp_charid) + localText("は再生した。", "再生了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " healed.")
 				cdata(CDATA_HP, dmghp_charid) = cdata(CDATA_MAX_HP, dmghp_charid) / 4
 			}
 		}
 		if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_JALDABAOTH_THE_CHAOS_CHILD ) {
 			if ( cdata(CDATA_ALLIED, dmghp_charid) == 0 & gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_FLAG_MAIN) < 900 ) {
-				txt lang(name(dmghp_charid) + "は再生した。", name(dmghp_charid) + " " + have(dmghp_charid) + " regenerated.")
+				txt lang(name(dmghp_charid) + localText("は再生した。", "再生了。"), name(dmghp_charid) + " " + have(dmghp_charid) + " regenerated.")
 				cdata(CDATA_HP, dmghp_charid) = cdata(CDATA_MAX_HP, dmghp_charid) / 4
 			}
 		}
@@ -6254,9 +6254,9 @@
 			cbitmod CHARA_BIT_EXCLUSIVE_SKILL_CHARGE, cnt, 0
 			txtef COLOR_SKY_BLUE
 			chatc@DP = cnt
-			txt lang(name(cnt) + "は叫んだ。「この者にジュアの加護を。レイハンド！」", name(cnt) + " shout" + _s(cnt) + ", " + cnvtalk("Lay on Hands!"))
+			txt lang(name(cnt) + localText("は叫んだ。「この者にジュアの加護を。レイハンド！」", "喊道。「赐予此人朱亚的加护。雷之手！」"), name(cnt) + " shout" + _s(cnt) + ", " + cnvtalk("Lay on Hands!"))
 			txtmore
-			txt lang(name(dmghp_charid) + "は回復した。", name(dmghp_charid) + " " + is(dmghp_charid) + " healed.")
+			txt lang(name(dmghp_charid) + localText("は回復した。", "恢复了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " healed.")
 			cdata(CDATA_HP, dmghp_charid) = cdata(CDATA_MAX_HP, dmghp_charid) / 2
 			animeid = ANIMATION_HOLY
 			animode = 100 + dmghp_charid
@@ -6267,7 +6267,7 @@
 		if ( dmghp_charid == CHARA_PLAYER ) {
 			if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_PURGE & gdata(GDATA_FLAG_REMAINING_LIVES) > 0 ) {
 				txtef COLOR_PURPLE
-				txt lang("<コンティニュー> ", "<Continue> ")
+				txt lang3("<コンティニュー> ", "<Continue> ", "<继续> ")
 				snd SOUNDLIST_PRAY2
 				cdata(CDATA_CONDITION_MPOISON, dmghp_charid) = 0
 				cdata(CDATA_CONDITION_POISON, dmghp_charid) = 0
@@ -6322,23 +6322,23 @@
 		if ( gdata(GDATA_DMG_TYPE) == 2 ) {
 			txtcontinue
 			if ( locvar_dmghp_dmglevel == (-1) ) {
-				txt lang("かすり傷をつけた。", "make" + _s(locvar_dmghp_c3) + " a scratch.")
+				txt lang(localText("かすり傷をつけた。", "造成了擦伤。"), "make" + _s(locvar_dmghp_c3) + " a scratch.")
 			}
 			if ( locvar_dmghp_dmglevel == 0 ) {
 				txtef COLOR_YELLOW
-				txt lang("軽い傷を負わせた。", "slightly wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
+				txt lang(localText("軽い傷を負わせた。", "造成了轻伤。"), "slightly wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
 			}
 			if ( locvar_dmghp_dmglevel == 1 ) {
 				txtef COLOR_ORANGE
-				txt lang("傷つけた。", "moderately wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
+				txt lang(localText("傷つけた。", "造成了伤害。"), "moderately wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
 			}
 			if ( locvar_dmghp_dmglevel == 2 ) {
 				txtef COLOR_PINK
-				txt lang("深い傷を負わせた。", "severely wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
+				txt lang(localText("深い傷を負わせた。", "造成了重伤。"), "severely wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
 			}
 			if ( locvar_dmghp_dmglevel >= 3 ) {
 				txtef COLOR_RED
-				txt lang("致命傷を与えた。", "critically wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + "!")
+				txt lang(localText("致命傷を与えた。", "造成了致命伤。"), "critically wound" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + "!")
 			}
 			rowact_check dmghp_charid
 			goto *skipDmgTxt
@@ -6347,21 +6347,21 @@
 			if ( synccheck(dmghp_charid, -1) ) {
 				txtmore
 				txtef COLOR_ORANGE
-				txt lang(name(dmghp_charid) + "は痛手を負った。", name(dmghp_charid) + " scream" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("は痛手を負った。", "受了重伤。"), name(dmghp_charid) + " scream" + _s(dmghp_charid) + ".")
 			}
 		}
 		if ( locvar_dmghp_dmglevel == 2 ) {
 			if ( synccheck(dmghp_charid, -1) ) {
 				txtmore
 				txtef COLOR_PINK
-				txt lang(name(dmghp_charid) + "は苦痛にもだえた。", name(dmghp_charid) + " writhe" + _s(dmghp_charid) + " in pain.")
+				txt lang(name(dmghp_charid) + localText("は苦痛にもだえた。", "在痛苦中挣扎。"), name(dmghp_charid) + " writhe" + _s(dmghp_charid) + " in pain.")
 			}
 		}
 		if ( locvar_dmghp_dmglevel >= 3 ) {
 			if ( synccheck(dmghp_charid, -1) ) {
 				txtmore
 				txtef COLOR_RED
-				txt lang(name(dmghp_charid) + "は悲痛な叫び声をあげた。", name(dmghp_charid) + " " + is(dmghp_charid) + " severely hurt!")
+				txt lang(name(dmghp_charid) + localText("は悲痛な叫び声をあげた。", "发出了悲痛的叫声。"), name(dmghp_charid) + " " + is(dmghp_charid) + " severely hurt!")
 			}
 		}
 		if ( locvar_dmghp_dmg < 0 ) {
@@ -6370,7 +6370,7 @@
 			}
 			if ( synccheck(dmghp_charid, -1) ) {
 				txtef COLOR_BLUE
-				txt lang(name(dmghp_charid) + "は回復した。", name(dmghp_charid) + " " + is(dmghp_charid) + " healed.")
+				txt lang(name(dmghp_charid) + localText("は回復した。", "恢复了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " healed.")
 			}
 		}
 *skipDmgTxt
@@ -6395,7 +6395,7 @@
 					if ( locvar_dmghp_ci != (-1) ) {
 						txtmore
 						txtef COLOR_PURPLE
-						txt lang(name(dmghp_charid) + "の" + itemname(locvar_dmghp_ci) + "はダメージで傷ついた。", name(dmghp_charid) + your(dmghp_charid) + " " + itemname(locvar_dmghp_ci, , 1) + " is damaged.")
+						txt lang(name(dmghp_charid) + localText("の", "的") + itemname(locvar_dmghp_ci) + localText("はダメージで傷ついた。", "因伤害而受伤了。"), name(dmghp_charid) + your(dmghp_charid) + " " + itemname(locvar_dmghp_ci, , 1) + " is damaged.")
 						inv(INV_ITEM_LEVEL, locvar_dmghp_ci)--
 						snd SOUNDLIST_CRACK
 						if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_ABNORMAL ) {
@@ -6407,7 +6407,7 @@
 						if ( inv(INV_ITEM_LEVEL, locvar_dmghp_ci) < (-10) ) {
 							snd SOUNDLIST_PUNISH1
 							txtef COLOR_RED
-							txt lang(name(dmghp_charid) + "の" + itemname(locvar_dmghp_ci) + "はボロボロに崩れ散った。", name(dmghp_charid) + your(dmghp_charid) + " " + itemname(locvar_dmghp_ci, , 1) + " is melted by acid.")
+							txt lang(name(dmghp_charid) + localText("の", "的") + itemname(locvar_dmghp_ci) + localText("はボロボロに崩れ散った。", "已崩碎得七零八落。"), name(dmghp_charid) + your(dmghp_charid) + " " + itemname(locvar_dmghp_ci, , 1) + " is melted by acid.")
 							inv(INV_ITEM_NUM, locvar_dmghp_ci)--
 							cdata(inv(INV_ITEM_EQUIP, locvar_dmghp_ci), dmghp_charid) = cdata(inv(INV_ITEM_EQUIP, locvar_dmghp_ci), dmghp_charid) / 10000 * 10000
 							inv(INV_ITEM_EQUIP, locvar_dmghp_ci) = 0
@@ -6437,7 +6437,7 @@
 							if ( synccheck(dmghp_charid, -1) ) {
 								txtmore
 								txtef COLOR_BLUE
-								txt lang(name(dmghp_charid) + "は恐怖で立ちすくんだ。", name(dmghp_charid) + " is frozen in fear.")
+								txt lang(name(dmghp_charid) + localText("は恐怖で立ちすくんだ。", "吓得僵住了。"), name(dmghp_charid) + " is frozen in fear.")
 								if ( TweakData(TWEAK_GAMEPLAY_CG_DISABLE_THIRST, TWEAK_CATEGORY_GAMEPLAY) == FALSE & TweakData(TWEAK_GAMEPLAY_DISABLE_URINATION_FROM_FEAR, TWEAK_CATEGORY_GAMEPLAY) == FALSE ) {
 									if ( cdata(CDATA_THIRST, dmghp_charid) > 12000 ) {
 										chara_morasi dmghp_charid
@@ -6540,7 +6540,7 @@
 				if ( locvar_dmghp_ele != 54 & locvar_dmghp_ele != 58 & locvar_dmghp_ele != 59 ) {
 					cdata(CDATA_CONDITION_SLEEP, dmghp_charid) = 0
 					txtmore
-					txt lang(name(dmghp_charid) + "は眠りを妨げられた。", name(dmghp_charid) + your(dmghp_charid) + " sleep " + is(dmghp_charid) + " disturbed.")
+					txt lang(name(dmghp_charid) + localText("は眠りを妨げられた。", "被扰了清梦。"), name(dmghp_charid) + your(dmghp_charid) + " sleep " + is(dmghp_charid) + " disturbed.")
 				}
 			}
 			// ENDING - Pre-2.08 behavior, do not apply changes here.
@@ -6619,7 +6619,7 @@
 				if ( rnd(limit(sdata(SKILL_RES_NERVE, dmghp_charid), 5, 1000)) >= rnd(limit(cdata(CDATA_CONDITION_SLEEP, dmghp_charid), 5, 1000) + 1000) ) {
 					cdata(CDATA_CONDITION_SLEEP, dmghp_charid) = 0
 					txtmore
-					txt lang(name(dmghp_charid) + "は眠りを妨げられた。", name(dmghp_charid) + your(dmghp_charid) + " sleep " + is(dmghp_charid) + " disturbed.")
+					txt lang(name(dmghp_charid) + localText("は眠りを妨げられた。", "被扰了清梦。"), name(dmghp_charid) + your(dmghp_charid) + " sleep " + is(dmghp_charid) + " disturbed.")
 				}
 			}
 		}
@@ -6630,7 +6630,7 @@
 				cbitmod CHARA_BIT_BRAIN_PARASITE, dmghp_charid, FALSE
 				if ( synccheck(dmghp_charid, -1) ) {
 					txtef COLOR_SKY_BLUE
-					txt lang(name(dmghp_charid) + "の脳髄にダメージが伝わり、脳髄寄生虫が死んだ。", name(dmghp_charid) + "'s brain parasite died from the damage.")
+					txt lang(name(dmghp_charid) + localText("の脳髄にダメージが伝わり、脳髄寄生虫が死んだ。", "的脑髓受到损伤，脑髓寄生虫死了。"), name(dmghp_charid) + "'s brain parasite died from the damage.")
 				}
 				if ( dmghp_charid == CHARA_PLAYER ) {
 					spact(SKILL_SPACT_BRAIN_PARASITIZE - STARTING_SKILL_SPACT) = 0
@@ -6661,7 +6661,7 @@
 						cbitmod CHARA_BIT_SUICIDE_SWITCH, dmghp_charid, TRUE
 						txtef COLOR_SKY_BLUE
 						txtmore
-						txt lang(" *カチッ* ", "*click*")
+						txt lang3(" *カチッ* ", "*click*", " *咔嚓* ")
 					}
 				}
 			}
@@ -6678,7 +6678,7 @@
 					if ( rnd(20) == 0 ) {
 						if ( synccheck(dmghp_charid, -1) ) {
 							txtef COLOR_BLUE
-							txt lang(name(dmghp_charid) + "は怒りに体を奮わせた！", name(dmghp_charid) + " " + is(dmghp_charid) + " engulfed in fury!")
+							txt lang(name(dmghp_charid) + localText("は怒りに体を奮わせた！", "因愤怒而浑身颤抖！"), name(dmghp_charid) + " " + is(dmghp_charid) + " engulfed in fury!")
 						}
 						cdata(CDATA_CONDITION_ANGRY, dmghp_charid) += rnd(30) + 15
 					}
@@ -6746,7 +6746,7 @@
 				cdata(CDATA_CONDITION_DIM, dmghp_charid) = 100
 				txtef COLOR_YELLOW
 				chatc@DP = dmghp_source
-				txt lang("＊ノックアウト＊", "*Knockout*")
+				txt lang3("＊ノックアウト＊", "*Knockout*", "＊击倒＊")
 				snd SOUNDLIST_GONG
 			}
 		}
@@ -6816,208 +6816,208 @@
 				if ( locvar_dmghp_p == 0 ) {
 					if ( dmghp_charid >= MAX_CHARA_FOLLOWER & gdata(GDATA_DMG_TYPE) == 2 ) {
 						txtcontinue
-						txt lang("粉々の肉片に変えた。", "transform" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + " into several pieces of meat.")
+						txt lang(localText("粉々の肉片に変えた。", "打成了碎肉块。"), "transform" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + " into several pieces of meat.")
 					}
 					else {
-						txt lang(name(dmghp_charid) + "は粉々の肉片に変えられた。", name(dmghp_charid) + " " + is(dmghp_charid) + " transformed into several pieces of meat.")
+						txt lang(name(dmghp_charid) + localText("は粉々の肉片に変えられた。", "被碾成了肉末。"), name(dmghp_charid) + " " + is(dmghp_charid) + " transformed into several pieces of meat.")
 					}
 				}
 				if ( locvar_dmghp_p == 1 ) {
 					if ( dmghp_charid >= MAX_CHARA_FOLLOWER & gdata(GDATA_DMG_TYPE) == 2 ) {
 						txtcontinue
-						txt lang("破壊した。", "destroy" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
+						txt lang(localText("破壊した。", "摧毁了。"), "destroy" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
 					}
 					else {
-						txt lang(name(dmghp_charid) + "は破壊された。", name(dmghp_charid) + " " + is(dmghp_charid) + " killed.")
+						txt lang(name(dmghp_charid) + localText("は破壊された。", "被摧毁了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " killed.")
 					}
 				}
 				if ( locvar_dmghp_p == 2 ) {
 					if ( dmghp_charid >= MAX_CHARA_FOLLOWER & gdata(GDATA_DMG_TYPE) == 2 ) {
 						txtcontinue
-						txt lang("ミンチにした。", "mince" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
+						txt lang(localText("ミンチにした。", "剁成了肉酱。"), "mince" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
 					}
 					else {
-						txt lang(name(dmghp_charid) + "はミンチにされた。", name(dmghp_charid) + " " + is(dmghp_charid) + " minced.")
+						txt lang(name(dmghp_charid) + localText("はミンチにされた。", "被剁成了肉泥。"), name(dmghp_charid) + " " + is(dmghp_charid) + " minced.")
 					}
 				}
 				if ( locvar_dmghp_p == 3 ) {
 					if ( dmghp_charid >= MAX_CHARA_FOLLOWER & gdata(GDATA_DMG_TYPE) == 2 ) {
 						txtcontinue
-						txt lang("殺した。", "kill" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
+						txt lang(localText("殺した。", "杀死了。"), "kill" + _s(locvar_dmghp_c3) + " " + him(dmghp_charid) + ".")
 					}
 					else {
-						txt lang(name(dmghp_charid) + "は殺された。", name(dmghp_charid) + " " + is(dmghp_charid) + " slain.")
+						txt lang(name(dmghp_charid) + localText("は殺された。", "被杀了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " slain.")
 					}
 				}
 			}
-			ndeathcause = lang(cdatan(CDATAN_NAME, cc) + "に殺された。", "was killed by " + cdatan(CDATAN_NAME, cc))
+			ndeathcause = lang(cdatan(CDATAN_NAME, cc) + localText("に殺された。", "被杀了。"), "was killed by " + cdatan(CDATAN_NAME, cc))
 			// James - funny bear message
 			cnv_str ndeathcause, "was killed by motuhegui", "was mauled to death by a bear"
 			cnv_str ndeathcause, "was killed by gaki-motuhegui", "was mauled to death by a bear cub"
 		}
 		else {
 			if ( dmghp_source == DAMAGE_FROM_WEREWOLF ) {
-				txt lang(name(dmghp_charid) + "は神化した！", name(dmghp_charid) + " revealed the true appearance!!")
+				txt lang(name(dmghp_charid) + localText("は神化した！", "神化了！"), name(dmghp_charid) + " revealed the true appearance!!")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("見えざる手に葬られた。", "got assassinated by the unseen hand")
+					ndeathcause = lang3("見えざる手に葬られた。", "got assassinated by the unseen hand", "被无形之手埋葬了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_UNSEEN ) {
-				txt lang(name(dmghp_charid) + "は見えざる手に葬られた。", name(dmghp_charid) + " " + is(dmghp_charid) + " assassinated by the unseen hand.")
+				txt lang(name(dmghp_charid) + localText("は見えざる手に葬られた。", "被无形之手埋葬了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " assassinated by the unseen hand.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("見えざる手に葬られた。", "got assassinated by the unseen hand")
+					ndeathcause = lang3("見えざる手に葬られた。", "got assassinated by the unseen hand", "被无形之手埋葬了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_TRAP ) {
-				txt lang(name(dmghp_charid) + "は罠にかかって死んだ。", name(dmghp_charid) + " " + is(dmghp_charid) + " caught in a trap and die" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("は罠にかかって死んだ。", "中了陷阱而死。"), name(dmghp_charid) + " " + is(dmghp_charid) + " caught in a trap and die" + _s(dmghp_charid) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("罠にかかって死んだ。", "got caught in a trap and died")
+					ndeathcause = lang3("罠にかかって死んだ。", "got caught in a trap and died", "中了陷阱而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_JALDABAOTH_SHIELDED ) {
-				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + "はあなたを庇って灰になった。", cdatan(CDATAN_NAME, dmghp_charid) + " shielded you and turned to ashes.")
+				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + localText("はあなたを庇って灰になった。", "为保护你化作了灰烬。"), cdatan(CDATAN_NAME, dmghp_charid) + " shielded you and turned to ashes.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("灰になって崩れ落ちた。", "crumbled to ashes")
+					ndeathcause = lang3("灰になって崩れ落ちた。", "crumbled to ashes", "化为灰烬崩塌了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_JALDABAOTH ) {
-				txt lang(name(dmghp_charid) + "は灰になって崩れ落ちた。", name(dmghp_charid) + " turned to ashes and collapsed.")
+				txt lang(name(dmghp_charid) + localText("は灰になって崩れ落ちた。", "化作灰烬崩塌了。"), name(dmghp_charid) + " turned to ashes and collapsed.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("灰になって崩れ落ちた。", "crumbled to ashes")
+					ndeathcause = lang3("灰になって崩れ落ちた。", "crumbled to ashes", "化为灰烬崩塌了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_OVERCAST ) {
-				txt lang(name(dmghp_charid) + "はマナの反動で死んだ。", name(dmghp_charid) + " die" + _s(dmghp_charid) + " from over-casting.")
+				txt lang(name(dmghp_charid) + localText("はマナの反動で死んだ。", "因魔力反噬而死。"), name(dmghp_charid) + " die" + _s(dmghp_charid) + " from over-casting.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("マナの反動で消滅した。", "was completely wiped by magic reaction")
+					ndeathcause = lang3("マナの反動で消滅した。", "was completely wiped by magic reaction", "因魔力反噬而消灭了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_HUNGER ) {
-				txt lang(name(dmghp_charid) + "は餓死した。", name(dmghp_charid) + " " + is(dmghp_charid) + " starved to death.")
+				txt lang(name(dmghp_charid) + localText("は餓死した。", "饿死了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " starved to death.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("飢え死にした。", "was starved to death")
+					ndeathcause = lang3("飢え死にした。", "was starved to death", "饿死了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_POISON ) {
-				txt lang(name(dmghp_charid) + "は毒に蝕まれ死んだ。", name(dmghp_charid) + " " + is(dmghp_charid) + " killed with poison.")
+				txt lang(name(dmghp_charid) + localText("は毒に蝕まれ死んだ。", "被毒侵蚀而死。"), name(dmghp_charid) + " " + is(dmghp_charid) + " killed with poison.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("毒にもがき苦しみながら死んだ。", "miserably died from poison")
+					ndeathcause = lang3("毒にもがき苦しみながら死んだ。", "miserably died from poison", "在毒痛中挣扎而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_BLEED ) {
-				txt lang(name(dmghp_charid) + "は出血多量で死んだ。", name(dmghp_charid) + " die" + _s(dmghp_charid) + " from loss of blood.")
+				txt lang(name(dmghp_charid) + localText("は出血多量で死んだ。", "失血过多而死。"), name(dmghp_charid) + " die" + _s(dmghp_charid) + " from loss of blood.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("血を流しすぎて死んだ。", "died from loss of blood")
+					ndeathcause = lang3("血を流しすぎて死んだ。", "died from loss of blood", "失血过多而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_DESERT ) {
-				txt lang(name(dmghp_charid) + "は干からびて死んだ。", name(dmghp_charid) + " dried up in the desert and die" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("は干からびて死んだ。", "干枯而死了。"), name(dmghp_charid) + " dried up in the desert and die" + _s(dmghp_charid) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("干からびて死んだ。", "dried up in the desert")
+					ndeathcause = lang3("干からびて死んだ。", "dried up in the desert", "干枯而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_CHOCO ) {
-				txt lang(name(dmghp_charid) + "は熱したチョコレートで火傷して死んだ。", name(dmghp_charid) + " melt" + _s(dmghp_charid) + " down.")
+				txt lang(name(dmghp_charid) + localText("は熱したチョコレートで火傷して死んだ。", "被热巧克力烫死了。"), name(dmghp_charid) + " melt" + _s(dmghp_charid) + " down.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("熱したチョコレートで火傷して死んだ。", "melted down")
+					ndeathcause = lang3("熱したチョコレートで火傷して死んだ。", "melted down", "被热巧克力烫死了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_CURSE ) {
-				txt lang(name(dmghp_charid) + "は呪いの力で死んだ。", name(dmghp_charid) + " die" + _s(dmghp_charid) + " from a curse.")
+				txt lang(name(dmghp_charid) + localText("は呪いの力で死んだ。", "被诅咒之力夺去了性命。"), name(dmghp_charid) + " die" + _s(dmghp_charid) + " from a curse.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("呪い殺された。", "died from a curse")
+					ndeathcause = lang3("呪い殺された。", "died from a curse", "被诅咒而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_TUMBLE ) {
-				txt lang(name(dmghp_charid) + "は階段から転げ落ちて死んだ。", name(dmghp_charid) + " tumble" + _s(dmghp_charid) + " down the stairs and die" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("は階段から転げ落ちて死んだ。", "从楼梯上滚落摔死了。"), name(dmghp_charid) + " tumble" + _s(dmghp_charid) + " down the stairs and die" + _s(dmghp_charid) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("階段から転げ落ちて亡くなった。", "tumbled down the stairs and died")
+					ndeathcause = lang3("階段から転げ落ちて亡くなった。", "tumbled down the stairs and died", "从楼梯上摔下身亡。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_PERFORM ) {
-				txt lang(name(dmghp_charid) + "は聴衆に殺された。", name(dmghp_charid) + " " + is(dmghp_charid) + " killed by an audience.")
+				txt lang(name(dmghp_charid) + localText("は聴衆に殺された。", "被听众杀死了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " killed by an audience.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("演奏中に激怒した聴衆に殺された。", "was killed by an audience")
+					ndeathcause = lang3("演奏中に激怒した聴衆に殺された。", "was killed by an audience", "演奏中被激怒的听众杀死了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_FIRE ) {
-				txt lang(name(dmghp_charid) + "は焼け死んだ。", name(dmghp_charid) + " " + is(dmghp_charid) + " burnt and turned into ash.")
+				txt lang(name(dmghp_charid) + localText("は焼け死んだ。", "被烧死了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " burnt and turned into ash.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("焼けて消滅した。", "was burnt and turned into ash")
+					ndeathcause = lang3("焼けて消滅した。", "was burnt and turned into ash", "烧毁消失了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_BAD_FOOD ) {
-				txt lang(name(dmghp_charid) + "は食中毒で死んだ。", name(dmghp_charid) + " " + is(dmghp_charid) + " killed by food poisoning.")
+				txt lang(name(dmghp_charid) + localText("は食中毒で死んだ。", "食物中毒死了。"), name(dmghp_charid) + " " + is(dmghp_charid) + " killed by food poisoning.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("食中毒で倒れた。", "got killed by food poisoning")
+					ndeathcause = lang3("食中毒で倒れた。", "got killed by food poisoning", "因食物中毒倒下了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_CORRUPT ) {
-				txt lang(name(dmghp_charid) + "はエーテルに侵食され死んだ。", name(dmghp_charid) + " die" + _s(dmghp_charid) + " of Ether Disease.")
+				txt lang(name(dmghp_charid) + localText("はエーテルに侵食され死んだ。", "被以太侵蚀而死。"), name(dmghp_charid) + " die" + _s(dmghp_charid) + " of Ether Disease.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("エーテルの病に倒れた。", "died of Ether Disease")
+					ndeathcause = lang3("エーテルの病に倒れた。", "died of Ether Disease", "因以太病倒下了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_ACID ) {
-				txt lang(name(dmghp_charid) + "は溶けて液体になった。", name(dmghp_charid) + " melt" + _s(dmghp_charid) + " down.")
+				txt lang(name(dmghp_charid) + localText("は溶けて液体になった。", "融化成液体了。"), name(dmghp_charid) + " melt" + _s(dmghp_charid) + " down.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("溶けて液体になった。", "melted down")
+					ndeathcause = lang3("溶けて液体になった。", "melted down", "融化成了液体。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_REMNANT ) {
-				txt lang(name(dmghp_charid) + "は属性の残滓に呑まれて死んだ。", name(dmghp_charid) + " was consumed by the remnants of the elements and died..")
+				txt lang(name(dmghp_charid) + localText("は属性の残滓に呑まれて死んだ。", "被属性的残渣吞噬而死。"), name(dmghp_charid) + " was consumed by the remnants of the elements and died..")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("属性の残滓に呑まれて死んだ。", "consumed by the remnants of the elements")
+					ndeathcause = lang3("属性の残滓に呑まれて死んだ。", "consumed by the remnants of the elements", "被属性的残渣吞噬而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_SUICIDE ) {
-				txt lang(name(dmghp_charid) + "はバラバラになった。", name(dmghp_charid) + " shatter" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("はバラバラになった。", "变得支离破碎。"), name(dmghp_charid) + " shatter" + _s(dmghp_charid) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("自殺した。", "committed suicide")
+					ndeathcause = lang3("自殺した。", "committed suicide", "自杀了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_NUKE ) {
-				txt lang(name(dmghp_charid) + "は核爆発に巻き込まれて塵となった。", name(dmghp_charid) + " " + is(dmghp_charid) + " turned into atoms.")
+				txt lang(name(dmghp_charid) + localText("は核爆発に巻き込まれて塵となった。", "被核爆卷入化为尘埃。"), name(dmghp_charid) + " " + is(dmghp_charid) + " turned into atoms.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("核爆発に巻き込まれて死んだ。", "was killed by an atomic bomb")
+					ndeathcause = lang3("核爆発に巻き込まれて死んだ。", "was killed by an atomic bomb", "被卷入核爆而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_MAIDEN ) {
-				txt lang(name(dmghp_charid) + "はアイアンメイデンの中で串刺しになって果てた。", name(dmghp_charid) + " step" + _s(dmghp_charid) + " in an iron maiden and die" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("はアイアンメイデンの中で串刺しになって果てた。", "在铁处女中穿刺而亡。"), name(dmghp_charid) + " step" + _s(dmghp_charid) + " in an iron maiden and die" + _s(dmghp_charid) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("アイアンメイデンにはさまれて死んだ。", "stepped in an iron maiden and died")
+					ndeathcause = lang3("アイアンメイデンにはさまれて死んだ。", "stepped in an iron maiden and died", "被铁处女夹死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_GUILLOTINE ) {
-				txt lang(name(dmghp_charid) + "はギロチンで首をちょんぎられて死んだ。", name(dmghp_charid) + " " + is(dmghp_charid) + " guillotined and die" + _s(dmghp_charid) + ".")
+				txt lang(name(dmghp_charid) + localText("はギロチンで首をちょんぎられて死んだ。", "被断头台斩首而死。"), name(dmghp_charid) + " " + is(dmghp_charid) + " guillotined and die" + _s(dmghp_charid) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("ギロチンで首を落とされて死んだ。", "was guillotined")
+					ndeathcause = lang3("ギロチンで首を落とされて死んだ。", "was guillotined", "被断头台斩首而死。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_EXECUTION ) {
-				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + "は公正な投票の結果処刑された。", cdatan(CDATAN_NAME, dmghp_charid) + " was executed by result of fair vote.")
+				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + localText("は公正な投票の結果処刑された。", "经公正投票的结果被处刑了。"), cdatan(CDATAN_NAME, dmghp_charid) + " was executed by result of fair vote.")
 			}
 			if ( dmghp_source == DAMAGE_FROM_SCALP ) {
-				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + "は衰弱して死んだ。", cdatan(CDATAN_NAME, dmghp_charid) + " weakened and died.")
+				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + localText("は衰弱して死んだ。", "衰弱而死。"), cdatan(CDATAN_NAME, dmghp_charid) + " weakened and died.")
 			}
 			/********** JAMES CUSTOM - TCG - BEGINNING **********/
 			if ( dmghp_source >= DAMAGE_FROM_CARD_GAME - MAX_CHARA_TOTAL & dmghp_source <= DAMAGE_FROM_CARD_GAME & DAMAGE_FROM_CARD_GAME <= -10000 ) {
-				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + "は闇のゲームで負けた。", cdatan(CDATAN_NAME, dmghp_charid) + " was sent to Amur-cage by " + cdatan(CDATAN_NAME, (DAMAGE_FROM_CARD_GAME - dmghp_source)) + ".")
+				txt lang(cdatan(CDATAN_NAME, dmghp_charid) + localText("は闇のゲームで負けた。", "在黑暗游戏中落败了。"), cdatan(CDATAN_NAME, dmghp_charid) + " was sent to Amur-cage by " + cdatan(CDATAN_NAME, (DAMAGE_FROM_CARD_GAME - dmghp_source)) + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("闇のゲームで負けた。", "lost a card game against " + cdatan(CDATAN_NAME, (DAMAGE_FROM_CARD_GAME - dmghp_source)) + " and was sent to Amur-cage")
+					ndeathcause = lang(localText("闇のゲームで負けた。", "在黑暗游戏中落败。"), "lost a card game against " + cdatan(CDATAN_NAME, (DAMAGE_FROM_CARD_GAME - dmghp_source)) + " and was sent to Amur-cage")
 				}
 			}
 			/********** JAMES CUSTOM - TCG - ENDING **********/
 			if ( dmghp_source == DAMAGE_FROM_HANGING ) {
-				txt lang(name(dmghp_charid) + "は首を吊った。", name(dmghp_charid) + " hang" + _s(dmghp_charid) + " " + his(dmghp_charid) + "self.")
+				txt lang(name(dmghp_charid) + localText("は首を吊った。", "上吊了。"), name(dmghp_charid) + " hang" + _s(dmghp_charid) + " " + his(dmghp_charid) + "self.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("首を吊った。", "committed suicide by hanging")
+					ndeathcause = lang3("首を吊った。", "committed suicide by hanging", "上吊了。")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_SUFFOCATION ) {
-				txt lang(name(dmghp_charid) + "は窒息して死んだ", name(dmghp_charid) + " choke" + _s(dmghp_charid) + " to death.")
+				txt lang(name(dmghp_charid) + localText("は窒息して死んだ", "窒息而死"), name(dmghp_charid) + " choke" + _s(dmghp_charid) + " to death.")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang("窒息して死んだ", "choked to death")
+					ndeathcause = lang3("窒息して死んだ", "choked to death", "窒息而死")
 				}
 			}
 			if ( dmghp_source == DAMAGE_FROM_BURDEN ) {
@@ -7032,14 +7032,14 @@
 					}
 				loop
 				if ( locvar_dmghp_p == (-1) ) {
-					rtvaln = lang("荷物", "backpack")
+					rtvaln = lang3("荷物", "backpack", "行李")
 				}
 				else {
 					rtvaln = itemname(locvar_dmghp_p)
 				}
-				txt lang(name(dmghp_charid) + "は" + rtvaln + "の重さに耐え切れず死んだ。", name(dmghp_charid) + " " + is(dmghp_charid) + " squashed by " + rtvaln + ".")
+				txt lang(name(dmghp_charid) + localText("は", "是") + rtvaln + localText("の重さに耐え切れず死んだ。", "承受不住重量而死。"), name(dmghp_charid) + " " + is(dmghp_charid) + " squashed by " + rtvaln + ".")
 				if ( dmghp_charid == CHARA_PLAYER ) {
-					ndeathcause = lang(rtvaln + "の重さに耐え切れず潰れた。", "was squashed by " + rtvaln)
+					ndeathcause = lang(rtvaln + localText("の重さに耐え切れず潰れた。", "承受不住重量被压扁了。"), "was squashed by " + rtvaln)
 				}
 			}
 		}
@@ -7139,7 +7139,7 @@
 				}
 				gdata(GDATA_FLAG_SUB_AMURDAD) += 9
 				chatc@DP = (-1)
-				txt lang("ネヘルタード「もう駄目…残念…」", "Amurdad: " + cnvtalk("Alas... It was in vain..."))
+				txt lang(localText("ネヘルタード「もう駄目…残念…」", "内赫尔塔德「已经不行了…可惜…」"), "Amurdad: " + cnvtalk("Alas... It was in vain..."))
 				msg_halt
 				evadd EVENT_AMURDEAD_SUB_CREATE_STAIRS, 0
 			}
@@ -7247,7 +7247,7 @@
 								if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_ANTITANK_LANDMINE_GIRL | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_JUMP_LANDMINE_GIRL | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_SCATTER_LANDMINE_GIRL | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_LANDMINE_GIRL ) {
 									qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF))++
 									txtef COLOR_GREEN
-									txt lang("現在ポイント", "Removal Point ") + "(" + qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) + ") " + lang("撤去ノルマ", "Quota ") + "(" + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + ")"
+									txt lang3("現在ポイント", "Removal Point ", "当前点数") + "(" + qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) + ") " + lang3("撤去ノルマ", "Quota ", "拆除指标") + "(" + qdata(QDATA_PARAM1, gdata(GDATA_QUEST_REF)) + ")"
 								}
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_LULWY ) {
@@ -7279,11 +7279,11 @@
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_MOTUHEGUI ) {
 								mdata(MDATA_BEAR_EXTERMINATION)++
-								txt lang("これで熊の出没も少しは減るだろう。", "This will likely reduce bear visits a little.")
+								txt lang3("これで熊の出没も少しは減るだろう。", "This will likely reduce bear visits a little.", "这样熊出没应该也会少一些吧。")
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_GAKI_MOTUHEGUI ) {
 								mdata(MDATA_BEAR_EXTERMINATION) += 2
-								txt lang("これで将来的に熊の出没が減るだろう。", "This will likely reduce bear visits in the future.")
+								txt lang3("これで将来的に熊の出没が減るだろう。", "This will likely reduce bear visits in the future.", "这样将来熊出没会减少吧。")
 							}
 							if ( mdata(MDATA_BEAR_EXTERMINATION) > 10 ) {
 								mdata(MDATA_BEAR_EXTERMINATION) = 10
@@ -7319,7 +7319,7 @@
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_THE_ELEMENT | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_HYPER_YACATECT | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_BLESSED_JURE | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_DEVASTATE_LULWY | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_BUILDUP_OPATOS | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_INSANE_KUMIROMI | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_DEUS_EX_MANINA | cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_GOD_INSIDE_EHEKATL ) {
 								txtef COLOR_GREEN
-								txt lang("あなたは今や神殺しだ。", "You are the godslayer!")
+								txt lang3("あなたは今や神殺しだ。", "You are the godslayer!", "你现在已是弑神者。")
 							}
 						}
 					}
@@ -7330,7 +7330,7 @@
 			if ( dmghp_charid == gdata(GDATA_FLAG_DUEL_TARGET) | dmghp_charid == CHARA_PLAYER ) {
 				txtef COLOR_GREEN
 				chatc@DP = (-1)
-				txt lang("＊決闘終了＊", "*Duel-Over!*")
+				txt lang3("＊決闘終了＊", "*Duel-Over!*", "＊决斗结束＊")
 				snd SOUNDLIST_GONG
 				gdata(GDATA_FLAG_DUEL_TARGET) = -3
 			}
@@ -7351,19 +7351,19 @@
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_ISSIZZLE_THE_DARK_ABOMINATION ) {
 								txtef COLOR_GREEN
-								txt lang("[愚者の魔石]を手に入れた！", "You obtain the [Fool's Magic Stone]!")
+								txt lang3("[愚者の魔石]を手に入れた！", "You obtain the [Fool's Magic Stone]!", "获得了[愚者魔石]！")
 								snd SOUNDLIST_COMPLETE1
 								gdata(GDATA_FLAG_MAIN_FOOL) = 1
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_WYNAN_THE_LORD_OF_THE_ANCIENT_CASTLE ) {
 								txtef COLOR_GREEN
-								txt lang("[覇者の魔石]を手に入れた！", "You obtain the [King's Magic Stone]!")
+								txt lang3("[覇者の魔石]を手に入れた！", "You obtain the [King's Magic Stone]!", "获得了[霸者魔石]！")
 								snd SOUNDLIST_COMPLETE1
 								gdata(GDATA_FLAG_MAIN_KING) = 1
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_QURUIZA_THE_RED_EYED_DECEIVER ) {
 								txtef COLOR_GREEN
-								txt lang("[賢者の魔石]を手に入れた！", "You obtain the [Sage's Magic Stone]!")
+								txt lang3("[賢者の魔石]を手に入れた！", "You obtain the [Sage's Magic Stone]!", "获得了[贤者魔石]！")
 								snd SOUNDLIST_COMPLETE1
 								gdata(GDATA_FLAG_MAIN_SAGE) = 1
 							}
@@ -7427,14 +7427,14 @@
 									evadd EVENT_LITTLE_SISTER, cdata(CDATA_X, dmghp_charid), cdata(CDATA_Y, dmghp_charid)
 								}
 								else {
-									txt lang("ビッグダディは既にリトルシスターを何処かへ逃がしていた。", "The Big Daddy had already evacuated the Little Sister somewhere.")
+									txt lang3("ビッグダディは既にリトルシスターを何処かへ逃がしていた。", "The Big Daddy had already evacuated the Little Sister somewhere.", "大老爹早已把小妹妹藏到了某处。")
 								}
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_LITTLE_SISTER ) {
 								if ( dmghp_charid > MAX_CHARA_FOLLOWER ) {
 									gdata(GDATA_SISTER_KILLED)++
 									txtef COLOR_RED
-									txt lang("リトルシスター殺害" + gdata(GDATA_SISTER_KILLED) + "回、救出" + gdata(GDATA_SISTER_SAVED) + "回。", "You have saved Little Sisters " + gdata(GDATA_SISTER_SAVED) + " times and killed them " + gdata(GDATA_SISTER_KILLED) + " times.")
+									txt lang(localText("リトルシスター殺害", "小妹妹杀害") + gdata(GDATA_SISTER_KILLED) + "回、救出" + gdata(GDATA_SISTER_SAVED) + "回。", "You have saved Little Sisters " + gdata(GDATA_SISTER_SAVED) + " times and killed them " + gdata(GDATA_SISTER_KILLED) + " times.")
 								}
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_H_SISTER ) {
@@ -7452,19 +7452,19 @@
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_ANUBIS_THE_MASTER_OF_DEATH ) {
 								txtef COLOR_GREEN
-								txt lang("[太陽のアンク]を手に入れた！", "You obtain the [Ankh of The Sun]!")
+								txt lang3("[太陽のアンク]を手に入れた！", "You obtain the [Ankh of The Sun]!", "获得了[太阳安卡]！")
 								snd SOUNDLIST_COMPLETE1
 								gdata(GDATA_FLAG_MAIN_ANKH) = 1
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_METAL_VESDA_THE_FIRE_MACHINE ) {
 								txtef COLOR_GREEN
-								txt lang("[データチップ]を手に入れた！", "You obtain the [Data Chip]!")
+								txt lang3("[データチップ]を手に入れた！", "You obtain the [Data Chip]!", "获得了[数据芯片]！")
 								snd SOUNDLIST_COMPLETE1
 								gdata(GDATA_FLAG_MAIN_DATA_CHIP) = 1
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_EXOSSIL_THE_CHAOS_WING ) {
 								txtef COLOR_GREEN
-								txt lang("[混沌の翼]を手に入れた！", "You obtain the [Chaos Wings]!")
+								txt lang3("[混沌の翼]を手に入れた！", "You obtain the [Chaos Wings]!", "获得了[混沌之翼]！")
 								snd SOUNDLIST_COMPLETE1
 								gdata(GDATA_FLAG_MAIN_CHAOS_WINGS) = 1
 							}
@@ -7477,7 +7477,7 @@
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_MOBILE_COMMUNICATION_EQUIPMENT ) {
 								if ( gdata(GDATA_FLAG_MAIN) < 266 ) {
 									txtef COLOR_GREEN
-									txt lang("[データレジスタ]を手に入れた！", "You obtain the [Data Register]!")
+									txt lang3("[データレジスタ]を手に入れた！", "You obtain the [Data Register]!", "获得了[数据寄存器]！")
 									snd SOUNDLIST_COMPLETE1
 									gdata(GDATA_FLAG_MAIN) = 266
 									txt_questupdate
@@ -7500,7 +7500,7 @@
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_ETHER_GENERATOR ) {
 								if ( gdata(GDATA_FLAG_MAIN) >= 300 & gdata(GDATA_FLAG_MAIN) < 310 ) {
 									txtef COLOR_GREEN
-									txt lang("回収用カプセルに高純度のエーテル塊を入れた。", "You place the lump of purified ether into the recovery capsule.")
+									txt lang3("回収用カプセルに高純度のエーテル塊を入れた。", "You place the lump of purified ether into the recovery capsule.", "将高纯度以太块放入了回收胶囊。")
 									snd SOUNDLIST_COMPLETE1
 									gdata(GDATA_FLAG_MAIN) = 310
 								}
@@ -7516,7 +7516,7 @@
 								if ( gdata(GDATA_FLAG_SUB_MANSION_FOR_SALE) == 1002 ) {
 									gdata(GDATA_FLAG_SUB_MANSION_FOR_SALE) = 1003
 									txtef COLOR_GREEN
-									txt lang("清掃完了！", "Cleaning completed!")
+									txt lang3("清掃完了！", "Cleaning completed!", "清扫完成！")
 									snd SOUNDLIST_COMPLETE1
 								}
 							}
@@ -7609,7 +7609,7 @@
 								if ( gdata(GDATA_AREA) == AREA_CHAOS_CRADLE ) {
 									if ( gdata(GDATA_LEVEL) == 164 ) {
 										txtef COLOR_GREEN
-										txt lang("[錆びついた鈴]を手に入れた！", "You obtain the [Rusted Bell]!")
+										txt lang3("[錆びついた鈴]を手に入れた！", "You obtain the [Rusted Bell]!", "获得了[生锈的铃铛]！")
 										snd SOUNDLIST_COMPLETE1
 										gdata(GDATA_FLAG_MAIN_CHAOS_CRADLE_25) = 1000
 										snd SOUNDLIST_COMPLETE1
@@ -7648,7 +7648,7 @@
 							}
 							if ( cdata(CDATA_ID, dmghp_charid) == CREATURE_ID_BELL_OF_EMERGENCY ) {
 								txtef COLOR_RED
-								txt lang("けたたましい警報が鳴り響いた！", "*beeeeeep!* An alarm sounds loudly!")
+								txt lang3("けたたましい警報が鳴り響いた！", "*beeeeeep!* An alarm sounds loudly!", "刺耳的警报响彻四周！")
 								repeat MAX_CHARA_TOTAL
 									if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
 										continue
@@ -7770,7 +7770,7 @@
 				gosub *convert_word
 			}
 			if ( dmghp_charid < MAX_CHARA_FOLLOWER ) {
-				txt lang("あなたは悲しくなった。", "You feel sad for a moment.")
+				txt lang3("あなたは悲しくなった。", "You feel sad for a moment.", "你感到悲伤。")
 			}
 			else {
 				AllyID = dmghp_charid
@@ -7792,7 +7792,7 @@
 			if ( dmghp_charid == gdata(GDATA_RIDER) ) {
 				if ( cdata(CDATA_RIDING, dmghp_charid) == 0 ) {
 					txtmore
-					txt lang(name(CHARA_PLAYER) + "は" + name(dmghp_charid) + "の死体から降りた。", name(CHARA_PLAYER) + " get off the corpse of " + name(dmghp_charid) + ".")
+					txt lang(name(CHARA_PLAYER) + localText("は", "是") + name(dmghp_charid) + localText("の死体から降りた。", "从尸体上下来了。"), name(CHARA_PLAYER) + " get off the corpse of " + name(dmghp_charid) + ".")
 					ride_end
 				}
 			}
@@ -7801,7 +7801,7 @@
 			if ( dmghp_charid == gdata(GDATA_RIDER) ) {
 				if ( cdata(CDATA_RIDING, dmghp_charid) == 1 ) {
 					txtmore
-					txt lang(name(CHARA_PLAYER) + "は" + name(dmghp_charid) + "の死体をそっと降ろした。", name(CHARA_PLAYER) + " took down the corpse of " + name(dmghp_charid) + ".")
+					txt lang(name(CHARA_PLAYER) + localText("は", "是") + name(dmghp_charid) + localText("の死体をそっと降ろした。", "轻轻放下了尸体。"), name(CHARA_PLAYER) + " took down the corpse of " + name(dmghp_charid) + ".")
 					cdata(CDATA_RIDING, dmghp_charid) = 0
 					ride_end
 				}
@@ -7883,7 +7883,7 @@
 		}
 		if ( cbit(CHARA_BIT_DEATH_MASTER, dmghp_charid) == 1 ) {
 			txtmore
-			txt lang("死の宣告は無効になった。", "The death word breaks.")
+			txt lang3("死の宣告は無効になった。", "The death word breaks.", "死亡宣告失效了。")
 			repeat MAX_CHARA_TOTAL
 				if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
 					continue
@@ -7920,7 +7920,7 @@
 							customtalk dmghp_charid, 1158
 							gosub *convert_word
 							if ( stat == 0 ) {
-								txt lang("なんと　" + cdatan(0, dmghp_charid) + "が　おきあがり　なかまに　なりたそうに　こちらをみている！　なかまにしてあげますか？", "" + cdatan(0, dmghp_charid) + " stood up and offered to join you! Would you like to join " + cdatan(0, dmghp_charid) + "?")
+								txt lang(localText("なんと　", "竟然　") + cdatan(0, dmghp_charid) + localText("が　おきあがり　なかまに　なりたそうに　こちらをみている！　なかまにしてあげますか？", "　站了起来　似乎想成为同伴　正看着这边！　要让它成为同伴吗？"), "" + cdatan(0, dmghp_charid) + " stood up and offered to join you! Would you like to join " + cdatan(0, dmghp_charid) + "?")
 							}
 							promptYesNo
 							snd 20
@@ -7939,7 +7939,7 @@
 								customtalk dmghp_charid, 1160
 								gosub *convert_word
 								if ( stat == 0 ) {
-									txt lang("" + cdatan(0, dmghp_charid) + "は　さびしそうに　さっていった", "" + cdatan(0, dmghp_charid) + " vanish" + _s(dmghp_charid, 1) + ".")
+									txt lang("" + cdatan(0, dmghp_charid) + localText("は　さびしそうに　さっていった", "　寂寞地　离开了"), "" + cdatan(0, dmghp_charid) + " vanish" + _s(dmghp_charid, 1) + ".")
 								}
 							}
 						}
@@ -8012,7 +8012,7 @@
 		if ( synccheck(dmghp_charid, -1) ) {
 			if ( rnd(20) == 0 ) {
 				chatc@DP = dmghp_charid
-				txt lang("「くっ！」", cnvtalk("Kill me already!")), lang("「まだまだ！」", cnvtalk("No... not yet...!")), lang("「もう限界…」", cnvtalk("I can't take it anymore...")), lang("「うぐぐ」", cnvtalk("Argh!")), lang("「あう」", cnvtalk("Uhhh")), lang("「ああんっ」", cnvtalk("Ugggg"))
+				txt lang(localText("「くっ！」", "「唔！」"), cnvtalk("Kill me already!")), lang(localText("「まだまだ！」", "「还没完！」"), cnvtalk("No... not yet...!")), lang(localText("「もう限界…」", "「已经极限…」"), cnvtalk("I can't take it anymore...")), lang(localText("「うぐぐ」", "「唔唔唔」"), cnvtalk("Argh!")), lang(localText("「あう」", "「啊呜」"), cnvtalk("Uhhh")), lang(localText("「ああんっ」", "「啊嗯」"), cnvtalk("Ugggg"))
 			}
 		}
 	}
@@ -8056,7 +8056,7 @@
 				return 1
 			}
 		}
-		txt lang("マナの反動が" + name(dmgmp_charid) + "の精神を蝕んだ！", "Magic reaction hurts " + name(dmgmp_charid) + "!")
+		txt lang(localText("マナの反動が", "玛娜的反动") + name(dmgmp_charid) + localText("の精神を蝕んだ！", "侵蚀了精神！"), "Magic reaction hurts " + name(dmgmp_charid) + "!")
 		dmghp dmgmp_charid, locvar_dmgmp_d, DAMAGE_FROM_OVERCAST
 	}
 	return 1
@@ -8195,10 +8195,10 @@
 	}
 	if ( synccheck(modweight_charid, -1) ) {
 		if ( modweight_arg2 > 2 ) {
-			txt lang(name(modweight_charid) + "は太った。", name(modweight_charid) + " gain" + _s(modweight_charid) + " weight.")
+			txt lang(name(modweight_charid) + localText("は太った。", "变胖了。"), name(modweight_charid) + " gain" + _s(modweight_charid) + " weight.")
 		}
 		if ( modweight_arg2 < (-2) ) {
-			txt lang(name(modweight_charid) + "は痩せた。", name(modweight_charid) + " lose" + _s(modweight_charid) + " weight.")
+			txt lang(name(modweight_charid) + localText("は痩せた。", "变瘦了。"), name(modweight_charid) + " lose" + _s(modweight_charid) + " weight.")
 		}
 	}
 	return
@@ -8214,10 +8214,10 @@
 	}
 	if ( synccheck(modheight_charid, -1) ) {
 		if ( modheight_arg2 > 0 ) {
-			txt lang(name(modheight_charid) + "の身長は少し伸びた。", name(modheight_charid) + " grow" + _s(modheight_charid) + " taller.")
+			txt lang(name(modheight_charid) + localText("の身長は少し伸びた。", "的身高稍微长高了。"), name(modheight_charid) + " grow" + _s(modheight_charid) + " taller.")
 		}
 		if ( modheight_arg2 < 0 ) {
-			txt lang(name(modheight_charid) + "の身長は少し縮んだ。", name(modheight_charid) + " grow" + _s(modheight_charid) + " smaller.")
+			txt lang(name(modheight_charid) + localText("の身長は少し縮んだ。", "的身高稍微变矮了。"), name(modheight_charid) + " grow" + _s(modheight_charid) + " smaller.")
 		}
 	}
 	return
@@ -8228,7 +8228,7 @@
 	}
 	cbitmod CHARA_BIT_ANOREXIA, cure_anorexia_charid, 0
 	if ( synccheck(cure_anorexia_charid, -1) | cure_anorexia_charid < MAX_CHARA_FOLLOWER ) {
-		txt lang(name(cure_anorexia_charid) + "の拒食症は治った。", name(cure_anorexia_charid) + " manage" + _s(cure_anorexia_charid) + " to recover from anorexia.")
+		txt lang(name(cure_anorexia_charid) + localText("の拒食症は治った。", "的厌食症治好了。"), name(cure_anorexia_charid) + " manage" + _s(cure_anorexia_charid) + " to recover from anorexia.")
 		snd SOUNDLIST_OFFER1
 	}
 	return
@@ -8237,12 +8237,12 @@
 	cdata(CDATA_VOMIT, chara_vomit_charid)++
 	if ( synccheck(chara_vomit_charid, -1) ) {
 		snd SOUNDLIST_VOMIT
-		txt lang(name(chara_vomit_charid) + "は吐いた。", name(chara_vomit_charid) + " vomit" + _s(chara_vomit_charid) + ".")
+		txt lang(name(chara_vomit_charid) + localText("は吐いた。", "吐了。"), name(chara_vomit_charid) + " vomit" + _s(chara_vomit_charid) + ".")
 	}
 	if ( cbit(CHARA_BIT_PREGNANT, chara_vomit_charid) ) {
 		cbitmod CHARA_BIT_PREGNANT, chara_vomit_charid, 0
 		if ( synccheck(chara_vomit_charid, -1) ) {
-			txt lang(name(chara_vomit_charid) + "は体内の異物を吐き出した！", name(chara_vomit_charid) + " spit" + _s(chara_vomit_charid) + " children from " + his(chara_vomit_charid) + " body!")
+			txt lang(name(chara_vomit_charid) + localText("は体内の異物を吐き出した！", "吐出了体内的异物！"), name(chara_vomit_charid) + " spit" + _s(chara_vomit_charid) + " children from " + his(chara_vomit_charid) + " body!")
 		}
 		cdata(CDATA_INFANT, chara_vomit_charid) = 0
 		if ( chara_vomit_charid == CHARA_PLAYER ) {
@@ -8287,7 +8287,7 @@
 			if ( rnd(5) == 0 ) {
 				cbitmod CHARA_BIT_ANOREXIA, chara_vomit_charid, 1
 				if ( synccheck(chara_vomit_charid, -1) ) {
-					txt lang(name(chara_vomit_charid) + "は拒食症になった。", name(chara_vomit_charid) + " develop" + _s(chara_vomit_charid) + " anorexia.")
+					txt lang(name(chara_vomit_charid) + localText("は拒食症になった。", "得了厌食症。"), name(chara_vomit_charid) + " develop" + _s(chara_vomit_charid) + " anorexia.")
 					snd SOUNDLIST_OFFER1
 				}
 				if ( chara_vomit_charid == CHARA_PLAYER ) {
@@ -8297,7 +8297,7 @@
 							if ( rnd(64) >= 1 ) {
 								snd SOUNDLIST_PRAY2
 								txtef COLOR_GREEN
-								txt lang("しかし健康のお守りが輝き、瞬く間に拒食症が治った。", "But the Amulet of Jure shines brightly for a moment, instantly curing the anorexia.")
+								txt lang3("しかし健康のお守りが輝き、瞬く間に拒食症が治った。", "But the Amulet of Jure shines brightly for a moment, instantly curing the anorexia.", "然而健康护符闪耀光芒，厌食症瞬间痊愈了。")
 								cbitmod CHARA_BIT_ANOREXIA, chara_vomit_charid, 0
 							}
 						}
@@ -8334,10 +8334,10 @@
 #deffunc chara_morasi int chara_morasi_arg1
 	if ( synccheck(chara_morasi_arg1, -1) ) {
 		snd SOUNDLIST_WATERM
-		txt lang(name(chara_morasi_arg1) + "は漏らした。", name(chara_morasi_arg1) + " is incontinent.")
+		txt lang(name(chara_morasi_arg1) + localText("は漏らした。", "漏出来了。"), name(chara_morasi_arg1) + " is incontinent.")
 		if ( chara_morasi_arg1 != 0 ) {
 			chatc@DP = chara_morasi_arg1
-			txt lang("「…スッキリ！」", cnvtalk("Don't look at me!"))
+			txt lang(localText("「…スッキリ！」", "「……清爽！」"), cnvtalk("Don't look at me!"))
 		}
 	}
 	if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
@@ -8646,18 +8646,18 @@
 			cdata(CDATA_INFANT, gain_iden_charaid2) = cdata(CDATA_ID, gain_iden_charaid1)
 		}
 		txtef COLOR_YELLOW
-		txt lang(name(gain_iden_charaid2) + "の生命核は" + name(gain_iden_charaid1) + "の遺伝子を獲得した。", name(gain_iden_charaid2) + " get genes of " + _s(gain_iden_charaid1) + ".")
+		txt lang(name(gain_iden_charaid2) + localText("の生命核は", "的生命核") + name(gain_iden_charaid1) + localText("の遺伝子を獲得した。", "获得了的基因。"), name(gain_iden_charaid2) + " get genes of " + _s(gain_iden_charaid1) + ".")
 		locvar_gain_iden_sintyoku = (cdata(CDATA_PREGNANCY_PROGRESS, gain_iden_charaid2) + 1000000) * (-1) / 10000
 		locvar_gain_iden_sintyoku += 50
 		if ( cdata(CDATA_PREGNANCY_PROGRESS, gain_iden_charaid2) > (-1500000) ) {
 			txtef COLOR_YELLOW
-			txt lang("[フェイズ1進捗率：" + locvar_gain_iden_sintyoku + "％]", "[Phase 1 progress " + locvar_gain_iden_sintyoku + " %]")
+			txt lang(localText("[フェイズ1進捗率：", "[阶段1进度率：") + locvar_gain_iden_sintyoku + "％]", "[Phase 1 progress " + locvar_gain_iden_sintyoku + " %]")
 		}
 		if ( cdata(CDATA_PREGNANCY_PROGRESS, gain_iden_charaid2) <= (-1500000) ) {
 			cdata(CDATA_PREGNANCY_PROGRESS, gain_iden_charaid2) -= 500000
 			snd SOUNDLIST_DING1
 			txtef COLOR_GREEN
-			txt lang("[SURVIVABILITY EXTENSION！]　フェイズ1が完了した。これからは、食事の栄養で成長させる必要がある。", "[SURVIVABILITY EXTENSION !] Phase 1 completed. From now on, it need to grow with the nutrition of foods.")
+			txt lang3("[SURVIVABILITY EXTENSION！]　フェイズ1が完了した。これからは、食事の栄養で成長させる必要がある。", "[SURVIVABILITY EXTENSION !] Phase 1 completed. From now on, it need to grow with the nutrition of foods.", "[SURVIVABILITY EXTENSION！] 阶段1已完成。今后需要通过食物的营养来成长。")
 		}
 		locvar_gain_iden_generes = 0
 		locvar_gain_iden_bvar = 0
@@ -8672,13 +8672,13 @@
 	if ( eatstatus_arg1 <= (-1) ) {
 		cdata(CDATA_HUNGER, eatstatus_arg2) -= 1500
 		if ( synccheck(eatstatus_arg2, -1) ) {
-			txt lang(name(eatstatus_arg2) + "は嫌な感じがした。", name(eatstatus_arg2) + " feel" + _s(eatstatus_arg2) + " bad.")
+			txt lang(name(eatstatus_arg2) + localText("は嫌な感じがした。", "感到不适。"), name(eatstatus_arg2) + " feel" + _s(eatstatus_arg2) + " bad.")
 		}
 		chara_vomit eatstatus_arg2
 	}
 	if ( eatstatus_arg1 >= 1 ) {
 		if ( synccheck(eatstatus_arg2, -1) ) {
-			txt lang(name(eatstatus_arg2) + "は良い予感がした。", name(eatstatus_arg2) + " feel" + _s(eatstatus_arg2) + " good.")
+			txt lang(name(eatstatus_arg2) + localText("は良い予感がした。", "有好的预感。"), name(eatstatus_arg2) + " feel" + _s(eatstatus_arg2) + " good.")
 		}
 		if ( rnd(5) == 0 ) {
 			addbuff eatstatus_arg2, BUFF_LUCK, 100, 500 + rnd(500)
@@ -8694,13 +8694,13 @@
 	if ( eatstatusfood_itemidx <= (-1) ) {
 		cdata(CDATA_HUNGER, eatstatusfood_charaidx) -= 1500
 		if ( synccheck(eatstatusfood_charaidx, -1) ) {
-			txt lang(name(eatstatusfood_charaidx) + "は嫌な感じがした。", name(eatstatusfood_charaidx) + " feel" + _s(eatstatusfood_charaidx) + " bad.")
+			txt lang(name(eatstatusfood_charaidx) + localText("は嫌な感じがした。", "感到不适。"), name(eatstatusfood_charaidx) + " feel" + _s(eatstatusfood_charaidx) + " bad.")
 		}
 		chara_vomit eatstatusfood_charaidx
 	}
 	if ( eatstatusfood_itemidx >= 1 ) {
 		if ( synccheck(eatstatusfood_charaidx, -1) ) {
-			txt lang(name(eatstatusfood_charaidx) + "は良い予感がした。", name(eatstatusfood_charaidx) + " feel" + _s(eatstatusfood_charaidx) + " good.")
+			txt lang(name(eatstatusfood_charaidx) + localText("は良い予感がした。", "有好的预感。"), name(eatstatusfood_charaidx) + " feel" + _s(eatstatusfood_charaidx) + " good.")
 		}
 		if ( rnd(5) == 0 ) {
 			addbuff eatstatusfood_charaidx, BUFF_LUCK, 200, 700 + rnd(300)
@@ -8720,7 +8720,7 @@
 	if ( sickifcursed_arg1 <= (-1) ) {
 		if ( rnd(sickifcursed_arg3 + (sickifcursed_arg3 == 0)) == 0 ) {
 			if ( synccheck(sickifcursed_arg2, -1) ) {
-				txt lang(name(sickifcursed_arg2) + "は気分が悪くなった。", name(sickifcursed_arg2) + " feel" + _s(sickifcursed_arg2) + " grumpy.")
+				txt lang(name(sickifcursed_arg2) + localText("は気分が悪くなった。", "感觉不舒服了。"), name(sickifcursed_arg2) + " feel" + _s(sickifcursed_arg2) + " grumpy.")
 			}
 			dmgcon sickifcursed_arg2, CONDITION_SICK, 200
 		}
@@ -8768,10 +8768,10 @@
 		}
 		locvar_dmghp_s = refchara(cdata(CDATA_ID, charaCanSplit_charidx), DBSPEC_CHARA_FILTER, 1)
 		if ( instr(locvar_dmghp_s, 0, "/man/") != (-1) | cdata(CDATA_ID, charaCanSplit_charidx) == CREATURE_ID_DRAGONS_PET_HARPY | cdata(CDATA_ID, charaCanSplit_charidx) == CREATURE_ID_RED_NINJA ) {
-			txt lang(name(charaCanSplit_charidx) + "は分身した！", name(charaCanSplit_charidx) + " split" + _s(charaCanSplit_charidx) + "!")
+			txt lang(name(charaCanSplit_charidx) + localText("は分身した！", "分身了！"), name(charaCanSplit_charidx) + " split" + _s(charaCanSplit_charidx) + "!")
 		}
 		else {
-			txt lang(name(charaCanSplit_charidx) + "は分裂した！", name(charaCanSplit_charidx) + " split" + _s(charaCanSplit_charidx) + "!")
+			txt lang(name(charaCanSplit_charidx) + localText("は分裂した！", "分裂了！"), name(charaCanSplit_charidx) + " split" + _s(charaCanSplit_charidx) + "!")
 		}
 	}
 	return

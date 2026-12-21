@@ -496,7 +496,7 @@
 			}
 			else {
 				txtmore
-				txt lang("あなたはクライアントを置き去りにした。", "You left your client.")
+				txt lang3("あなたはクライアントを置き去りにした。", "You left your client.", "你抛下了客户。")
 			}
 		}
 		val = gdata(GDATA_QUEST)
@@ -515,23 +515,23 @@
 
 *quest_fail
 	if ( val == 1 ) {
-		txt lang("あなたは敗北した。", "You were defeated.")
+		txt lang3("あなたは敗北した。", "You were defeated.", "你失败了。")
 		modrank 0, -100
 	}
 	if ( val >= 1000 ) {
-		txt lang(qname(rq) + "から受けた依頼は失敗に終わった。", "You have failed the quest taken from " + qname(rq) + ".")
+		txt lang(qname(rq) + localText("から受けた依頼は失敗に終わった。", "接下的委托以失败告终。"), "You have failed the quest taken from " + qname(rq) + ".")
 		gdata(GDATA_FLAG_JOBS_FAILED)++
 		if ( qdata(QDATA_EXIST, rq) == QUEST_TYPE_DELIVER ) {
 			qdata(QDATA_QUEST_TARGET, qdata(QDATA_DEST_CLIENT, rq))--
 			txtmore
 			txtef COLOR_PURPLE
-			txt lang("あなたは重大な罪を犯した!", "You commit a serious crime!")
+			txt lang3("あなたは重大な罪を犯した!", "You commit a serious crime!", "你犯下了重罪！")
 			modkarma CHARA_PLAYER, -20
 		}
 		if ( qdata(QDATA_EXIST, rq) == QUEST_TYPE_ESCORT ) {
 			txtmore
 			txtef COLOR_PURPLE
-			txt lang("あなたは護衛の任務を果たせなかった。", "You have failed to protect the client.")
+			txt lang3("あなたは護衛の任務を果たせなかった。", "You have failed to protect the client.", "你未能完成护卫任务。")
 			repeat MAX_CHARA_FOLLOWER
 				if ( cnt != CHARA_PLAYER ) {
 					if ( cbit(CHARA_BIT_BODYGUARD, cnt) == 1 ) {
@@ -541,15 +541,15 @@
 							if ( cdata(CDATA_EXIST, tc) == CHAR_STATE_ALIVE ) {
 								chatc@DP = tc
 								if ( qdata(QDATA_VAR, rq) == 0 ) {
-									s = lang("「おい、暗殺者が私の後ろにいるぞ」", cnvtalk("Hey, the assassins are killing me."))
+									s = lang(localText("「おい、暗殺者が私の後ろにいるぞ」", "「喂，刺客在我后面」"), cnvtalk("Hey, the assassins are killing me."))
 									p = DAMAGE_FROM_UNSEEN
 								}
 								if ( qdata(QDATA_VAR, rq) == 1 ) {
-									s = lang("「毒が、毒がー！」", cnvtalk("Poison! P-P-Poison in my vein!!"))
+									s = lang(localText("「毒が、毒がー！」", "「毒、毒啊—！」"), cnvtalk("Poison! P-P-Poison in my vein!!"))
 									p = DAMAGE_FROM_POISON
 								}
 								if ( qdata(QDATA_VAR, rq) == 2 ) {
-									s = lang("「時間切れだ。こうなったら…」" + name(tc) + "は火をかぶった。", cnvtalk("I missed the deadline. I don't have a right to live anymore.") + " " + name(tc) + " pours a bottle of molotov cocktail over " + him(tc) + "self.")
+									s = lang(localText("「時間切れだ。こうなったら…」", "「时间到了。既然如此…」") + name(tc) + localText("は火をかぶった。", "被火焰包裹了。"), cnvtalk("I missed the deadline. I don't have a right to live anymore.") + " " + name(tc) + " pours a bottle of molotov cocktail over " + him(tc) + "self.")
 									addmef cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER), 5, 24, rnd(15) + 25, efp, 0
 									mapitem_fire cdata(CDATA_X, tc), cdata(CDATA_Y, tc)
 									p = DAMAGE_FROM_FIRE
@@ -574,7 +574,7 @@
 	p = stat
 	txtmore
 	txtef COLOR_RED
-	txt lang("名声値を" + p + "失った。", "You lose " + p + " fame.")
+	txt lang(localText("名声値を", "名声值") + p + localText("失った。", "。"), "You lose " + p + " fame.")
 	return
 
 *quest_petArenaWin
@@ -593,14 +593,14 @@
 	snd SOUNDLIST_CHEER
 	if ( petarenawin == 1 ) {
 		txtef COLOR_GREEN
-		txt lang("あなたのチームは勝利した！", "Your team is victorious!")
+		txt lang3("あなたのチームは勝利した！", "Your team is victorious!", "你的队伍胜利了！")
 		txtef COLOR_GREEN
 		txtmore
-		txt lang("" + gdata(GDATA_QUEST_FAME) + "の名声値を手に入れた。", "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
+		txt lang("" + gdata(GDATA_QUEST_FAME) + localText("の名声値を手に入れた。", "获得了名声值。"), "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
 		if ( arenaimport == 1 ) {
 			gdata(GDATA_EX_BATTLE_WIN)++
 			if ( enemylv > gdata(GDATA_EX_BATTLE_MAX_LVL) ) {
-				txt lang("EXバトルの撃破相手LVの記録を更新した(Lv" + gdata(GDATA_EX_BATTLE_MAX_LVL) + " → " + enemylv + " )", "You've made a new record. (Lv" + gdata(GDATA_EX_BATTLE_MAX_LVL) + " to " + enemylv + " )")
+				txt lang(localText("EXバトルの撃破相手LVの記録を更新した(Lv", "更新了EX战斗击破对手LV的记录(Lv") + gdata(GDATA_EX_BATTLE_MAX_LVL) + " → " + enemylv + " )", "You've made a new record. (Lv" + gdata(GDATA_EX_BATTLE_MAX_LVL) + " to " + enemylv + " )")
 				gdata(GDATA_EX_BATTLE_MAX_LVL) = enemylv
 			}
 		}
@@ -611,7 +611,7 @@
 			gdata(GDATA_FLAG_HIGHEST_PET_ARENA_STREAK)++
 			if ( adata(ADATA_PET_ARENA_WIN, gdata(GDATA_RETURN_AREA)) \ 100 == 0 ) {
 				snd SOUNDLIST_DING3
-				txt lang("なんと…" + adata(ADATA_PET_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + "勝を達成した！追加で30000の名声値を手に入れた。", "You've won " + adata(ADATA_PET_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + " matches!! As a bonus, you gain 30000 fame.")
+				txt lang(localText("なんと…", "竟然…") + adata(ADATA_PET_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + localText("勝を達成した！追加で30000の名声値を手に入れた。", "达成了胜利！额外获得了30000点名声值。"), "You've won " + adata(ADATA_PET_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + " matches!! As a bonus, you gain 30000 fame.")
 				await 2000
 				cdata(CDATA_FAME, CHARA_PLAYER) += 30000
 				prenshyou = 100
@@ -642,14 +642,14 @@
 	}
 	else {
 		txtef COLOR_PURPLE
-		txt lang("あなたのチームは敗北した。", "Your team was defeated.")
+		txt lang3("あなたのチームは敗北した。", "Your team was defeated.", "你的队伍失败了。")
 		modrank 1, -100
 		decfame CHARA_PLAYER, 60
 		p = stat
 		if ( arenaop == 0 ) {
 			txtmore
 			txtef COLOR_RED
-			txt lang("名声値を" + p + "失った。", "You lose " + p + " fame.")
+			txt lang(localText("名声値を", "名声值") + p + localText("失った。", "。"), "You lose " + p + " fame.")
 		}
 	}
 	gosub *userNpc_update
@@ -663,20 +663,20 @@
 	if ( gdata(GDATA_QUEST) == QUEST_SUBTYPE_ELIMINATE ) {
 		snd SOUNDLIST_CHEER
 		txtef COLOR_GREEN
-		txt lang("あなたは勝利した！", "You are victorious!")
+		txt lang3("あなたは勝利した！", "You are victorious!", "你胜利了！")
 		txtef COLOR_GREEN
 		txtmore
-		txt lang("" + gdata(GDATA_QUEST_FAME) + "の名声値を手に入れた。", "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
+		txt lang("" + gdata(GDATA_QUEST_FAME) + localText("の名声値を手に入れた。", "获得了名声值。"), "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
 		modrank 0, 100, 2
 		cdata(CDATA_FAME, CHARA_PLAYER) += gdata(GDATA_QUEST_FAME)
-		txt lang("外への階段が現れた。", "Stairs appear.")
+		txt lang3("外への階段が現れた。", "Stairs appear.", "通往外面的楼梯出现了。")
 		map_placeupstairs mdata(MDATA_WIDTH) / 2, mdata(MDATA_HEIGHT) / 2
 		adata(ADATA_ARENA_WIN, gdata(GDATA_RETURN_AREA))++
 		gdata(GDATA_FLAG_HIGHEST_ARENA_STREAK)++
 		if ( adata(ADATA_ARENA_WIN, gdata(GDATA_RETURN_AREA)) \ 100 == 0 ) {
 			snd SOUNDLIST_DING3
 			snd SOUNDLIST_DING1
-			txt lang("なんと…" + adata(ADATA_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + "勝を達成した！追加で30000の名声値を手に入れた。", "You've won " + adata(ADATA_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + " matches!! As a bonus, you gain 30000 fame.")
+			txt lang(localText("なんと…", "竟然…") + adata(ADATA_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + localText("勝を達成した！追加で30000の名声値を手に入れた。", "达成了胜利！额外获得了30000点名声值。"), "You've won " + adata(ADATA_ARENA_WIN, gdata(GDATA_RETURN_AREA)) + " matches!! As a bonus, you gain 30000 fame.")
 			cdata(CDATA_FAME, CHARA_PLAYER) += 30000
 			renshyou = 100
 		}
@@ -706,22 +706,22 @@
 	if ( gdata(GDATA_QUEST) == QUEST_TYPE_HUNT | gdata(GDATA_QUEST) == QUEST_TYPE_HUNTEX ) {
 		qdata(QDATA_STATUS, gdata(GDATA_QUEST_REF)) = QUEST_STATE_SUCCESS
 		txtef COLOR_GREEN
-		txt lang("エリアを制圧した！", "The area is secured!")
+		txt lang3("エリアを制圧した！", "The area is secured!", "已压制区域！")
 	}
 	if ( gdata(GDATA_QUEST) == QUEST_TYPE_ESCORT ) {
 		txtef COLOR_GREEN
-		txt lang("エリアを制圧した！", "The area is secured!")
+		txt lang3("エリアを制圧した！", "The area is secured!", "已压制区域！")
 	}
 	if ( gdata(GDATA_QUEST) == QUEST_TYPE_THIEVES ) {
 		txtef COLOR_GREEN
-		txt lang("盗賊団を返り討ちにした！", "The area is secured!")
+		txt lang3("盗賊団を返り討ちにした！", "The area is secured!", "击退了盗贼团！")
 		gdata(GDATA_FLAG_BANDITS_KILLED)++
 	}
 	if ( gdata(GDATA_QUEST) == QUEST_TYPE_CONQUER ) {
 		gdata(GDATA_TIME_LIMIT) = 0
 		qdata(QDATA_STATUS, gdata(GDATA_QUEST_REF)) = QUEST_STATE_SUCCESS
 		txtef COLOR_GREEN
-		txt lang("討伐に成功した！", "You successfully slay the target.")
+		txt lang3("討伐に成功した！", "You successfully slay the target.", "讨伐成功！")
 	}
 	return
 
@@ -885,7 +885,7 @@
 	modkarma CHARA_PLAYER, 1
 	gdata(GDATA_QUEST_FAME) = calcfame(0, qdata(QDATA_LEVEL, rq) * 3 + 10)
 	txtef COLOR_GREEN
-	txt lang(qname(rq) + "から受けた依頼を完了した。", "You have completed the quest taken from " + qname(rq) + ".")
+	txt lang(qname(rq) + localText("から受けた依頼を完了した。", "完成了从{}接受的委托。"), "You have completed the quest taken from " + qname(rq) + ".")
 	if ( gdata(STARTING_GDATA_FLAG + 326) == 100 ) {
 		gdata(STARTING_GDATA_FLAG + 326) = 300
 	}
@@ -893,12 +893,12 @@
 	mdata(MDATA_CITY_AUTHORITY) += hatugen
 	if ( mdata(MDATA_CITY_ETHER_CORRUPTION) != 0 ) {
 		txtef COLOR_GREEN
-		txt lang("発言力を" + hatugen + "獲得（現在" + mdata(MDATA_CITY_AUTHORITY) + "）、", "You get " + hatugen + " praise.")
+		txt lang(localText("発言力を", "发言力") + hatugen + localText("獲得（現在", "获得（现在") + mdata(MDATA_CITY_AUTHORITY) + "）、", "You get " + hatugen + " praise.")
 	}
 	gdata(GDATA_FLAG_JOBS_COMPLETED)++
 	txtef COLOR_GREEN
 	txtmore
-	txt lang("" + gdata(GDATA_QUEST_FAME) + "の名声値を手に入れた。", "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
+	txt lang("" + gdata(GDATA_QUEST_FAME) + localText("の名声値を手に入れた。", "获得了名声值。"), "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
 	cdata(CDATA_FAME, CHARA_PLAYER) += gdata(GDATA_QUEST_FAME)
 	txt_questitem
 	if ( qdata(QDATA_EXIST, rq) == QUEST_TYPE_DELIVER ) {

@@ -1,4 +1,6 @@
+#include "hsp3utf.as"
 #pack "scene1.hsp"
+#pack "scene-cn.hsp"
 #pack "scene2.hsp"
 #packopt type 0
 #packopt name "ElonaPlusCGX"
@@ -13,13 +15,14 @@
 
 #include "uselib.hsp"
 #include "highdpi.hsp"
+#include "unicode.as"
 
 #ifdef CUSTOM_GX_MOCK
 #include "mock_defines.hsp"
 #endif
 
-#define global VARIANT_NAME "ElonaPlus Custom-GX 2.33R.1.1"
-#define global VARIANT_TITLE "Elona+ Custom-GX 2.33R.1.1"
+#define global VARIANT_NAME "ElonaPlus Custom-GX 2.33R.1.1 CN"
+#define global VARIANT_TITLE "Elona+ Custom-GX 2.33R.1.1 CN"
 #define global VERSION_STRING "6.43"
 #define global VERSION_NUMBER int(double(VERSION_STRING) * 1000)
 #define global NET_VERSION	200000
@@ -173,6 +176,7 @@
 	#include "ai.hsp"
 
 	#include "help.hsp"
+	#include "mouse.as"
 
 	#include "lua.hsp"
 
@@ -224,7 +228,7 @@
 *world_init
 	mtilefilecur = -1
 	firstturn = 1
-	msgtemp = " Welcome traveler! "
+	msgtemp = lang3(" ようこそ、旅人よ！ ", " Welcome traveler! ", " 欢迎你，旅人！ ")
 	if ( cfg_net ) {
 		gosub *net_init
 	}
@@ -871,31 +875,31 @@
 		if ( jp ) {
 			screen 20, 800, 190
 			font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
-			s = lang("★初心者向け基本操作（初期設定）（大文字コマンドはshift押しながら入力）", "Basic operation for beginners (initial settings) (Press Shift while entering uppercase commands) ")
+			s = lang3("★初心者向け基本操作（初期設定）（大文字コマンドはshift押しながら入力）", "Basic operation for beginners (initial settings) (Press Shift while entering uppercase commands) ", "★新手基本操作（初始设置）（大写指令需按住shift输入）")
 			pos 10, 0
 			mes s
-			s = lang("※このウインドウを閉じると連動してゲームも閉じます。設定からこのウインドウが出ないようにもできます。", "*Closing this window will also close the game. You can disable this window in the settings.")
+			s = lang3("※このウインドウを閉じると連動してゲームも閉じます。設定からこのウインドウが出ないようにもできます。", "*Closing this window will also close the game. You can disable this window in the settings.", "※关闭此窗口游戏也会随之关闭。可在设置中禁止弹出此窗口。")
 			pos 10, 20
 			mes s
-			s = lang("←↑↓→:移動　enter:決定　shift:キャンセル　space:汎用　?:ヘルプを表示(その他操作方法もここ)", "Arrow:move /Enter:confirm /Shift:cancel /Space:general /?:help (Other operation methods are also here) ")
+			s = lang3("←↑↓→:移動　enter:決定　shift:キャンセル　space:汎用　?:ヘルプを表示(その他操作方法もここ)", "Arrow:move /Enter:confirm /Shift:cancel /Space:general /?:help (Other operation methods are also here) ", "←↑↓→:移动　enter:确定　shift:取消　space:通用　?:显示帮助(其他操作也在此)")
 			pos 10, 40
 			mes s
-			s = lang("q:quaff(飲む)　w:wear(装備)　e:eat(食べる)　r:read(読む)　t:tool(使う)　　 i:interact(干渉する)　o:open(開く)　", "q:quaff /w:wear /e:eat /r:read /t:tool /i:interact /o:open")
+			s = lang3("q:quaff(飲む)　w:wear(装備)　e:eat(食べる)　r:read(読む)　t:tool(使う)　　 i:interact(干渉する)　o:open(開く)　", "q:quaff /w:wear /e:eat /r:read /t:tool /i:interact /o:open", "q:quaff(喝)　w:wear(装备)　e:eat(吃)　r:read(读)　t:tool(使用)　　 i:interact(干涉)　o:open(打开)　")
 			pos 10, 65
 			mes s
-			s = lang("　　　　　　　 W:WideApply(広域能力を使う)　R:Rest(休息)　T:Throw(投げる)　I:Itemstack(アイテムスタック)", "W:WideApply /R:Rest /T:Throw /I:Itemstack ")
+			s = lang3("　　　　　　　 W:WideApply(広域能力を使う)　R:Rest(休息)　T:Throw(投げる)　I:Itemstack(アイテムスタック)", "W:WideApply /R:Rest /T:Throw /I:Itemstack ", "　　　　　　　 W:WideApply(使用广域能力)　R:Rest(休息)　T:Throw(投掷)　I:Itemstack(物品堆叠)")
 			pos 10, 85
 			mes s
-			s = lang("a:apply(能力を使う)　s:search(調べる)　　　d:drop(置く)　　 f:fire(射撃)　g:get(取る)　h:hijump(ハイジャンプ)　", "a:apply /s:search /d:drop /f:fire /g:get /h:hijump")
+			s = lang3("a:apply(能力を使う)　s:search(調べる)　　　d:drop(置く)　　 f:fire(射撃)　g:get(取る)　h:hijump(ハイジャンプ)　", "a:apply /s:search /d:drop /f:fire /g:get /h:hijump", "a:apply(使用能力)　s:search(调查)　　　d:drop(放下)　　 f:fire(射击)　g:get(拾取)　h:hijump(高跳)　")
 			pos 10, 110
 			mes s
-			s = lang("A:Ammo(特殊弾切替)　 S:Save(セーブ・設定)　D:Dig(穴を掘る)　F:Feat(特徴)　j:journal(日誌)　*:ターゲット指定", "A:Ammo /S:Save /D:Dig /F:Feat /j:journal /*:Target selection")
+			s = lang3("A:Ammo(特殊弾切替)　 S:Save(セーブ・設定)　D:Dig(穴を掘る)　F:Feat(特徴)　j:journal(日誌)　*:ターゲット指定", "A:Ammo /S:Save /D:Dig /F:Feat /j:journal /*:Target selection", "A:Ammo(切换特殊弹)　 S:Save(保存·设置)　D:Dig(挖洞)　F:Feat(特征)　j:journal(日志)　*:指定目标")
 			pos 10, 130
 			mes s
-			s = lang("z:行動選択　x:アイテム調べる　c:chara(キャラ情報)　v:魔法を唱える　b:bash(体当たり)　m:material(所持マテリアル)", "z:Action choices /x:Examine items /c:chara /v:cast spells /b:bash /m:material")
+			s = lang3("z:行動選択　x:アイテム調べる　c:chara(キャラ情報)　v:魔法を唱える　b:bash(体当たり)　m:material(所持マテリアル)", "z:Action choices /x:Examine items /c:chara /v:cast spells /b:bash /m:material", "z:行动选择　x:调查物品　c:chara(角色信息)　v:咏唱魔法　b:bash(冲撞)　m:material(持有材料)")
 			pos 10, 155
 			mes s
-			s = lang("Z:Zap(杖を振る)　　　　　　　 C:close(ドアを閉める)　　　　　　　　B:Blend(調合)　", "Z:Zap rods /C:Close door /B:Blend ")
+			s = lang3("Z:Zap(杖を振る)　　　　　　　 C:close(ドアを閉める)　　　　　　　　B:Blend(調合)　", "Z:Zap rods /C:Close door /B:Blend ", "Z:Zap(挥杖)　　　　　　　 C:close(关门)　　　　　　　　B:Blend(调和)　")
 			pos 10, 175
 			mes s
 		}
@@ -916,31 +920,31 @@
 				} else {
 					screen 20, 800, 190
 					font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
-					s = lang("★初心者向け基本操作（初期設定）（大文字コマンドはshift押しながら入力）", "Basic operation for beginners (initial settings) (Press Shift while entering uppercase commands) ")
+					s = lang3("★初心者向け基本操作（初期設定）（大文字コマンドはshift押しながら入力）", "Basic operation for beginners (initial settings) (Press Shift while entering uppercase commands) ", "★新手基本操作（初始设置）（大写指令需按住shift输入）")
 					pos 10, 0
 					mes s
-					s = lang("※このウインドウを閉じると連動してゲームも閉じます。設定からこのウインドウが出ないようにもできます。", "*Closing this window will also close the game. You can disable this window in the settings.")
+					s = lang3("※このウインドウを閉じると連動してゲームも閉じます。設定からこのウインドウが出ないようにもできます。", "*Closing this window will also close the game. You can disable this window in the settings.", "※关闭此窗口游戏也会随之关闭。可在设置中禁止弹出此窗口。")
 					pos 10, 20
 					mes s
-					s = lang("←↑↓→:移動　enter:決定　shift:キャンセル　space:汎用　?:ヘルプを表示(その他操作方法もここ)", "Arrow:move /Enter:confirm /Shift:cancel /Space:general /?:help (Other operation methods are also here) ")
+					s = lang3("←↑↓→:移動　enter:決定　shift:キャンセル　space:汎用　?:ヘルプを表示(その他操作方法もここ)", "Arrow:move /Enter:confirm /Shift:cancel /Space:general /?:help (Other operation methods are also here) ", "←↑↓→:移动　enter:确定　shift:取消　space:通用　?:显示帮助(其他操作也在此)")
 					pos 10, 40
 					mes s
-					s = lang("q:quaff(飲む)　w:wear(装備)　e:eat(食べる)　r:read(読む)　t:tool(使う)　　 i:interact(干渉する)　o:open(開く)　", "q:quaff /w:wear /e:eat /r:read /t:tool /i:interact /o:open")
+					s = lang3("q:quaff(飲む)　w:wear(装備)　e:eat(食べる)　r:read(読む)　t:tool(使う)　　 i:interact(干渉する)　o:open(開く)　", "q:quaff /w:wear /e:eat /r:read /t:tool /i:interact /o:open", "q:quaff(喝)　w:wear(装备)　e:eat(吃)　r:read(读)　t:tool(使用)　　 i:interact(干涉)　o:open(打开)　")
 					pos 10, 65
 					mes s
-					s = lang("　　　　　　　 W:WideApply(広域能力を使う)　R:Rest(休息)　T:Throw(投げる)　I:Itemstack(アイテムスタック)", "W:WideApply /R:Rest /T:Throw /I:Itemstack ")
+					s = lang3("　　　　　　　 W:WideApply(広域能力を使う)　R:Rest(休息)　T:Throw(投げる)　I:Itemstack(アイテムスタック)", "W:WideApply /R:Rest /T:Throw /I:Itemstack ", "　　　　　　　 W:WideApply(使用广域能力)　R:Rest(休息)　T:Throw(投掷)　I:Itemstack(物品堆叠)")
 					pos 10, 85
 					mes s
-					s = lang("a:apply(能力を使う)　s:search(調べる)　　　d:drop(置く)　　 f:fire(射撃)　g:get(取る)　h:hijump(ハイジャンプ)　", "a:apply /s:search /d:drop /f:fire /g:get /h:hijump")
+					s = lang3("a:apply(能力を使う)　s:search(調べる)　　　d:drop(置く)　　 f:fire(射撃)　g:get(取る)　h:hijump(ハイジャンプ)　", "a:apply /s:search /d:drop /f:fire /g:get /h:hijump", "a:apply(使用能力)　s:search(调查)　　　d:drop(放下)　　 f:fire(射击)　g:get(拾取)　h:hijump(高跳)　")
 					pos 10, 110
 					mes s
-					s = lang("A:Ammo(特殊弾切替)　 S:Save(セーブ・設定)　D:Dig(穴を掘る)　F:Feat(特徴)　j:journal(日誌)　*:ターゲット指定", "A:Ammo /S:Save /D:Dig /F:Feat /j:journal /*:Target selection")
+					s = lang3("A:Ammo(特殊弾切替)　 S:Save(セーブ・設定)　D:Dig(穴を掘る)　F:Feat(特徴)　j:journal(日誌)　*:ターゲット指定", "A:Ammo /S:Save /D:Dig /F:Feat /j:journal /*:Target selection", "A:Ammo(切换特殊弹)　 S:Save(保存·设置)　D:Dig(挖洞)　F:Feat(特征)　j:journal(日志)　*:指定目标")
 					pos 10, 130
 					mes s
-					s = lang("z:行動選択　x:アイテム調べる　c:chara(キャラ情報)　v:魔法を唱える　b:bash(体当たり)　m:material(所持マテリアル)", "z:Action choices /x:Examine items /c:chara /v:cast spells /b:bash /m:material")
+					s = lang3("z:行動選択　x:アイテム調べる　c:chara(キャラ情報)　v:魔法を唱える　b:bash(体当たり)　m:material(所持マテリアル)", "z:Action choices /x:Examine items /c:chara /v:cast spells /b:bash /m:material", "z:行动选择　x:调查物品　c:chara(角色信息)　v:咏唱魔法　b:bash(冲撞)　m:material(持有材料)")
 					pos 10, 155
 					mes s
-					s = lang("Z:Zap(杖を振る)　　　　　　　 C:close(ドアを閉める)　　　　　　　　B:Blend(調合)　", "Z:Zap rods /C:Close door /B:Blend ")
+					s = lang3("Z:Zap(杖を振る)　　　　　　　 C:close(ドアを閉める)　　　　　　　　B:Blend(調合)　", "Z:Zap rods /C:Close door /B:Blend ", "Z:Zap(挥杖)　　　　　　　 C:close(关门)　　　　　　　　B:Blend(调和)　")
 					pos 10, 175
 					mes s
 				}
@@ -1127,7 +1131,7 @@
 				gdata(GDATA_TIME_LIMIT) -= gdata(GDATA_SEC) / 60
 				if ( gdata(GDATA_COUNT_NOTICE) > gdata(GDATA_TIME_LIMIT) / 10 ) {
 					txtef COLOR_SKY_BLUE
-					txt lang("クエスト[残り" + (gdata(GDATA_TIME_LIMIT) + 1) + "分]", "" + (gdata(GDATA_TIME_LIMIT) + 1) + " min left for the quest.")
+					txt lang(localText("クエスト[残り", "任务[剩余") + (gdata(GDATA_TIME_LIMIT) + 1) + "分]", "" + (gdata(GDATA_TIME_LIMIT) + 1) + " min left for the quest.")
 					gdata(GDATA_COUNT_NOTICE) = gdata(GDATA_TIME_LIMIT) / 10
 				}
 			}
@@ -1201,7 +1205,7 @@
 	if ( gdata(STARTING_GDATA_FLAG + 353) == 100 ) {
 		if ( gdata(STARTING_GDATA_FLAG + 355) <= 0 | gdata(STARTING_GDATA_FLAG + 354) != gdata(GDATA_MONTH) ) {
 			gdata(STARTING_GDATA_FLAG + 353) = 0
-			txt lang("ネフィアは静まった。", "Nefia got quiet.")
+			txt lang3("ネフィアは静まった。", "Nefia got quiet.", "奈菲亚已平息。")
 		}
 	}
 	if ( gdata(GDATA_MONTH) \ 3 != 0 ) {
@@ -1214,7 +1218,7 @@
 					snd SOUNDLIST_FIRE1
 					snd SOUNDLIST_ATK_FIRE
 					txtef COLOR_GREEN
-					txt lang("ランダムネフィアが熱狂状態に突入した！", "Nefia have entered fever!")
+					txt lang3("ランダムネフィアが熱狂状態に突入した！", "Nefia have entered fever!", "随机奈菲亚进入狂热状态！")
 					if ( cfg_extrahelp ) {
 						if ( gdata(STARTING_GDATA_HELP + 18) == 0 ) {
 							if ( mode == MODELIST_MAIN ) {
@@ -1240,11 +1244,11 @@
 			if ( TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) > 0 & p != WEATHER_ETHER ) {
 				if ( gdata(GDATA_YEAR) <= 517 & gdata(GDATA_MONTH) <= 10 & gdata(GDATA_DAY) <= 14 ) {
 					txtef COLOR_RED
-					txt lang("(パーマネントのエーテルの風)エーテルの風がやって来る。", "(Permanent Etherwind) Etherwind will start in a few days, brace yourselves.")
+					txt lang3("(パーマネントのエーテルの風)エーテルの風がやって来る。", "(Permanent Etherwind) Etherwind will start in a few days, brace yourselves.", "(永久以太之风)以太之风即将到来。")
 				} else {
 					gdata(GDATA_WEATHER) = WEATHER_ETHER
 					txtef COLOR_RED
-					txt lang("(パーマネントのエーテルの風)エーテルの風が吹き始めた。", "(Permanent Etherwind) Etherwind starts to blow. There's no escape.")
+					txt lang3("(パーマネントのエーテルの風)エーテルの風が吹き始めた。", "(Permanent Etherwind) Etherwind starts to blow. There's no escape.", "(永久以太之风)以太之风开始吹起。")
 				}
 				gdata(GDATA_NEXT_WEATHER) = 24 + rnd(12)
 				break
@@ -1256,7 +1260,7 @@
 						if ( gdata(GDATA_LAST_ETHER) != gdata(GDATA_MONTH) ) {
 							gdata(GDATA_WEATHER) = WEATHER_ETHER
 							txtef COLOR_RED
-							txt lang("エーテルの風が吹き始めた。すぐに避難しなくては。", "Etherwind starts to blow. You need to find a shelter!")
+							txt lang3("エーテルの風が吹き始めた。すぐに避難しなくては。", "Etherwind starts to blow. You need to find a shelter!", "以太之风开始吹起。必须立刻避难。")
 							gdata(GDATA_LAST_ETHER) = gdata(GDATA_MONTH)
                             gdata(GDATA_NEXT_WEATHER) = rnd(12) + limit(12 - gdata(GDATA_YEARS_AFTER_VICTORY) * 2, 1, 12)
 							break
@@ -1269,31 +1273,31 @@
 				if ( trait(TRAIT_ETHER_RAIN_CLOUD) != 0 ) {
 					if ( rnd(4) == 0 ) {
 						gdata(GDATA_WEATHER) = WEATHER_RAIN
-						txt lang("あなたは雨雲を引き寄せた。", "You draw a rain cloud.")
+						txt lang3("あなたは雨雲を引き寄せた。", "You draw a rain cloud.", "你引来了雨云。")
 						break
 					}
 				}
 				if ( gdata(GDATA_AREA) == AREA_NORTH_TYRIS & (gdata(GDATA_WORLD_X) > 65 | gdata(GDATA_WORLD_Y) < 10) ) {
 					if ( rnd(2) == 0 ) {
 						gdata(GDATA_WEATHER) = WEATHER_SNOW
-						txt lang("雪が降ってきた。", "It starts to snow.")
+						txt lang3("雪が降ってきた。", "It starts to snow.", "开始下雪了。")
 						break
 					}
 				}
 				else {
 					if ( rnd(10) == 0 ) {
 						gdata(GDATA_WEATHER) = WEATHER_RAIN
-						txt lang("雨が降り出した。", "It starts to rain.")
+						txt lang3("雨が降り出した。", "It starts to rain.", "开始下雨了。")
 						break
 					}
 					if ( rnd(40) == 0 ) {
 						gdata(GDATA_WEATHER) = WEATHER_HARD_RAIN
-						txt lang("突然どしゃぶりになった。", "Suddenly, rain begins to pour down from the sky.")
+						txt lang3("突然どしゃぶりになった。", "Suddenly, rain begins to pour down from the sky.", "突然下起了倾盆大雨。")
 						break
 					}
 					if ( rnd(60) == 0 ) {
 						gdata(GDATA_WEATHER) = WEATHER_SNOW
-						txt lang("雪が降ってきた。", "It starts to snow.")
+						txt lang3("雪が降ってきた。", "It starts to snow.", "开始下雪了。")
 						break
 					}
 				}
@@ -1301,19 +1305,19 @@
 			if ( p == WEATHER_RAIN ) {
 				if ( rnd(4) == 0 ) {
 					gdata(GDATA_WEATHER) = WEATHER_CLEAR
-					txt lang("雨は止んだ。", "It stops raining.")
+					txt lang3("雨は止んだ。", "It stops raining.", "雨停了。")
 					break
 				}
 				if ( rnd(15) == 0 ) {
 					gdata(GDATA_WEATHER) = WEATHER_HARD_RAIN
-					txt lang("雨が本格的に降り出した。", "The rain becomes heavier.")
+					txt lang3("雨が本格的に降り出した。", "The rain becomes heavier.", "雨开始正式下起来了。")
 					break
 				}
 			}
 			if ( p == WEATHER_HARD_RAIN ) {
 				if ( rnd(3) == 0 ) {
 					gdata(GDATA_WEATHER) = WEATHER_RAIN
-					txt lang("雨は小降りになった。", "The rain becomes lighter.")
+					txt lang3("雨は小降りになった。", "The rain becomes lighter.", "雨变小了。")
 					break
 				}
 			}
@@ -1321,20 +1325,20 @@
 				/********** JAMES CUSTOM - CHALLENGE - PERMANENT ETHERWIND - BEGINNING **********/
 				if ( TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) > 0 ) {
 					txtef COLOR_RED
-					txt lang("(パーマネントのエーテルの風)エーテルの風は止まらない。", "(Permanent Etherwind) The Etherwind is restless.")
+					txt lang3("(パーマネントのエーテルの風)エーテルの風は止まらない。", "(Permanent Etherwind) The Etherwind is restless.", "(永久的以太之风)以太之风不会停止。")
 					break
 				}
 				/********** JAMES CUSTOM - CHALLENGE - PERMANENT ETHERWIND - ENDING **********/
 				if ( rnd(4) != 0 ) {
 					gdata(GDATA_WEATHER) = WEATHER_CLEAR
-					txt lang("エーテルの風は止んだ。", "The Etherwind dissipates.")
+					txt lang3("エーテルの風は止んだ。", "The Etherwind dissipates.", "以太之风停了。")
 					break
 				}
 			}
 			if ( p == WEATHER_SNOW ) {
 				if ( rnd(3) == 0 ) {
 					gdata(GDATA_WEATHER) = WEATHER_CLEAR
-					txt lang("雪は止んだ。", "It stops raining.")
+					txt lang3("雪は止んだ。", "It stops raining.", "雪停了。")
 					break
 				}
 			}
@@ -1392,7 +1396,7 @@
 			if ( gdata(GDATA_SLEEP) >= 13 ) {
 				if ( TweakData(TWEAK_GAMEPLAY_CG_DISABLE_SLEEP_PREVENTION, TWEAK_CATEGORY_GAMEPLAY) == TRUE | gdata(GDATA_FLAG_SLEEP_PREVENTION) <= 0 ) {
 					if ( mode == MODELIST_MAIN ) {
-						txt lang("仮眠をとった。", "You take a nap.")
+						txt lang3("仮眠をとった。", "You take a nap.", "打了个盹。")
 						gdata(GDATA_SLEEP) -= 3
 						if ( gdata(GDATA_SLEEP) < 0 ) {
 							gdata(GDATA_SLEEP) = 0
@@ -1400,7 +1404,7 @@
 					}
 				}
 				else {
-					txt lang("眠気を我慢した。", "You endure your sleepiness.")
+					txt lang3("眠気を我慢した。", "You endure your sleepiness.", "忍住了睡意。")
 					gdata(GDATA_FLAG_SLEEP_PREVENTION)--
 				}
 			}
@@ -1426,7 +1430,7 @@
 	}
 	if ( gdata(GDATA_HOUR) == 6 ) {
 		txtef COLOR_YELLOW
-		txt lang("夜が明けた。", "Day breaks.")
+		txt lang3("夜が明けた。", "Day breaks.", "天亮了。")
 	}
 	if ( gdata(GDATA_SLEEP) >= 13 ) {
 		if ( cfg_extrahelp ) {
@@ -1480,7 +1484,7 @@
 			}
 		}
 		txtef COLOR_YELLOW
-		txt lang("一日が終わり、日付が変わった。", "A day passes and a new day begins.")
+		txt lang3("一日が終わり、日付が変わった。", "A day passes and a new day begins.", "一天结束，日期变了。")
 		if ( cdata(CDATA_DAILY_QUEST1, CHARA_PLAYER) >= 1000 ) {
 			cdata(CDATA_DAILY_QUEST_CURRENT_COUNT, CHARA_PLAYER)++
 		}
@@ -1549,23 +1553,23 @@
 			loop
 			if ( gdata(GDATA_FLAG_STUDY_BONUS_KIND) == 0 ) {
 				txtef COLOR_YELLOW
-				txt lang("今日は絶好の修行日和だ。", "It's a perfect day for training today.")
+				txt lang3("今日は絶好の修行日和だ。", "It's a perfect day for training today.", "今天是绝佳的修行日。")
 			}
 			if ( gdata(GDATA_FLAG_STUDY_BONUS_KIND) == 1 ) {
 				txtef COLOR_YELLOW
-				txt lang("今日は絶好の戦闘日和だ。", "It's a perfect day for combat today.")
+				txt lang3("今日は絶好の戦闘日和だ。", "It's a perfect day for combat today.", "今天是绝佳的战斗日。")
 			}
 			if ( gdata(GDATA_FLAG_STUDY_BONUS_KIND) == 2 ) {
 				txtef COLOR_YELLOW
-				txt lang("今日は絶好の仕事日和だ。", "It's a perfect day for work today.")
+				txt lang3("今日は絶好の仕事日和だ。", "It's a perfect day for work today.", "今天是绝佳的工作日。")
 			}
 			if ( gdata(GDATA_FLAG_STUDY_BONUS_KIND) == 3 ) {
 				txtef COLOR_YELLOW
-				txt lang("今日は絶好の探索日和だ。", "It's a perfect day for exploring today.")
+				txt lang3("今日は絶好の探索日和だ。", "It's a perfect day for exploring today.", "今天是绝佳的探索日。")
 			}
 			if ( gdata(GDATA_FLAG_STUDY_BONUS_KIND) == 4 ) {
 				txtef COLOR_YELLOW
-				txt lang("今日は絶好の勉強日和だ。", "It's a perfect day for studying today.")
+				txt lang3("今日は絶好の勉強日和だ。", "It's a perfect day for studying today.", "今天是绝佳的学习日。")
 			}
 		}
 		if ( rnd(10) == 0 ) {
@@ -1614,7 +1618,7 @@
 			if ( kitune == 10 ) {
 				if ( detect < 2 ) {
 					txtef COLOR_YELLOW
-					txt lang("探偵がやってきたようだ。「クン…こ、これは事件の匂い！！！」", "A detective seems to have come." + cnvtalk("*Sniff*... I smell a case!!"))
+					txt lang(localText("探偵がやってきたようだ。「クン…こ、これは事件の匂い！！！」", "侦探好像来了。「嗯…这、这是事件的味道！！！」"), "A detective seems to have come." + cnvtalk("*Sniff*... I smell a case!!"))
 					if ( rnd(3) == 0 ) {
 						flt
 						characreate -1, CREATURE_ID_WEREWOLF_DETECTIVE, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
@@ -1652,16 +1656,16 @@
 		if ( gdata(GDATA_WEATHER) == WEATHER_ETHER & TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) > 0 ) {
 			TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) += gdata(GDATA_HOUR) / 24
 			if ( TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) \ 30 == 1 | TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) == 2 | TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) == 11 ) {
-				s = lang("パーマネントのエーテルの風", "Permanent Etherwind")
+				s = lang3("パーマネントのエーテルの風", "Permanent Etherwind", "永久的以太之风")
 				file = "bg_re17"
-				buff = lang("信じられない！あなたは" + (TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) - 1) + "日間生き延びた！", "Unbelievable! You survived Etherwind for " + (TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) - 1) + " days!")
+				buff = lang(localText("信じられない！あなたは", "难以置信！你") + (TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) - 1) + localText("日間生き延びた！", "天生存下来了！"), "Unbelievable! You survived Etherwind for " + (TweakData(TWEAK_CHALLENGE_ALWAYS_ETHERWIND, TWEAK_CATEGORY_CHALLENGE) - 1) + " days!")
 				listmax = 0
-				chatList 1, lang("遂に…！", "Finally!")
-				chatList 2, lang("当然の結果だ", "Just the natural outcome.")
-				chatList 3, lang("おぉぉぉぉ！", "Woooooo!")
-				chatList 4, lang("ふっ", "Heh.")
-				chatList 5, lang("今日は眠れないな", "I can't sleep tonight.")
-				chatList 6, lang("またそんな冗談を", "You're kidding.")
+				chatList 1, lang3("遂に…！", "Finally!", "终于…！")
+				chatList 2, lang3("当然の結果だ", "Just the natural outcome.", "理所当然的结果")
+				chatList 3, lang3("おぉぉぉぉ！", "Woooooo!", "哦哦哦哦哦！")
+				chatList 4, lang3("ふっ", "Heh.", "呵")
+				chatList 5, lang3("今日は眠れないな", "I can't sleep tonight.", "今晚睡不着了")
+				chatList 6, lang3("またそんな冗談を", "You're kidding.", "又开这种玩笑")
 				gosub *re_select
 			}
 		}
@@ -1728,7 +1732,7 @@
 				chara_vanquish MAX_CHARA_NC
 				txt_questupdate
 				txtef COLOR_PURPLE
-				txt lang("ラシエルの気が変わったようだ。", "It seems that the mind of <Arasiel> has changed.")
+				txt lang3("ラシエルの気が変わったようだ。", "It seems that the mind of <Arasiel> has changed.", "拉西尔好像改变主意了。")
 			}
 		}
 		if ( gdata(GDATA_FLAG_SUB_MISSION_FROM_GARZIEM) >= 10 ) {
@@ -1742,7 +1746,7 @@
 						gdata(GDATA_FLAG_SUB_MISSION_FROM_GARZIEM)++
 						txt_questupdate
 						txtef COLOR_RED
-						txt lang("ガルジエムからの救援要請が入った。", "You have received a request for help from <Garziem>.")
+						txt lang3("ガルジエムからの救援要請が入った。", "You have received a request for help from <Garziem>.", "收到了来自加尔杰姆的救援请求。")
 					}
 				}
 			}
@@ -1760,7 +1764,7 @@
 					gdata(GDATA_FLAG_SUB_AMURDAD)++
 					txt_questupdate
 					txtef COLOR_GREEN
-					txt lang("ネヘルタードから依頼の電波を受けた。", "You have received a rescue request from <Amurdad>.")
+					txt lang3("ネヘルタードから依頼の電波を受けた。", "You have received a rescue request from <Amurdad>.", "收到了来自内赫尔塔德的委托电波。")
 				}
 			}
 		}
@@ -1889,11 +1893,11 @@
 			if ( mdata(MDATA_TYPE) == MAP_TYPE_QUEST | gdata(GDATA_AREA) == AREA_SHELTER | gdata(GDATA_AREA) == AREA_JAIL | (gdata(GDATA_AREA) == AREA_AMUR_CAGE & gdata(GDATA_LEVEL) >= 10) ) {
 				gdata(GDATA_RETURN) = 0
 				if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) == 0 ) {
-					txt lang("不思議な力が帰還を阻止した。", "Strange power prevents you from returning.")
+					txt lang3("不思議な力が帰還を阻止した。", "Strange power prevents you from returning.", "神秘力量阻止了返回。")
 					goto *game_main_redo_WEND1
 				}
 				if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) != 0 ) {
-					txt lang("不思議な力が船出を阻止した。", "Strange power prevents you from sailing.")
+					txt lang3("不思議な力が船出を阻止した。", "Strange power prevents you from sailing.", "神秘力量阻止了出航。")
 					goto *game_main_redo_WEND1
 				}
 			}
@@ -1911,16 +1915,16 @@
 				loop
 				if ( f ) {
 					if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) == 0 ) {
-						txt lang("今は帰還できない仲間を連れている。", "One of your allies prevents you from returning.")
+						txt lang3("今は帰還できない仲間を連れている。", "One of your allies prevents you from returning.", "现在带着无法返回的同伴。")
 						goto *game_main_redo_WEND1
 					}
 					if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) != 0 ) {
-						txt lang("今は船出できない仲間を連れている。", "One of your allies prevents you from sailing.")
+						txt lang3("今は船出できない仲間を連れている。", "One of your allies prevents you from sailing.", "现在带着无法出航的同伴。")
 						goto *game_main_redo_WEND1
 					}
 				}
 				if ( cdata(CDATA_BURDEN, CHARA_PLAYER) >= 4 ) {
-					txt lang("どこからか声が聞こえた。「悪いが重量オーバーだ」", "Someone shouts, \"Sorry, overweight.\"")
+					txt lang3("どこからか声が聞こえた。「悪いが重量オーバーだ」", "Someone shouts, \"Sorry, overweight.\"", "不知从何处传来声音。“抱歉，超重了。”")
 					goto *game_main_redo_WEND1
 				}
 				if ( gdata(GDATA_TELEPORT_AREA) == gdata(GDATA_WORLD) ) {
@@ -1932,16 +1936,16 @@
 				gosub *check_return
 				if ( stat == 1 ) {
 					txtmore
-					txt lang("あなたは法を犯した。", "You commit a crime.")
+					txt lang3("あなたは法を犯した。", "You commit a crime.", "你触犯了法律。")
 					modkarma CHARA_PLAYER, -10
 				}
 				if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) == 0 ) {
 					snd SOUNDLIST_TELEPORT1
-					txt lang("あなたは次元の扉を開けた。", "A dimensional door opens in front of you.")
+					txt lang3("あなたは次元の扉を開けた。", "A dimensional door opens in front of you.", "你打开了次元之门。")
 				}
 				if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) != 0 ) {
 					snd SOUNDLIST_MIZU
-					txt lang("あなたの船が到着した。", "Your ship has arrived.")
+					txt lang3("あなたの船が到着した。", "Your ship has arrived.", "你的船到了。")
 				}
 				if ( gdata(GDATA_FLAG_DUEL_TARGET) > 0 ) {
 					snd SOUNDLIST_FAIL1
@@ -1950,16 +1954,16 @@
 				}
 				if ( gdata(GDATA_CARGO_WEIGHT) > gdata(GDATA_CARGO_LIMIT) ) {
 					if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) == 0 ) {
-						txt lang("だが荷車が重すぎて帰還できなかった。", "Return failed because your cargo is too heavy.")
+						txt lang3("だが荷車が重すぎて帰還できなかった。", "Return failed because your cargo is too heavy.", "但货车太重，无法返回。")
 						goto *game_main_redo_WEND1
 					}
 					if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) != 0 ) {
-						txt lang("だが荷車が重すぎて乗船できなかった。", "Sailing failed because your cargo is too heavy.")
+						txt lang3("だが荷車が重すぎて乗船できなかった。", "Sailing failed because your cargo is too heavy.", "但货车太重，无法登船。")
 						goto *game_main_redo_WEND1
 					}
 				}
 				if ( gdata(GDATA_TELEPORT_AREA) == AREA_JAIL ) {
-					txt lang("気まぐれな時の管理者により次元は歪められた！", "The capricious controller of time has changed your destination!")
+					txt lang3("気まぐれな時の管理者により次元は歪められた！", "The capricious controller of time has changed your destination!", "反复无常的时间管理者扭曲了次元！")
 				}
 				if ( gdata(GDATA_FLAG_SHIP_LAST_PORT) != 0 ) {
 					prevsekai = gdata(GDATA_WORLD)
@@ -2029,7 +2033,7 @@
 					if ( sdata(SKILL_RESDMG_ACID, tc) / 50 < 7 ) {
 						if ( synccheck(tc, -1) ) {
 							snd SOUNDLIST_WATER2
-							txt lang(name(tc) + "は酸に焼かれた。", name(tc) + " melt" + _s(tc) + ".")
+							txt lang(name(tc) + localText("は酸に焼かれた。", "被酸灼烧了。"), name(tc) + " melt" + _s(tc) + ".")
 						}
 						if ( mef(MEF_SOURCE, ef) == 0 ) {
 							if ( tc != CHARA_PLAYER ) {
@@ -2049,7 +2053,7 @@
 			calcmagiccontrol mef(MEF_SOURCE, ef), tc
 			if ( stat == 0 ) {
 				if ( synccheck(tc, -1) ) {
-					txt lang(name(tc) + "は属性残滓で傷ついた。", name(tc) + " was harmed by remnants of the elements.")
+					txt lang(name(tc) + localText("は属性残滓で傷ついた。", "被属性残渣所伤。"), name(tc) + " was harmed by remnants of the elements.")
 				}
 				if ( dmg >= 0 ) {
 					if ( mef(MEF_SOURCE, ef) == CHARA_PLAYER ) {
@@ -2097,7 +2101,7 @@
 		if ( mef(MEF_TYPE, ef) == MEF_TYPE_FIRE ) {
 			if ( synccheck(tc, -1) ) {
 				snd SOUNDLIST_FIRE1
-				txt lang(name(tc) + "は燃えた。", name(tc) + " " + is(tc) + " burnt.")
+				txt lang(name(tc) + localText("は燃えた。", "烧起来了。"), name(tc) + " " + is(tc) + " burnt.")
 			}
 			if ( mef(MEF_SOURCE, ef) == 0 ) {
 				if ( tc != CHARA_PLAYER ) {
@@ -2119,7 +2123,7 @@
 				if ( findbuff(tc, BUFF_GRAVITY_ACCEL) == (-1) ) {
 					if ( synccheck(tc, -1) ) {
 						snd SOUNDLIST_WATER2
-						txt lang(name(tc) + "は地面の液体を浴びた。", name(tc) + " step" + _s(tc) + " in the pool.")
+						txt lang(name(tc) + localText("は地面の液体を浴びた。", "被地上的液体淋到了。"), name(tc) + " step" + _s(tc) + " in the pool.")
 						txtmore
 					}
 					wet tc, 25
@@ -2185,20 +2189,20 @@
 		if ( cdata(CDATA_CONDITION_SLEEP, cc) == 0 ) {
 			if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-5) ) {
 				if ( rnd(100) < 5 ) {
-					txt lang(cdatan(CDATAN_NAME, cc) + "はスヤスヤと眠り始めた…。", cdatan(CDATAN_NAME, cc) + " fell asleep soundly...")
+					txt lang(cdatan(CDATAN_NAME, cc) + localText("はスヤスヤと眠り始めた…。", "开始呼呼大睡了…。"), cdatan(CDATAN_NAME, cc) + " fell asleep soundly...")
 					cdata(CDATA_CONDITION_SLEEP, cc) = rnd(301) + 100
 				}
 			}
 			if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-4) ) {
 				if ( rnd(100) < 5 ) {
-					txt lang(cdatan(CDATAN_NAME, cc) + "はまるで電池が切れたように急に眠り始めた…。", cdatan(CDATAN_NAME, cc) + " suddenly fell asleep as if the battery had run out...")
+					txt lang(cdatan(CDATAN_NAME, cc) + localText("はまるで電池が切れたように急に眠り始めた…。", "像没电了一样突然开始睡了…。"), cdatan(CDATAN_NAME, cc) + " suddenly fell asleep as if the battery had run out...")
 					cdata(CDATA_CONDITION_SLEEP, cc) = rnd(151) + 50
 				}
 			}
 			if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-3) ) {
 				if ( rnd(100) < 5 ) {
 					if ( gdata(GDATA_HOUR) <= 6 | gdata(GDATA_HOUR) >= 23 ) {
-						txt lang(cdatan(CDATAN_NAME, cc) + "は遊び疲れて眠り始めた…。", cdatan(CDATAN_NAME, cc) + " got tired of playing and fell asleep...")
+						txt lang(cdatan(CDATAN_NAME, cc) + localText("は遊び疲れて眠り始めた…。", "玩累了开始睡了…。"), cdatan(CDATAN_NAME, cc) + " got tired of playing and fell asleep...")
 						cdata(CDATA_CONDITION_SLEEP, cc) = rnd(151) + 50
 					}
 				}
@@ -2206,7 +2210,7 @@
 			if ( cdata(CDATA_SPRITE_SIZE_MILK, cc) == (-2) ) {
 				if ( rnd(100) < 2 ) {
 					if ( gdata(GDATA_HOUR) <= 6 | gdata(GDATA_HOUR) >= 23 ) {
-						txt lang(cdatan(CDATAN_NAME, cc) + "はあくびをすると、静かに眠り始めた…。", cdatan(CDATAN_NAME, cc) + " yawned and went to sleep...")
+						txt lang(cdatan(CDATAN_NAME, cc) + localText("はあくびをすると、静かに眠り始めた…。", "打了个哈欠，静静地开始睡了…。"), cdatan(CDATAN_NAME, cc) + " yawned and went to sleep...")
 						cdata(CDATA_CONDITION_SLEEP, cc) = rnd(151) + 50
 					}
 				}
@@ -2241,16 +2245,16 @@
 					kaiwa = rnd(3)
 					chatc@DP = cc
 					if ( kaiwa == 0 ) {
-						txt lang("「うわ…これ大丈夫なの" + _kana(3) + "？」", cnvtalk("Wow... Is this really okay?"))
+						txt lang(localText("「うわ…これ大丈夫なの", "「哇…这没问题吗") + _kana(3) + "？」", cnvtalk("Wow... Is this really okay?"))
 					}
 					if ( kaiwa == 1 ) {
-						txt lang("「過激" + _dana(3) + "…」", cnvtalk("Too extreme..."))
+						txt lang(localText("「過激", "「过激」") + _dana(3) + "…」", cnvtalk("Too extreme..."))
 					}
 					if ( kaiwa == 2 ) {
-						txt lang("「こ、これは！？」", cnvtalk("C-could this be!?"))
+						txt lang(localText("「こ、これは！？」", "「这、这是！？」"), cnvtalk("C-could this be!?"))
 					}
 					txtef COLOR_PURPLE
-					txt lang(name(cc) + "はページをめくっている…。", name(cc) + " turn" + _s(cc) + " the page...")
+					txt lang(name(cc) + localText("はページをめくっている…。", "正在翻页…。"), name(cc) + " turn" + _s(cc) + " the page...")
 					snd SOUNDLIST_BOOK1
 					goto *turn_end
 				}
@@ -2258,13 +2262,13 @@
 					kaiwa = rnd(3)
 					chatc@DP = cc
 					if ( kaiwa == 0 ) {
-						txt lang("「わけがわからない" + _yo(3) + "」", cnvtalk("I don't get it!"))
+						txt lang(localText("「わけがわからない", "「完全搞不懂") + _yo(3) + "」", cnvtalk("I don't get it!"))
 					}
 					if ( kaiwa == 1 ) {
-						txt lang("「全裸が些細なことに思えるレベル" + _dana(3) + "…」", cnvtalk("This seems like a trivial level of nudity..."))
+						txt lang(localText("「全裸が些細なことに思えるレベル", "「全裸都显得微不足道的级别") + _dana(3) + "…」", cnvtalk("This seems like a trivial level of nudity..."))
 					}
 					if ( kaiwa == 2 ) {
-						txt lang("「なぁにこれぇ…」", cnvtalk("What's this?"))
+						txt lang(localText("「なぁにこれぇ…」", "「什么啊这是…」"), cnvtalk("What's this?"))
 					}
 					dmgcon cc, CONDITION_CONFUSE, 100 + gdata(GDATA_LEVEL) * 2
 				}
@@ -2294,23 +2298,23 @@
 					tc = cnt
 					if ( synccheck(cc, -1) | synccheck(tc, -1) ) {
 						txtef COLOR_SKY_BLUE
-						txt lang(name(cc) + "は酔っ払って" + name(tc) + "にからんだ。", name(cc) + " gets the worse for drink and catches " + name(tc) + ".")
+						txt lang(name(cc) + localText("は酔っ払って", "喝醉了缠上了") + name(tc) + localText("にからんだ。", "。"), name(cc) + " gets the worse for drink and catches " + name(tc) + ".")
 						chatc@DP = cc
-						txt lang("「一杯どうだい？」", cnvtalk("Have a drink baby.")), lang("「飲んでないよ」", cnvtalk("What are you looking at?")), lang("「何見てるのさ」", cnvtalk("I ain't drunk.")), lang("「遊ぼうぜ」", cnvtalk("Let's have fun."))
+						txt lang(localText("「一杯どうだい？」", "“来一杯如何？”"), cnvtalk("Have a drink baby.")), lang(localText("「飲んでないよ」", "「我没喝哦」"), cnvtalk("What are you looking at?")), lang(localText("「何見てるのさ」", "「你在看什么呀」"), cnvtalk("I ain't drunk.")), lang(localText("「遊ぼうぜ」", "「来玩吧」"), cnvtalk("Let's have fun."))
 					}
 					if ( rnd(4 - int(partyTimeDrunkkeness * 0.039) ) == 0 ) {
 						if ( tc != CHARA_PLAYER ) {
 							if ( synccheck(cc, -1) | synccheck(tc, -1) ) {
 								txtef COLOR_SKY_BLUE
-								txt lang(name(tc) + "はカチンときた。", name(tc) + " " + is(tc) + " pretty annoyed with the drunkard.")
+								txt lang(name(tc) + localText("はカチンときた。", "来了火气。"), name(tc) + " " + is(tc) + " pretty annoyed with the drunkard.")
 								chatc@DP = cc
-								txt lang("「酔っ払いにはうんざり！」", cnvtalk("Your time is over, drunk!"))
+								txt lang(localText("「酔っ払いにはうんざり！」", "“受够醉鬼了！”"), cnvtalk("Your time is over, drunk!"))
 							}
 							cdata(CDATA_AI_AGGRO, tc) = 20
 							cdata(CDATA_TARGET, tc) = cc
 							cdata(CDATA_EMO_ICON, tc) = 18 + 100 * 2
 							chatc@DP = cc
-							txt lang("「なんだ、やんのか」", cnvtalk("What, don't like it?")), lang("「飲めないってのか？」", cnvtalk("You can't drink?")), lang("「これだから冗談の通じないやつは」", cnvtalk("Just a prank bro.")), lang("「よーしケンカだー」", cnvtalk("Alright, let's fight!"))
+							txt lang(localText("「なんだ、やんのか」", "「怎么，想打吗」"), cnvtalk("What, don't like it?")), lang(localText("「飲めないってのか？」", "“你说不能喝？”"), cnvtalk("You can't drink?")), lang(localText("「これだから冗談の通じないやつは」", "“所以说，开不起玩笑的家伙真难办。”"), cnvtalk("Just a prank bro.")), lang(localText("「よーしケンカだー」", "「好——来打架吧——」"), cnvtalk("Alright, let's fight!"))
 							cdata(CDATA_AI_AGGRO, cc) = 20
 							cdata(CDATA_TARGET, cc) = tc
 							cdata(CDATA_EMO_ICON, tc) = 18 + 100 * 2
@@ -2355,7 +2359,7 @@
 			if ( cc != CHARA_PLAYER | rtval == 0 ) {
 				if ( rtval != 2 ) {
 					if ( synccheck(cc, -1) ) {
-						txt lang(name(cc) + "は" + actlistn(cdata(CDATA_ROW_ACT, cc)) + "を中断した。", name(cc) + " stop" + _s(cc) + " " + actlistn(cdata(CDATA_ROW_ACT, cc)) + ".")
+						txt lang(name(cc) + localText("は", "是") + actlistn(cdata(CDATA_ROW_ACT, cc)) + localText("を中断した。", "已中断。"), name(cc) + " stop" + _s(cc) + " " + actlistn(cdata(CDATA_ROW_ACT, cc)) + ".")
 					}
 					if ( cdata(CDATA_ID, cc) == CREATURE_ID_KARAVIKA ) {
 						if ( cc >= MAX_CHARA_FOLLOWER ) {
@@ -2645,7 +2649,7 @@
 		}
 		if ( cdata(CDATA_BURDEN, CHARA_PLAYER) >= 3 ) {
 			if ( rnd(20) == 0 ) {
-				txt lang(name(CHARA_PLAYER) + "は荷物に圧迫されもがいた。", "Your backpack is squashing you!")
+				txt lang(name(CHARA_PLAYER) + localText("は荷物に圧迫されもがいた。", "被行李压得动弹不得。"), "Your backpack is squashing you!")
 				dmghp cc, cdata(CDATA_MAX_HP, cc) * (cdata(CDATA_INV_WEIGHT, CHARA_PLAYER) * 10 / cdata(CDATA_CARRY_LIMIT, CHARA_PLAYER) + 10) / 200 + 1, DAMAGE_FROM_BURDEN
 			}
 		}
@@ -2661,7 +2665,7 @@
 				snd SOUNDLIST_ATK_DARK
 				animeload 42, cc
 				txtef COLOR_SKY_BLUE
-				txt lang("時は再び動き出した。", "Time starts to run again.")
+				txt lang3("時は再び動き出した。", "Time starts to run again.", "时间再次开始流动。")
 			}
 		}
 		else {
@@ -2710,7 +2714,7 @@
 				snd SOUNDLIST_ATK_DARK
 				animeload 42, cc
 				txtef COLOR_SKY_BLUE
-				txt lang("時は再び動き出した。", "Time starts to run again.")
+				txt lang3("時は再び動き出した。", "Time starts to run again.", "时间再次开始流动。")
 			}
 			else {
 				if ( cc != CHARA_PLAYER ) {
@@ -3044,14 +3048,14 @@
 		if ( gdata(GDATA_FLAG_CURTAIN_CALL) > 999 ) {
 			snd SOUNDLIST_GONG
 			txtef COLOR_RED2
-			txt lang("*判定負け*", "*Loss on points*")
+			txt lang3("*判定負け*", "*Loss on points*", "*判定失败*")
 			gdata(STARTING_GDATA_FLAG + 373) = 0
 			await 1000
 			petarenawin = 2
 			goto *turn_end
 		}
 		if ( key == key_goup | key_escape == 1 ) {
-			txt lang("試合を放棄する？", "Do you want to give up the game?")
+			txt lang3("試合を放棄する？", "Do you want to give up the game?", "放弃比赛？")
 			promptYesNo
 			if ( rtval == 0 ) {
 				petarenawin = 2
@@ -3109,7 +3113,7 @@
 	}
 	if ( gdata(GDATA_EQUIP_CHANGE) ) {
 		if ( cdata(CDATA_CONDITION_BRAINWASH, CHARA_PLAYER) == 0 ) {
-			txt lang("装備を変更した。", "You change your equipment.")
+			txt lang3("装備を変更した。", "You change your equipment.", "已更换装备。")
 		}
 		goto *turn_end
 	}
@@ -3150,7 +3154,7 @@
 		time_warn = timeGetTime() / 1000
 		wishfilter = FALSE
 		hour_played++
-		s = lang("ElonaPlusをはじめてから" + hour_played + "時間が経過しています。", "You have been playing ElonaPlus for " + hour_played + " hour" + _s3(hour_played) + ". ")
+		s = lang(localText("ElonaPlusをはじめてから", "开始玩ElonaPlus之后") + hour_played + localText("時間が経過しています。", "时间正在流逝。"), "You have been playing ElonaPlus for " + hour_played + " hour" + _s3(hour_played) + ". ")
 		gosub *time_warn_talk
 		txtmore
 		txtef COLOR_YELLOW
@@ -3362,11 +3366,11 @@
 			snd SOUNDLIST_AMMO
 			if ( cfg_autopick ) {
 				cfg_autopick = FALSE
-				txt lang("自動拾いは無効になっている。", "Autopickup is now disabled.")
+				txt lang3("自動拾いは無効になっている。", "Autopickup is now disabled.", "自动拾取已禁用。")
 			}
 			else {
 				cfg_autopick = TRUE
-				txt lang("自動拾いは有効になっている。", "Autopickup is now enabled.")
+				txt lang3("自動拾いは有効になっている。", "Autopickup is now enabled.", "自动拾取已启用。")
 			}
 			await 200
 			gosub *screen_draw
@@ -3895,7 +3899,7 @@
 			if ( key != key_cancel ) {
 				if ( key != key_alter ) {
 					msgdup++
-					txt lang("?キーを押すと、コマンドの一覧が見られる。", "Hit ? key to display help.")
+					txt lang3("?キーを押すと、コマンドの一覧が見られる。", "Hit ? key to display help.", "按?键可查看命令列表。")
 					gosub *screen_draw
 				}
 			}
@@ -3908,7 +3912,7 @@
 		if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
 			if ( gdata(GDATA_QUIT_Y) == 0 ) {
 				if ( key == "Q" ) {
-					txt lang("え…", "What...")
+					txt lang3("え…", "What...", "诶…")
 					gdata(GDATA_QUIT_Y)++
 					gosub *screen_draw
 					goto *pc_turn
@@ -3917,7 +3921,7 @@
 			else {
 				if ( gdata(GDATA_QUIT_Y) == 1 ) {
 					if ( key == "y" ) {
-						txt lang("まさか…", "No... no...")
+						txt lang3("まさか…", "No... no...", "不会吧…")
 						gdata(GDATA_QUIT_Y)++
 						gosub *screen_draw
 						goto *pc_turn
@@ -3935,7 +3939,7 @@
 					else {
 						if ( gdata(GDATA_QUIT_Y) == 3 ) {
 							if ( key == "sc" ) {
-								txt lang("うわぁぁぁ！！", "Ahhhhh!!")
+								txt lang3("うわぁぁぁ！！", "Ahhhhh!!", "哇啊啊啊！！")
 								repeat 10
 									flt
 									characreate -1, CREATURE_ID_AT_SIGN, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
@@ -3957,7 +3961,7 @@
 	snd SOUNDLIST_COMPLETE1
 	music = -1
 	gosub *music_play
-	txt lang("信じられない！あなたはネフィアの迷宮「レシマス」を制覇した！", "Unbelievable! You conquered Lesimas!")
+	txt lang3("信じられない！あなたはネフィアの迷宮「レシマス」を制覇した！", "Unbelievable! You conquered Lesimas!", "难以置信！你征服了奈菲亚迷宫“雷希玛斯”！")
 	gosub *screen_draw
 	txtsetwinword 3
 	repeat 3
@@ -3970,39 +3974,39 @@
 	screenupdate = -1
 	gosub *screen_draw
 	msg_clear
-	txt lang("お前がここに辿り着くことは」台座から、何かの声が聞こえる。", "From the pedestal, you can hear a voice.")
+	txt lang3("お前がここに辿り着くことは」台座から、何かの声が聞こえる。", "From the pedestal, you can hear a voice.", "“你竟能抵达此处——”台座传来某种声音。")
 	flt
 	characreate -1, CREATURE_ID_ORPHE_THE_CHAOS_CHILD, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
 	music = MUSICLIST_MCCHAOS
 	gosub *music_play
 	msg_halt
 	msg_clear
-	txt lang("「決まっていたことなのだ…遅かれ早かれな」", cnvtalk("Your arrival here was inevitable... sooner or later."))
-	txt lang("部屋の空気が突然緊張し、あなたの前に端麗な青年が現れた。", "Space within the room distorts, and an elegant young man appears before you.")
-	txt lang("「我々からすれば、複雑性の一面に過ぎないが、人間は運命とでも呼ぶのだろう？」", cnvtalk("For us, it's merely one facet of a vast, complex system, but I believe you humans know it as 'fate'?"))
+	txt lang(localText("「決まっていたことなのだ…遅かれ早かれな」", "“这是早已注定的事……迟早而已。”"), cnvtalk("Your arrival here was inevitable... sooner or later."))
+	txt lang3("部屋の空気が突然緊張し、あなたの前に端麗な青年が現れた。", "Space within the room distorts, and an elegant young man appears before you.", "房间空气骤然紧张，一名端丽青年出现在你面前。")
+	txt lang(localText("「我々からすれば、複雑性の一面に過ぎないが、人間は運命とでも呼ぶのだろう？」", "「在我们看来，这不过是复杂性的一面，但人类大概会称之为命运吧？」"), cnvtalk("For us, it's merely one facet of a vast, complex system, but I believe you humans know it as 'fate'?"))
 	msg_halt
 	msg_clear
-	txt lang("あなたは懸命に脚の震えを抑えようとしたが、難しかった。", "You earnestly attempt to suppress the shaking in your legs, but it proves difficult.")
-	txt lang("華奢に見える幼顔の男の影は、人のものではない。", "The shadow of the young man with an elegant face is not a man's shadow.")
-	txt lang("あどけない瞳の奥に、あなたは底知れない力と闇を感じた。", "From the depths of his innocent eyes, you feel immeasurable strength and darkness.")
+	txt lang3("あなたは懸命に脚の震えを抑えようとしたが、難しかった。", "You earnestly attempt to suppress the shaking in your legs, but it proves difficult.", "你拼命想抑制双腿的颤抖，却很难做到。")
+	txt lang3("華奢に見える幼顔の男の影は、人のものではない。", "The shadow of the young man with an elegant face is not a man's shadow.", "看似纤弱幼颜的男子之影，并非人类所有。")
+	txt lang3("あどけない瞳の奥に、あなたは底知れない力と闇を感じた。", "From the depths of his innocent eyes, you feel immeasurable strength and darkness.", "在稚嫩眼眸深处，你感受到了深不可测的力量与黑暗。")
 	msg_halt
 	msg_clear
-	txt lang("「ネフィアの永遠の盟約に基づき」青年は台座の横の死体を指し、皮肉な微笑を送った。", "The young man gestures at the corpse of Zeome with an ironic smile.")
-	txt lang("「この哀れな老人が守っていたものは、今からお前のものだ」", cnvtalk("In accordance with the oath of the Eternal League of Nefia, the item that was guarded by this pathetic old man is now yours."))
+	txt lang3("「ネフィアの永遠の盟約に基づき」青年は台座の横の死体を指し、皮肉な微笑を送った。", "The young man gestures at the corpse of Zeome with an ironic smile.", "“依据奈菲亚的永恒盟约——”青年指着台座旁的尸体，露出讽刺的微笑。")
+	txt lang(localText("「この哀れな老人が守っていたものは、今からお前のものだ」", "“这个可怜老人守护的东西，从现在起归你了。”"), cnvtalk("In accordance with the oath of the Eternal League of Nefia, the item that was guarded by this pathetic old man is now yours."))
 	msg_halt
 	msg_clear
-	txt lang("あなたは、台座の上に置かれている絢爛な装飾の本を、いぶかしげに眺めた。", "You cast a suspicious gaze at the gorgeously adorned book resting on the pedestal as the man begins to speak to it...")
+	txt lang3("あなたは、台座の上に置かれている絢爛な装飾の本を、いぶかしげに眺めた。", "You cast a suspicious gaze at the gorgeously adorned book resting on the pedestal as the man begins to speak to it...", "你疑惑地打量着台座上那本装饰绚烂的书。")
 	msg_halt
 	tc = findchara(CREATURE_ID_ORPHE_THE_CHAOS_CHILD)
 	gosub *chat
 	msg_clear
-	txt lang("青年は悪戯っぽくニヤリと笑い、壁に寄りかかった。", "The young man laughs and leans against the wall, wearing a mischievous smile.")
+	txt lang3("青年は悪戯っぽくニヤリと笑い、壁に寄りかかった。", "The young man laughs and leans against the wall, wearing a mischievous smile.", "青年调皮地咧嘴一笑，靠在了墙上。")
 	msg_halt
 	msg_clear
 	chara_vanquish findchara(CREATURE_ID_ORPHE_THE_CHAOS_CHILD)
 	screenupdate = -1
 	gosub *screen_draw
-	txt lang("…どれくらい時間がたっただろう。氷の瞳の男は、いつの間にか姿を消していた。あなたは不安を振り払い、ゆっくりと本に手を伸ばした…。", "...An unknown amount of time passes. The man with the terrifying eyes vanished while you weren't looking. You shake off your uncertainty, slowly reaching your hand out to the book...")
+	txt lang3("…どれくらい時間がたっただろう。氷の瞳の男は、いつの間にか姿を消していた。あなたは不安を振り払い、ゆっくりと本に手を伸ばした…。", "...An unknown amount of time passes. The man with the terrifying eyes vanished while you weren't looking. You shake off your uncertainty, slowly reaching your hand out to the book...", "…不知过了多久。冰瞳男子已不知何时消失。你甩开不安，缓缓向书伸出手…。")
 	msg_halt
 	mode = MODELIST_MAIN
 	music = MUSICLIST_MCMARCH2
@@ -4019,9 +4023,9 @@
 	pos 0, 0
 	picload exedir + "\\graphic\\g1.bmp", 1
 	gsel 0
-	s = lang("" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + "に祝福あれ！あなたは遂にレシマスの秘宝を手にいれた！", "Blessing to " + cdatan(CDATAN_NAME, CHARA_PLAYER) + ", " + cdatan(CDATAN_AKA, CHARA_PLAYER) + "! You've finally acquired the codex!")
+	s = lang("" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + localText("に祝福あれ！あなたは遂にレシマスの秘宝を手にいれた！", "愿祝福与你同在！你终于获得了雷希玛斯的秘宝！"), "Blessing to " + cdatan(CDATAN_NAME, CHARA_PLAYER) + ", " + cdatan(CDATAN_AKA, CHARA_PLAYER) + "! You've finally acquired the codex!")
 	gosub *screen_drawMsg2
-	s = lang("*勝利*", "*Win*"), "" + strhint3
+	s = lang3("*勝利*", "*Win*", "*胜利*"), "" + strhint3
 	windowshadow = 1
 	display_window 60, 70, 680, 488
 	cmbg = 0
@@ -4031,20 +4035,20 @@
 	pos wx + ww - 120, wy + wh / 2
 	grotate 4, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 	gmode 2
-	display_topic lang("制覇までの軌跡", "Trace"), wx + 28, wy + 40
+	display_topic lang3("制覇までの軌跡", "Trace", "称霸的轨迹"), wx + 28, wy + 40
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	color 0, 0, 0
 	color 0, 0
 	pos wx + 40, wy + 76
-	mes lang("" + 517 + "年" + 10 + "月" + 12 + "日に、あなたはノースティリスに到着した。", "In the year " + 517 + ", " + 12 + "/" + 8 + ", you arrived at North Tyris.")
+	mes lang("" + 517 + "年" + 10 + "月" + 12 + localText("日に、あなたはノースティリスに到着した。", "那一日，你抵达了诺斯提利斯。"), "In the year " + 517 + ", " + 12 + "/" + 8 + ", you arrived at North Tyris.")
 	mes ""
-	mes lang("最深で" + gdata(GDATA_DEEPEST) + "階相当まで到達し、" + gdata(GDATA_KILLED) + "匹の敵を殺して、", "You've killed " + gdata(GDATA_KILLED) + " creatures and reached\nmaximum of " + cnvrank(gdata(GDATA_DEEPEST)) + " level of dungeons.")
-	mes lang("現在" + calcscore() + "点のスコアを叩き出している。", "Your score is " + calcscore() + " points now.")
+	mes lang(localText("最深で", "在最深处") + gdata(GDATA_DEEPEST) + localText("階相当まで到達し、", "已到达第{xxx}层，") + gdata(GDATA_KILLED) + localText("匹の敵を殺して、", "杀死%d只敌人，"), "You've killed " + gdata(GDATA_KILLED) + " creatures and reached\nmaximum of " + cnvrank(gdata(GDATA_DEEPEST)) + " level of dungeons.")
+	mes lang(localText("現在", "现在") + calcscore() + localText("点のスコアを叩き出している。", "打出了点数的分数。"), "Your score is " + calcscore() + " points now.")
 	mes ""
-	mes lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + "日にレシマスを制覇して、", "In the year " + gdata(GDATA_YEAR) + ", " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", you conquered Lesimas.")
-	mes lang("あなたは「" + wincomment + "」とコメントした。", "Upon killing Zeome, you said, " + cnvtalk("" + wincomment))
+	mes lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + localText("日にレシマスを制覇して、", "一天之内征服雷希玛斯，"), "In the year " + gdata(GDATA_YEAR) + ", " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", you conquered Lesimas.")
+	mes lang(localText("あなたは「", "你获得了「") + wincomment + localText("」とコメントした。", "」并发表了评论。"), "Upon killing Zeome, you said, " + cnvtalk("" + wincomment))
 	mes ""
-	mes lang("…あなたの旅はまだ終わらない。", "Your journey continues...")
+	mes lang3("…あなたの旅はまだ終わらない。", "Your journey continues...", "…你的旅程尚未结束。")
 	redraw 1
 	key_list = key_enter
 	keyrange = 0
@@ -4063,7 +4067,7 @@
 	goto *game_win_WHILE1
 *game_win_WEND1
 	gosub *screen_refreshFull
-	txt lang("達成のシーンをもう一度再現する？", "Do you want to watch this event again?")
+	txt lang3("達成のシーンをもう一度再現する？", "Do you want to watch this event again?", "要再次重现达成场景吗？")
 	promptYesNo
 	if ( rtval == 0 ) {
 		goto *game_win
@@ -4076,7 +4080,7 @@
 	snd SOUNDLIST_COMPLETE1
 	music = -1
 	gosub *music_play
-	txt lang("信じられない！あなたは古代遺跡「レミード」を制圧した！", "Unbelievable! You conquered Remido!")
+	txt lang3("信じられない！あなたは古代遺跡「レミード」を制圧した！", "Unbelievable! You conquered Remido!", "难以置信！你压制了古代遗迹「雷米德」！")
 	gosub *screen_draw
 	txtsetwinword 3
 	repeat 3
@@ -4099,9 +4103,9 @@
 	pos 0, 0
 	picload exedir + "\\graphic\\g1.bmp", 1
 	gsel 0
-	s = lang("" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + "に祝福あれ！あなたは遂に災厄の根源を滅ぼした！", "Blessing to " + cdatan(CDATAN_NAME, CHARA_PLAYER) + ", " + cdatan(CDATAN_AKA, CHARA_PLAYER) + "! You've finally destroyed the source of disaster!")
+	s = lang("" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + localText("に祝福あれ！あなたは遂に災厄の根源を滅ぼした！", "愿祝福与你同在！你终于消灭了灾厄的根源！"), "Blessing to " + cdatan(CDATAN_NAME, CHARA_PLAYER) + ", " + cdatan(CDATAN_AKA, CHARA_PLAYER) + "! You've finally destroyed the source of disaster!")
 	gosub *screen_drawMsg2
-	s = lang("*勝利*", "*Win*"), "" + strhint3
+	s = lang3("*勝利*", "*Win*", "*胜利*"), "" + strhint3
 	windowshadow = 1
 	display_window 60, 70, 680, 488
 	cmbg = 0
@@ -4111,20 +4115,20 @@
 	pos wx + ww - 120, wy + wh / 2
 	grotate 4, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 	gmode 2
-	display_topic lang("制覇までの軌跡", "Trace"), wx + 28, wy + 40
+	display_topic lang3("制覇までの軌跡", "Trace", "称霸的轨迹"), wx + 28, wy + 40
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	color 0, 0, 0
 	color 0, 0
 	pos wx + 40, wy + 76
-	mes lang("" + 517 + "年" + 10 + "月" + 12 + "日に、あなたはノースティリスに到着した。", "In the year " + 517 + ", " + 12 + "/" + 8 + ", you arrived at North Tyris.")
+	mes lang("" + 517 + "年" + 10 + "月" + 12 + localText("日に、あなたはノースティリスに到着した。", "那一日，你抵达了诺斯提利斯。"), "In the year " + 517 + ", " + 12 + "/" + 8 + ", you arrived at North Tyris.")
 	mes ""
-	mes lang("最深で" + gdata(GDATA_DEEPEST) + "階相当まで到達し、" + gdata(GDATA_KILLED) + "匹の敵を殺して、", "You've killed " + gdata(GDATA_KILLED) + " creatures and reached\nmaximum of " + cnvrank(gdata(GDATA_DEEPEST)) + " level of dungeons.")
-	mes lang("現在" + calcscore() + "点のスコアを叩き出している。", "Your score is " + calcscore() + " points now.")
+	mes lang(localText("最深で", "在最深处") + gdata(GDATA_DEEPEST) + localText("階相当まで到達し、", "已到达第{xxx}层，") + gdata(GDATA_KILLED) + localText("匹の敵を殺して、", "杀死%d只敌人，"), "You've killed " + gdata(GDATA_KILLED) + " creatures and reached\nmaximum of " + cnvrank(gdata(GDATA_DEEPEST)) + " level of dungeons.")
+	mes lang(localText("現在", "现在") + calcscore() + localText("点のスコアを叩き出している。", "打出了点数的分数。"), "Your score is " + calcscore() + " points now.")
 	mes ""
-	mes lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + "日にレミードを制覇して、", "In the year " + gdata(GDATA_YEAR) + ", " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", you conquered Remido.")
-	mes lang("あなたは「" + wincomment + "」とコメントした。", "Upon killing Meshera Alpha, you said, " + cnvtalk("" + wincomment))
+	mes lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + localText("日にレミードを制覇して、", "一天内制霸雷米德，"), "In the year " + gdata(GDATA_YEAR) + ", " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", you conquered Remido.")
+	mes lang(localText("あなたは「", "你获得了「") + wincomment + localText("」とコメントした。", "」并发表了评论。"), "Upon killing Meshera Alpha, you said, " + cnvtalk("" + wincomment))
 	mes ""
-	mes lang("…あなたの旅はまだ終わらない。", "Your journey continues...")
+	mes lang3("…あなたの旅はまだ終わらない。", "Your journey continues...", "…你的旅程尚未结束。")
 	redraw 1
 	key_list = key_enter
 	keyrange = 0
@@ -4143,7 +4147,7 @@
 	goto *game_win2_WHILE1
 *game_win2_WEND1
 	gosub *screen_refreshFull
-	txt lang("達成のシーンをもう一度再現する？", "Do you want to watch this event again?")
+	txt lang3("達成のシーンをもう一度再現する？", "Do you want to watch this event again?", "要再次重现达成场景吗？")
 	promptYesNo
 	if ( rtval == 0 ) {
 		goto *game_win2
@@ -4157,7 +4161,7 @@
 	snd SOUNDLIST_COMPLETE1
 	music = -1
 	gosub *music_play
-	txt lang("信じられない！あなたは神の間を制圧した！", "Unbelievable! You conquered the Eternal Seal!")
+	txt lang3("信じられない！あなたは神の間を制圧した！", "Unbelievable! You conquered the Eternal Seal!", "难以置信！你压制了神之领域！")
 	gosub *screen_draw
 	txtsetwinwordc 3
 	repeat 3
@@ -4180,9 +4184,9 @@
 	pos 0, 0
 	picload exedir + "\\graphic\\g1.bmp", 1
 	gsel 0
-	s = lang("" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + "に祝福あれ！あなたは遂に混沌の神を討伐した！", "Blessing to " + cdatan(CDATAN_NAME, CHARA_PLAYER) + ", " + cdatan(CDATAN_AKA, CHARA_PLAYER) + "! You've finally beat the god of chaos!")
+	s = lang("" + cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + localText("に祝福あれ！あなたは遂に混沌の神を討伐した！", "愿祝福与你同在！你终于讨伐了混沌之神！"), "Blessing to " + cdatan(CDATAN_NAME, CHARA_PLAYER) + ", " + cdatan(CDATAN_AKA, CHARA_PLAYER) + "! You've finally beat the god of chaos!")
 	gosub *screen_drawMsg2
-	s = lang("*勝利*", "*Win*"), "" + strhint3
+	s = lang3("*勝利*", "*Win*", "*胜利*"), "" + strhint3
 	windowshadow = 1
 	display_window 60, 70, 680, 488
 	cmbg = 0
@@ -4192,20 +4196,20 @@
 	pos wx + ww - 120, wy + wh / 2
 	grotate 4, cmbg / 4 \ 4 * 180, cmbg / 4 / 4 \ 2 * 300, 0, x, y
 	gmode 2
-	display_topic lang("制覇までの軌跡", "Trace"), wx + 28, wy + 40
+	display_topic lang3("制覇までの軌跡", "Trace", "称霸的轨迹"), wx + 28, wy + 40
 	font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 	color 0, 0, 0
 	color 0, 0
 	pos wx + 40, wy + 76
-	mes lang("" + 517 + "年" + 10 + "月" + 12 + "日に、あなたはノースティリスに到着した。", "In the year " + 517 + ", " + 12 + "/" + 8 + ", you arrived at North Tyris.")
+	mes lang("" + 517 + "年" + 10 + "月" + 12 + localText("日に、あなたはノースティリスに到着した。", "那一日，你抵达了诺斯提利斯。"), "In the year " + 517 + ", " + 12 + "/" + 8 + ", you arrived at North Tyris.")
 	mes ""
-	mes lang("最深で" + gdata(GDATA_DEEPEST) + "階相当まで到達し、" + gdata(GDATA_KILLED) + "匹の敵を殺して、", "You've killed " + gdata(GDATA_KILLED) + " creatures and reached\nmaximum of " + cnvrank(gdata(GDATA_DEEPEST)) + " level of dungeons.")
-	mes lang("現在" + calcscore() + "点のスコアを叩き出している。", "Your score is " + calcscore() + " points now.")
+	mes lang(localText("最深で", "在最深处") + gdata(GDATA_DEEPEST) + localText("階相当まで到達し、", "已到达第{xxx}层，") + gdata(GDATA_KILLED) + localText("匹の敵を殺して、", "杀死%d只敌人，"), "You've killed " + gdata(GDATA_KILLED) + " creatures and reached\nmaximum of " + cnvrank(gdata(GDATA_DEEPEST)) + " level of dungeons.")
+	mes lang(localText("現在", "现在") + calcscore() + localText("点のスコアを叩き出している。", "打出了点数的分数。"), "Your score is " + calcscore() + " points now.")
 	mes ""
-	mes lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + "日に神の間を制覇して、", "In the year " + gdata(GDATA_YEAR) + ", " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", you conquered the Eternal Seal.")
-	mes lang("あなたは「" + wincomment + "」とコメントした。", "Upon killing Enthumesis, you said, " + cnvtalk("" + wincomment))
+	mes lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + localText("日に神の間を制覇して、", "一天内称霸了神之领域，"), "In the year " + gdata(GDATA_YEAR) + ", " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", you conquered the Eternal Seal.")
+	mes lang(localText("あなたは「", "你获得了「") + wincomment + localText("」とコメントした。", "」并发表了评论。"), "Upon killing Enthumesis, you said, " + cnvtalk("" + wincomment))
 	mes ""
-	mes lang("…あなたの旅はまだ終わらない。", "Your journey continues...")
+	mes lang3("…あなたの旅はまだ終わらない。", "Your journey continues...", "…你的旅程尚未结束。")
 	redraw 1
 	key_list = key_enter
 	keyrange = 0
@@ -4224,7 +4228,7 @@
 	goto *game_win3_WHILE1
 *game_win3_WEND1
 	gosub *screen_refreshFull
-	txt lang("達成のシーンをもう一度再現する？", "Do you want to watch this event again?")
+	txt lang3("達成のシーンをもう一度再現する？", "Do you want to watch this event again?", "要再次重现达成场景吗？")
 	promptYesNo
 	if ( rtval == 0 ) {
 		goto *game_win3
@@ -4243,9 +4247,9 @@
 	if ( gdata(GDATA_QUEST) ) {
 		goto *quest_death
 	}
-	txt lang("さようなら… ", "Good bye... ")
+	txt lang3("さようなら… ", "Good bye... ", "再见了… ")
 	txtmore
-	txt lang("遺言は？", "You leave a dying message.")
+	txt lang3("遺言は？", "You leave a dying message.", "遗言是？")
 	val = (windoww - 310) / 2 + inf_screenx, winposy(90), 16, 1, 0
 	inputlog = ""
 	gosub *prompt_word
@@ -4267,7 +4271,7 @@
 	s += lang("" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月" + gdata(GDATA_DAY) + "日", "" + gdata(GDATA_YEAR) + "/" + gdata(GDATA_MONTH) + "/" + gdata(GDATA_DAY))
 	noteadd "", 0
 	noteadd s, 1
-	s = lang(mdatan(MDATAN_NAME) + "で" + ndeathcause, cnven(ndeathcause) + " in " + mdatan(MDATAN_NAME) + ".")
+	s = lang(mdatan(MDATAN_NAME) + localText("で", "用{xxx}") + ndeathcause, cnven(ndeathcause) + " in " + mdatan(MDATAN_NAME) + ".")
 	noteadd s, 2
 	s = "" + calcscore() + "," + cdata(CDATA_PIC, cc)
 	noteadd s, 3
@@ -4320,11 +4324,11 @@
 	gsel 0
 *pc_dead_loop
 	gosub *dead_draw
-	s = lang("あともう少しで埋葬される…", "You are about to be buried...")
+	s = lang3("あともう少しで埋葬される…", "You are about to be buried...", "再过不久就要被埋葬了…")
 	gosub *screen_drawMsg2
 	if ( gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_LOSS | (gdata(GDATA_FLAG_MAIN) >= 715 & gdata(GDATA_FLAG_MAIN) < 760 & gdata(GDATA_AREA) == AREA_CHAOS_CRADLE) ) {
 		gosub *dead_draw
-		s = lang("あなたは埋められた。さようなら…（キーを押すと終了します）", "You have been buried. Bye...(Hit any key to exit)")
+		s = lang3("あなたは埋められた。さようなら…（キーを押すと終了します）", "You have been buried. Bye...(Hit any key to exit)", "你被埋葬了。再见了…（按键结束）")
 		gosub *screen_drawMsg2
 		redraw 1
 		press
@@ -4332,23 +4336,23 @@
 	}
 	if ( gdata(GDATA_FLAG_GAME_MODE) != GAMEMODE_ABNORMAL ) {
 		if ( TweakData(TWEAK_CONVENIENCE_RELOAD_AFTER_DEATH_OPTION, TWEAK_CATEGORY_CONVENIENCE) == 1 ) {
-			promptAdd lang("前回のセーブをリロードする", "Reload last save"), "null", 3
+			promptAdd lang3("前回のセーブをリロードする", "Reload last save", "重新载入上次存档"), "null", 3
 		}
 	}
 	if ( cbit(CHARA_BIT_DEATH_CREST, CHARA_PLAYER) != TRUE ) {
-		promptAdd lang("這い上がる(名声を少し失うが復帰)", "Crawl up"), "null", 2
+		promptAdd lang3("這い上がる(名声を少し失うが復帰)", "Crawl up", "爬出来（损失少许名声但复活）"), "null", 2
 	}
 	if ( cbit(CHARA_BIT_DEATH_CREST, CHARA_PLAYER) == TRUE ) {
-		promptAdd lang("地獄から這い上がる(能力消費して復活)", "Crawl up from hell"), "null", 2
+		promptAdd lang3("地獄から這い上がる(能力消費して復活)", "Crawl up from hell", "从地狱爬出来（消耗能力复活）"), "null", 2
 	}
 	if ( gdata(GDATA_FLAG_GAME_MODE) != GAMEMODE_ABNORMAL ) {
-		promptAdd lang("埋まる(保存したところから)", "Lie on your back"), "null", 1
+		promptAdd lang3("埋まる(保存したところから)", "Lie on your back", "被埋（从存档处开始）"), "null", 1
 	}
 	val = promptx, 100, 400, 1
 	gosub *prompt_key
 	if ( rtval == 1 ) {
 		gosub *dead_draw
-		s = lang("あなたは埋められた。さようなら…（キーを押すと終了します）", "You have been buried. Bye...(Hit any key to exit)")
+		s = lang3("あなたは埋められた。さようなら…（キーを押すと終了します）", "You have been buried. Bye...(Hit any key to exit)", "你被埋葬了。再见了…（按键结束）")
 		gosub *screen_drawMsg2
 		redraw 1
 		press
@@ -4380,7 +4384,7 @@
 		}
 		goto *pc_dead_loop
 	}
-	s = "dead" + lang(cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + "は" + mdatan(MDATAN_NAME) + "で" + ndeathcause + lastword, cdatan(CDATAN_AKA, CHARA_PLAYER) + " " + cdatan(CDATAN_NAME, CHARA_PLAYER) + " " + ndeathcause + " in " + mdatan(MDATAN_NAME) + " " + lastword)
+	s = "dead" + lang(cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + localText("は", "是") + mdatan(MDATAN_NAME) + localText("で", "用{xxx}") + ndeathcause + lastword, cdatan(CDATAN_AKA, CHARA_PLAYER) + " " + cdatan(CDATAN_NAME, CHARA_PLAYER) + " " + ndeathcause + " in " + mdatan(MDATAN_NAME) + " " + lastword)
 	if ( gdata(GDATA_WIZARD) == FALSE ) {
 		net_send s
 	}
@@ -4491,7 +4495,7 @@
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_PARTY ) {
 			calcpartyscore
 			calcpartyscore2
-			txt lang("最終得点は" + qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) + "ポイントだった！", "Your final score is " + qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) + " points!")
+			txt lang(localText("最終得点は", "最终得分是") + qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) + localText("ポイントだった！", "分！"), "Your final score is " + qdata(QDATA_PARAM2, gdata(GDATA_QUEST_REF)) + " points!")
 
 			/********** ANNA CUSTOM - BEGINNING **********/ // Gather Items At End Of Party Time.
 
@@ -4507,12 +4511,12 @@
 				gdata(GDATA_QUEST_STATUS) = QUEST_STATE_SUCCESS
 				qdata(QDATA_STATUS, gdata(GDATA_QUEST_REF)) = QUEST_STATE_SUCCESS
 				txtef COLOR_GREEN
-				txt lang("パーティーは大盛況だった！", "People had a hell of a good time!")
+				txt lang3("パーティーは大盛況だった！", "People had a hell of a good time!", "派对非常热闹！")
 				msg_halt
 			}
 			else {
 				txtef COLOR_PURPLE
-				txt lang("パーティーはぐだぐだになった…", "The party turned out to be a big flop...")
+				txt lang3("パーティーはぐだぐだになった…", "The party turned out to be a big flop...", "派对变得一团糟…")
 			}
 		}
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_HARVEST ) {
@@ -4520,12 +4524,12 @@
 				gdata(GDATA_QUEST_STATUS) = QUEST_STATE_SUCCESS
 				qdata(QDATA_STATUS, gdata(GDATA_QUEST_REF)) = QUEST_STATE_SUCCESS
 				txtef COLOR_GREEN
-				txt lang("無事に納入を終えた！", "You complete the task!")
+				txt lang3("無事に納入を終えた！", "You complete the task!", "顺利完成了缴纳！")
 				msg_halt
 			}
 			else {
 				txtef COLOR_PURPLE
-				txt lang("納入は間に合わなかった…", "You fail to fulfill your task...")
+				txt lang3("納入は間に合わなかった…", "You fail to fulfill your task...", "缴纳没赶上…")
 			}
 		}
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_MINEFIELD ) {
@@ -4533,17 +4537,17 @@
 				gdata(GDATA_QUEST_STATUS) = QUEST_STATE_SUCCESS
 				qdata(QDATA_STATUS, gdata(GDATA_QUEST_REF)) = QUEST_STATE_SUCCESS
 				txtef COLOR_GREEN
-				txt lang("無事に撤去を終えた！", "You complete the task!")
+				txt lang3("無事に撤去を終えた！", "You complete the task!", "顺利完成了撤除！")
 				msg_halt
 			}
 			else {
 				txtef COLOR_PURPLE
-				txt lang("撤去は間に合わなかった…", "You fail to fulfill your task...")
+				txt lang3("撤去は間に合わなかった…", "You fail to fulfill your task...", "撤除没赶上…")
 			}
 		}
 		if ( gdata(GDATA_QUEST) == QUEST_TYPE_CONQUER ) {
 			txtef COLOR_PURPLE
-			txt lang("討伐に失敗した…", "You failed to slay the target...")
+			txt lang3("討伐に失敗した…", "You failed to slay the target...", "讨伐失败了…")
 		}
 		qexit = 0
 		levelexitby = MAP_EXIT_NORMAL
@@ -4587,13 +4591,13 @@
 		novoidlv = 1
 		characreate -1, CREATURE_ID_LITTLE_SISTER, evdata1(evnum - (evnum != 0) * 1), evdata2(evnum - (evnum != 0) * 1)
 		txtef COLOR_BLUE
-		txt lang("ビッグダディの肩から、リトルシスターが滑り落ちた。「Mr Bubbles！！」", "The Little Sister slips from the Big Daddy's shoulder. \"Mr. Bubbles!\"")
+		txt lang3("ビッグダディの肩から、リトルシスターが滑り落ちた。「Mr Bubbles！！」", "The Little Sister slips from the Big Daddy's shoulder. \"Mr. Bubbles!\"", "小妹妹从大老爹肩上滑落。「泡泡先生！！」")
 		goto *event_SWEND1
 	}
 	if ( _switch_val == EVENT_GOD_INSIDE_LULWY | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("愚かね…死ぬ準備をしなさい！！！", "Fool... Prepare to die!!!")
+		txt lang3("愚かね…死ぬ準備をしなさい！！！", "Fool... Prepare to die!!!", "愚蠢…准备受死吧！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4623,7 +4627,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_EHEKATL | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("…ぅっぅぅ…っぅぅっぅううううみみゃぁ！！！", "memememw...MEMEMEM...MEWWWWWW!")
+		txt lang3("…ぅっぅぅ…っぅぅっぅううううみみゃぁ！！！", "memememw...MEMEMEM...MEWWWWWW!", "…呜呜呜…呜呜呜呜呜呜喵！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4635,7 +4639,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_OPATOS | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("…ッハハハ…フハハハッツッハハハハー！！！", "...Muwahahaha...wahahahaha!")
+		txt lang3("…ッハハハ…フハハハッツッハハハハー！！！", "...Muwahahaha...wahahahaha!", "…哈哈哈…哈哈哈哈哈哈哈哈哈！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4647,7 +4651,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_KUMIROMI | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("許さない…絶対に…！！！", "I absolutely... can't forgive...!!!")
+		txt lang3("許さない…絶対に…！！！", "I absolutely... can't forgive...!!!", "不可原谅…绝对…！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4659,7 +4663,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_MANI | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("さぁ、終幕といこうか！！！", "Come, let us bring this farce to a close!!!")
+		txt lang3("さぁ、終幕といこうか！！！", "Come, let us bring this farce to a close!!!", "来吧，落幕之时到了！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4671,7 +4675,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_JURE | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("バ、バカは死ななきゃ治らないんだから！！！", "I-if you won't die, then my only choice is to heal your foolishness!!!")
+		txt lang3("バ、バカは死ななきゃ治らないんだから！！！", "I-if you won't die, then my only choice is to heal your foolishness!!!", "笨、笨蛋不死是治不好的！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4683,7 +4687,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_ITZPALT | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("渦巻け炎よ！取巻け冷気よ！そして瞬け電光よ！今こそ、あるべき姿へと還るのだ！", "Roaring flames! Biting cold! Savage lightning! Return this fool to the dust from whence " + he(cc) + " came!")
+		txt lang(localText("渦巻け炎よ！取巻け冷気よ！そして瞬け電光よ！今こそ、あるべき姿へと還るのだ！", "卷起吧火焰！环绕吧冷气！然后闪耀吧电光！现在，回归应有的姿态吧！"), "Roaring flames! Biting cold! Savage lightning! Return this fool to the dust from whence " + he(cc) + " came!")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4695,7 +4699,7 @@
 	if ( _switch_val == EVENT_GOD_INSIDE_YACATECT | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_YELLOW
-		txt lang("許さへん…今のは高くつくで！！！", "Unacceptable... Now you shall pay!")
+		txt lang3("許さへん…今のは高くつくで！！！", "Unacceptable... Now you shall pay!", "不可原谅…这次代价很高啊！！！")
 		msg_halt
 		animeid = ANIMATION_RAGNA
 		gosub *anime
@@ -4707,7 +4711,7 @@
 	if ( _switch_val == EVENT_MATICK_SPAWN | _switch_sw ) {
 		_switch_sw = 0
 		txtef COLOR_RED
-		txt lang("鹿の毛皮から何かが這い出してきた！", "Something crawled out of the deer's fur!")
+		txt lang3("鹿の毛皮から何かが這い出してきた！", "Something crawled out of the deer's fur!", "有什么东西从鹿皮里爬出来了！")
 		madani = rnd(3) + 1
 		repeat madani
 			flt
@@ -4721,9 +4725,9 @@
 		_switch_sw = 0
 		if ( gdata(GDATA_FLAG_MAIN) >= 325 ) {
 			txtef COLOR_YELLOW
-			txt lang("あなたが肉塊に向けてエーテルブラスターを放つと、肉塊の再生が止まり崩壊を始めた。", "You fire the ether blaster into the mass of flesh. Its regeneration stops and it begins to collapse.")
+			txt lang3("あなたが肉塊に向けてエーテルブラスターを放つと、肉塊の再生が止まり崩壊を始めた。", "You fire the ether blaster into the mass of flesh. Its regeneration stops and it begins to collapse.", "当你向肉块发射以太爆破时，肉块的再生停止了，开始崩坏。")
 			txtef COLOR_RED
-			txt lang("崩壊していく肉塊の中から何かが飛び出してきた！", "Something suddenly emerges from the mass of flesh as it collapses!")
+			txt lang3("崩壊していく肉塊の中から何かが飛び出してきた！", "Something suddenly emerges from the mass of flesh as it collapses!", "有什么东西从崩坏的肉块中飞出来了！")
 			msg_halt
 			flt
 			characreate -1, CREATURE_ID_MESHERA_ALPHA_THE_DEFORMED_ANGEL, evdata1(evnum - (evnum != 0) * 1), evdata2(evnum - (evnum != 0) * 1)
@@ -4743,14 +4747,14 @@
 				if ( cdata(CDATA_ID, tc) == CREATURE_ID_INFECTED_YERLES_SOLDIER ) {
 					if ( tc != CHARA_PLAYER ) {
 						cdata(CDATA_RELATION, tc) = 10
-						txt lang(name(tc) + "は束の間の自我を取り戻した！", name(tc) + " momentarily regained consciousness!")
+						txt lang(name(tc) + localText("は束の間の自我を取り戻した！", "短暂恢复自我！"), name(tc) + " momentarily regained consciousness!")
 					}
 				}
 			loop
 		}
 		if ( gdata(GDATA_FLAG_MAIN) < 325 ) {
 			txtef COLOR_RED
-			txt lang("倒したはずの怪物がみるみる再生していく！これではキリがない！一時撤退し、対策を練った方がいいだろう。", "The enemy you thought you had struck down revives instantly before your eyes! There's no way to defeat it! You should withdraw for now and develop countermeasures to its regeneration.")
+			txt lang3("倒したはずの怪物がみるみる再生していく！これではキリがない！一時撤退し、対策を練った方がいいだろう。", "The enemy you thought you had struck down revives instantly before your eyes! There's no way to defeat it! You should withdraw for now and develop countermeasures to its regeneration.", "本以为打倒的怪物迅速再生！这样没完没了！最好暂时撤退，想好对策。")
 			msg_halt
 			flt
 			characreate -1, CREATURE_ID_MESHERA_PLANT, evdata1(evnum - (evnum != 0) * 1), evdata2(evnum - (evnum != 0) * 1)
@@ -4833,12 +4837,12 @@
 			ci = stat
 			if ( inv(INV_ITEM_NUM, ci) >= 1 ) {
 				inv(INV_ITEM_NUM, ci) = 0
-				txt lang("突然、手持ちの栗をひったくられた！", "Suddenly, someone snatched your chestnuts from your bag!")
+				txt lang3("突然、手持ちの栗をひったくられた！", "Suddenly, someone snatched your chestnuts from your bag!", "突然，手中的栗子被抢走了！")
 			}
 		}
 		txtef COLOR_RED
 		txtmore
-		txt lang("「栗を粗末にしたのは…お前だなああっ！！」", "Chestnut giant yells, " + cnvtalk("It was you who wasted my chestnut, wasn't it!"))
+		txt lang(localText("「栗を粗末にしたのは…お前だなああっ！！」", "「糟蹋栗子的是…你这家伙啊啊！！」"), "Chestnut giant yells, " + cnvtalk("It was you who wasted my chestnut, wasn't it!"))
 		goto *event_SWEND1
 	}
 	if ( _switch_val == EVENT_H_SISTER | _switch_sw ) {
@@ -4992,7 +4996,7 @@
 			}
 			snd SOUNDLIST_TELEPORT1
 			txtef COLOR_YELLOW
-			txt lang("「どうやら間に合ったようだな！」", cnvtalk("Apparently that went well!"))
+			txt lang(localText("「どうやら間に合ったようだな！」", "“看来赶上了！”"), cnvtalk("Apparently that went well!"))
 			msg_halt
 			tc = findchara(CREATURE_ID_THE_CHAOS_CHILD)
 			if ( tc != CHARA_PLAYER ) {
@@ -5025,7 +5029,7 @@
 				await 50
 			loop
 			txtef COLOR_YELLOW
-			txt lang("「ここが神の間か！？」", cnvtalk("Is this the Eternal Seal!?"))
+			txt lang(localText("「ここが神の間か！？」", "“这里就是神之领域吗！？”"), cnvtalk("Is this the Eternal Seal!?"))
 			msg_halt
 			tc = findchara(CREATURE_ID_THE_CHAOS_CHILD)
 			if ( tc != CHARA_PLAYER ) {
@@ -5051,10 +5055,10 @@
 		gdata(STARTING_GDATA_FLAG + 360) = 100
 		if ( gdata(GDATA_FLAG_MAIN) == 715 ) {
 			txtef COLOR_YELLOW
-			txt lang("来光の牙がアストラル光を放ち始めた…。", "The Origin of Light began to release astral light...")
+			txt lang3("来光の牙がアストラル光を放ち始めた…。", "The Origin of Light began to release astral light...", "来光之牙开始放出星界之光了…。")
 			msg_halt
 			txtef COLOR_YELLOW
-			txt lang("放たれた光が神の間を包み込む！", "The light emitted enveloped the Eternal Seal!!")
+			txt lang3("放たれた光が神の間を包み込む！", "The light emitted enveloped the Eternal Seal!!", "放出的光包围了神之间！")
 			animeid = ANIMATION_GAMEWIN3
 			gosub *anime
 			gosub *game_win3
@@ -5072,7 +5076,7 @@
 			kaiwaev = 1
 			gosub *chat
 			txtef COLOR_RED
-			txt lang("何かがエンテュメイシスの腹から飛び出してきた！獣の咆哮が辺りに響く…。", "Something splits <Enthumesis> body and breaks out!")
+			txt lang3("何かがエンテュメイシスの腹から飛び出してきた！獣の咆哮が辺りに響く…。", "Something splits <Enthumesis> body and breaks out!", "有什么东西从恩特迈希斯的腹中飞出来了！野兽的咆哮响彻四周…。")
 			snd SOUNDLIST_BEAST02
 			snd SOUNDLIST_BEAST02
 			snd SOUNDLIST_BEAST02
@@ -5152,7 +5156,7 @@
 		if ( gdata(GDATA_LEVEL) == 20 ) {
 			snd SOUNDLIST_BASH1
 			txtef COLOR_YELLOW
-			txt lang("「レシマスの真実の書に近づく者は殺す」", cnvtalk("You can not reach the bottom of Lesimas."))
+			txt lang(localText("「レシマスの真実の書に近づく者は殺す」", "“接近雷希玛斯真实之书者，杀无赦”"), cnvtalk("You can not reach the bottom of Lesimas."))
 			repeat 3
 				flt
 				characreate -1, CREATURE_ID_ZANAN_ASSASSIN, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
@@ -5165,7 +5169,7 @@
 		if ( gdata(GDATA_LEVEL) == 25 ) {
 			snd SOUNDLIST_BASH1
 			txtef COLOR_YELLOW
-			txt lang("「《常闇の眼》を狙う冒険者だな？死んでもらおうか！」", cnvtalk("An adventurer seeking the <Origin of Vice>? You seek your own death?!"))
+			txt lang(localText("「《常闇の眼》を狙う冒険者だな？死んでもらおうか！」", "“你就是觊觎《常暗之眼》的冒险者吧？受死吧！”"), cnvtalk("An adventurer seeking the <Origin of Vice>? You seek your own death?!"))
 			repeat 6
 				flt
 				characreate -1, CREATURE_ID_ZANAN_ASSASSIN, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
@@ -5196,7 +5200,7 @@
 		if ( gdata(GDATA_LEVEL) == 34 ) {
 			snd SOUNDLIST_CURSE2
 			txtef COLOR_PURPLE
-			txt lang("足を踏み入れた瞬間、周囲の屍が一斉に起き上がった！", "The moment you set foot on this floor, a dozen corpses rise up and attack!")
+			txt lang3("足を踏み入れた瞬間、周囲の屍が一斉に起き上がった！", "The moment you set foot on this floor, a dozen corpses rise up and attack!", "踏入的瞬间，周围的尸体一齐站起来了！")
 			repeat 12
 				flt
 				characreate -1, CREATURE_ID_SKELETON_MAGICIAN, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
@@ -5322,7 +5326,7 @@
 		flt
 		itemcreate -1, ITEM_ID_PRESENT, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER), 0
 		inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_BLESSED
-		txt lang("へぇ、今日誕生日なんだ？おめでとう！", "Happy birthday!")
+		txt lang3("へぇ、今日誕生日なんだ？おめでとう！", "Happy birthday!", "哦，今天是生日？恭喜！")
 		txtmore
 		await 2000
 		txtsetbirth 2
@@ -5364,7 +5368,7 @@
 		characreate -1, CREATURE_ID_MARKA_THE_SILVER_BEAR, cdata(CDATA_X, CHARA_PLAYER), cdata(CDATA_Y, CHARA_PLAYER)
 		snd SOUNDLIST_BASH1
 		snd SOUNDLIST_BASH1
-		txt lang("階段を下りた瞬間、あなたは銀髪の冒険者とぶつかった。", "So you are also of the same genus as the others...")
+		txt lang3("階段を下りた瞬間、あなたは銀髪の冒険者とぶつかった。", "So you are also of the same genus as the others...", "下楼梯的瞬间，你撞上了一位银发的冒险者。")
 		tc = findchara(CREATURE_ID_MARKA_THE_SILVER_BEAR)
 		kaiwaev = 1
 		gosub *chat
@@ -5467,7 +5471,7 @@
 				}
 			}
 		loop
-		txt lang("あなた達は目的地まで辿り着いた…。", "You arrive at your destination...")
+		txt lang3("あなた達は目的地まで辿り着いた…。", "You arrive at your destination...", "你们到达了目的地…。")
 		if ( gdata(GDATA_AREA) == AREA_NT_SOUTH_BORDER ) {
 			if ( gdata(GDATA_FLAG_SUB_REGULUS_ZANAN) < 5 ) {
 				tc = findchara(CREATURE_ID_REGULUS_THE_ALTERED)
@@ -5655,18 +5659,18 @@
 	if ( _switch_val == EVENT_SECRET_CHAR | _switch_sw ) {
 		_switch_sw = 0
 		gosub *screen_draw
-		s = lang("隠れていたもの", "Reunion with your pet")
+		s = lang3("隠れていたもの", "Reunion with your pet", "隐藏之物")
 		file = "bg_re13"
-		buff = lang("あなたは背後の気配に気付いて、ふと歩みを止めた。振り向いた先にいたのは…", "As you approach the mining town, you notice a familiar call and stop walking. Your old pet who got separated from you during the shipwreck is now running towards you joyfully! Your pet is...")
+		buff = lang3("あなたは背後の気配に気付いて、ふと歩みを止めた。振り向いた先にいたのは…", "As you approach the mining town, you notice a familiar call and stop walking. Your old pet who got separated from you during the shipwreck is now running towards you joyfully! Your pet is...", "你察觉到背后的气息，停下了脚步。回头看到的是…")
 		listmax = 0
-		chatList 1, lang("妹だ！", "a sister!")
-		chatList 2, lang("お嬢様だ！", "a young lady!")
-		chatList 3, lang("姉だ！", "an older sister!")
-		chatList 4, lang("少女だ！", "a little girl!")
-		chatList 5, lang("少年だ！", "a little boy!")
-		chatList 6, lang("弟だ！", "a brother!")
-		chatList 7, lang("執事だ！", "a butler!")
-		chatList 8, lang("兄だ！", "an older brother!")
+		chatList 1, lang3("妹だ！", "a sister!", "妹妹！")
+		chatList 2, lang3("お嬢様だ！", "a young lady!", "大小姐！")
+		chatList 3, lang3("姉だ！", "an older sister!", "姐姐！")
+		chatList 4, lang3("少女だ！", "a little girl!", "少女！")
+		chatList 5, lang3("少年だ！", "a little boy!", "少年！")
+		chatList 6, lang3("弟だ！", "a brother!", "弟弟！")
+		chatList 7, lang3("執事だ！", "a butler!", "管家！")
+		chatList 8, lang3("兄だ！", "an older brother!", "哥哥！")
 		gosub *re_select
 		p = 3
 		if ( rtval == 1 ) {
@@ -5708,14 +5712,14 @@
 		flt
 		itemcreate -1, ITEM_ID_SUMMONING_CRYSTAL, 51, 1, 0
 		/********** JAMES CUSTOM - CNPC SUMMON - ENDING **********/
-		s = lang("ペットとの再会", "Reunion with your pet")
+		s = lang3("ペットとの再会", "Reunion with your pet", "与宠物的重逢")
 		file = "bg_re13"
-		buff = lang("あなたは懐かしい鳴き声に気付いて、ふと歩みを止めた。なんと、船が難破した時に居なくなったあなたのペットが、嬉しそうに走ってくる！あなたのペットは…", "As you approach the mining town, you notice a familiar call and stop walking. Your old pet who got separated from you during the shipwreck is now running towards you joyfully! Your pet is...")
+		buff = lang3("あなたは懐かしい鳴き声に気付いて、ふと歩みを止めた。なんと、船が難破した時に居なくなったあなたのペットが、嬉しそうに走ってくる！あなたのペットは…", "As you approach the mining town, you notice a familiar call and stop walking. Your old pet who got separated from you during the shipwreck is now running towards you joyfully! Your pet is...", "你听见熟悉的叫声，不由得停下脚步。原来是在船只遇难时失踪的宠物，正高兴地朝你跑来！你的宠物是……")
 		listmax = 0
-		chatList 1, lang("犬だ！", "a dog!")
-		chatList 2, lang("猫だ！", "a cat!")
-		chatList 3, lang("クマだ！", "a bear!")
-		chatList 4, lang("少女だ！", "a little girl!")
+		chatList 1, lang3("犬だ！", "a dog!", "狗！")
+		chatList 2, lang3("猫だ！", "a cat!", "猫！")
+		chatList 3, lang3("クマだ！", "a bear!", "熊！")
+		chatList 4, lang3("少女だ！", "a little girl!", "少女！")
 		gosub *re_select
 		p = 3
 		if ( rtval == 1 ) {
@@ -5751,10 +5755,10 @@
 	if ( _switch_val == EVENT_JOIN_GODA | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒したオークが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒したオークが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的兽人站了起来，似乎想成为同伴，正看着你。要让它成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたはオークにトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたはオークにトドメを刺した。", "You stabbed the monster in the coffin.", "你给了兽人致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5768,10 +5772,10 @@
 	if ( _switch_val == EVENT_JOIN_MAD_SCIENTIST | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒した科学者が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒した科学者が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的科学家站了起来，似乎想成为同伴，正看着你。要让他成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたは科学者にトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたは科学者にトドメを刺した。", "You stabbed the monster in the coffin.", "你给了科学家致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5785,10 +5789,10 @@
 	if ( _switch_val == EVENT_JOIN_ISCA | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒した堕天使が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒した堕天使が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的堕天使站了起来，似乎想成为同伴，正看着你。要让她成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたは堕天使にトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたは堕天使にトドメを刺した。", "You stabbed the monster in the coffin.", "你给了堕天使致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5802,10 +5806,10 @@
 	if ( _switch_val == EVENT_JOIN_DUNGEON_CLEANER | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒したダンジョンクリーナーが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒したダンジョンクリーナーが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的地牢清洁工站了起来，似乎想成为同伴，正看着你。要让他成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたはダンジョンクリーナーにトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたはダンジョンクリーナーにトドメを刺した。", "You stabbed the monster in the coffin.", "你给了地牢清洁工致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5819,10 +5823,10 @@
 	if ( _switch_val == EVENT_JOIN_LITYOU | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒した白虎が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒した白虎が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的白虎站了起来，似乎想成为同伴，正看着你。要让它成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたは白虎にトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたは白虎にトドメを刺した。", "You stabbed the monster in the coffin.", "你给了白虎致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5836,10 +5840,10 @@
 	if ( _switch_val == EVENT_JOIN_MUDER_KNIGHT | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒した騎士が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒した騎士が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的骑士站了起来，似乎想成为同伴，正看着你。要让他成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたは騎士にトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたは騎士にトドメを刺した。", "You stabbed the monster in the coffin.", "你给了骑士致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5853,10 +5857,10 @@
 	if ( _switch_val == EVENT_JOIN_SUNRISE | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒した龍が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒した龍が起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的龙站了起来，似乎想成为同伴，正看着你。要让它成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたは龍にトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたは龍にトドメを刺した。", "You stabbed the monster in the coffin.", "你给了龙致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5870,10 +5874,10 @@
 	if ( _switch_val == EVENT_JOIN_WING_SNAIL | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒したかたつむりが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒したかたつむりが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的蜗牛站了起来，似乎想成为同伴，正看着你。要让它成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたはかたつむりにトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたはかたつむりにトドメを刺した。", "You stabbed the monster in the coffin.", "你给了蜗牛致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
@@ -5887,14 +5891,14 @@
 	if ( _switch_val == EVENT_JOIN_PASCAL | _switch_sw ) {
 		_switch_sw = 0
 		rc = tc
-		txt lang("倒したイヌが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?")
+		txt lang3("倒したイヌが起き上がり仲間になりたそうにこちらを見ている。仲間にしますか？", "This monster seems to want to be friends. Do you want to befriend them?", "被打倒的狗站了起来，似乎想成为同伴，正看着你。要让它成为同伴吗？")
 		promptYesNo
 		if ( rtval != 0 ) {
-			txt lang("あなたはイヌにトドメを刺した。", "You stabbed the monster in the coffin.")
+			txt lang3("あなたはイヌにトドメを刺した。", "You stabbed the monster in the coffin.", "你给了狗致命一击。")
 			goto *event_SWEND1
 		}
 		if ( rtval == 0 ) {
-			txt lang("こんごともよろしく…。", "Thanks in advance.")
+			txt lang3("こんごともよろしく…。", "Thanks in advance.", "今后也请多关照…。")
 			flt
 			novoidlv = 1
 			characreate -1, CREATURE_ID_PASCAL, evdata1(evnum - (evnum != 0) * 1), evdata2(evnum - (evnum != 0) * 1)
@@ -5905,16 +5909,16 @@
 	if ( _switch_val == EVENT_MARRY | _switch_sw ) {
 		_switch_sw = 0
 		if ( gdata(GDATA_WIZARD) == FALSE ) {
-			s = lang(cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + "は" + name(marry) + "に永遠の愛を誓った。", cdatan(CDATAN_AKA, CHARA_PLAYER) + " " + cdatan(CDATAN_NAME, CHARA_PLAYER) + " pledged " + his3(CHARA_PLAYER) + " eternal love to " + name(marry) + ".")
+			s = lang(cdatan(CDATAN_AKA, CHARA_PLAYER) + cdatan(CDATAN_NAME, CHARA_PLAYER) + localText("は", "是") + name(marry) + localText("に永遠の愛を誓った。", "向{xxx}发誓永恒的爱。"), cdatan(CDATAN_AKA, CHARA_PLAYER) + " " + cdatan(CDATAN_NAME, CHARA_PLAYER) + " pledged " + his3(CHARA_PLAYER) + " eternal love to " + name(marry) + ".")
 			net_send "marr" + s
 		}
 		music = MUSICLIST_MCWEDDING
 		gosub *music_play
-		s = lang("結婚", "Marriage")
+		s = lang3("結婚", "Marriage", "结婚")
 		file = "bg_re14"
-		buff = lang("長い交際の末、遂にあなたと" + name(marry) + "は固い絆で結ばれた。婚儀の後、あなたの元に幾つか祝儀品が届けられた。", "At last, you and " + name(marry) + " are united in marriage! After the wedding ceremony, you receive some gifts.")
+		buff = lang(localText("長い交際の末、遂にあなたと", "长期交往后，终于与你") + name(marry) + localText("は固い絆で結ばれた。婚儀の後、あなたの元に幾つか祝儀品が届けられた。", "结下了牢固的羁绊。婚礼后，你收到了几件贺礼。"), "At last, you and " + name(marry) + " are united in marriage! After the wedding ceremony, you receive some gifts.")
 		listmax = 0
-		chatList 1, lang("生涯をあなたに捧げる", "Without you, life has no meaning.")
+		chatList 1, lang3("生涯をあなたに捧げる", "Without you, life has no meaning.", "将一生奉献给你")
 		gosub *re_select
 		repeat 3
 			flt calcobjlv(cdata(CDATA_LEVEL, marry) + 5), calcfixlv(FIX_QUALITY_GREAT)
@@ -6006,7 +6010,7 @@
 			haretu = 0
 			snd SOUNDLIST_STAB
 			chatc@DP = tc
-			txt lang("「～～～～～～～～～っ！！！！！？？」", cnvtalk("!!!???")), lang("「耳が、耳がぁ～！！」", cnvtalk("Eeeeeeeeeek!"))
+			txt lang(localText("「～～～～～～～～～っ！！！！！？？」", "“～～～～～～～～～！！！！！？？”"), cnvtalk("!!!???")), lang(localText("「耳が、耳がぁ～！！」", "“耳朵，耳朵啊～！！”"), cnvtalk("Eeeeeeeeeek!"))
 			modimp tc, -20
 			dmghp tc, rnd(sdata(SKILL_ATTR_STR, CHARA_PLAYER) * sqrt(sdata(SKILL_ATTR_STR, CHARA_PLAYER)) + sdata(SKILL_ATTR_STR, CHARA_PLAYER)), tc, SKILL_RES_SOUND, 1000
 			goto *event_SWEND1
@@ -6017,47 +6021,47 @@
 			haretu = 0
 			snd SOUNDLIST_BALL1
 			chatc@DP = tc
-			txt lang("「ひぎぃ！？」", cnvtalk("What are you doing!?")), lang("「もうイヤー！」", cnvtalk("No...No...!"))
+			txt lang(localText("「ひぎぃ！？」", "“咿呀！？”"), cnvtalk("What are you doing!?")), lang(localText("「もうイヤー！」", "“受不了了！”"), cnvtalk("No...No...!"))
 			modimp tc, -10
 			dmgcon tc, CONDITION_BLEED, 100
 			goto *event_SWEND1
 		}
 		if ( mimikaki < 3 ) {
-			s = lang("耳掃除", "Mimikaki")
+			s = lang3("耳掃除", "Mimikaki", "掏耳朵")
 			file = "bg40"
-			buff = lang("耳の中は見えづらい…。", "It's hard to see inside " + his(tc) + " ear...")
+			buff = lang(localText("耳の中は見えづらい…。", "耳朵里面看不清…。"), "It's hard to see inside " + his(tc) + " ear...")
 			listmax = 0
 			if ( rnd(sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + sdata(SKILL_ATTR_PER, CHARA_PLAYER) + sdata(SKILL_ATTR_CON, tc) + sdata(SKILL_ATTR_WIL, tc)) > rnd(sorg(SKILL_ATTR_SPD, tc) + 10) ) {
 				if ( mimikaki == 0 ) {
-					chatList 1, lang("慎重に入れる", "Put in carefully")
+					chatList 1, lang3("慎重に入れる", "Put in carefully", "小心地插入")
 				}
 				if ( mimikaki == 1 ) {
-					chatList 2, lang("奥まで入れる", "Put in all the way")
+					chatList 2, lang3("奥まで入れる", "Put in all the way", "插到深处")
 				}
 				if ( mimikaki == 2 ) {
-					chatList 3, lang("丹念に掻き出す", "Carefully scrape")
+					chatList 3, lang3("丹念に掻き出す", "Carefully scrape", "仔细地掏挖")
 				}
 			}
 			if ( rnd(sdata(SKILL_ATTR_WIL, CHARA_PLAYER) + 10) > rnd(sdata(SKILL_ATTR_WIL, tc) + 10) ) {
-				chatList 4, lang("サイズの調整", "Size adjustment")
+				chatList 4, lang3("サイズの調整", "Size adjustment", "调整尺寸")
 			}
 			if ( haretu == 0 ) {
-				chatList 8, lang("サイズ膨張", "Size expansion")
+				chatList 8, lang3("サイズ膨張", "Size expansion", "尺寸膨胀")
 			}
 			if ( haretu == 1 ) {
-				chatList 9, lang("サイズ大膨張", "Size expansion (large)")
+				chatList 9, lang3("サイズ大膨張", "Size expansion (large)", "尺寸大膨胀")
 			}
 			if ( haretu == 2 ) {
-				chatList 10, lang("耳穴破裂", "Rupture ear canal")
+				chatList 10, lang3("耳穴破裂", "Rupture ear canal", "耳孔破裂")
 			}
 			if ( komaku == 0 ) {
-				chatList 5, lang("突き入れる", "Shove in")
+				chatList 5, lang3("突き入れる", "Shove in", "猛插进去")
 			}
 			if ( komaku == 1 ) {
-				chatList 6, lang("奥まで突き刺す", "Thrust in deeply")
+				chatList 6, lang3("奥まで突き刺す", "Thrust in deeply", "深深刺入")
 			}
 			if ( komaku == 2 ) {
-				chatList 7, lang("鼓膜をぶち破る", "Break through the eardrum")
+				chatList 7, lang3("鼓膜をぶち破る", "Break through the eardrum", "捅破鼓膜")
 			}
 			gosub *re_select
 			p = rtval
@@ -6066,11 +6070,11 @@
 				snd SOUNDLIST_SNOW
 				if ( mimikaki == 1 ) {
 					chatc@DP = tc
-					txt lang("「なんだか変な感じ" + _da(3) + "」", cnvtalk("It is somehow strange feeling.")), lang("「少しこわい" + _na(3) + "」", cnvtalk("A little scary.")), lang("「優しくして" + _kure(3) + "…」", cnvtalk("Please be gentle..."))
+					txt lang(localText("「なんだか変な感じ", "“感觉怪怪的") + _da(3) + "」", cnvtalk("It is somehow strange feeling.")), lang(localText("「少しこわい", "“有点害怕") + _na(3) + "」", cnvtalk("A little scary.")), lang(localText("「優しくして", "“温柔一点") + _kure(3) + "…」", cnvtalk("Please be gentle..."))
 				}
 				if ( mimikaki == 2 ) {
 					chatc@DP = tc
-					txt lang("「くっ…♪」", cnvtalk("Oh…")), lang("「気持ちいい" + _na(3) + "♪」", cnvtalk("It feels good...!")), lang("「くすぐったい" + _yo(3) + "♪」", cnvtalk("That tickles!"))
+					txt lang(localText("「くっ…♪」", "“唔…♪”"), cnvtalk("Oh…")), lang(localText("「気持ちいい", "“好舒服") + _na(3) + "♪」", cnvtalk("It feels good...!")), lang(localText("「くすぐったい", "“好痒") + _yo(3) + "♪」", cnvtalk("That tickles!"))
 				}
 			}
 			if ( p == 4 ) {
@@ -6082,7 +6086,7 @@
 				snd SOUNDLIST_CRACK
 				if ( komaku < 3 ) {
 					chatc@DP = tc
-					txt lang("「痛っ！」", cnvtalk("Ouch!")), lang("「鼓膜に当たった" + _yo(3) + "！？」", cnvtalk("You are hurting my eardrum!")), lang("「乱暴にしないで" + _kure(3) + "！」", cnvtalk("Don't be rough!"))
+					txt lang(localText("「痛っ！」", "“好痛！”"), cnvtalk("Ouch!")), lang(localText("「鼓膜に当たった", "“碰到鼓膜了") + _yo(3) + "！？」", cnvtalk("You are hurting my eardrum!")), lang(localText("「乱暴にしないで", "“别太粗暴") + _kure(3) + "！」", cnvtalk("Don't be rough!"))
 				}
 			}
 			if ( p == 8 | p == 9 | p == 10 ) {
@@ -6090,7 +6094,7 @@
 				snd SOUNDLIST_CRACK2
 				if ( haretu < 3 ) {
 					chatc@DP = tc
-					txt lang("「なんか膨らんできた" + _yo(3) + "！？」", cnvtalk("Something has swelled!?")), lang("「" + _ore(3) + "には大きすぎる" + _na(3) + "…」", cnvtalk("It's too big for me...")), lang("「ちょっと落ち着いて" + _kure(3) + "！」", cnvtalk("Calm down a little!"))
+					txt lang(localText("「なんか膨らんできた", "“好像胀起来了") + _yo(3) + "！？」", cnvtalk("Something has swelled!?")), lang("「" + _ore(3) + localText("には大きすぎる", "对来说太大了") + _na(3) + "…」", cnvtalk("It's too big for me...")), lang(localText("「ちょっと落ち着いて", "“冷静一点") + _kure(3) + "！」", cnvtalk("Calm down a little!"))
 				}
 			}
 			if ( mimikaki >= 3 ) {
@@ -6099,35 +6103,35 @@
 				snd SOUNDLIST_DING3
 				mimikaki = rnd(sqrt(sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + 1) + 10)
 				if ( mimikaki < 5 ) {
-					txt lang("粉末みみくそがとれた！", "Some powdered earwax has been removed!")
+					txt lang3("粉末みみくそがとれた！", "Some powdered earwax has been removed!", "取出了粉末状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 5000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 5000
 					skillexp SKILL_ATTR_CON, tc, 5000
 					skillexp SKILL_ATTR_WIL, tc, 5000
 				}
 				if ( mimikaki >= 5 & mimikaki < 15 ) {
-					txt lang("欠片みみくそがとれた！", "Some pieces of earwax have been removed!")
+					txt lang3("欠片みみくそがとれた！", "Some pieces of earwax have been removed!", "取出了碎片状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 6000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 6000
 					skillexp SKILL_ATTR_CON, tc, 6000
 					skillexp SKILL_ATTR_WIL, tc, 6000
 				}
 				if ( mimikaki >= 15 & mimikaki < 20 ) {
-					txt lang("膜状みみくそがとれた！", "Some membranous earwax has been removed!")
+					txt lang3("膜状みみくそがとれた！", "Some membranous earwax has been removed!", "取出了膜状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 7000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 7000
 					skillexp SKILL_ATTR_CON, tc, 7000
 					skillexp SKILL_ATTR_WIL, tc, 7000
 				}
 				if ( mimikaki >= 20 & mimikaki < 25 ) {
-					txt lang("塊みみくそがとれた！", "A clump of earwax has been removed!")
+					txt lang3("塊みみくそがとれた！", "A clump of earwax has been removed!", "取出了块状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 8000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 8000
 					skillexp SKILL_ATTR_CON, tc, 8000
 					skillexp SKILL_ATTR_WIL, tc, 8000
 				}
 				if ( mimikaki >= 25 ) {
-					txt lang("ひとつなぎのみみくそがとれた！", "A mass of collected earwax was removed!")
+					txt lang3("ひとつなぎのみみくそがとれた！", "A mass of collected earwax was removed!", "取出了串状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 9000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 9000
 					skillexp SKILL_ATTR_CON, tc, 9000
@@ -6138,41 +6142,41 @@
 			evadd EVENT_EAR_CLEANING
 		}
 		if ( mimikaki >= 3 & mimikaki < 10 ) {
-			s = lang("反対側の耳", "Opposite ear")
+			s = lang3("反対側の耳", "Opposite ear", "另一只耳朵")
 			file = "bg41"
-			buff = lang("構造が反転していてやりづらい…。", "It's difficult to do the same thing with everything reversed...")
+			buff = lang3("構造が反転していてやりづらい…。", "It's difficult to do the same thing with everything reversed...", "结构反过来了，很难操作…。")
 			listmax = 0
 			if ( rnd(sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + sdata(SKILL_ATTR_PER, CHARA_PLAYER) + sdata(SKILL_ATTR_CON, tc) + sdata(SKILL_ATTR_WIL, tc)) > rnd(sorg(SKILL_ATTR_SPD, tc) + 10) ) {
 				if ( mimikaki == 3 ) {
-					chatList 1, lang("慎重に入れる", "Put in carefully")
+					chatList 1, lang3("慎重に入れる", "Put in carefully", "小心地插入")
 				}
 				if ( mimikaki == 4 ) {
-					chatList 2, lang("奥まで入れる", "Put in all the way")
+					chatList 2, lang3("奥まで入れる", "Put in all the way", "插到深处")
 				}
 				if ( mimikaki == 5 ) {
-					chatList 3, lang("丹念に掻き出す", "Carefully scrape")
+					chatList 3, lang3("丹念に掻き出す", "Carefully scrape", "仔细地掏挖")
 				}
 			}
 			if ( rnd(sdata(SKILL_ATTR_WIL, CHARA_PLAYER) + 10) > rnd(sdata(SKILL_ATTR_WIL, tc) + 10) ) {
-				chatList 4, lang("サイズの調整", "Size adjustment")
+				chatList 4, lang3("サイズの調整", "Size adjustment", "调整尺寸")
 			}
 			if ( haretu == 0 ) {
-				chatList 8, lang("サイズ膨張", "Size expansion")
+				chatList 8, lang3("サイズ膨張", "Size expansion", "尺寸膨胀")
 			}
 			if ( haretu == 1 ) {
-				chatList 9, lang("サイズ大膨張", "Size large expansion")
+				chatList 9, lang3("サイズ大膨張", "Size large expansion", "尺寸大膨胀")
 			}
 			if ( haretu == 2 ) {
-				chatList 10, lang("耳穴破裂", "Rupture ear canal")
+				chatList 10, lang3("耳穴破裂", "Rupture ear canal", "耳孔破裂")
 			}
 			if ( komaku == 0 ) {
-				chatList 5, lang("突き入れる", "Shove in")
+				chatList 5, lang3("突き入れる", "Shove in", "猛插进去")
 			}
 			if ( komaku == 1 ) {
-				chatList 6, lang("奥まで突き刺す", "Thrust in deeply")
+				chatList 6, lang3("奥まで突き刺す", "Thrust in deeply", "深深刺入")
 			}
 			if ( komaku == 2 ) {
-				chatList 7, lang("鼓膜をぶち破る", "Break through the eardrum")
+				chatList 7, lang3("鼓膜をぶち破る", "Break through the eardrum", "捅破鼓膜")
 			}
 			gosub *re_select
 			p = rtval
@@ -6180,10 +6184,10 @@
 				mimikaki++
 				snd SOUNDLIST_SNOW
 				if ( mimikaki == 4 ) {
-					txt lang("「なんだか変な感じ" + _da(3) + "」", cnvtalk("It is somehow strange feeling.")), lang("「少しこわい" + _na(3) + "」", cnvtalk("A little scary.")), lang("「優しくして" + _kure(3) + "…」", cnvtalk("Please be gentle..."))
+					txt lang(localText("「なんだか変な感じ", "“感觉怪怪的") + _da(3) + "」", cnvtalk("It is somehow strange feeling.")), lang(localText("「少しこわい", "“有点害怕") + _na(3) + "」", cnvtalk("A little scary.")), lang(localText("「優しくして", "“温柔一点") + _kure(3) + "…」", cnvtalk("Please be gentle..."))
 				}
 				if ( mimikaki == 5 ) {
-					txt lang("「くっ…♪」", cnvtalk("Oh…")), lang("「気持ちいい" + _na(3) + "♪」", cnvtalk("It feels good...!")), lang("「くすぐったい" + _yo(3) + "♪」", cnvtalk("That tickles!"))
+					txt lang(localText("「くっ…♪」", "“唔…♪”"), cnvtalk("Oh…")), lang(localText("「気持ちいい", "“好舒服") + _na(3) + "♪」", cnvtalk("It feels good...!")), lang(localText("「くすぐったい", "“好痒") + _yo(3) + "♪」", cnvtalk("That tickles!"))
 				}
 			}
 			if ( p == 4 ) {
@@ -6194,14 +6198,14 @@
 				komaku++
 				snd SOUNDLIST_CRACK
 				if ( komaku < 3 ) {
-					txt lang("「痛っ！」", cnvtalk("Ouch!")), lang("「鼓膜に当たった" + _yo(3) + "！？」", cnvtalk("You are hurting my eardrum!")), lang("「乱暴にしないで" + _kure(3) + "！」", cnvtalk("Don't be rough!"))
+					txt lang(localText("「痛っ！」", "“好痛！”"), cnvtalk("Ouch!")), lang(localText("「鼓膜に当たった", "“碰到鼓膜了") + _yo(3) + "！？」", cnvtalk("You are hurting my eardrum!")), lang(localText("「乱暴にしないで", "“别太粗暴") + _kure(3) + "！」", cnvtalk("Don't be rough!"))
 				}
 			}
 			if ( p == 8 | p == 9 | p == 10 ) {
 				haretu++
 				snd SOUNDLIST_CRACK2
 				if ( haretu < 3 ) {
-					txt lang("「なんか膨らんできた" + _yo(3) + "！？」", cnvtalk("Something has swelled!?")), lang("「" + _ore(3) + "には大きすぎる" + _na(3) + "…」", cnvtalk("It's too big for me...")), lang("「ちょっと落ち着いて" + _kure(3) + "！」", cnvtalk("Calm down a little!"))
+					txt lang(localText("「なんか膨らんできた", "“好像胀起来了") + _yo(3) + "！？」", cnvtalk("Something has swelled!?")), lang("「" + _ore(3) + localText("には大きすぎる", "对来说太大了") + _na(3) + "…」", cnvtalk("It's too big for me...")), lang(localText("「ちょっと落ち着いて", "“冷静一点") + _kure(3) + "！」", cnvtalk("Calm down a little!"))
 				}
 			}
 			if ( mimikaki >= 6 ) {
@@ -6210,41 +6214,41 @@
 				snd SOUNDLIST_COMPLETE1
 				mimikaki = rnd(sqrt(sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + 1) + 10)
 				if ( mimikaki < 5 ) {
-					txt lang("粉末みみくそがとれた！", "The powdered earwax has been removed!")
+					txt lang3("粉末みみくそがとれた！", "The powdered earwax has been removed!", "取出了粉末状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 5000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 5000
 					skillexp SKILL_ATTR_CON, tc, 5000
 					skillexp SKILL_ATTR_WIL, tc, 5000
 				}
 				if ( mimikaki >= 5 & mimikaki < 15 ) {
-					txt lang("欠片みみくそがとれた！", "The debris of the earwax has been removed!")
+					txt lang3("欠片みみくそがとれた！", "The debris of the earwax has been removed!", "取出了碎片状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 6000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 6000
 					skillexp SKILL_ATTR_CON, tc, 6000
 					skillexp SKILL_ATTR_WIL, tc, 6000
 				}
 				if ( mimikaki >= 15 & mimikaki < 20 ) {
-					txt lang("膜状みみくそがとれた！", "The membranous earwax has been removed!")
+					txt lang3("膜状みみくそがとれた！", "The membranous earwax has been removed!", "取出了膜状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 7000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 7000
 					skillexp SKILL_ATTR_CON, tc, 7000
 					skillexp SKILL_ATTR_WIL, tc, 7000
 				}
 				if ( mimikaki >= 20 & mimikaki < 25 ) {
-					txt lang("塊みみくそがとれた！", "The lump of earwax has been removed!")
+					txt lang3("塊みみくそがとれた！", "The lump of earwax has been removed!", "取出了块状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 8000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 8000
 					skillexp SKILL_ATTR_CON, tc, 8000
 					skillexp SKILL_ATTR_WIL, tc, 8000
 				}
 				if ( mimikaki >= 25 ) {
-					txt lang("ひとつなぎのみみくそがとれた！", "All the earwax was connected and removed!")
+					txt lang3("ひとつなぎのみみくそがとれた！", "All the earwax was connected and removed!", "取出了串状耳屎！")
 					skillexp SKILL_ATTR_DEX, CHARA_PLAYER, 9000
 					skillexp SKILL_ATTR_PER, CHARA_PLAYER, 9000
 					skillexp SKILL_ATTR_CON, tc, 9000
 					skillexp SKILL_ATTR_WIL, tc, 9000
 				}
-				txt lang("「こんなに出た" + _noka(3) + "？」", cnvtalk("Is it over?")), lang("「気持ちよかった" + _yo(3) + "」", cnvtalk("It was comfortable!")), lang("「またして" + _kure(3) + "…」", cnvtalk("Please do more...!"))
+				txt lang(localText("「こんなに出た", "「出了这么多」") + _noka(3) + "？」", cnvtalk("Is it over?")), lang(localText("「気持ちよかった", "「好舒服」") + _yo(3) + "」", cnvtalk("It was comfortable!")), lang(localText("「またして", "「又来了」") + _kure(3) + "…」", cnvtalk("Please do more...!"))
 				mimikaki = 10
 				cdata(CDATA_EMO_ICON, tc) = 17 + 100 * 3
 				goto *event_SWEND1
@@ -6256,13 +6260,13 @@
 	}
 	if ( _switch_val == EVENT_BIRTH | _switch_sw ) {
 		_switch_sw = 0
-		s = lang("誕生", "Birth")
+		s = lang3("誕生", "Birth", "诞生")
 		file = "bg39"
-		buff = lang("今、この世界で新たな生命活動が開始…産まれたのだ。", "Now, a small first cry echoes in this world...")
+		buff = lang3("今、この世界で新たな生命活動が開始…産まれたのだ。", "Now, a small first cry echoes in this world...", "此刻，这个世界新的生命活动开始了…诞生了。")
 		listmax = 0
-		chatList 1, lang("遂に…！", "Finally!")
-		chatList 2, lang("おぉぉぉぉ！", "Woooooo!")
-		chatList 3, lang("今日は眠れないな", "I can't sleep tonight.")
+		chatList 1, lang3("遂に…！", "Finally!", "终于…！")
+		chatList 2, lang3("おぉぉぉぉ！", "Woooooo!", "哦哦哦哦哦！")
+		chatList 3, lang3("今日は眠れないな", "I can't sleep tonight.", "今晚睡不着了")
 		gosub *re_select
 		snd SOUNDLIST_OFFER2
 		if ( ccbk != 0 ) {
@@ -6295,7 +6299,7 @@
 				cbitmod CHARA_BIT_BIRTHED_CHILD, rc, TRUE
 				cdata(CDATA_SEX, rc) = 0
 				cdata(CDATA_PORTRAIT, rc) = -1
-				cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, ccbk) + "の息子", "son of " + cdatan(CDATAN_NAME, ccbk))
+				cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, ccbk) + localText("の息子", "的儿子"), "son of " + cdatan(CDATAN_NAME, ccbk))
 				cdatan(CDATAN_NAME, rc) = lang("《", "{") + cdatan(CDATAN_NAME, rc) + lang("》", "}")
 				if ( ccbk == 0 | babyai == 0 ) {
 					cbitmod CHARA_BIT_EAT_RAW_ITEM, rc, TRUE
@@ -6334,7 +6338,7 @@
 				cbitmod CHARA_BIT_BIRTHED_CHILD, rc, TRUE
 				cdata(CDATA_SEX, rc) = 1
 				cdata(CDATA_PORTRAIT, rc) = -1
-				cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, ccbk) + "の娘", "daughter of " + cdatan(CDATAN_NAME, ccbk))
+				cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, ccbk) + localText("の娘", "的女儿"), "daughter of " + cdatan(CDATAN_NAME, ccbk))
 				cdatan(CDATAN_NAME, rc) = lang("《", "{") + cdatan(CDATAN_NAME, rc) + lang("》", "}")
 				if ( ccbk == 0 | babyai == 0 ) {
 					cbitmod CHARA_BIT_EAT_RAW_ITEM, rc, TRUE
@@ -6375,13 +6379,13 @@
 	}
 	if ( _switch_val == EVENT_ARTIFACT_LOTTERY | _switch_sw ) {
 		_switch_sw = 0
-		s = lang("くじ引き", "Lottery")
+		s = lang3("くじ引き", "Lottery", "抽签")
 		file = "bg38"
-		buff = lang("あなたの目の前に富の女神が現れ、くじ引きの箱を置いた。", "The goddess of wealth appears in front of you and places down a lottery box.")
+		buff = lang3("あなたの目の前に富の女神が現れ、くじ引きの箱を置いた。", "The goddess of wealth appears in front of you and places down a lottery box.", "财富女神出现在你面前，放下了一个抽签箱。")
 		listmax = 0
-		chatList 1, lang("祈りながらくじを選ぶ", "Good luck to me.")
-		chatList 2, lang("最初に手に触れたくじを選ぶ", "First lottery ticket that touches my hand is fated.")
-		chatList 3, lang("漁りながら、これだ！と感じたくじを選ぶ", "I leave it to my intuition!")
+		chatList 1, lang3("祈りながらくじを選ぶ", "Good luck to me.", "边祈祷边抽签")
+		chatList 2, lang3("最初に手に触れたくじを選ぶ", "First lottery ticket that touches my hand is fated.", "选择最先碰到的签")
+		chatList 3, lang3("漁りながら、これだ！と感じたくじを選ぶ", "I leave it to my intuition!", "边翻找边凭直觉选签")
 		gosub *re_select
 		redraw 0
 		gosub *screen_draw
@@ -6396,13 +6400,13 @@
 		snd SOUNDLIST_CHIME
 		await 300
 		snd SOUNDLIST_CHIME
-		s = lang("星の光", "Result")
+		s = lang3("星の光", "Result", "星光")
 		file = "bg39"
-		buff = lang("手にしたくじが光の粒子に変わり、あなたの足元に集まっていく…。", "The lottery ticket in your hand turns into light particles, which start to gather at your feet...")
+		buff = lang3("手にしたくじが光の粒子に変わり、あなたの足元に集まっていく…。", "The lottery ticket in your hand turns into light particles, which start to gather at your feet...", "手中的签化为光粒子，聚集在你脚下…。")
 		listmax = 0
-		chatList 1, lang("何だろう？", "What could it be?")
-		chatList 2, lang("これは…！", "This is...!")
-		chatList 3, lang("来いッ！", "Come on!")
+		chatList 1, lang3("何だろう？", "What could it be?", "是什么呢？")
+		chatList 2, lang3("これは…！", "This is...!", "这是…！")
+		chatList 3, lang3("来いッ！", "Come on!", "来吧！")
 		gosub *re_select
 		snd SOUNDLIST_OFFER2
 		animeload 32, 0
@@ -6514,7 +6518,7 @@
 		adata(ADATA_BOSS, gdata(GDATA_AREA)) = tc
 		txtef COLOR_RED
 		txtmore
-		txt lang("気をつけろ！この階は" + mapname(gdata(GDATA_AREA)) + "の守護者、" + cdatan(CDATAN_NAME, tc) + "によって守られている。", "Be aware! This level is guarded by the lord of " + mapname(gdata(GDATA_AREA)) + ", " + cdatan(CDATAN_NAME, tc) + ".")
+		txt lang(localText("気をつけろ！この階は", "小心！这层由") + mapname(gdata(GDATA_AREA)) + localText("の守護者、", "的守护者，") + cdatan(CDATAN_NAME, tc) + localText("によって守られている。", "守护着。"), "Be aware! This level is guarded by the lord of " + mapname(gdata(GDATA_AREA)) + ", " + cdatan(CDATAN_NAME, tc) + ".")
 		goto *event_SWEND1
 	}
 	if ( _switch_val == EVENT_BOSS_RANDOM | _switch_sw ) {
@@ -6556,10 +6560,10 @@
 		tc = rc
 		adata(ADATA_BOSS, gdata(GDATA_AREA)) = tc
 		cdatan(CDATAN_NAME, rc) += " Lv" + cdata(CDATA_LEVEL, rc)
-		txt lang("どうやら最深層まで辿り着いたらしい…", "It seems you have reached the deepest level of this dungeon.")
+		txt lang3("どうやら最深層まで辿り着いたらしい…", "It seems you have reached the deepest level of this dungeon.", "看来已经抵达最深层了…")
 		txtef COLOR_RED
 		txtmore
-		txt lang("気をつけろ！この階は" + mapname(gdata(GDATA_AREA)) + "の守護者、" + cdatan(CDATAN_NAME, tc) + "によって守られている。", "Be aware! This level is guarded by the lord of " + mapname(gdata(GDATA_AREA)) + ", " + cdatan(CDATAN_NAME, tc) + ".")
+		txt lang(localText("気をつけろ！この階は", "小心！这层由") + mapname(gdata(GDATA_AREA)) + localText("の守護者、", "的守护者，") + cdatan(CDATAN_NAME, tc) + localText("によって守られている。", "守护着。"), "Be aware! This level is guarded by the lord of " + mapname(gdata(GDATA_AREA)) + ", " + cdatan(CDATAN_NAME, tc) + ".")
 		goto *event_SWEND1
 	}
 	if ( _switch_val == EVENT_WIN_BOSS_RANDOM | _switch_sw ) {
@@ -6881,18 +6885,18 @@
 		gdata(GDATA_QUEST_FAME) = calcfame(0, gdata(GDATA_LEVEL) * 30 + 200)
 		txtef COLOR_GREEN
 		txtmore
-		txt lang("" + gdata(GDATA_QUEST_FAME) + "の名声値を手に入れた。", "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
+		txt lang("" + gdata(GDATA_QUEST_FAME) + localText("の名声値を手に入れた。", "获得了名声值。"), "You gain " + gdata(GDATA_QUEST_FAME) + " fame.")
 		cdata(CDATA_FAME, CHARA_PLAYER) += gdata(GDATA_QUEST_FAME)
 		txtef COLOR_ORANGE
 		gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) += 3
-		txt lang("インスピレーションを3得た（現在" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "）", " You got inspired (+3). [Currently:" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "]")
+		txt lang(localText("インスピレーションを3得た（現在", "获得3点灵感（当前") + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "）", " You got inspired (+3). [Currently:" + gdata(GDATA_FLAG_MANUSCRIPT_IDEAS) + "]")
 		txtef COLOR_LIGHT_GREEN
 		gdata(GDATA_TRAVEL_DISTANCE) += 3
-		txt lang("旅経験を得た（現在" + gdata(GDATA_TRAVEL_DISTANCE) + "）", " You gained a good amount of travel experience (+3). [Currently:" + gdata(GDATA_TRAVEL_DISTANCE) + "]")
+		txt lang(localText("旅経験を得た（現在", "获得了旅行经验（当前") + gdata(GDATA_TRAVEL_DISTANCE) + "）", " You gained a good amount of travel experience (+3). [Currently:" + gdata(GDATA_TRAVEL_DISTANCE) + "]")
 		if ( gdata(GDATA_AREA) == AREA_VOID ) {
 			adata(ADATA_BOSS, gdata(GDATA_AREA)) = 0
 			gdata(GDATA_VOID_BOSS) = gdata(GDATA_VOID_BOSS) + 5
-			txt lang("この階の封印が解けたようだ！", "The seal of this level is now broken!")
+			txt lang3("この階の封印が解けたようだ！", "The seal of this level is now broken!", "这一层的封印似乎解开了！")
 		}
 		else {
 			gdata(GDATA_FLAG_NEFIA_CONQUERED)++
@@ -6902,7 +6906,7 @@
 	}
 	if ( _switch_val == EVENT_CLIENT_REACHED | _switch_sw ) {
 		_switch_sw = 0
-		txt lang("あなたは無事に護衛の任務を終えた。", "You complete the escort.")
+		txt lang3("あなたは無事に護衛の任務を終えた。", "You complete the escort.", "你顺利完成了护卫任务。")
 		tc = evdata2(evnum - (evnum != 0) * 1)
 		kaiwaev = 1
 		gosub *chat
@@ -6934,7 +6938,7 @@
 				modkarma CHARA_PLAYER, 10
 			}
 			snd SOUNDLIST_CRACK
-			txt lang("刻まれた死紋の色が変わっていく…！", "The color of your engraved Death-Crest is changing...!")
+			txt lang3("刻まれた死紋の色が変わっていく…！", "The color of your engraved Death-Crest is changing...!", "刻下的死纹颜色正在改变…！")
 			repeat STARTING_SKILL_RESIST - STARTING_SKILL_ATTR, STARTING_SKILL_ATTR
 				if ( cnt < (STARTING_SKILL_ATTR + MAX_SKILL_ATTR_BASIC) ) {
 					if ( sdata(cnt, CHARA_PLAYER) != 0 ) {
@@ -6945,14 +6949,14 @@
 			loop
 		}
 		else {
-			txt lang("死紋が刻まれていなかったので能力値の減少はないが…。", "There was no Death-Crest engraved on you before death, so there was no reduction in your status...")
+			txt lang3("死紋が刻まれていなかったので能力値の減少はないが…。", "There was no Death-Crest engraved on you before death, so there was no reduction in your status...", "因为没有刻下死纹，能力值不会下降…。")
 			snd SOUNDLIST_CURSE2
 			cbitmod CHARA_BIT_DEATH_CREST, CHARA_PLAYER, TRUE
 			txtef COLOR_RED
-			txt lang("あなたの身体に死紋が刻まれた！", "Death-Crest is carved on your body!")
+			txt lang3("あなたの身体に死紋が刻まれた！", "Death-Crest is carved on your body!", "你的身体被刻上了死纹！")
 		}
 		txtef COLOR_RED2
-		txt lang("【 刻死紋状態で死亡すると能力値が永続低下する。睡眠を取るまで消えない。 】", "< If you die with the Death-Crest engraved, your stats will permanently drop. It doesn't go away until you sleep. >")
+		txt lang3("【 刻死紋状態で死亡すると能力値が永続低下する。睡眠を取るまで消えない。 】", "< If you die with the Death-Crest engraved, your stats will permanently drop. It doesn't go away until you sleep. >", "【 在刻死纹状态下死亡会导致能力值永久下降。直到睡眠前不会消失。 】")
 		if ( spact(SKILL_SPACT_CLEMENTIA - STARTING_SKILL_SPACT) == 0 ) {
 			spact(SKILL_SPACT_CLEMENTIA - STARTING_SKILL_SPACT) = 1
 			txtmore
@@ -6963,7 +6967,7 @@
 			gdata(GDATA_WEATHER) = WEATHER_CLEAR
 			gdata(GDATA_NEXT_WEATHER) = 2 + gdata(GDATA_CORRUPTION) / 1000 + rnd(12)
 			chatc@DP = (-1)
-			txt lang("「かわいそう」", cnvtalk("Pathetic."))
+			txt lang(localText("「かわいそう」", "「真可怜」"), cnvtalk("Pathetic."))
 		}
 		/********** JAMES CUSTOM - CHALLENGE - PERMANENT ETHERWIND - ENDING **********/
 		if ( gdata(GDATA_CORRUPTION) >= 20000 ) {
@@ -6977,7 +6981,7 @@
 			if ( inv(INV_ITEM_NUM, cnt) > 0 ) {
 				if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_CARGO) == 1 ) {
 					txtmore
-					txt lang(itemname(cnt) + "を失った。", "You lost " + itemname(cnt) + ".")
+					txt lang(itemname(cnt) + localText("を失った。", "失去了。"), "You lost " + itemname(cnt) + ".")
 					inv(INV_ITEM_NUM, cnt) = 0
 				}
 			}
@@ -7002,7 +7006,7 @@
 			if ( cdata(CDATA_EXIST, tc) == CHAR_STATE_ALIVE ) {
 				txtef COLOR_BLUE
 				chatc@DP = tc
-				txt lang("パエル「おかあさんーー！！」", cnvtalk("M-mom...!!"))
+				txt lang(localText("パエル「おかあさんーー！！」", "帕艾尔「妈妈——！！」"), cnvtalk("M-mom...!!"))
 				cdata(CDATA_RELATION, tc) = -3
 				cdata(CDATA_AI_AGGRO, tc) = 1000
 				cdata(CDATA_TARGET, tc) = 0
@@ -7053,15 +7057,15 @@
 		msg_clear
 		txtef COLOR_YELLOW
 		chatc@DP = rc
-		txt lang("「合格だ！」", cnvtalk("You passed!"))
+		txt lang(localText("「合格だ！」", "「合格了！」"), cnvtalk("You passed!"))
 		msg_halt
 		txtef COLOR_YELLOW
 		chatc@DP = rc
-		txt lang("「お前は決戦因子としてふさわしい力を示した」", cnvtalk("You've shown you have suitable strength to be considered the Deciding Factor in a decisive battle."))
+		txt lang(localText("「お前は決戦因子としてふさわしい力を示した」", "「你展现了作为决战因子的实力」"), cnvtalk("You've shown you have suitable strength to be considered the Deciding Factor in a decisive battle."))
 		msg_halt
 		txtef COLOR_YELLOW
 		chatc@DP = rc
-		txt lang("「これなら混沌の神も倒せるかもしれん…いや、きっと倒せる！」", cnvtalk("As you are now, you might even be able to defeat the God of Chaos... No, I'm certain you can!"))
+		txt lang(localText("「これなら混沌の神も倒せるかもしれん…いや、きっと倒せる！」", "「这样的话或许连混沌之神也能打倒……不，一定能打倒！」"), cnvtalk("As you are now, you might even be able to defeat the God of Chaos... No, I'm certain you can!"))
 		msg_halt
 		repeat 2
 			tc = findchara(CREATURE_ID_TALON_SOLDIER)
@@ -7076,7 +7080,7 @@
 		chara_vanquish findchara(CREATURE_ID_BLACK_GAUNTLET_LEOLD)
 		txtef COLOR_YELLOW
 		chatc@DP = tc
-		txt lang("「望み通り戦ってやろう！」", cnvtalk("Let's fight as you wish!!"))
+		txt lang(localText("「望み通り戦ってやろう！」", "「就按你期望的来战斗吧！」"), cnvtalk("Let's fight as you wish!!"))
 		flt
 		novoidlv = 1
 		characreate -1, CREATURE_ID_TEZCATLIPOCA, cdata(CDATA_X, tc), cdata(CDATA_Y, tc)
@@ -7110,7 +7114,7 @@
 		val = promptx, prompty, 250, 0
 		gosub *prompt_key
 		txtef COLOR_YELLOW
-		txt lang("「これが返事だ」", cnvtalk("This is my reply!!"))
+		txt lang(localText("「これが返事だ」", "「这就是回答」"), cnvtalk("This is my reply!!"))
 		snd SOUNDLIST_PUNISH1
 		if ( cfg_attackanime ) {
 			animeload 39, CHARA_PLAYER
@@ -7147,7 +7151,7 @@
 		flt
 		itemcreate -1, ITEM_ID_GERBERA_CROSS, cdata(CDATA_X, evdata1(evnum - (evnum != 0) * 1)), cdata(CDATA_Y, evdata1(evnum - (evnum != 0) * 1)), 0
 		txtef COLOR_BLUE
-		txt lang("？？？「本当に忍をやめたければ死ぬしかない。これが忍の掟だ」", "??? says: \"If you truly wish to no longer be a ninja, then you must die. This is the law of ninjas.\"")
+		txt lang3("？？？「本当に忍をやめたければ死ぬしかない。これが忍の掟だ」", "??? says: \"If you truly wish to no longer be a ninja, then you must die. This is the law of ninjas.\"", "？？？「若真想放弃忍者之路，唯有死路一条。这便是忍者的规矩」")
 		goto *event_SWEND1
 	}
 	if ( _switch_val == EVENT_SPECIAL_SPAWN_COND | _switch_sw ) {
@@ -7185,35 +7189,35 @@
 				gdata(GDATA_TEMPORARY_FLAGS2) = 10
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_MANI ) {
 					dbid = CREATURE_ID_MANI
-					txt lang("機械のマニ「これが定命の住居か。記録しておこう」", cnvtalk("Well done. After all, you might be useful than I thought."))
+					txt lang(localText("機械のマニ「これが定命の住居か。記録しておこう」", "机械的玛尼「这就是定命者的住所吗。记录下来吧」"), cnvtalk("Well done. After all, you might be useful than I thought."))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_LULWY ) {
 					dbid = CREATURE_ID_LULWY
-					txt lang("風のルルウィ「この中で嵐を起こしたらさぞかし爽快でしょうね…冗談よ」", cnvtalk("Oh my little puppet, you serve me well."))
+					txt lang(localText("風のルルウィ「この中で嵐を起こしたらさぞかし爽快でしょうね…冗談よ」", "风之露露薇「在这里掀起风暴一定很爽快吧……开玩笑的」"), cnvtalk("Oh my little puppet, you serve me well."))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_ITZPALT ) {
 					dbid = CREATURE_ID_ITZPALT
-					txt lang("元素のイツパロトル「楽園か…懐かしい響きだ」", cnvtalk("Impressive. Your action shall be remembered."))
+					txt lang(localText("元素のイツパロトル「楽園か…懐かしい響きだ」", "元素之伊茨帕洛特尔「乐园吗……令人怀念的称呼」"), cnvtalk("Impressive. Your action shall be remembered."))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_EHEKATL ) {
 					dbid = CREATURE_ID_EHEKATL
-					txt lang("幸運のエヘカトル「うみみゃ！たらばがに！たらばがにどこ？」", cnvtalk("Wheeee! I'm so happy. I like you! I like you!"))
+					txt lang(localText("幸運のエヘカトル「うみみゃ！たらばがに！たらばがにどこ？」", "幸运之埃赫卡特尔「呜喵！帝王蟹！帝王蟹在哪？」"), cnvtalk("Wheeee! I'm so happy. I like you! I like you!"))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_OPATOS ) {
 					dbid = CREATURE_ID_OPATOS
-					txt lang("地のオパートス「フッハハハハー！フハハハー！お邪魔するぞ！」", cnvtalk("Muwahaha muwaha. Good. Good!"))
+					txt lang(localText("地のオパートス「フッハハハハー！フハハハー！お邪魔するぞ！」", "大地之奥帕托斯「呼哈哈哈哈！呼哈哈！打扰了！」"), cnvtalk("Muwahaha muwaha. Good. Good!"))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_JURE ) {
 					dbid = CREATURE_ID_JURE
-					txt lang("癒しのジュア「お、お邪魔します…うっ！私の部屋より片付いてる…」", cnvtalk("W-What? I-I'm not gonna praise you. I'm not!"))
+					txt lang(localText("癒しのジュア「お、お邪魔します…うっ！私の部屋より片付いてる…」", "治愈之朱亚「打、打扰了……唔！比我的房间还整洁……」"), cnvtalk("W-What? I-I'm not gonna praise you. I'm not!"))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_KUMIROMI ) {
 					dbid = CREATURE_ID_KUMIROMI
-					txt lang("収穫のクミロミ「ここが君の家なんだね…。隅々まで見ても…いいかな…？」", cnvtalk("Good work... truly..."))
+					txt lang(localText("収穫のクミロミ「ここが君の家なんだね…。隅々まで見ても…いいかな…？」", "收获之库米罗米「这里就是你的家啊……。我能到处看看……可以吗……？」"), cnvtalk("Good work... truly..."))
 				}
 				if ( gdata(GDATA_FLAG_INVITED_GOD) == CREATURE_ID_YACATECT ) {
 					dbid = CREATURE_ID_YACATECT
-					txt lang("富のヤカテクト「へぇぇ、これで入場料タダなん？もったいないわぁ…」", cnvtalk("Good job, just like that! Keep it up!"))
+					txt lang(localText("富のヤカテクト「へぇぇ、これで入場料タダなん？もったいないわぁ…」", "财富之雅卡泰克特「哎哎，这样入场免费吗？太浪费了……」"), cnvtalk("Good job, just like that! Keep it up!"))
 				}
 				flt
 				novoidlv = 1
@@ -7968,16 +7972,16 @@
 				inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_CURSED
 				kaiwa = rnd(4)
 				if ( kaiwa == 0 ) {
-					txt lang("「害獣…許さない」", cnvtalk("A vermin... I can't... tolerate..."))
+					txt lang(localText("「害獣…許さない」", "「害兽……不可原谅」"), cnvtalk("A vermin... I can't... tolerate..."))
 				}
 				if ( kaiwa == 1 ) {
-					txt lang("「悪い虫は…殺さなきゃ…」", cnvtalk("I... will have no mercy... for vermin..."))
+					txt lang(localText("「悪い虫は…殺さなきゃ…」", "「害虫……必须杀掉……」"), cnvtalk("I... will have no mercy... for vermin..."))
 				}
 				if ( kaiwa == 2 ) {
-					txt lang("「早く…駆除…しないと…」", cnvtalk("I have to... get rid of it..."))
+					txt lang(localText("「早く…駆除…しないと…」", "「得快点……驱除……」"), cnvtalk("I have to... get rid of it..."))
 				}
 				if ( kaiwa == 3 ) {
-					txt lang("「ずっと…見守ってあげるからね…？」", cnvtalk("I always... watch over you..."))
+					txt lang(localText("「ずっと…見守ってあげるからね…？」", "「我会一直……守护着你的……？」"), cnvtalk("I always... watch over you..."))
 				}
 				if ( rc > MAX_CHARA_FOLLOWER ) {
 					dmghp rc, 99999, DAMAGE_FROM_UNSEEN
@@ -8110,23 +8114,23 @@
 	if ( _switch_val == EVENT_VISITOR | _switch_sw ) {
 		_switch_sw = 0
 		if ( get_freechara() == (-1) | gdata(GDATA_GUEST) <= 0 ) {
-			txt lang("ゲストは行方不明になった。", "The guest lost his way.")
+			txt lang3("ゲストは行方不明になった。", "The guest lost his way.", "客人已下落不明。")
 			goto *event_SWEND1
 		}
 		ehemeka = 0
 		if ( allitemfind(ITEM_ID_PAINTING_OF_EHEKATL_AND_SWORDFISH) != (-1) ) {
 			kaiwa = rnd(4)
 			if ( kaiwa == 0 ) {
-				txt lang("「うみゅ～!」", cnvtalk("Meow!"))
+				txt lang(localText("「うみゅ～!」", "「呜喵～！」"), cnvtalk("Meow!"))
 			}
 			if ( kaiwa == 1 ) {
-				txt lang("「うっみゅ!」", cnvtalk("Mew mew!"))
+				txt lang(localText("「うっみゅ!」", "「呜喵！」"), cnvtalk("Mew mew!"))
 			}
 			if ( kaiwa == 2 ) {
-				txt lang("「招くよ!よ！」", cnvtalk("I invite guests! guests!"))
+				txt lang(localText("「招くよ!よ！」", "「来啦！来啦！」"), cnvtalk("I invite guests! guests!"))
 			}
 			if ( kaiwa == 3 ) {
-				txt lang("「めかじき!」", cnvtalk("Swordfish!"))
+				txt lang(localText("「めかじき!」", "「旗鱼！」"), cnvtalk("Swordfish!"))
 			}
 			ehemeka = 100
 		}
@@ -8171,7 +8175,7 @@
 				}
 			loop
 			if ( tc == CHARA_PLAYER ) {
-				txt lang("ゲストはすでに居なくなっていた。", "It seems the guest has already left your house.")
+				txt lang3("ゲストはすでに居なくなっていた。", "It seems the guest has already left your house.", "客人已经不在了。")
 				goto *event_SWEND1
 			}
 			cdata(CDATA_EXIST, tc) = CHAR_STATE_ALIVE
@@ -8374,7 +8378,7 @@
 			if ( cdata(CDATA_ROLE, cnt) != ROLE_ADVENTURER ) {
 				if ( cdata(CDATA_ROLE, cnt) != ROLE_SPECIAL ) {
 					cdata(CDATA_EMO_ICON, cnt) = 10 + 100 * 20
-					txt lang(name(cnt) + "「目が！目がー！！」", name(cnt) + " shout" + _s(cnt) + " " + cnvtalk("Eyes! My eyes!"))
+					txt lang(name(cnt) + localText("「目が！目がー！！」", "「眼睛！我的眼睛——！！」"), name(cnt) + " shout" + _s(cnt) + " " + cnvtalk("Eyes! My eyes!"))
 				}
 			}
 		loop
@@ -8382,7 +8386,7 @@
 	}
 	if ( _switch_val == EVENT_RETURN_FROM_CHAOS_CRADLE | _switch_sw ) {
 		_switch_sw = 0
-		txt lang("おかえり。", "Welcome back.")
+		txt lang3("おかえり。", "Welcome back.", "欢迎回来。")
 		snd SOUNDLIST_DING3
 		repeat MAX_CHARA_TOTAL
 			if ( cdata(CDATA_EXIST, cnt) != CHAR_STATE_ALIVE ) {
@@ -8420,7 +8424,7 @@
 		repeat limit(i, 0, 5)
 			txtef COLOR_SKY_BLUE
 			if ( jp ) {
-				txt "「おかえり」", "「おかえりなさい」", "「お疲れさま」", "「よかった…」", "「ずっと待ってたよ」", "「おかえりなさい」", "「おかえり」", "「泣きそう…」"
+				txt localText("「おかえり」", "「欢迎回来」"), localText("「おかえりなさい」", "「欢迎回来」"), localText("「お疲れさま」", "「辛苦了」"), localText("「よかった…」", "「太好了…」"), localText("「ずっと待ってたよ」", "「我一直等着你哦」"), localText("「おかえりなさい」", "「欢迎回来」"), localText("「おかえり」", "「欢迎回来」"), localText("「泣きそう…」", "「快哭了…」")
 			}
 			if ( en ) {
 				txt cnvtalk("Welcome back!!"), cnvtalk("Hey, dear..."), cnvtalk("You're back!"), cnvtalk("I was waiting for you."), cnvtalk("Nice to see you again."), cnvtalk("I'm about to cry..."), cnvtalk("Cheers for good work.")
@@ -8465,7 +8469,7 @@
 		loop
 		repeat limit(i, 0, 3)
 			txtef COLOR_SKY_BLUE
-			txt lang("「おかえり」", cnvtalk("Welcome home!")), lang("「よう戻ったか」", cnvtalk("Hey, dear.")), lang("「無事で何よりです」", cnvtalk("You're back safely!")), lang("「おかか♪」", cnvtalk("Welcome back♪")), lang("「待ってたよ」", cnvtalk("I was waiting for you.")), lang("「おかえりなさい！」", cnvtalk("Nice to see you again."))
+			txt lang(localText("「おかえり」", "「欢迎回来」"), cnvtalk("Welcome home!")), lang(localText("「よう戻ったか」", "「你回来了啊」"), cnvtalk("Hey, dear.")), lang(localText("「無事で何よりです」", "「平安无事就好」"), cnvtalk("You're back safely!")), lang(localText("「おかか♪」", "「哦卡卡♪」"), cnvtalk("Welcome back♪")), lang(localText("「待ってたよ」", "「等你很久了」"), cnvtalk("I was waiting for you.")), lang(localText("「おかえりなさい！」", "「欢迎回来！」"), cnvtalk("Nice to see you again."))
 		loop
 		if ( gdata(GDATA_TRAVEL_DISTANCE) > 99999 ) {
 			gdata(GDATA_TRAVEL_DISTANCE) = 99999
@@ -8475,7 +8479,7 @@
 				if ( gdata(GDATA_TRAVEL_DISTANCE) * 30 + sdata(SKILL_NORMAL_TRAVELING, CHARA_PLAYER) * 30 + sdata(SKILL_ATTR_LER, CHARA_PLAYER) * 10 > cdata(CDATA_ACCUMULATED_TRAVEL_EXP, CHARA_PLAYER) + 900 ) {
 					snd SOUNDLIST_LOG
 					txtef COLOR_LIGHT_GREEN
-					txt lang("蓄積した" + gdata(GDATA_TRAVEL_DISTANCE) + "の旅経験を整理・共有しようか？", "Organize and share your accumulated " + gdata(GDATA_TRAVEL_DISTANCE) + " travelExp?")
+					txt lang(localText("蓄積した", "已累积的") + gdata(GDATA_TRAVEL_DISTANCE) + localText("の旅経験を整理・共有しようか？", "要整理并分享旅途经验吗？"), "Organize and share your accumulated " + gdata(GDATA_TRAVEL_DISTANCE) + " travelExp?")
 					promptYesNo
 					if ( rtval == 0 ) {
 						p = 0
@@ -8490,10 +8494,10 @@
 							gain1 = gdata(GDATA_TRAVEL_DISTANCE) * 30 + sdata(SKILL_NORMAL_TRAVELING, tc) * 30 + sdata(SKILL_ATTR_LER, tc) * 10
 							gain2 = gain1 - cdata(CDATA_ACCUMULATED_TRAVEL_EXP, tc)
 							if ( 0 ) {
-								txt lang(name(tc) + "は、" + gain1 + "で" + gain2 + "だ。", name(tc) + " didn't seem to have anything to gain from the travel.")
+								txt lang(name(tc) + localText("は、", "他，") + gain1 + localText("で", "用{xxx}") + gain2 + localText("だ。", "。"), name(tc) + " didn't seem to have anything to gain from the travel.")
 							}
 							if ( gain2 < 900 ) {
-								txt lang(name(tc) + "は特に得るものが無かったようだ。", name(tc) + " didn't seem to have anything to gain from the travel.")
+								txt lang(name(tc) + localText("は特に得るものが無かったようだ。", "似乎没特别得到什么。"), name(tc) + " didn't seem to have anything to gain from the travel.")
 								continue
 							}
 							skillexp SKILL_NORMAL_TRAVELING, tc, limit(gdata(GDATA_TRAVEL_DISTANCE) / 10 + 500, 0, 2000), 9999
@@ -8546,7 +8550,7 @@
 		}
 		gdata(GDATA_FLAG_NUCLEAR_EXPLOSIONS)++
 		txtef COLOR_RED
-		txt lang(" *ゴゴゴゴゴゴ* ", " *RRROOM-KABOOOOM* ")
+		txt lang3(" *ゴゴゴゴゴゴ* ", " *RRROOM-KABOOOOM* ", " *轰隆隆隆隆* ")
 		msg_halt
 		gsel 7
 		pos 0, 0
@@ -8712,7 +8716,7 @@
 			if ( cdata(CDATA_FIELD_EFFECT, CHARA_PLAYER) >= 0 ) {
 				cdata(CDATA_FIELD_EFFECT, CHARA_PLAYER) = -1
 			}
-			txt lang("終末の日が訪れた。", "Let's Ragnarok!")
+			txt lang3("終末の日が訪れた。", "Let's Ragnarok!", "末日降临了。")
 			msg_halt
 		}
 		else {
@@ -8720,11 +8724,11 @@
 				if ( cdata(CDATA_FIELD_EFFECT, CHARA_PLAYER) >= 0 ) {
 					cdata(CDATA_FIELD_EFFECT, CHARA_PLAYER) = -1
 				}
-				txt lang("終末の日が訪れた。", "Let's Ragnarok!")
+				txt lang3("終末の日が訪れた。", "Let's Ragnarok!", "末日降临了。")
 				msg_halt
 			}
 			if ( gdata(GDATA_FLAG_CURTAIN_CALL) >= 9999 | gdata(GDATA_FLAG_CURTAIN_CALL) < 0 ) {
-				txt lang("*カーテンコール*", " *Curtain Call* ")
+				txt lang3("*カーテンコール*", " *Curtain Call* ", "*谢幕*")
 				await 2000
 			}
 		}
@@ -8797,7 +8801,7 @@
 		_switch_sw = 0
 		if ( evdata1(evnum - (evnum != 0) * 1) == 0 ) {
 			txtef COLOR_RED
-			txt lang("けたたましい警報が鳴り響いた！", "*beeeeeep* An alarm sounds loudly!")
+			txt lang3("けたたましい警報が鳴り響いた！", "*beeeeeep* An alarm sounds loudly!", "刺耳的警报响彻四周！")
 			repeat MAX_CHARA_TOTAL - MAX_CHARA_SAVE, MAX_CHARA_SAVE
 				if ( cdata(CDATA_ID, cnt) == CREATURE_ID_MELUGAST_TYPE0_THE_DIMENSION_DRIVER ) {
 					continue
@@ -8834,7 +8838,7 @@
 	if ( _switch_val == EVENT_SLEEP_AMBUSH | _switch_sw ) {
 		_switch_sw = 0
 		if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
-			txt lang("強盗があなたに目をつけた！", "The robber turns their attention to you!")
+			txt lang3("強盗があなたに目をつけた！", "The robber turns their attention to you!", "强盗盯上了你！")
 			repeat 3
 				flt
 				initlv = limit(cdata(CDATA_LEVEL, CHARA_PLAYER), 1, 50)

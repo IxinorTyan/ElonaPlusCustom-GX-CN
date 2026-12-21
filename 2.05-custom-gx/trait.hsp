@@ -8,9 +8,9 @@
 	if ( tid == TRAIT_NORMAL_STAT_STAMINA ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 3, 1, 0, 100, -1
-			traitrefn2 = lang("短距離走者", "Short Distance Runner"), lang("中距離走者", "Middle Distance Runner"), lang("長距離走者", "Long Distance Runner")
+			traitrefn2 = lang3("短距離走者", "Short Distance Runner", "短跑者"), lang3("中距離走者", "Middle Distance Runner", "中跑者"), lang3("長距離走者", "Long Distance Runner", "长跑者")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("長年の特訓の成果がスタミナを高める", "Years of training strengthens your stamina."), lang("あなたは持久力がある[スタミナ+]", "You have good stamina. [Stamina+]"), lang("あなたはかなり持久力がある[スタミナ++]", "You have very good stamina. [Stamina++]"), lang("あなたの持久力は恐ろしい[スタミナ上昇]", "You have outstanding stamina. [Stamina+++]")
+				traitrefn(2) = lang3("長年の特訓の成果がスタミナを高める", "Years of training strengthens your stamina.", "长年特训的成果提升了耐力"), lang3("あなたは持久力がある[スタミナ+]", "You have good stamina. [Stamina+]", "你拥有持久力[耐力+]"), lang3("あなたはかなり持久力がある[スタミナ++]", "You have very good stamina. [Stamina++]", "你拥有相当的持久力[耐力++]"), lang3("あなたの持久力は恐ろしい[スタミナ上昇]", "You have outstanding stamina. [Stamina+++]", "你的持久力令人恐惧[耐力提升]")
 			}
 			return 1
 		}
@@ -21,7 +21,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("吸血鬼", "Vampiric Ability")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("吸血鬼の友人から血の吸い方を学ぶ", "Your vampire friend teaches you how to suck blood."), lang("あなたは血を吸うことができる", "You can suck blood now.")
+				traitrefn(2) = lang3("吸血鬼の友人から血の吸い方を学ぶ", "Your vampire friend teaches you how to suck blood.", "从吸血鬼朋友那里学会了吸血方法"), lang3("あなたは血を吸うことができる", "You can suck blood now.", "你可以吸血")
 			}
 			return 1
 		}
@@ -33,9 +33,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_CHEER ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("指導者", "Natural Leader")
+			traitrefn2 = lang3("指導者", "Natural Leader", "指导者")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("指導を続けるうちに、仲間を一時的に強くする方法を見つける", "You find how to strengthen your allies for a short time."), lang("あなたは仲間を一時的に強くできる", "You can temporally strengthen your allies.")
+				traitrefn(2) = lang3("指導を続けるうちに、仲間を一時的に強くする方法を見つける", "You find how to strengthen your allies for a short time.", "在持续指导中，找到了暂时强化同伴的方法"), lang3("あなたは仲間を一時的に強くできる", "You can temporally strengthen your allies.", "你可以暂时强化同伴")
 			}
 			return 1
 		}
@@ -47,9 +47,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_KNOCKOUT ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("手加減", "Knockout")
+			traitrefn2 = lang3("手加減", "Knockout", "手下留情")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("修行の中で、相手を殺さずに気絶させる攻撃を編み出す", "You find how to stun enemy without killing."), lang("あなたは敵に手加減して攻撃ができる", "You can attack it easy on the enemy.")
+				traitrefn(2) = lang3("修行の中で、相手を殺さずに気絶させる攻撃を編み出す", "You find how to stun enemy without killing.", "在修行中，领悟了不杀对手而使其昏厥的攻击"), lang3("あなたは敵に手加減して攻撃ができる", "You can attack it easy on the enemy.", "你可以对敌人手下留情地攻击")
 			}
 			return 1
 		}
@@ -63,7 +63,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("魔眼", "Magic Eye")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("謎の儀式に巻き込まれ、眼に呪術を施される", "You are subjected to the magic in the eyes by the ritual."), lang("あなたの眼には得体のしれない魔力が宿っている", "Your eye is harboring the magic of mystery.")
+				traitrefn(2) = lang3("謎の儀式に巻き込まれ、眼に呪術を施される", "You are subjected to the magic in the eyes by the ritual.", "被卷入神秘仪式，眼睛被施了咒术"), lang3("あなたの眼には得体のしれない魔力が宿っている", "Your eye is harboring the magic of mystery.", "你的眼中寄宿着不明的魔力")
 			}
 			return 1
 		}
@@ -75,9 +75,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_MISTELTEIN ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("魔導植物の知識", "Magical plant knowledge")
+			traitrefn2 = lang3("魔導植物の知識", "Magical plant knowledge", "魔导植物知识")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("拾った手記の断片から特殊な植物の召喚法を知る", "You learned how to summon magical plants from this note."), lang("あなたは魔力を帯びた植物を呼び出し操れる", "You can summon and manipulate magical plants.")
+				traitrefn(2) = lang3("拾った手記の断片から特殊な植物の召喚法を知る", "You learned how to summon magical plants from this note.", "从捡到的手记碎片中得知特殊植物的召唤法"), lang3("あなたは魔力を帯びた植物を呼び出し操れる", "You can summon and manipulate magical plants.", "你能召唤并操纵带魔力的植物")
 			}
 			return 1
 		}
@@ -89,9 +89,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_DIMENSIONAL_MOVE ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("空間歪曲", "Dimensional Move")
+			traitrefn2 = lang3("空間歪曲", "Dimensional Move", "空间扭曲")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("夢の中で近くへの瞬間移動を思いつく", "You hit upon an idea of insta-teleport from a dream."), lang("あなたは空間を曲げられる", "You can insta-teleport to nearby tiles.")
+				traitrefn(2) = lang3("夢の中で近くへの瞬間移動を思いつく", "You hit upon an idea of insta-teleport from a dream.", "在梦中想到近距离瞬移的方法"), lang3("あなたは空間を曲げられる", "You can insta-teleport to nearby tiles.", "你能弯曲空间")
 			}
 			return 1
 		}
@@ -103,9 +103,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_FIRE_BREATH ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("火炎芸", "Fire Breath")
+			traitrefn2 = lang3("火炎芸", "Fire Breath", "火焰艺")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("酒を飲んでいるうちに火を噴けるようになる", "Too much drinking makes you want to breath fire."), lang("あなたは口から火を噴ける", "You can breath fire.")
+				traitrefn(2) = lang3("酒を飲んでいるうちに火を噴けるようになる", "Too much drinking makes you want to breath fire.", "喝酒时变得能喷火"), lang3("あなたは口から火を噴ける", "You can breath fire.", "你能从口中喷火")
 			}
 			return 1
 		}
@@ -117,9 +117,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_TOUCH_OF_SLEEP ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("催眠術師", "Hypnotism")
+			traitrefn2 = lang3("催眠術師", "Hypnotism", "催眠术师")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("突如として眠りの手を覚える", "Suddenly, you know how to make everyone sleep."), lang("あなたは催眠をかけることができる", "You can hypnotize single target.")
+				traitrefn(2) = lang3("突如として眠りの手を覚える", "Suddenly, you know how to make everyone sleep.", "突然学会睡眠之手"), lang3("あなたは催眠をかけることができる", "You can hypnotize single target.", "你能施加催眠")
 			}
 			return 1
 		}
@@ -131,9 +131,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_TOUCH_OF_POISON ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("毒の知恵", "Poison Nail")
+			traitrefn2 = lang3("毒の知恵", "Poison Nail", "毒之智慧")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("毒の研究の結果、毒の手を覚える", "Researching poisons leads you to a method to poison others."), lang("あなたは毒を盛ることができる", "You can poison a creature.")
+				traitrefn(2) = lang3("毒の研究の結果、毒の手を覚える", "Researching poisons leads you to a method to poison others.", "研究毒的结果，学会了毒之手"), lang3("あなたは毒を盛ることができる", "You can poison a creature.", "你能下毒")
 			}
 			return 1
 		}
@@ -145,9 +145,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_FASCINATION_DANCE ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("舞踏", "Sexy Dance"), lang("舞踏", "Sexy Dance")
+			traitrefn2 = lang3("舞踏", "Sexy Dance", "舞蹈"), lang3("舞踏", "Sexy Dance", "舞蹈")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("見惚れるような踊りを身に着ける", "You learn a sexy dance."), lang("あなたの踊りはとても魅力的だ", "Your dance is very attractive."), lang("あなたの踊りはとても魅力的だ", "Your dance is very attractive.")
+				traitrefn(2) = lang3("見惚れるような踊りを身に着ける", "You learn a sexy dance.", "习得令人着迷的舞蹈"), lang3("あなたの踊りはとても魅力的だ", "Your dance is very attractive.", "你的舞蹈非常迷人"), lang3("あなたの踊りはとても魅力的だ", "Your dance is very attractive.", "你的舞蹈非常迷人")
 			}
 			return 1
 		}
@@ -159,9 +159,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_UNCONTROL ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("力の暴走", "Uncontrollable power"), lang("力の暴走", "Uncontrollable power"), lang("力の暴走", "Uncontrollable power")
+			traitrefn2 = lang3("力の暴走", "Uncontrollable power", "力量暴走"), lang3("力の暴走", "Uncontrollable power", "力量暴走"), lang3("力の暴走", "Uncontrollable power", "力量暴走")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("内に潜む謎の力に振り回される", "Swayed by the mystery power that lurks within."), lang("あなたは制御しきれない何かを秘めている", "You have hidden something that can not be controlled."), lang("あなたは制御しきれない何かを秘めている", "You have hidden something that can not be controlled."), lang("あなたは制御しきれない何かを秘めている", "You have hidden something that can not be controlled.")
+				traitrefn(2) = lang3("内に潜む謎の力に振り回される", "Swayed by the mystery power that lurks within.", "被潜藏于内的神秘力量摆布"), lang3("あなたは制御しきれない何かを秘めている", "You have hidden something that can not be controlled.", "你隐藏着无法控制的东西"), lang3("あなたは制御しきれない何かを秘めている", "You have hidden something that can not be controlled.", "你隐藏着无法控制的东西"), lang3("あなたは制御しきれない何かを秘めている", "You have hidden something that can not be controlled.", "你隐藏着无法控制的东西")
 			}
 			return 1
 		}
@@ -173,9 +173,9 @@
 	if ( tid == TRAIT_NORMAL_OTHER_ACCOUNTANT ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 2, 1, 0, 100, -1
-			traitrefn2 = lang("見習い会計士", "Apprentice Accountant"), lang("熟練会計士", "Expert Accountant")
+			traitrefn2 = lang3("見習い会計士", "Apprentice Accountant", "见习会计师"), lang3("熟練会計士", "Expert Accountant", "熟练会计师")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("会計の技能を磨き税金を減らす", "Working as an accountant reduces your tax payment."), lang("あなたは税金の計算に強い[税金7%減]", "You are good at calculating taxes. [TAX-7%]"), lang("あなたは税金の計算にとても強い[税金15%減]", "You are very good at calculating taxes. [TAX-15%]")
+				traitrefn(2) = lang3("会計の技能を磨き税金を減らす", "Working as an accountant reduces your tax payment.", "磨练会计技能以减少税金"), lang3("あなたは税金の計算に強い[税金7%減]", "You are good at calculating taxes. [TAX-7%]", "你擅长计算税金[税金7%减免]"), lang3("あなたは税金の計算にとても強い[税金15%減]", "You are very good at calculating taxes. [TAX-15%]", "你非常擅长计算税金[税金15%减免]")
 			}
 			return 1
 		}
@@ -184,9 +184,9 @@
 	if ( tid == TRAIT_NORMAL_OTHER_QUARTERMASTER ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 2, 1, 0, 100, -1
-			traitrefn2 = lang("見習い補給係", "Apprentice Quartermaster"), lang("熟練補給係", "Expert Quartermaster")
+			traitrefn2 = lang3("見習い補給係", "Apprentice Quartermaster", "见习补给员"), lang3("熟練補給係", "Expert Quartermaster", "熟练补给员")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("補給係としての経験が、給料物資の品質を上げる", "Working as a quartermaster gives you better payoff."), lang("あなたはたまに質の高い補給品を受け取る", "You sometimes receive quality supplies."), lang("あなたは頻繁に質の高い補給品を受け取る", "You frequently receive quality supplies.")
+				traitrefn(2) = lang3("補給係としての経験が、給料物資の品質を上げる", "Working as a quartermaster gives you better payoff.", "作为补给员的经验提升了薪水物资的品质"), lang3("あなたはたまに質の高い補給品を受け取る", "You sometimes receive quality supplies.", "你偶尔会收到高品质补给品"), lang3("あなたは頻繁に質の高い補給品を受け取る", "You frequently receive quality supplies.", "你频繁收到高品质补给品")
 			}
 			return 1
 		}
@@ -195,9 +195,9 @@
 	if ( tid == TRAIT_NORMAL_OTHER_RES_CURSE ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("祈祷師", "Exorcist")
+			traitrefn2 = lang3("祈祷師", "Exorcist", "祈祷师")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("祈祷を捧げることで、呪いの言葉の効力を弱める", "Your prayer weakens the power of cursed whisperings."), lang("あなたの祈りは呪いの言葉を掻き消す", "Your prayer nullifies cursed whisperings.")
+				traitrefn(2) = lang3("祈祷を捧げることで、呪いの言葉の効力を弱める", "Your prayer weakens the power of cursed whisperings.", "通过祈祷削弱诅咒之语的效果"), lang3("あなたの祈りは呪いの言葉を掻き消す", "Your prayer nullifies cursed whisperings.", "你的祈祷能消除诅咒之语")
 			}
 			return 1
 		}
@@ -208,7 +208,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("孤高", "Independent")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("最後に信じられるのは、自分の力だけという考えに至る", "To the very end, you only believe in your own power."), lang("あなたは独りの方が行動しやすい[単独時に速度+20%]", "You prefer to work alone. [SPD+20% when alone]")
+				traitrefn(2) = lang3("最後に信じられるのは、自分の力だけという考えに至る", "To the very end, you only believe in your own power.", "你领悟到最终能相信的只有自己的力量"), lang3("あなたは独りの方が行動しやすい[単独時に速度+20%]", "You prefer to work alone. [SPD+20% when alone]", "你独自行动更轻松[单独时速度+20%]")
 			}
 			return 1
 		}
@@ -217,9 +217,9 @@
 	if ( tid == TRAIT_NORMAL_OTHER_MOUNT_BOND ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("迅馬一体", "Mount Bond")
+			traitrefn2 = lang3("迅馬一体", "Mount Bond", "人马一体")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("戦場を馬と共に駆け回り、乗馬相手との呼吸の合わせ方を知る", "By mounting horses, you learned to follow your mount's rhythm."), lang("あなたは馬上での武器の扱いが得意だ[乗馬時命中ペナルティ緩和]", "You know how to handle weapons while riding. [Lowers to-hit penalty while riding]")
+				traitrefn(2) = lang3("戦場を馬と共に駆け回り、乗馬相手との呼吸の合わせ方を知る", "By mounting horses, you learned to follow your mount's rhythm.", "与马驰骋战场，懂得与坐骑配合呼吸"), lang3("あなたは馬上での武器の扱いが得意だ[乗馬時命中ペナルティ緩和]", "You know how to handle weapons while riding. [Lowers to-hit penalty while riding]", "你擅长马上使用武器[骑马时命中惩罚缓和]")
 			}
 			return 1
 		}
@@ -230,7 +230,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("爆魔", "Bomber")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("魔力爆弾を解析し、自分の魔力を爆発に変換する方法を編み出す", "You analyzed mana-bombs, learnt to convert your mana into explosions."), lang("あなたは自分の魔力を爆発に変換できる", "You can transform your mana into explosions.")
+				traitrefn(2) = lang3("魔力爆弾を解析し、自分の魔力を爆発に変換する方法を編み出す", "You analyzed mana-bombs, learnt to convert your mana into explosions.", "解析魔力炸弹，钻研出将自身魔力转化为爆炸的方法"), lang3("あなたは自分の魔力を爆発に変換できる", "You can transform your mana into explosions.", "你能将自身魔力转化为爆炸")
 			}
 			return 1
 		}
@@ -242,9 +242,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_GRAVITY_ACCEL ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("重力制御", "Gravity Control"), lang("重力制御", "Gravity Control")
+			traitrefn2 = lang3("重力制御", "Gravity Control", "重力控制"), lang3("重力制御", "Gravity Control", "重力控制")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("改造を施され重力へ干渉できる体質になる", "Your genes allow you to manipulate gravity."), lang("あなたは重力を操る", "You manipulate gravity."), lang("あなたは重力を操る", "You manipulate gravity."), lang("あなたは重力を操る", "You manipulate gravity.")
+				traitrefn(2) = lang3("改造を施され重力へ干渉できる体質になる", "Your genes allow you to manipulate gravity.", "经过改造获得能干涉重力的体质"), lang3("あなたは重力を操る", "You manipulate gravity.", "你能操纵重力"), lang3("あなたは重力を操る", "You manipulate gravity.", "你能操纵重力"), lang3("あなたは重力を操る", "You manipulate gravity.", "你能操纵重力")
 			}
 			return 1
 		}
@@ -256,9 +256,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_VINDALIAN_JIUJITSU ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("柔術", "Jiu-jitsu"), lang("柔術", "Jiu-jitsu")
+			traitrefn2 = lang3("柔術", "Jiu-jitsu", "柔术"), lang3("柔術", "Jiu-jitsu", "柔术")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("山で会った謎の老人から古の武術を伝授される", "You have been taught martial arts by a mysterious old man."), lang("あなたは柔術を会得している", "You have mastered Jiu-jitsu."), lang("あなたは柔術を会得している", "You have mastered Jiu-jitsu.")
+				traitrefn(2) = lang3("山で会った謎の老人から古の武術を伝授される", "You have been taught martial arts by a mysterious old man.", "从山中遇到的神秘老人处传授古代武术"), lang3("あなたは柔術を会得している", "You have mastered Jiu-jitsu.", "你已掌握柔术"), lang3("あなたは柔術を会得している", "You have mastered Jiu-jitsu.", "你已掌握柔术")
 			}
 			return 1
 		}
@@ -272,7 +272,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("磁力操作", "Magnetic Manipulate"), lang("磁力操作", "Magnetic Manipulate")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("改造されて磁力を操れるようになる", "As a result of body modification, you can manipulate magnetic force."), lang("あなたは磁力を自在に操る", "You manipulate magnetic force."), lang("あなたは磁力を自在に操る", "You manipulate magnetic force.")
+				traitrefn(2) = lang3("改造されて磁力を操れるようになる", "As a result of body modification, you can manipulate magnetic force.", "被改造后能操纵磁力"), lang3("あなたは磁力を自在に操る", "You manipulate magnetic force.", "你能自如操纵磁力"), lang3("あなたは磁力を自在に操る", "You manipulate magnetic force.", "你能自如操纵磁力")
 			}
 			return 1
 		}
@@ -284,9 +284,9 @@
 	if ( tid == TRAIT_NORMAL_OTHER_SHIELD_BASH ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("盾殴り", "Shield Bash")
+			traitrefn2 = lang3("盾殴り", "Shield Bash", "盾击")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("盾の扱いを身につけ、盾での攻撃の効果を上げる", "Mastering shields increased the power of your shield bashing."), lang("あなたは盾での攻撃に追加効果を得る", "You can shield bash more effectively.")
+				traitrefn(2) = lang3("盾の扱いを身につけ、盾での攻撃の効果を上げる", "Mastering shields increased the power of your shield bashing.", "掌握盾的用法，提升盾击效果"), lang3("あなたは盾での攻撃に追加効果を得る", "You can shield bash more effectively.", "你的盾击获得追加效果")
 			}
 			if ( sorg(SKILL_NORMAL_SHIELD, CHARA_PLAYER) == 0 ) {
 				return -1
@@ -299,9 +299,9 @@
 	if ( tid == TRAIT_NORMAL_OTHER_GENTLE_FACE ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("優しい笑顔", "Gentle Face")
+			traitrefn2 = lang3("優しい笑顔", "Gentle Face", "温柔笑容")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("笑顔の作り方を勉強し、友好度や従順度を高めやすくする", "Your smile makes it easier to raise one's friendliness and obedience."), lang("あなたの笑顔は相手を安心させる", "Your smile reassures others.")
+				traitrefn(2) = lang3("笑顔の作り方を勉強し、友好度や従順度を高めやすくする", "Your smile makes it easier to raise one's friendliness and obedience.", "学习如何微笑，更易提升友好度与顺从度"), lang3("あなたの笑顔は相手を安心させる", "Your smile reassures others.", "你的笑容让对方安心")
 			}
 			return 1
 		}
@@ -310,9 +310,9 @@
 	if ( tid == TRAIT_NORMAL_SKILL_DUAL_WIELD ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 2, 1, 0, 100, -1
-			traitrefn2 = lang("二刀流の習熟", "Ambidextrous"), lang("二刀流の達人", "Improved Ambidextrous")
+			traitrefn2 = lang3("二刀流の習熟", "Ambidextrous", "二刀流熟练"), lang3("二刀流の達人", "Improved Ambidextrous", "二刀流达人")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("長年の修行により二刀流の技術を磨く", "Years of training increases your two weapon fighting skill."), lang("あなたは複数の武器を巧みに操る[二刀流+4]", "You can handle multiple weapons. [Dual Wield+4]"), lang("あなたは二刀流を極めている[二刀流+8]", "You mastered multiple weapon style. [Two Wield+8]")
+				traitrefn(2) = lang3("長年の修行により二刀流の技術を磨く", "Years of training increases your two weapon fighting skill.", "长年修行磨练二刀流技术"), lang3("あなたは複数の武器を巧みに操る[二刀流+4]", "You can handle multiple weapons. [Dual Wield+4]", "你巧妙操纵多把武器[二刀流+4]"), lang3("あなたは二刀流を極めている[二刀流+8]", "You mastered multiple weapon style. [Two Wield+8]", "你已登峰造极于二刀流[二刀流+8]")
 			}
 			if ( sorg(SKILL_NORMAL_DUAL_WIELD, CHARA_PLAYER) == 0 ) {
 				return -1
@@ -325,9 +325,9 @@
 	if ( tid == TRAIT_NORMAL_RES_DARKNESS ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 2, 1, 0, 100, -1
-			traitrefn2 = lang("暗闇への適正", "Conquer Darkness"), lang("暗闇への強い適正", "Conquer Deep Darkness")
+			traitrefn2 = lang3("暗闇への適正", "Conquer Darkness", "暗黑适应"), lang3("暗闇への強い適正", "Conquer Deep Darkness", "暗黑强适应")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("地底での生活が暗黒への耐性を高める", "Living in darkness makes you resistant to darkness."), lang("あなたは暗闇に慣れている[暗黒耐性強化]", "You don't fear darkness. [RES Darkness+]"), lang("あなたは闇の中で生活できる[暗黒耐性強化]", "You can dance in darkness. [RES Darkness++]")
+				traitrefn(2) = lang3("地底での生活が暗黒への耐性を高める", "Living in darkness makes you resistant to darkness.", "地底生活提升暗黑耐性"), lang3("あなたは暗闇に慣れている[暗黒耐性強化]", "You don't fear darkness. [RES Darkness+]", "你已习惯黑暗[暗黑耐性强化]"), lang3("あなたは闇の中で生活できる[暗黒耐性強化]", "You can dance in darkness. [RES Darkness++]", "你能在黑暗中生活[暗黑耐性强化]")
 			}
 			return 1
 		}
@@ -337,9 +337,9 @@
 	if ( tid == TRAIT_NORMAL_RES_POISON ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 2, 1, 0, 100, -1
-			traitrefn2 = lang("免疫", "Poison Tolerance"), lang("強い免疫", "More Poison Tolerance")
+			traitrefn2 = lang("免疫", "Poison Tolerance"), lang3("強い免疫", "More Poison Tolerance", "强免疫")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("貴族の毒見係のおかげで毒への耐性を得る", "Being a taster for a noble grants you resistance to poison."), lang("あなたは毒に免疫がある[毒耐性強化]", "You have a tolerance to poison. [RES Poison+]"), lang("あなたには毒に強い免疫がある[毒耐性強化]", "You have a strong tolerance to poison. [RES Poison++]")
+				traitrefn(2) = lang3("貴族の毒見係のおかげで毒への耐性を得る", "Being a taster for a noble grants you resistance to poison.", "因贵族试毒员之故获得毒耐性"), lang3("あなたは毒に免疫がある[毒耐性強化]", "You have a tolerance to poison. [RES Poison+]", "你对毒免疫[毒耐性强化]"), lang3("あなたには毒に強い免疫がある[毒耐性強化]", "You have a strong tolerance to poison. [RES Poison++]", "你对毒有强免疫[毒耐性强化]")
 			}
 			return 1
 		}
@@ -349,9 +349,9 @@
 	if ( tid == TRAIT_NORMAL_SKILL_NEGOTIATION ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("共感上手", "Empathy"), lang("共感上手", "Empathy")
+			traitrefn2 = lang3("共感上手", "Empathy", "善解人意"), lang3("共感上手", "Empathy", "善解人意")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("相手の考えを理解し対応する技術を学ぶ", "You learn the skill to understand and respond to enemy thoughts."), lang("あなたの言葉は心に響く", "Your words resonate within their hearts."), lang("あなたの言葉は心に響く", "Your words resonate within their hearts.")
+				traitrefn(2) = lang3("相手の考えを理解し対応する技術を学ぶ", "You learn the skill to understand and respond to enemy thoughts.", "学习理解并应对对方想法的技巧"), lang3("あなたの言葉は心に響く", "Your words resonate within their hearts.", "你的话语直击心灵"), lang3("あなたの言葉は心に響く", "Your words resonate within their hearts.", "你的话语直击心灵")
 			}
 			return 1
 		}
@@ -366,9 +366,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_SAINT ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("聖者", "Saint"), lang("聖者", "Saint")
+			traitrefn2 = lang3("聖者", "Saint", "圣人"), lang3("聖者", "Saint", "圣人")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("神官の下で修行し神聖な力を行使できるようになる", "Training under a priest has taught you sacred skills."), lang("あなたは神聖な力を行使する", "You wield divine power."), lang("あなたは神聖な力を行使する", "You wield divine power.")
+				traitrefn(2) = lang3("神官の下で修行し神聖な力を行使できるようになる", "Training under a priest has taught you sacred skills.", "在神官门下修行，可行使神圣之力"), lang3("あなたは神聖な力を行使する", "You wield divine power.", "你行使神圣之力"), lang3("あなたは神聖な力を行使する", "You wield divine power.", "你行使神圣之力")
 			}
 			return 1
 		}
@@ -380,9 +380,9 @@
 	if ( tid == TRAIT_NORMAL_STAT_LUC ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 3, 1, 0, 100, -1
-			traitrefn2 = lang("幸運の持ち主", "Lucky"), lang("類稀な幸運", "Incredibly Lucky"), lang("幸運の女神の寵愛", "Goddess of Luck")
+			traitrefn2 = lang3("幸運の持ち主", "Lucky", "幸运之人"), lang3("類稀な幸運", "Incredibly Lucky", "稀世幸运"), lang3("幸運の女神の寵愛", "Goddess of Luck", "幸运女神的宠爱")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("流れ星を見て幸運を手にする", "Sighting a falling star brings you luck."), lang("あなたは幸運の持ち主だ", "You are lucky"), lang("あなたは類稀な幸運の持ち主だ", "You can rely on a good dose of luck."), lang("あなたは幸運の女神の寵愛を受けている", "The goddess of luck smiles upon you.")
+				traitrefn(2) = lang3("流れ星を見て幸運を手にする", "Sighting a falling star brings you luck.", "看见流星而获得幸运"), lang3("あなたは幸運の持ち主だ", "You are lucky", "你是幸运之人"), lang3("あなたは類稀な幸運の持ち主だ", "You can rely on a good dose of luck.", "你是稀世幸运之人"), lang3("あなたは幸運の女神の寵愛を受けている", "The goddess of luck smiles upon you.", "你受到幸运女神的宠爱")
 			}
 			return 1
 		}
@@ -392,9 +392,9 @@
 	if ( tid == TRAIT_NORMAL_STAT_LIFE ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 5, 1, 0, 100, -1
-			traitrefn2 = lang("苦行者見習い", "Apprentice Ascetic"), lang("苦行者", "Journeyman Ascetic"), lang("熟練の苦行者", "Expert Ascetic"), lang("苦行の達人", "Master Ascetic"), lang("伝説的苦行者", "Legendary Ascetic")
+			traitrefn2 = lang3("苦行者見習い", "Apprentice Ascetic", "苦行者见习"), lang("苦行者", "Journeyman Ascetic"), lang3("熟練の苦行者", "Expert Ascetic", "熟练苦行者"), lang3("苦行の達人", "Master Ascetic", "苦行达人"), lang3("伝説的苦行者", "Legendary Ascetic", "传说苦行者")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("苦行を通じてHPを増やす", "Being an ascetic increases your HP."), lang("あなたは苦行者の見習いだ[HP+5%]", "You are an apprentice ascetic. [HP+5%]"), lang("あなたは立派な苦行者だ[HP+10%]", "You are a journeyman ascetic. [HP+10%]"), lang("あなたは熟練した苦行者だ[HP+15%]", "You are an expert ascetic. [HP+15%]"), lang("あなたは苦行の達人だ[HP+20%]", "You are a master ascetic. [HP+20%]"), lang("あなたは伝説的名苦行者だ[HP+25%]", "You are a legendary ascetic. [HP+25%]")
+				traitrefn(2) = lang3("苦行を通じてHPを増やす", "Being an ascetic increases your HP.", "通过苦行增加HP"), lang3("あなたは苦行者の見習いだ[HP+5%]", "You are an apprentice ascetic. [HP+5%]", "你是苦行者见习[HP+5%]"), lang3("あなたは立派な苦行者だ[HP+10%]", "You are a journeyman ascetic. [HP+10%]", "你是出色的苦行者[HP+10%]"), lang3("あなたは熟練した苦行者だ[HP+15%]", "You are an expert ascetic. [HP+15%]", "你是熟练的苦行者[HP+15%]"), lang3("あなたは苦行の達人だ[HP+20%]", "You are a master ascetic. [HP+20%]", "你是苦行达人[HP+20%]"), lang3("あなたは伝説的名苦行者だ[HP+25%]", "You are a legendary ascetic. [HP+25%]", "你是传说苦行者[HP+25%]")
 			}
 			return 1
 		}
@@ -404,9 +404,9 @@
 	if ( tid == TRAIT_NORMAL_STAT_MANA ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 5, 1, 0, 100, -1
-			traitrefn2 = lang("魔力の遺伝子", "Magical Gene"), lang("魔力の細胞", "Magical Cell"), lang("魔力の血液", "Magical Blood"), lang("魔力の肉体", "Magic Body"), lang("魔力の支配", "Magic Being")
+			traitrefn2 = lang3("魔力の遺伝子", "Magical Gene", "魔力基因"), lang3("魔力の細胞", "Magical Cell", "魔力细胞"), lang3("魔力の血液", "Magical Blood", "魔力血液"), lang3("魔力の肉体", "Magic Body", "魔力的肉体"), lang3("魔力の支配", "Magic Being", "魔力的支配")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("遺伝子組み換えを行いMPを増やす", "You gain MP by using gene manipulation."), lang("あなたは魔力の遺伝子を持っている[MP+5%]", "Your genes contain magic. [MP+5%]"), lang("あなたは魔力の細胞を持っている[MP+10%]", "Your cells contain magic [MP+10%]"), lang("あなたには魔力の血液が流れている[MP+15%]", "Your blood contains magic [MP+15%]"), lang("あなたの肉体は魔力を帯びている[MP+20%]", "Your body is made of magic. [MP+20%]"), lang("あなたは魔力を支配している[MP+25%]", "Magic dominates your entire body. [MP+25%]")
+				traitrefn(2) = lang3("遺伝子組み換えを行いMPを増やす", "You gain MP by using gene manipulation.", "进行基因重组以增加MP"), lang3("あなたは魔力の遺伝子を持っている[MP+5%]", "Your genes contain magic. [MP+5%]", "你拥有魔力的基因[MP+5%]"), lang3("あなたは魔力の細胞を持っている[MP+10%]", "Your cells contain magic [MP+10%]", "你拥有魔力的细胞[MP+10%]"), lang3("あなたには魔力の血液が流れている[MP+15%]", "Your blood contains magic [MP+15%]", "你的体内流淌着魔力的血液[MP+15%]"), lang3("あなたの肉体は魔力を帯びている[MP+20%]", "Your body is made of magic. [MP+20%]", "你的肉体带有魔力[MP+20%]"), lang3("あなたは魔力を支配している[MP+25%]", "Magic dominates your entire body. [MP+25%]", "你支配着魔力[MP+25%]")
 			}
 			return 1
 		}
@@ -416,9 +416,9 @@
 	if ( tid == TRAIT_NORMAL_SPACT_BLADE_STRINGS ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("糸使い", "Strings Assassin"), lang("糸使い", "Strings Assassin")
+			traitrefn2 = lang3("糸使い", "Strings Assassin", "操线师"), lang3("糸使い", "Strings Assassin", "操线师")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("鋭く丈夫な糸を隠し持つ", "You concealed sharp durable strings."), lang("あなたは糸を自在に操る", "You manipulate strings freely."), lang("あなたは糸を自在に操る", "You manipulate strings freely.")
+				traitrefn(2) = lang3("鋭く丈夫な糸を隠し持つ", "You concealed sharp durable strings.", "暗藏锐利坚韧的丝线"), lang3("あなたは糸を自在に操る", "You manipulate strings freely.", "你能自如操纵丝线"), lang3("あなたは糸を自在に操る", "You manipulate strings freely.", "你能自如操纵丝线")
 			}
 			return 1
 		}
@@ -432,7 +432,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("超加速", "Super Accel"), lang("超加速", "Super Accel")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("誰よりも速さを追求する", "You pursue speed more than anyone."), lang("あなたは規格外の加速力を持つ[加速効果上昇]", "Your acceleration is amazing. [Speedspell+]"), lang("あなたは規格外の加速力を持つ[加速効果上昇]", "Your acceleration is amazing. [Speedspell+]")
+				traitrefn(2) = lang3("誰よりも速さを追求する", "You pursue speed more than anyone.", "比任何人都追求速度"), lang3("あなたは規格外の加速力を持つ[加速効果上昇]", "Your acceleration is amazing. [Speedspell+]", "你拥有超常的加速力[加速效果提升]"), lang3("あなたは規格外の加速力を持つ[加速効果上昇]", "Your acceleration is amazing. [Speedspell+]", "你拥有超常的加速力[加速效果提升]")
 			}
 			return 1
 		}
@@ -442,9 +442,9 @@
 	if ( tid == TRAIT_NORMAL_STAT_PV ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("地気利用", "Ground Manipulater"), lang("地気利用", "Ground Manipulater"), lang("地気利用", "Ground Manipulater")
+			traitrefn2 = lang3("地気利用", "Ground Manipulater", "地气利用"), lang3("地気利用", "Ground Manipulater", "地气利用"), lang3("地気利用", "Ground Manipulater", "地气利用")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("土地が持つエネルギーに目をつけ操作法を探す", "You discover the energy of the land."), lang("あなたは土地のエネルギーを操る", "You manipulate the ground."), lang("あなたは土地のエネルギーを操る", "You manipulate the ground."), lang("あなたは土地のエネルギーを操る", "You manipulate the ground.")
+				traitrefn(2) = lang3("土地が持つエネルギーに目をつけ操作法を探す", "You discover the energy of the land.", "着眼于土地蕴含的能量并探寻操控之法"), lang3("あなたは土地のエネルギーを操る", "You manipulate the ground.", "你能操纵土地的能量"), lang3("あなたは土地のエネルギーを操る", "You manipulate the ground.", "你能操纵土地的能量"), lang3("あなたは土地のエネルギーを操る", "You manipulate the ground.", "你能操纵土地的能量")
 			}
 			return 1
 		}
@@ -456,9 +456,9 @@
 	if ( tid == TRAIT_NORMAL_DISCERNMENT ) {
 		if ( traitmode == 0 ) {
 			traitref = 0, 0, 1, 1, 0, 100, -1
-			traitrefn2 = lang("見極め", "Discernment"), lang("見極め", "Discernment"), lang("見極め", "Discernment")
+			traitrefn2 = lang3("見極め", "Discernment", "识人之明"), lang3("見極め", "Discernment", "识人之明"), lang3("見極め", "Discernment", "识人之明")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("客商売の中で相手を見極める眼力を磨く", "In business life, you learned to judge people's age/sex/faith."), lang("あなたは相手の性別年齢信仰を見抜く", "You can see the other's gender, age, and religion."), lang("あなたは相手の性別年齢信仰を見抜く", "You can see the other's gender, age, and religion."), lang("あなたは相手の性別年齢信仰を見抜く", "You can see the other's gender, age, and religion.")
+				traitrefn(2) = lang3("客商売の中で相手を見極める眼力を磨く", "In business life, you learned to judge people's age/sex/faith.", "在经商中磨练看穿对方的眼力"), lang3("あなたは相手の性別年齢信仰を見抜く", "You can see the other's gender, age, and religion.", "你能看穿对方的性别年龄信仰"), lang3("あなたは相手の性別年齢信仰を見抜く", "You can see the other's gender, age, and religion.", "你能看穿对方的性别年龄信仰"), lang3("あなたは相手の性別年齢信仰を見抜く", "You can see the other's gender, age, and religion.", "你能看穿对方的性别年龄信仰")
 			}
 			return 1
 		}
@@ -469,7 +469,7 @@
 			traitref = 0, 0, 1, 1, 0, 100, -1
 			traitrefn2 = lang("式折神", "Shiki-Origami"), lang("式折神", "Shiki-Origami"), lang("式折神", "Shiki-Origami")
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("謎の書物を読み解き、紙を操る古の魔術を習得する", "You have mastered the ancient arts of manipulating paper."), lang("あなたは魔法紙を操る", "You know magical papercrafts."), lang("あなたは魔法紙を操る", "You know magical papercrafts."), lang("あなたは魔法紙を操る", "You know magical papercrafts.")
+				traitrefn(2) = lang3("謎の書物を読み解き、紙を操る古の魔術を習得する", "You have mastered the ancient arts of manipulating paper.", "解读神秘书籍，习得操纵纸张的古老魔术"), lang3("あなたは魔法紙を操る", "You know magical papercrafts.", "你能操纵魔法纸"), lang3("あなたは魔法紙を操る", "You know magical papercrafts.", "你能操纵魔法纸"), lang3("あなたは魔法紙を操る", "You know magical papercrafts.", "你能操纵魔法纸")
 			}
 			return 1
 		}
@@ -482,9 +482,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("カンニバリズム", "Cannibalism"), lang("あなたは人肉を食べることに抵抗がない", "You have no trouble eating human flesh.")
+				traitrefn(2) = lang3("カンニバリズム", "Cannibalism", "食人癖"), lang3("あなたは人肉を食べることに抵抗がない", "You have no trouble eating human flesh.", "你食用人肉毫无抵触")
 			}
-			traitrefn = lang("あなたは人肉の味の虜になった。", "You are charmed by the flavor of human flesh."), lang("あなたは人肉の味に飽きた。", "You can no longer accept human flesh.")
+			traitrefn = lang3("あなたは人肉の味の虜になった。", "You are charmed by the flavor of human flesh.", "你成了人肉味道的俘虏。"), lang3("あなたは人肉の味に飽きた。", "You can no longer accept human flesh.", "你已经吃腻了人肉的味道。")
 			return 1
 		}
 		return 1
@@ -493,12 +493,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -3, 3, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("鉄の皮膚", "Iron Skin"), lang("あなたの皮膚は硬い[PV+3]", "Your skin is hard. [PV+3]"), lang("あなたの皮膚はとても硬い[PV+6]", "Your skin is very hard. [PV+6]"), lang("あなたは鉄のような皮膚を持っている[PV+9]", "Your skin is as hard as iron. [PV+9]")
+				traitrefn(2) = lang3("鉄の皮膚", "Iron Skin", "铁之皮肤"), lang3("あなたの皮膚は硬い[PV+3]", "Your skin is hard. [PV+3]", "你的皮肤很坚硬[PV+3]"), lang3("あなたの皮膚はとても硬い[PV+6]", "Your skin is very hard. [PV+6]", "你的皮肤非常坚硬[PV+6]"), lang3("あなたは鉄のような皮膚を持っている[PV+9]", "Your skin is as hard as iron. [PV+9]", "你拥有如铁般的皮肤[PV+9]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("アルビノ", "Albino"), lang("あなたの皮膚は白い[PV-3]", "Your skin is white. [PV-3]"), lang("あなたの皮膚は脆い[PV-6]", "Your skin is fragile. [PV-6]"), lang("あなたの皮膚は崩れている[PV-9]", "Your skin is collapsing. [PV-9]")
+				traitrefn(2) = lang3("アルビノ", "Albino", "白化"), lang3("あなたの皮膚は白い[PV-3]", "Your skin is white. [PV-3]", "你的皮肤很白[PV-3]"), lang3("あなたの皮膚は脆い[PV-6]", "Your skin is fragile. [PV-6]", "你的皮肤很脆弱[PV-6]"), lang3("あなたの皮膚は崩れている[PV-9]", "Your skin is collapsing. [PV-9]", "你的皮肤正在崩坏[PV-9]")
 			}
-			traitrefn = lang("あなたの皮膚は硬くなった。", "Your skin becomes harder."), lang("あなたの皮膚は薄くなった。", "Your skin becomes pale.")
+			traitrefn = lang3("あなたの皮膚は硬くなった。", "Your skin becomes harder.", "你的皮肤变硬了。"), lang3("あなたの皮膚は薄くなった。", "Your skin becomes pale.", "你的皮肤变薄了。")
 			return 1
 		}
 		cdata(CDATA_PV, CHARA_PLAYER) += trait(tid) * 3
@@ -508,12 +508,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -3, 3, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("しなやかな関節", "Flexible Joint"), lang("あなたの関節はしなやかだ[器用+3]", "Your joints are flexible. [DEX+3]"), lang("あなたの関節はとてもしなやかだ[器用+6]", "Your joints are very flexible. [DEX+6]"), lang("あなたの関節は驚くほどしなやかだ[器用+9]", "Your joints are incredibly flexible. [DEX+9]")
+				traitrefn(2) = lang3("しなやかな関節", "Flexible Joint", "柔韧的关节"), lang3("あなたの関節はしなやかだ[器用+3]", "Your joints are flexible. [DEX+3]", "你的关节很柔韧[灵巧+3]"), lang3("あなたの関節はとてもしなやかだ[器用+6]", "Your joints are very flexible. [DEX+6]", "你的关节非常柔韧[灵巧+6]"), lang3("あなたの関節は驚くほどしなやかだ[器用+9]", "Your joints are incredibly flexible. [DEX+9]", "你的关节柔韧得惊人[灵巧+9]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("きしむ関節", "Creaking Joint"), lang("あなたの関節はきしむ[器用-3]", "Your joints creak. [DEX-3]"), lang("あなたは関節痛に悩んでいる[器用-6]", "You are worrying about your joint creakings. [DEX-6]"), lang("あなたはひどい関節痛を抱えている[器用-9]", "You have terrible joint creakings. [DEX-9]")
+				traitrefn(2) = lang3("きしむ関節", "Creaking Joint", "吱嘎作响的关节"), lang3("あなたの関節はきしむ[器用-3]", "Your joints creak. [DEX-3]", "你的关节吱嘎作响[灵巧-3]"), lang3("あなたは関節痛に悩んでいる[器用-6]", "You are worrying about your joint creakings. [DEX-6]", "你为关节痛而烦恼[灵巧-6]"), lang3("あなたはひどい関節痛を抱えている[器用-9]", "You have terrible joint creakings. [DEX-9]", "你患有严重的关节痛[灵巧-9]")
 			}
-			traitrefn = lang("あなたの関節はしなやかになった。", "Your joints become flexible."), lang("あなたの関節は痛み出した。", "Your joints creak.")
+			traitrefn = lang3("あなたの関節はしなやかになった。", "Your joints become flexible.", "你的关节变得柔韧了。"), lang3("あなたの関節は痛み出した。", "Your joints creak.", "你的关节开始疼痛了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_DEX, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + trait(tid) * 3, sdata(SKILL_ATTR_DEX, CHARA_PLAYER) > 0, 9999)
@@ -523,12 +523,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("トロールの血", "Troll Blood"), lang("あなたの傷跡は再生する[自然治癒強化]", "Your wounds regenerate rapidly. [Regeneration+]"), lang("あなたの傷は瞬く間にふさがる[自然治癒強化]", "Your wounds regenerate instantly. [Regeneration++]")
+				traitrefn(2) = lang3("トロールの血", "Troll Blood", "巨魔之血"), lang3("あなたの傷跡は再生する[自然治癒強化]", "Your wounds regenerate rapidly. [Regeneration+]", "你的伤口会再生[自然治愈强化]"), lang3("あなたの傷は瞬く間にふさがる[自然治癒強化]", "Your wounds regenerate instantly. [Regeneration++]", "你的伤口瞬间愈合[自然治愈强化]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("貧血", "Anemia"), lang("あなたは血の気が少ない[自然治癒弱化]", "You suffer from anemia. [Regeneration-]"), lang("あなたの顔には血の気が全くない[自然治癒弱化]", "You constantly have attacks of anemia. [Regeneration--]")
+				traitrefn(2) = lang3("貧血", "Anemia", "贫血"), lang3("あなたは血の気が少ない[自然治癒弱化]", "You suffer from anemia. [Regeneration-]", "你气血不足[自然治愈弱化]"), lang3("あなたの顔には血の気が全くない[自然治癒弱化]", "You constantly have attacks of anemia. [Regeneration--]", "你脸上毫无血色[自然治愈弱化]")
 			}
-			traitrefn = lang("あなたの血液は緑っぽくなった。", "Suddenly your blood become greenish!"), lang("あなたの血液は薄れた。", "Your metabolism slows down.")
+			traitrefn = lang3("あなたの血液は緑っぽくなった。", "Suddenly your blood become greenish!", "你的血液变绿了。"), lang3("あなたの血液は薄れた。", "Your metabolism slows down.", "你的血液变稀了。")
 			return 1
 		}
 		sdata(SKILL_NORMAL_HEALING, CHARA_PLAYER) = limit(sdata(SKILL_NORMAL_HEALING, CHARA_PLAYER) + trait(tid) * 4, sdata(SKILL_NORMAL_HEALING, CHARA_PLAYER) > 0, 9999)
@@ -538,12 +538,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -3, 3, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("しなやかな脚", "Lithe Leg"), lang("あなたの脚はしなやかだ[速度上昇]", "You have lithe legs. [SPD+5]"), lang("あなたの脚はとてもしなやかだ[速度上昇]", "You have very lithe legs. [SPD+10]"), lang("あなたの脚は理想的な形をしている[速度上昇]", "You have ideal legs. [SPD+15]")
+				traitrefn(2) = lang3("しなやかな脚", "Lithe Leg", "柔韧的腿"), lang3("あなたの脚はしなやかだ[速度上昇]", "You have lithe legs. [SPD+5]", "你的腿很柔韧[速度上升]"), lang3("あなたの脚はとてもしなやかだ[速度上昇]", "You have very lithe legs. [SPD+10]", "你的腿非常柔韧[速度上升]"), lang3("あなたの脚は理想的な形をしている[速度上昇]", "You have ideal legs. [SPD+15]", "你的腿形状理想[速度上升]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("ねじれた脚", "Twisted Leg"), lang("あなたの脚はねじれている[速度下降]", "Your legs are twisted. [SPD-5]"), lang("あなたの脚はとてもねじれている[速度下降]", "Your legs are very twisted. [SPD-10]"), lang("あなたの脚は折れている[速度下降]", "Your legs are broken. [SPD-15]")
+				traitrefn(2) = lang3("ねじれた脚", "Twisted Leg", "扭曲的腿"), lang3("あなたの脚はねじれている[速度下降]", "Your legs are twisted. [SPD-5]", "你的腿扭曲了[速度下降]"), lang3("あなたの脚はとてもねじれている[速度下降]", "Your legs are very twisted. [SPD-10]", "你的腿严重扭曲[速度下降]"), lang3("あなたの脚は折れている[速度下降]", "Your legs are broken. [SPD-15]", "你的腿折断了[速度下降]")
 			}
-			traitrefn = lang("あなたの脚はしなやかになった。", "Your legs become lithe."), lang("あなたの脚はねじれた。", "Your legs are twisted!")
+			traitrefn = lang3("あなたの脚はしなやかになった。", "Your legs become lithe.", "你的腿变得柔韧了。"), lang3("あなたの脚はねじれた。", "Your legs are twisted!", "你的腿扭曲了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_SPD, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_SPD, CHARA_PLAYER) + trait(tid) * 5, sdata(SKILL_ATTR_SPD, CHARA_PLAYER) > 0, 9999)
@@ -553,12 +553,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -3, 3, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("強い腕", "Strong Arm"), lang("あなたの腕はひきしまっている[筋力+3]", "You have well-knit arms. [STR+3]"), lang("あなたの腕は強力だ[筋力+6]", "You have well-muscled arms. [STR+6]"), lang("あなたの腕は筋肉の塊だ[筋力+9]", "You have ideal arms. [STR+9]")
+				traitrefn(2) = lang3("強い腕", "Strong Arm", "强壮的手臂"), lang3("あなたの腕はひきしまっている[筋力+3]", "You have well-knit arms. [STR+3]", "你的手臂紧实[力量+3]"), lang3("あなたの腕は強力だ[筋力+6]", "You have well-muscled arms. [STR+6]", "你的手臂强壮[力量+6]"), lang3("あなたの腕は筋肉の塊だ[筋力+9]", "You have ideal arms. [STR+9]", "你的手臂肌肉虬结[力量+9]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("弱い腕", "Weak Arm"), lang("あなたの腕はたるんでいる[筋力-3]", "Your arms are thin. [STR-3]"), lang("あなたの腕はとてもたるんでいる[筋力-6]", "Your arms are very thin. [STR-6]"), lang("あなたの腕には筋肉がない[筋力-9]", "Your arms are just decorative. [STR-9]")
+				traitrefn(2) = lang3("弱い腕", "Weak Arm", "虚弱的手臂"), lang3("あなたの腕はたるんでいる[筋力-3]", "Your arms are thin. [STR-3]", "你的手臂松弛[力量-3]"), lang3("あなたの腕はとてもたるんでいる[筋力-6]", "Your arms are very thin. [STR-6]", "你的手臂非常松弛[力量-6]"), lang3("あなたの腕には筋肉がない[筋力-9]", "Your arms are just decorative. [STR-9]", "你的手臂毫无肌肉[力量-9]")
 			}
-			traitrefn = lang("あなたの腕の筋肉が増えた。", "Your arms grow stronger."), lang("あなたの腕の贅肉が増えた。", "Your arms become thin.")
+			traitrefn = lang3("あなたの腕の筋肉が増えた。", "Your arms grow stronger.", "你的手臂肌肉增加了。"), lang3("あなたの腕の贅肉が増えた。", "Your arms become thin.", "你的手臂赘肉增加了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_STR, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_STR, CHARA_PLAYER) + trait(tid) * 3, sdata(SKILL_ATTR_STR, CHARA_PLAYER) > 0, 9999)
@@ -568,12 +568,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("美声", "Sweet Voice"), lang("あなたは美声を持っている[魅力+5]", "Your voice is sweet. [CHR+5]"), lang("あなたの声は全てを魅了する[魅力+10]", "Your voice charms everyone. [CHR+10]")
+				traitrefn(2) = lang("美声", "Sweet Voice"), lang3("あなたは美声を持っている[魅力+5]", "Your voice is sweet. [CHR+5]", "你拥有美声[魅力+5]"), lang3("あなたの声は全てを魅了する[魅力+10]", "Your voice charms everyone. [CHR+10]", "你的声音能魅惑一切[魅力+10]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("かれた声", "Husky Voice"), lang("あなたの声はかれている[魅力-5]", "Your voice is husky. [CHR-5]"), lang("あなたが喋ると皆逃げる[魅力-10]", "Everyone is frightened when you talk. [CHR-10]")
+				traitrefn(2) = lang3("かれた声", "Husky Voice", "嘶哑声"), lang3("あなたの声はかれている[魅力-5]", "Your voice is husky. [CHR-5]", "你的声音嘶哑[魅力-5]"), lang3("あなたが喋ると皆逃げる[魅力-10]", "Everyone is frightened when you talk. [CHR-10]", "你一开口众人皆逃[魅力-10]")
 			}
-			traitrefn = lang("あなたの声はよく通る。", "Your voice becomes lovely."), lang("あなたの声はかれた。", "Your voice becomes scary.")
+			traitrefn = lang3("あなたの声はよく通る。", "Your voice becomes lovely.", "你的声音很通透。"), lang3("あなたの声はかれた。", "Your voice becomes scary.", "你的声音嘶哑了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CHA, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CHA, CHARA_PLAYER) + trait(tid) * 5, sdata(SKILL_ATTR_CHA, CHARA_PLAYER) > 0, 9999)
@@ -583,12 +583,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("脳内コンピュータ", "Brain Computer"), lang("あなたの脳は機械化している[暗記+4]", "Your brain is mechanized. [Memorization+4]"), lang("あなたの脳は完璧な機械だ[暗記+8]", "Your brain is fully mechanized. [Memorization+8]")
+				traitrefn(2) = lang3("脳内コンピュータ", "Brain Computer", "脑内计算机"), lang3("あなたの脳は機械化している[暗記+4]", "Your brain is mechanized. [Memorization+4]", "你的大脑已机械化[暗记+4]"), lang3("あなたの脳は完璧な機械だ[暗記+8]", "Your brain is fully mechanized. [Memorization+8]", "你的大脑是完美的机械[暗记+8]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("痴呆", "Stupid"), lang("あなたは少しぼけている[暗記-4]", "You are stupid. [Memorization-4]"), lang("あなたは痴呆だ[暗記-8]", "You are really stupid. [Memorization-8]")
+				traitrefn(2) = lang("痴呆", "Stupid"), lang3("あなたは少しぼけている[暗記-4]", "You are stupid. [Memorization-4]", "你有些糊涂[暗记-4]"), lang3("あなたは痴呆だ[暗記-8]", "You are really stupid. [Memorization-8]", "你痴呆了[暗记-8]")
 			}
-			traitrefn = lang("あなたの脳は機械化した。", "Your brain is mechanized!"), lang("あなたの脳は原始化した。", "Your brain degenerates.")
+			traitrefn = lang3("あなたの脳は機械化した。", "Your brain is mechanized!", "你的大脑机械化了。"), lang3("あなたの脳は原始化した。", "Your brain degenerates.", "你的大脑原始化了。")
 			return 1
 		}
 		sdata(SKILL_NORMAL_MEMORIZATION, CHARA_PLAYER) = limit(sdata(SKILL_NORMAL_MEMORIZATION, CHARA_PLAYER) + trait(tid) * 4, sdata(SKILL_NORMAL_MEMORIZATION, CHARA_PLAYER) > 0, 9999)
@@ -598,12 +598,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -1, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("魔法への耐性", "Magic Res+"), lang("あなたは魔法に耐性がある[魔法耐性強化]", "You have resistance to magic. [RES Magic+]")
+				traitrefn(2) = lang3("魔法への耐性", "Magic Res+", "魔法抗性"), lang3("あなたは魔法に耐性がある[魔法耐性強化]", "You have resistance to magic. [RES Magic+]", "你对魔法有抗性[魔法抗性强化]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("魔法の弱点", "Magic Res-"), lang("あなたは魔法に弱い[魔法耐性弱化]", "You have weakness to magic. [RES Magic-]")
+				traitrefn(2) = lang3("魔法の弱点", "Magic Res-", "魔法弱点"), lang3("あなたは魔法に弱い[魔法耐性弱化]", "You have weakness to magic. [RES Magic-]", "你对魔法很弱[魔法抗性弱化]")
 			}
-			traitrefn = lang("あなたは魔法の耐性を得た。", "You gain resistance to magic."), lang("あなたは魔法の耐性を失った。", "You lose resistance to magic.")
+			traitrefn = lang3("あなたは魔法の耐性を得た。", "You gain resistance to magic.", "你获得了魔法抗性。"), lang3("あなたは魔法の耐性を失った。", "You lose resistance to magic.", "你失去了魔法抗性。")
 			return 1
 		}
 		sdata(SKILL_RES_MAGIC, CHARA_PLAYER) = limit(sdata(SKILL_RES_MAGIC, CHARA_PLAYER) + trait(tid) * 50, sdata(SKILL_RES_MAGIC, CHARA_PLAYER) > 0, 9999)
@@ -613,12 +613,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -1, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("強い鼓膜", "Sound Res+"), lang("あなたの鼓膜は厚い[音耐性強化]", "Your eardrums are thick. [RES Sound+]")
+				traitrefn(2) = lang3("強い鼓膜", "Sound Res+", "强鼓膜"), lang3("あなたの鼓膜は厚い[音耐性強化]", "Your eardrums are thick. [RES Sound+]", "你的鼓膜很厚[音抗性强化]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("弱い鼓膜", "Sound Res-"), lang("あなたの鼓膜は薄い[音耐性弱化]", "Your eardrums are thin. [RES Sound-]")
+				traitrefn(2) = lang3("弱い鼓膜", "Sound Res-", "弱鼓膜"), lang3("あなたの鼓膜は薄い[音耐性弱化]", "Your eardrums are thin. [RES Sound-]", "你的鼓膜很薄[音耐性弱化]")
 			}
-			traitrefn = lang("あなたの鼓膜は厚くなった。", "Your eardrums become thick."), lang("あなたの鼓膜は薄くなった。", "Your eardrums become thin.")
+			traitrefn = lang3("あなたの鼓膜は厚くなった。", "Your eardrums become thick.", "你的鼓膜变厚了。"), lang3("あなたの鼓膜は薄くなった。", "Your eardrums become thin.", "你的鼓膜变薄了。")
 			return 1
 		}
 		sdata(SKILL_RES_SOUND, CHARA_PLAYER) = limit(sdata(SKILL_RES_SOUND, CHARA_PLAYER) + trait(tid) * 50, sdata(SKILL_RES_SOUND, CHARA_PLAYER) > 0, 9999)
@@ -628,12 +628,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -1, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("火炎耐性", "Fire Res+"), lang("あなたの血は滾っている[火炎耐性強化]", "Your blood is boiling. [RES Fire+]")
+				traitrefn(2) = lang3("火炎耐性", "Fire Res+", "火焰耐性"), lang3("あなたの血は滾っている[火炎耐性強化]", "Your blood is boiling. [RES Fire+]", "你的血液在沸腾[火焰耐性强化]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("火炎弱点", "Fire Res-"), lang("あなたの腕には鳥肌がたっている[火炎耐性弱化]", "Your skin gets gooseflesh. [RES Fire-]")
+				traitrefn(2) = lang3("火炎弱点", "Fire Res-", "火焰弱点"), lang3("あなたの腕には鳥肌がたっている[火炎耐性弱化]", "Your skin gets gooseflesh. [RES Fire-]", "你的手臂起了鸡皮疙瘩[火焰耐性弱化]")
 			}
-			traitrefn = lang("あなたの血は滾りだした。", "Your blood starts to boil."), lang("あなたの腕に鳥肌がたった。", "Your skin gets gooseflesh.")
+			traitrefn = lang3("あなたの血は滾りだした。", "Your blood starts to boil.", "你的血液开始沸腾。"), lang3("あなたの腕に鳥肌がたった。", "Your skin gets gooseflesh.", "你的手臂起了鸡皮疙瘩。")
 			return 1
 		}
 		sdata(SKILL_RES_FIRE, CHARA_PLAYER) = limit(sdata(SKILL_RES_FIRE, CHARA_PLAYER) + trait(tid) * 50, sdata(SKILL_RES_FIRE, CHARA_PLAYER) > 0, 9999)
@@ -643,12 +643,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -1, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("冷気耐性", "Cold Res+"), lang("あなたの皮膚には霜が付いている[冷気耐性強化]", "Your skin is covered by frost. [RES Cold+]")
+				traitrefn(2) = lang3("冷気耐性", "Cold Res+", "寒冷耐性"), lang3("あなたの皮膚には霜が付いている[冷気耐性強化]", "Your skin is covered by frost. [RES Cold+]", "你的皮肤结了霜[寒冷耐性强化]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("冷気弱点", "Cold Res-"), lang("あなたの皮膚は寒さに弱い[冷気耐性弱化]", "Your skin is sheer. [RES Cold-]")
+				traitrefn(2) = lang3("冷気弱点", "Cold Res-", "寒冷弱点"), lang3("あなたの皮膚は寒さに弱い[冷気耐性弱化]", "Your skin is sheer. [RES Cold-]", "你的皮肤怕冷[寒冷耐性弱化]")
 			}
-			traitrefn = lang("あなたの皮膚は冷たくなった。", "You feel hot-headed."), lang("あなたは汗をかきはじめた。", "You shiver.")
+			traitrefn = lang3("あなたの皮膚は冷たくなった。", "You feel hot-headed.", "你的皮肤变冷了。"), lang3("あなたは汗をかきはじめた。", "You shiver.", "你开始出汗了。")
 			return 1
 		}
 		sdata(SKILL_RES_COLD, CHARA_PLAYER) = limit(sdata(SKILL_RES_COLD, CHARA_PLAYER) + trait(tid) * 50, sdata(SKILL_RES_COLD, CHARA_PLAYER) > 0, 9999)
@@ -658,12 +658,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -1, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("電撃耐性", "Lightning Res+"), lang("あなたは非電導体だ[電撃耐性強化]", "You have resistance to lightning. [RES Lightning+]")
+				traitrefn(2) = lang3("電撃耐性", "Lightning Res+", "电击耐性"), lang3("あなたは非電導体だ[電撃耐性強化]", "You have resistance to lightning. [RES Lightning+]", "你是非导体[电击耐性强化]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("電撃弱点", "Lightning Res-"), lang("あなたの身体は電気を良く通す[電撃耐性弱化]", "You have weakness to lightning. [RES Lightning-]")
+				traitrefn(2) = lang3("電撃弱点", "Lightning Res-", "电击弱点"), lang3("あなたの身体は電気を良く通す[電撃耐性弱化]", "You have weakness to lightning. [RES Lightning-]", "你的身体容易导电[电击耐性弱化]")
 			}
-			traitrefn = lang("あなたは非電導体になった。", "You gain resistance to lightning."), lang("あなたの身体は電気を良く通す。", "You lose resistance to lightning.")
+			traitrefn = lang3("あなたは非電導体になった。", "You gain resistance to lightning.", "你变成了非导体。"), lang3("あなたの身体は電気を良く通す。", "You lose resistance to lightning.", "你的身体容易导电。")
 			return 1
 		}
 		sdata(SKILL_RES_LIGHTNING, CHARA_PLAYER) = limit(sdata(SKILL_RES_LIGHTNING, CHARA_PLAYER) + trait(tid) * 50, sdata(SKILL_RES_LIGHTNING, CHARA_PLAYER) > 0, 9999)
@@ -673,12 +673,12 @@
 		if ( traitmode == 0 ) {
 			traitref = 1, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = lang("鷹の目", "Hawk Eye"), lang("あなたは猫の目をしている[感覚+5]", "You have the eyes of a cat. [PER+5]"), lang("あなたは鷹の目をしている[感覚+10]", "You have the eyes of a hawk. [PER+10]")
+				traitrefn(2) = lang3("鷹の目", "Hawk Eye", "鹰眼"), lang3("あなたは猫の目をしている[感覚+5]", "You have the eyes of a cat. [PER+5]", "你有着猫眼[感觉+5]"), lang3("あなたは鷹の目をしている[感覚+10]", "You have the eyes of a hawk. [PER+10]", "你有着鹰眼[感觉+10]")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = lang("色弱", "Color Blind"), lang("あなたは色弱だ[感覚-5]", "You are partially color-blind. [PER-5]"), lang("あなたは片目がない[感覚-10]", "You are blind in one eye. [PER-10]")
+				traitrefn(2) = lang("色弱", "Color Blind"), lang3("あなたは色弱だ[感覚-5]", "You are partially color-blind. [PER-5]", "你是色弱[感觉-5]"), lang3("あなたは片目がない[感覚-10]", "You are blind in one eye. [PER-10]", "你只有一只眼[感觉-10]")
 			}
-			traitrefn = lang("あなたの目は細くなった。", "Your eyes glow."), lang("あなたの視力は低下した。", "Your sight is weakened.")
+			traitrefn = lang3("あなたの目は細くなった。", "Your eyes glow.", "你的眼睛变细了。"), lang3("あなたの視力は低下した。", "Your sight is weakened.", "你的视力下降了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_PER, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_PER, CHARA_PLAYER) + trait(tid) * 5, sdata(SKILL_ATTR_PER, CHARA_PLAYER) > 0, 9999)
@@ -688,10 +688,10 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは火炎に耐性がある", "You have resistance to fire."), lang("あなたは火炎にかなりの耐性がある", "You have strong resistance to fire.")
+				traitrefn(2) = "", lang3("あなたは火炎に耐性がある", "You have resistance to fire.", "你对火焰有抗性"), lang3("あなたは火炎にかなりの耐性がある", "You have strong resistance to fire.", "你对火焰有相当抗性")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは火炎に弱い", "You have weakness to fire."), lang("あなたはかなり火炎に弱い", "You have strong weakness to fire.")
+				traitrefn(2) = "", lang3("あなたは火炎に弱い", "You have weakness to fire.", "你怕火"), lang3("あなたはかなり火炎に弱い", "You have strong weakness to fire.", "你非常怕火")
 			}
 			return 1
 		}
@@ -702,10 +702,10 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは冷気に耐性がある", "You have resistance to cold."), lang("あなたは冷気にかなりの耐性がある", "You have strong resistance to cold.")
+				traitrefn(2) = "", lang3("あなたは冷気に耐性がある", "You have resistance to cold.", "你对冷气有抗性"), lang3("あなたは冷気にかなりの耐性がある", "You have strong resistance to cold.", "你对冷气有相当抗性")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは冷気に弱い", "You have weakness to cold."), lang("あなたはかなり冷気に弱い", "You have strong weakness to cold.")
+				traitrefn(2) = "", lang3("あなたは冷気に弱い", "You have weakness to cold.", "你怕冷气"), lang3("あなたはかなり冷気に弱い", "You have strong weakness to cold.", "你非常怕冷气")
 			}
 			return 1
 		}
@@ -716,10 +716,10 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは毒に耐性がある", "You have resistance to poison."), lang("あなたは毒にかなりの耐性がある", "You have strong resistance to poison.")
+				traitrefn(2) = "", lang3("あなたは毒に耐性がある", "You have resistance to poison.", "你对毒有抗性"), lang3("あなたは毒にかなりの耐性がある", "You have strong resistance to poison.", "你对毒有相当抗性")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは毒に弱い", "You have weakness to poison."), lang("あなたはかなり毒に弱い", "You have strong weakness to poison.")
+				traitrefn(2) = "", lang3("あなたは毒に弱い", "You have weakness to poison.", "你怕毒"), lang3("あなたはかなり毒に弱い", "You have strong weakness to poison.", "你非常怕毒")
 			}
 			return 1
 		}
@@ -730,10 +730,10 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは暗黒に耐性がある", "You have resistance to darkness."), lang("あなたは暗黒にかなりの耐性がある", "You have strong resistance to darkness.")
+				traitrefn(2) = "", lang3("あなたは暗黒に耐性がある", "You have resistance to darkness.", "你对暗黑有抗性"), lang3("あなたは暗黒にかなりの耐性がある", "You have strong resistance to darkness.", "你对暗黑有相当抗性")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは暗黒に弱い", "You have weakness to darkness."), lang("あなたはかなり暗黒に弱い", "You have strong weakness to darkness.")
+				traitrefn(2) = "", lang3("あなたは暗黒に弱い", "You have weakness to darkness.", "你怕暗黑"), lang3("あなたはかなり暗黒に弱い", "You have strong weakness to darkness.", "你非常怕暗黑")
 			}
 			return 1
 		}
@@ -744,7 +744,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたはマナの反動を軽減できる", "You take less damage from magic reaction.")
+				traitrefn(2) = "", lang3("あなたはマナの反動を軽減できる", "You take less damage from magic reaction.", "你能减轻魔力反噬")
 			}
 			return 1
 		}
@@ -754,7 +754,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは高い耐性をもっている", "You have outstanding resistances.")
+				traitrefn(2) = "", lang3("あなたは高い耐性をもっている", "You have outstanding resistances.", "你拥有高抗性")
 			}
 			return 1
 		}
@@ -772,7 +772,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは2sを超える物を装備できない[DV上昇]", "You can't wear equipment weight over 2s. [DV++]")
+				traitrefn(2) = "", lang3("あなたは2sを超える物を装備できない[DV上昇]", "You can't wear equipment weight over 2s. [DV++]", "你无法装备超过2s的物品[DV上升]")
 			}
 			return 1
 		}
@@ -785,7 +785,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは罪悪感を感じない[カルマ上限-20]", "You don't feel guilty. [Karma limit -20]")
+				traitrefn(2) = "", lang3("あなたは罪悪感を感じない[カルマ上限-20]", "You don't feel guilty. [Karma limit -20]", "你感觉不到罪恶感[业力上限-20]")
 			}
 			return 1
 		}
@@ -795,7 +795,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは良い心を持っている[カルマ上限+20]", "You are a good man. [Karma limit +20]")
+				traitrefn(2) = "", lang3("あなたは良い心を持っている[カルマ上限+20]", "You are a good man. [Karma limit +20]", "你有一颗善良的心[业力上限+20]")
 			}
 			return 1
 		}
@@ -805,7 +805,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたの周りでは質の高いエンチャントが生成されやすい", "Quality stuff is generated around you.")
+				traitrefn(2) = "", lang3("あなたの周りでは質の高いエンチャントが生成されやすい", "Quality stuff is generated around you.", "你周围容易生成高品质附魔")
 			}
 			return 1
 		}
@@ -815,7 +815,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたが受ける物理ダメージは軽減される", "You are given physical damage reduction.")
+				traitrefn(2) = "", lang3("あなたが受ける物理ダメージは軽減される", "You are given physical damage reduction.", "你受到的物理伤害减轻")
 			}
 			return 1
 		}
@@ -825,7 +825,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたの元素魔法は強化されている", "Elemental spells you cast are empowered.")
+				traitrefn(2) = "", lang3("あなたの元素魔法は強化されている", "Elemental spells you cast are empowered.", "你的元素魔法被强化")
 			}
 			return 1
 		}
@@ -835,7 +835,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは周囲の狂気を緩和する", "You are surrounded by an aura that cures insanity.")
+				traitrefn(2) = "", lang3("あなたは周囲の狂気を緩和する", "You are surrounded by an aura that cures insanity.", "你缓解周围的疯狂")
 			}
 			return 1
 		}
@@ -845,7 +845,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは萌える", "You moe.")
+				traitrefn(2) = "", lang3("あなたは萌える", "You moe.", "你很萌")
 			}
 			return 1
 		}
@@ -855,7 +855,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは朦朧状態にならない", "You won't be dimmed.")
+				traitrefn(2) = "", lang3("あなたは朦朧状態にならない", "You won't be dimmed.", "你不会陷入朦胧状态")
 			}
 			return 1
 		}
@@ -865,7 +865,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは飢えている際に満腹度減少を緩和する", "You reduce the hunger drop when you are hungry.")
+				traitrefn(2) = "", lang3("あなたは飢えている際に満腹度減少を緩和する", "You reduce the hunger drop when you are hungry.", "你饥饿时饱腹度减少减缓")
 			}
 			return 1
 		}
@@ -875,7 +875,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたはより多くマテリアル採取できる", "You can gather more materials.")
+				traitrefn(2) = "", lang3("あなたはより多くマテリアル採取できる", "You can gather more materials.", "你能采集更多材料")
 			}
 			return 1
 		}
@@ -885,7 +885,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたには追加の成長ボーナスが与えられる", "You receive extra bonus points.")
+				traitrefn(2) = "", lang3("あなたには追加の成長ボーナスが与えられる", "You receive extra bonus points.", "你获得额外成长加成")
 			}
 			return 1
 		}
@@ -895,10 +895,10 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, -2, 2, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたは魔法に耐性がある", "You have resistance to magic."), lang("あなたは魔法にかなりの耐性がある", "You have strong resistance to magic.")
+				traitrefn(2) = "", lang3("あなたは魔法に耐性がある", "You have resistance to magic.", "你对魔法有抗性"), lang3("あなたは魔法にかなりの耐性がある", "You have strong resistance to magic.", "你对魔法有相当抗性")
 			}
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは魔法に弱い", "You have weakness to magic."), lang("あなたはかなり魔法に弱い", "You have strong weakness to magic.")
+				traitrefn(2) = "", lang3("あなたは魔法に弱い", "You have weakness to magic.", "你对魔法较弱"), lang3("あなたはかなり魔法に弱い", "You have strong weakness to magic.", "你对魔法相当弱")
 			}
 			return 1
 		}
@@ -909,7 +909,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたの肉体は刻々と変化する", "Your body is changing every moment.")
+				traitrefn(2) = "", lang3("あなたの肉体は刻々と変化する", "Your body is changing every moment.", "你的肉体时刻变化")
 			}
 			return 1
 		}
@@ -919,7 +919,7 @@
 		if ( traitmode == 0 ) {
 			traitref = 2, 0, 1, 1, 0, 100, -1
 			if ( trait(tid) >= 0 ) {
-				traitrefn(2) = "", lang("あなたのエーテル病の進行は遅い", "Your body slows the progress of the Ether Disease.")
+				traitrefn(2) = "", lang3("あなたのエーテル病の進行は遅い", "Your body slows the progress of the Ether Disease.", "你的以太病进展缓慢")
 			}
 			return 1
 		}
@@ -929,9 +929,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -3, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは重力を生み出している[重量+10%]", "You generate gravity. [Weight+10%]"), lang("あなたは大きな重力を生み出している[重量+20%]", "You generate heavy gravity. [Weight+20%]"), lang("あなたはとてつもない重力を生み出している[重量+30%]", "You generate massive gravity. [Weight+30%]")
+				traitrefn(2) = "", lang3("あなたは重力を生み出している[重量+10%]", "You generate gravity. [Weight+10%]", "你产生重力[重量+10%]"), lang3("あなたは大きな重力を生み出している[重量+20%]", "You generate heavy gravity. [Weight+20%]", "你产生强大重力[重量+20%]"), lang3("あなたはとてつもない重力を生み出している[重量+30%]", "You generate massive gravity. [Weight+30%]", "你产生极强重力[重量+30%]")
 			}
-			traitrefn = lang("あなたの周りの重力は軽減した。", "The gravity around you has diminished."), lang("あなたは重力を発するようになった。", "You start to generate gravity.")
+			traitrefn = lang3("あなたの周りの重力は軽減した。", "The gravity around you has diminished.", "你周围的重力减轻了。"), lang3("あなたは重力を発するようになった。", "You start to generate gravity.", "你开始散发重力。")
 			return 1
 		}
 		return 1
@@ -940,9 +940,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -3, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの顔はただれている[魅力" + limit((-1) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]", "You have sores on your face. [CHR" + limit((-1) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]"), lang("あなたの顔中に蕁麻疹が出ている[魅力" + limit((-2) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]", "Your face is ulcerate. [CHR" + limit((-2) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]"), lang("あなたの顔は崩れかけている[魅力" + limit((-3) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]", "Your face is crumbling. [CHR" + limit((-3) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]")
+				traitrefn(2) = "", lang(localText("あなたの顔はただれている[魅力", "你的脸溃烂了[魅力") + limit((-1) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]", "You have sores on your face. [CHR" + limit((-1) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]"), lang(localText("あなたの顔中に蕁麻疹が出ている[魅力", "你满脸荨麻疹[魅力") + limit((-2) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]", "Your face is ulcerate. [CHR" + limit((-2) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]"), lang(localText("あなたの顔は崩れかけている[魅力", "你的脸快要崩塌了[魅力") + limit((-3) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]", "Your face is crumbling. [CHR" + limit((-3) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0) + "]")
 			}
-			traitrefn = lang("あなたの顔のただれは軽くなった。", "The swelling in your face decreases."), lang("あなたの顔はただれた。", "Your face is festered.")
+			traitrefn = lang3("あなたの顔のただれは軽くなった。", "The swelling in your face decreases.", "你脸上的溃烂减轻了。"), lang3("あなたの顔はただれた。", "Your face is festered.", "你的脸溃烂了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CHA, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CHA, CHARA_PLAYER) + limit(trait(tid) * (4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5), -999, 0), sdata(SKILL_ATTR_CHA, CHARA_PLAYER) > 0, 9999)
@@ -952,9 +952,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの足の裏は蹄になっている[足装備不可 速度+" + limit(20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + "]", "Your feet transformed into hooves. [SPD+" + limit(20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " Can't wear boots]")
+				traitrefn(2) = "", lang(localText("あなたの足の裏は蹄になっている[足装備不可 速度+", "你的脚底变成了蹄子[足部装备不可 速度+") + limit(20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + "]", "Your feet transformed into hooves. [SPD+" + limit(20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " Can't wear boots]")
 			}
-			traitrefn = lang("あなたの足は元に戻った。", "Your feet become normal."), lang("あなたの足の裏は蹄に変形した。", "Your feet change into hooves.")
+			traitrefn = lang3("あなたの足は元に戻った。", "Your feet become normal.", "你的脚恢复了。"), lang3("あなたの足の裏は蹄に変形した。", "Your feet change into hooves.", "你的脚底变成了蹄子。")
 			return 1
 		}
 		sdata(SKILL_ATTR_SPD, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_SPD, CHARA_PLAYER) + limit(20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255), sdata(SKILL_ATTR_SPD, CHARA_PLAYER) > 0, 9999)
@@ -964,9 +964,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの目は4つある[感覚+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3, 0, 255) + " 魅力" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + "]", "You have 4 eyes. [PER+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3, 0, 255) + " CHR" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + "]")
+				traitrefn(2) = "", lang(localText("あなたの目は4つある[感覚+", "你有四只眼睛[感知+") + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3, 0, 255) + " 魅力" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + "]", "You have 4 eyes. [PER+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3, 0, 255) + " CHR" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + "]")
 			}
-			traitrefn = lang("あなたの目は減った。", "Your eyes become normal."), lang("あなたの目は増殖した。", "Your eyes are multiplying.")
+			traitrefn = lang3("あなたの目は減った。", "Your eyes become normal.", "你的眼睛减少了。"), lang3("あなたの目は増殖した。", "Your eyes are multiplying.", "你的眼睛增多了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CHA, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CHA, CHARA_PLAYER) + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0), sdata(SKILL_ATTR_CHA, CHARA_PLAYER) > 0, 9999)
@@ -977,9 +977,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの背中には羽がある[背中装備不可 重量-20% 速度+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + "]", "You have grown feathers. [SPD+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + " Weight-20% Can't wear cloaks]")
+				traitrefn(2) = "", lang(localText("あなたの背中には羽がある[背中装備不可 重量-20% 速度+", "你背上长着翅膀[背部装备不可 重量-20% 速度+") + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + "]", "You have grown feathers. [SPD+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + " Weight-20% Can't wear cloaks]")
 			}
-			traitrefn = lang("あなたの背中から羽が消えた。", "Your feathers wilt."), lang("あなたの背中に羽が生えた。", "Feathers come out from your back.")
+			traitrefn = lang3("あなたの背中から羽が消えた。", "Your feathers wilt.", "你背上的翅膀消失了。"), lang3("あなたの背中に羽が生えた。", "Feathers come out from your back.", "你背上长出了翅膀。")
 			return 1
 		}
 		cbitmod CHARA_BIT_FLOAT, 0, 1
@@ -990,9 +990,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの首はもの凄く太い[首装備不可 魅力" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5) * (-1), -255, 0) + " PV+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER), 0, 255) + "]", "Your neck is extremely thick. [CHR" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5) * (-1), -255, 0) + " PV+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER), 0, 255) + " Can't wear amulets]")
+				traitrefn(2) = "", lang(localText("あなたの首はもの凄く太い[首装備不可 魅力", "你的脖子极其粗壮[颈部装备不可 魅力") + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5) * (-1), -255, 0) + " PV+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER), 0, 255) + "]", "Your neck is extremely thick. [CHR" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5) * (-1), -255, 0) + " PV+" + limit(12 + cdata(CDATA_LEVEL, CHARA_PLAYER), 0, 255) + " Can't wear amulets]")
 			}
-			traitrefn = lang("あなたの首は細くなった。", "Your neck becomes thin."), lang("あなたの首は太くなった。", "Your neck becomes extremely thick.")
+			traitrefn = lang3("あなたの首は細くなった。", "Your neck becomes thin.", "你的脖子变细了。"), lang3("あなたの首は太くなった。", "Your neck becomes extremely thick.", "你的脖子变粗了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CHA, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CHA, CHARA_PLAYER) + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 5) * (-1), -255, 0), sdata(SKILL_ATTR_CHA, CHARA_PLAYER) > 0, 9999)
@@ -1003,9 +1003,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは殺戮に飢えている[被ダメージ修正+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) / 4 + " 与ダメージ修正+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) + "]", "Desire for violence arises within you. [Dmg taken+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) / 4 + ", Dmg dealt+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) + "] ")
+				traitrefn(2) = "", lang(localText("あなたは殺戮に飢えている[被ダメージ修正+", "你渴求杀戮[受到伤害修正+") + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) / 4 + localText(" 与ダメージ修正+", " 造成伤害修正+") + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) + "]", "Desire for violence arises within you. [Dmg taken+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) / 4 + ", Dmg dealt+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) * 2 / 3, 0, 100) + "] ")
 			}
-			traitrefn = lang("あなたの心は落ち着いた。", " A deep sense of peace fills your heart."), lang("あなたは憎しみに支配された。", "Hatred dominates your soul.")
+			traitrefn = lang3("あなたの心は落ち着いた。", " A deep sense of peace fills your heart.", "你的心平静了下来。"), lang3("あなたは憎しみに支配された。", "Hatred dominates your soul.", "你被憎恨支配了。")
 			return 1
 		}
 		return 1
@@ -1014,9 +1014,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの頭は巨大化している[耐久" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + " 器用" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + " 習得+" + limit(6 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " 意志+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]", "Your head has grown huge. [END" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + " DEX" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + " LER+" + limit(6 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " WIL+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]")
+				traitrefn(2) = "", lang(localText("あなたの頭は巨大化している[耐久", "你的头巨大化了[耐久") + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + localText(" 器用", " 灵巧") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + localText(" 習得+", " 习得+") + limit(6 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " 意志+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]", "Your head has grown huge. [END" + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0) + " DEX" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + " LER+" + limit(6 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " WIL+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]")
 			}
-			traitrefn = lang("あなたの頭は元に戻った。", "Your head is normal size now."), lang("あなたの頭は巨大化した。", "Suddenly your head become giant size.")
+			traitrefn = lang3("あなたの頭は元に戻った。", "Your head is normal size now.", "你的头恢复了原状。"), lang3("あなたの頭は巨大化した。", "Suddenly your head become giant size.", "你的头巨大化了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CON, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CON, CHARA_PLAYER) + limit((5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 3) * (-1), -255, 0), sdata(SKILL_ATTR_CON, CHARA_PLAYER) > 0, 9999)
@@ -1029,9 +1029,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは雨を呼ぶ[雨天確率上昇]", "Clouds of rain follow you. [Chance of rain+]")
+				traitrefn(2) = "", lang3("あなたは雨を呼ぶ[雨天確率上昇]", "Clouds of rain follow you. [Chance of rain+]", "你能唤来雨水[雨天概率上升]")
 			}
-			traitrefn = lang("あなたの頭上から雨雲が消えた。", "Clouds of rain stop following you."), lang("あなたの頭上に雨雲が現れた。", "Clouds of rain start to follow you.")
+			traitrefn = lang3("あなたの頭上から雨雲が消えた。", "Clouds of rain stop following you.", "你头顶的雨云消失了。"), lang3("あなたの頭上に雨雲が現れた。", "Clouds of rain start to follow you.", "你头顶出现了雨云。")
 			return 1
 		}
 		return 1
@@ -1040,9 +1040,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたはポーション中毒だ[定期的ポーション消費]", "You are addicted to potions. [Consume potions]")
+				traitrefn(2) = "", lang3("あなたはポーション中毒だ[定期的ポーション消費]", "You are addicted to potions. [Consume potions]", "你药物中毒了[定期消耗药水]")
 			}
-			traitrefn = lang("あなたのポーション中毒は消えた。", "You are no longer addicted to potions."), lang("あなたはポーション中毒になった。", "Potions! More potions!! Suddenly, you become addicted to potions.")
+			traitrefn = lang3("あなたのポーション中毒は消えた。", "You are no longer addicted to potions.", "你的药物中毒消失了。"), lang3("あなたはポーション中毒になった。", "Potions! More potions!! Suddenly, you become addicted to potions.", "你药物中毒了。")
 			return 1
 		}
 		return 1
@@ -1051,9 +1051,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは夜よりも昼に眠くなる[眠気時間帯変化]", "You feel more sleepy during the day than at night. [Change in sleepiness]")
+				traitrefn(2) = "", lang3("あなたは夜よりも昼に眠くなる[眠気時間帯変化]", "You feel more sleepy during the day than at night. [Change in sleepiness]", "你白天比夜晚更困[困倦时段变化]")
 			}
-			traitrefn = lang("あなたは再び夜に眠気を感じるようになった。", "You started feeling sleepy at night again."), lang("あなたは昼に眠気を感じるようになった。", "You start to feel sleepy during the day.")
+			traitrefn = lang3("あなたは再び夜に眠気を感じるようになった。", "You started feeling sleepy at night again.", "你再次在夜晚感到困倦。"), lang3("あなたは昼に眠気を感じるようになった。", "You start to feel sleepy during the day.", "你开始在白天感到困倦。")
 			return 1
 		}
 		return 1
@@ -1062,9 +1062,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは衰弱している[HP-15% 筋力" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]", "You suffer debilitation. [HP-15% STR" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]")
+				traitrefn(2) = "", lang(localText("あなたは衰弱している[HP-15% 筋力", "你正在衰弱[HP-15% 力量") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]", "You suffer debilitation. [HP-15% STR" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]")
 			}
-			traitrefn = lang("あなたは健康になった。", "You become healthy again."), lang("あなたは衰弱した。", "You become weak, very weak.")
+			traitrefn = lang3("あなたは健康になった。", "You become healthy again.", "你变得健康了。"), lang3("あなたは衰弱した。", "You become weak, very weak.", "你变得虚弱了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_STR, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_STR, CHARA_PLAYER) + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0), sdata(SKILL_ATTR_STR, CHARA_PLAYER) > 0, 9999)
@@ -1075,9 +1075,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは痴呆になっている[MP-15% 魔力" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]", "You have dementia. [MP-15% MAG" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]")
+				traitrefn(2) = "", lang(localText("あなたは痴呆になっている[MP-15% 魔力", "你患了痴呆[MP-15% 魔力") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]", "You have dementia. [MP-15% MAG" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]")
 			}
-			traitrefn = lang("あなたは明晰になった。", "You become confident again."), lang("あなたはぼけた。", "You become feebleminded.")
+			traitrefn = lang3("あなたは明晰になった。", "You become confident again.", "你变得头脑清晰了。"), lang3("あなたはぼけた。", "You become feebleminded.", "你变得迟钝了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_MAG, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_MAG, CHARA_PLAYER) + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0), sdata(SKILL_ATTR_MAG, CHARA_PLAYER) > 0, 9999)
@@ -1088,9 +1088,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは重い甲殻で覆われている[PV+" + limit(15 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " 速度" + limit((20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]", "You are covered by heavy carapace. [PV+" + limit(15 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " SPD" + limit((20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]")
+				traitrefn(2) = "", lang(localText("あなたは重い甲殻で覆われている[PV+", "你被厚重的甲壳覆盖[PV+") + limit(15 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " 速度" + limit((20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]", "You are covered by heavy carapace. [PV+" + limit(15 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2, 0, 255) + " SPD" + limit((20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + "]")
 			}
-			traitrefn = lang("あなたの皮膚から甲殻が消えた。", "Your carapace starts to break."), lang("あなたの皮膚は甲殻で覆われた。", "A heavy carapace starts to cover up your skin.")
+			traitrefn = lang3("あなたの皮膚から甲殻が消えた。", "Your carapace starts to break.", "你皮肤上的甲壳消失了。"), lang3("あなたの皮膚は甲殻で覆われた。", "A heavy carapace starts to cover up your skin.", "你的皮肤被甲壳覆盖了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_SPD, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_SPD, CHARA_PLAYER) + limit((20 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0), sdata(SKILL_ATTR_SPD, CHARA_PLAYER) > 0, 9999)
@@ -1101,9 +1101,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの周囲の空間は捩れている[ランダムテレポート]", "You destabilize the space around you. [Random teleporation]")
+				traitrefn(2) = "", lang3("あなたの周囲の空間は捩れている[ランダムテレポート]", "You destabilize the space around you. [Random teleporation]", "你周围的空间扭曲着[随机传送]")
 			}
-			traitrefn = lang("あなたの周囲の空間は元通りになった。", "You feel steady."), lang("あなたの周囲の空間は捩れた。", "You feel unstable.")
+			traitrefn = lang3("あなたの周囲の空間は元通りになった。", "You feel steady.", "你周围的空间恢复了原状。"), lang3("あなたの周囲の空間は捩れた。", "You feel unstable.", "你周围的空间扭曲了。")
 			return 1
 		}
 		return 1
@@ -1112,9 +1112,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたは生きたマナバッテリーだ[杖から魔力抽出]", "You are a living mana battery. [Absorb mana from rods]")
+				traitrefn(2) = "", lang3("あなたは生きたマナバッテリーだ[杖から魔力抽出]", "You are a living mana battery. [Absorb mana from rods]", "你是活体魔力电池[从法杖抽取魔力]")
 			}
-			traitrefn = lang("あなたのマナは元通りになった。", "You are no longer a living mana battery."), lang("あなたのマナは杖から魔力を抽出する。", "You are a living mana battery.")
+			traitrefn = lang3("あなたのマナは元通りになった。", "You are no longer a living mana battery.", "你的魔力恢复了原状。"), lang3("あなたのマナは杖から魔力を抽出する。", "You are a living mana battery.", "你从法杖中抽取魔力。")
 			return 1
 		}
 		return 1
@@ -1123,9 +1123,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの手から毒が滴っている[ポーション毒化 毒耐性強化]", "Poison drips from your hands. [Poison potions RES Poison+]")
+				traitrefn(2) = "", lang3("あなたの手から毒が滴っている[ポーション毒化 毒耐性強化]", "Poison drips from your hands. [Poison potions RES Poison+]", "你的手滴着毒[药水毒化 毒耐性强化]")
 			}
-			traitrefn = lang("あなたの手は元通りになった。", "Your hands are clean now."), lang("あなたの手から毒が滴り出した。", "Poison starts to drip from your hands.")
+			traitrefn = lang3("あなたの手は元通りになった。", "Your hands are clean now.", "你的手恢复了原状。"), lang3("あなたの手から毒が滴り出した。", "Poison starts to drip from your hands.", "你的手开始滴出毒液。")
 			return 1
 		}
 		sdata(SKILL_RES_POISON, CHARA_PLAYER) = limit(sdata(SKILL_RES_POISON, CHARA_PLAYER) + 100, sdata(SKILL_RES_POISON, CHARA_PLAYER) > 0, 9999)
@@ -1135,9 +1135,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの頭には獣の耳が生えている[頭装備不可 感覚+" + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + "]", "Your head is growing ears of a beast. [PER+" + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + " Can't wear helms]")
+				traitrefn(2) = "", lang(localText("あなたの頭には獣の耳が生えている[頭装備不可 感覚+", "你头上长着兽耳[头部装备不可 感知+") + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + "]", "Your head is growing ears of a beast. [PER+" + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + " Can't wear helms]")
 			}
-			traitrefn = lang("あなたの耳は元通りになった。", "Your ears have been restored."), lang("あなたに獣の耳が生えた。", "Ears of the beast grew on your head.")
+			traitrefn = lang3("あなたの耳は元通りになった。", "Your ears have been restored.", "你的耳朵恢复了原状。"), lang3("あなたに獣の耳が生えた。", "Ears of the beast grew on your head.", "你长出了兽耳。")
 			return 1
 		}
 		sdata(SKILL_ATTR_PER, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_PER, CHARA_PLAYER) + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255), sdata(SKILL_ATTR_PER, CHARA_PLAYER) > 0, 9999)
@@ -1147,9 +1147,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの骨は飛び出している[体装備不可 切り傷反撃]", "Your bones are popping out. [Deals cut damage to the attacker, Can't wear armors]")
+				traitrefn(2) = "", lang3("あなたの骨は飛び出している[体装備不可 切り傷反撃]", "Your bones are popping out. [Deals cut damage to the attacker, Can't wear armors]", "你的骨头突出来了[无法装备身体 斩伤反击]")
 			}
-			traitrefn = lang("あなたの骨は元通りになった。", "Your bones have retracted."), lang("あなたの体から鋭い骨が皮膚を突き破って飛び出した。", "Sharp bones from your body pierced through your skin.")
+			traitrefn = lang3("あなたの骨は元通りになった。", "Your bones have retracted.", "你的骨头恢复了原状。"), lang3("あなたの体から鋭い骨が皮膚を突き破って飛び出した。", "Sharp bones from your body pierced through your skin.", "尖锐的骨头刺破皮肤从你体内突出。")
 			return 1
 		}
 		return 1
@@ -1158,9 +1158,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたには発達した尻尾がある[腰装備不可 器用+" + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + "]", "You have a developed tail. [DEX+" + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + " Can't wear girdles]")
+				traitrefn(2) = "", lang(localText("あなたには発達した尻尾がある[腰装備不可 器用+", "你有发达的尾巴[腰部装备不可 灵巧+") + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + "]", "You have a developed tail. [DEX+" + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255) + " Can't wear girdles]")
 			}
-			traitrefn = lang("あなたの尻尾は元通りになった。", "Your tail has shrunk."), lang("あなたは尻尾が発達した。", "Your tail has grown.")
+			traitrefn = lang3("あなたの尻尾は元通りになった。", "Your tail has shrunk.", "你的尾巴恢复了原状。"), lang3("あなたは尻尾が発達した。", "Your tail has grown.", "你的尾巴发达了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_DEX, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_DEX, CHARA_PLAYER) + limit(10 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4, 0, 255), sdata(SKILL_ATTR_DEX, CHARA_PLAYER) > 0, 9999)
@@ -1170,9 +1170,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたには美しい花が咲いている[寄生無効 [治癒" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + " 魅力+" + limit(1 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8, 0, 255) + "]", "The beautiful flower is blooming on you. [Prevents-aliens Healing" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + " CHR" + limit(1 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8, 0, 255) + "]")
+				traitrefn(2) = "", lang(localText("あなたには美しい花が咲いている[寄生無効 [治癒", "你身上开着美丽的花[寄生无效 [治愈") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + " 魅力+" + limit(1 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8, 0, 255) + "]", "The beautiful flower is blooming on you. [Prevents-aliens Healing" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0) + " CHR" + limit(1 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8, 0, 255) + "]")
 			}
-			traitrefn = lang("あなたに咲いていた花が散った。", "The flower that was blooming on you scattered."), lang("あなたの皮膚が破れて花が咲いた。", "Your skin has torn and flowers have bloomed.")
+			traitrefn = lang3("あなたに咲いていた花が散った。", "The flower that was blooming on you scattered.", "你身上绽放的花凋谢了。"), lang3("あなたの皮膚が破れて花が咲いた。", "Your skin has torn and flowers have bloomed.", "你的皮肤裂开，开出了花。")
 			return 1
 		}
 		sdata(SKILL_NORMAL_HEALING, CHARA_PLAYER) = limit(sdata(SKILL_NORMAL_HEALING, CHARA_PLAYER) + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 2) * (-1), -255, 0), sdata(SKILL_NORMAL_HEALING, CHARA_PLAYER) > 0, 9999)
@@ -1183,9 +1183,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたには大きな水かきがついている[指装備不可 着衣水泳+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]", "You have a big webbeds. [Swimming+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + " Can't wear rings]")
+				traitrefn(2) = "", lang(localText("あなたには大きな水かきがついている[指装備不可 着衣水泳+", "你长着巨大的蹼[手指装备不可 穿衣游泳+") + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]", "You have a big webbeds. [Swimming+" + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + " Can't wear rings]")
 			}
-			traitrefn = lang("あなたの水かきは元通りになった。", "Your webbed has become smaller."), lang("あなたの指の間に大きな水かきができた。", "Large webbeds were generated between your fingers.")
+			traitrefn = lang3("あなたの水かきは元通りになった。", "Your webbed has become smaller.", "你的蹼恢复了原状。"), lang3("あなたの指の間に大きな水かきができた。", "Large webbeds were generated between your fingers.", "你的指间长出了大蹼。")
 			return 1
 		}
 		sdata(SKILL_NORMAL_SWIMMING, CHARA_PLAYER) = limit(sdata(SKILL_NORMAL_SWIMMING, CHARA_PLAYER) + limit(2 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255), sdata(SKILL_NORMAL_SWIMMING, CHARA_PLAYER) > 0, 9999)
@@ -1195,9 +1195,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの腕は胴より太い[腕装備不可 筋力+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]", "Your arms are thicker than your torso. [STR+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + " Can't wear gloves]")
+				traitrefn(2) = "", lang(localText("あなたの腕は胴より太い[腕装備不可 筋力+", "你的手臂比躯干还粗[手臂装备不可 力量+") + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + "]", "Your arms are thicker than your torso. [STR+" + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255) + " Can't wear gloves]")
 			}
-			traitrefn = lang("あなたの腕は元通りになった。", "Your arms became restored."), lang("あなたの腕が胴より太くなった。", "Your arms become thicker than your torso.")
+			traitrefn = lang3("あなたの腕は元通りになった。", "Your arms became restored.", "你的手臂恢复了原状。"), lang3("あなたの腕が胴より太くなった。", "Your arms become thicker than your torso.", "你的手臂变得比躯干还粗。")
 			return 1
 		}
 		sdata(SKILL_ATTR_STR, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_STR, CHARA_PLAYER) + limit(5 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6, 0, 255), sdata(SKILL_ATTR_STR, CHARA_PLAYER) > 0, 9999)
@@ -1207,9 +1207,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの手は刃物になっている[手装備不可 首狩り攻撃会得]", "Your hands are blades. [Can't wear weapons, Available Decapitation]")
+				traitrefn(2) = "", lang3("あなたの手は刃物になっている[手装備不可 首狩り攻撃会得]", "Your hands are blades. [Can't wear weapons, Available Decapitation]", "你的手变成了利刃[无法装备手部 习得斩首攻击]")
 			}
-			traitrefn = lang("あなたの手は元通りになった。", "Your hands became restored."), lang("あなたの手が鋭い刃物に変化した。", "Your hands has turned into sharp blades.")
+			traitrefn = lang3("あなたの手は元通りになった。", "Your hands became restored.", "你的手恢复了原状。"), lang3("あなたの手が鋭い刃物に変化した。", "Your hands has turned into sharp blades.", "你的手变成了锐利的刀刃。")
 			return 1
 		}
 		return 1
@@ -1218,9 +1218,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの口は裂けている[魅力" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8) * (-1), -255, 0) + " 貪食の牙会得]", "Your mouth is torn. [CHR" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8) * (-1), -255, 0) + " Available Voracity Fang]")
+				traitrefn(2) = "", lang(localText("あなたの口は裂けている[魅力", "你的嘴裂开了[魅力") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8) * (-1), -255, 0) + localText(" 貪食の牙会得]", " 习得贪食之牙]"), "Your mouth is torn. [CHR" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8) * (-1), -255, 0) + " Available Voracity Fang]")
 			}
-			traitrefn = lang("あなたの口は元通りになった。", "Your mouth became restored."), lang("あなたの口が大きく裂けた。", "Your mouth began to torn greatly.")
+			traitrefn = lang3("あなたの口は元通りになった。", "Your mouth became restored.", "你的嘴恢复了原状。"), lang3("あなたの口が大きく裂けた。", "Your mouth began to torn greatly.", "你的嘴裂开了。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CHA, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CHA, CHARA_PLAYER) + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 8) * (-1), -255, 0), sdata(SKILL_ATTR_CHA, CHARA_PLAYER) > 0, 9999)
@@ -1230,9 +1230,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたには口が複数ある[耐久" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6) * (-1), -255, 0) + " 食事ターン半減]", "You have multiple mouths. [END" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6) * (-1), -255, 0) + " Halve eating turn]")
+				traitrefn(2) = "", lang(localText("あなたには口が複数ある[耐久", "你有好几张嘴[耐久") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6) * (-1), -255, 0) + localText(" 食事ターン半減]", " 用餐回合减半]"), "You have multiple mouths. [END" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6) * (-1), -255, 0) + " Halve eating turn]")
 			}
-			traitrefn = lang("あなたの口は元通りの数になった。", "Your mouth has returned to its original number."), lang("あなたの皮膚が割れて新たな口が形成された。", "Your skin cracked and a new mouth was formed.")
+			traitrefn = lang3("あなたの口は元通りの数になった。", "Your mouth has returned to its original number.", "你的嘴恢复原状了。"), lang3("あなたの皮膚が割れて新たな口が形成された。", "Your skin cracked and a new mouth was formed.", "你的皮肤裂开，形成了新的嘴。")
 			return 1
 		}
 		sdata(SKILL_ATTR_CON, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_CON, CHARA_PLAYER) + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 6) * (-1), -255, 0), sdata(SKILL_ATTR_CON, CHARA_PLAYER) > 0, 9999)
@@ -1242,9 +1242,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -1, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたの精力は異常だ[SP+20% 意志" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + " 習得" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + "]", "Your libido is abnormal. [SP+20% WIL" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + " LER" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + "]")
+				traitrefn(2) = "", lang(localText("あなたの精力は異常だ[SP+20% 意志", "你的精力异常[SP+20% 意志") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + localText(" 習得", " 习得") + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + "]", "Your libido is abnormal. [SP+20% WIL" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + " LER" + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0) + "]")
 			}
-			traitrefn = lang("あなたの精力は元通りになった。", "Your libido has subsided."), lang("あなたは精力が病的なまでにみなぎってきた。", "You have full of libido pathologically.")
+			traitrefn = lang3("あなたの精力は元通りになった。", "Your libido has subsided.", "你的精力恢复了。"), lang3("あなたは精力が病的なまでにみなぎってきた。", "You have full of libido pathologically.", "你的精力变得病态般充沛。")
 			return 1
 		}
 		sdata(SKILL_ATTR_WIL, CHARA_PLAYER) = limit(sdata(SKILL_ATTR_WIL, CHARA_PLAYER) + limit((4 + cdata(CDATA_LEVEL, CHARA_PLAYER) / 4) * (-1), -255, 0), sdata(SKILL_ATTR_WIL, CHARA_PLAYER) > 0, 9999)
@@ -1255,9 +1255,9 @@
 		if ( traitmode == 0 ) {
 			traitref = 3, -2, 0, 1, 0, 100, -1
 			if ( trait(tid) < 0 ) {
-				traitrefn(2) = "", lang("あなたには細い触手が生えている[戦闘・干渉時に触手暴走]", "Thin tentacles are growing from you. [Tentacles runaway during battle and interference]"), lang("あなたには太い触手が生えている[戦闘・干渉時に強触手暴走]", "Thick tentacles are growing from you. [Strong tentacles runaway during battle and interference]")
+				traitrefn(2) = "", lang3("あなたには細い触手が生えている[戦闘・干渉時に触手暴走]", "Thin tentacles are growing from you. [Tentacles runaway during battle and interference]", "你长出了细触手[战斗・干涉时触手暴走]"), lang3("あなたには太い触手が生えている[戦闘・干渉時に強触手暴走]", "Thick tentacles are growing from you. [Strong tentacles runaway during battle and interference]", "你长出了粗触手[战斗・干涉时强触手暴走]")
 			}
-			traitrefn = lang("あなたの触手はしなびた。", "Your tentacles have shrunk."), lang("あなたの体から触手が生えてきた。", "Tentacles have grown from your body.")
+			traitrefn = lang3("あなたの触手はしなびた。", "Your tentacles have shrunk.", "你的触手萎缩了。"), lang3("あなたの体から触手が生えてきた。", "Tentacles have grown from your body.", "你的身体长出了触手。")
 			return 1
 		}
 		return 1

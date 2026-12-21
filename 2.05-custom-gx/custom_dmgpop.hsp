@@ -303,7 +303,7 @@
             repeat 1 + (cfg_showNameChatMultiline != FALSE)
                 if ( cnt >= length(s@DP) ) { break }
                 if ( strlen(s@DP(cnt)) == 0 ) { continue }
-                DmgPopupX = (dx@DP - scx) * inf_tiles + inf_screenx - strlen(s@DP(cnt)) * (2 + cfg_dmgfont + 1 + cfg_dmgfontshift) / 2 / 2 + inf_tiles / 2
+                DmgPopupX = (dx@DP - scx) * inf_tiles + inf_screenx - textWidth(s@DP(cnt)) * (2 + cfg_dmgfont + 1 + cfg_dmgfontshift) / 2 / 2 + inf_tiles / 2
                 DmgPopupY = (dy@DP - scy) * inf_tiles + inf_screeny - chipc(CHIPC_HEIGHT, DmgPopupP \ length2(chipc)) + 20 + cnt * ((-2) - cfg_dmgfont)
                 DmgPopupX += (scx != scxbk) * sxfix
                 DmgPopupY += (scy != scybk) * syfix
@@ -361,7 +361,7 @@
                 }
             }
 
-            DmgPopupX = (cdata(CDATA_X, cc@DP) - scx) * inf_tiles + inf_screenx - strlen(s@DP) * (2 + cfg_dmgfont + 1 + DmgPopFontInc + cfg_dmgfontshift) / 2 / 2 + inf_tiles / 2
+            DmgPopupX = (cdata(CDATA_X, cc@DP) - scx) * inf_tiles + inf_screenx - textWidth(s@DP) * (2 + cfg_dmgfont + 1 + DmgPopFontInc + cfg_dmgfontshift) / 2 / 2 + inf_tiles / 2
             DmgPopupY = (cdata(CDATA_Y, cc@DP) - scy) * inf_tiles + inf_screeny - popupY@DP * (2 + cfg_dmgfont + 3 + DmgPopFontInc) - (t@DP - dt@DP) / (cfg_dmgspeed * 5 + 1)
             DmgPopupP = 0
             if (DmgPopups(8, i@DP) == 9999) {

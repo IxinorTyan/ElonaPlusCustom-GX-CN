@@ -1,3 +1,6 @@
 * text=auto
-*.hsp text eol=crlf working-tree-encoding=CP932
+*.hsp text eol=crlf
+elochat/*.hsp text eol=crlf working-tree-encoding=CP932
 *.txt text eol=crlf working-tree-encoding=CP932
+zh/data/* text eol=crlf -working-tree-encoding
+2.05-custom-gx/*.as text eol=crlf

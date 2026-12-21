@@ -28,7 +28,7 @@
 	y1 = 60
 	y2 = windowh - 60
 	notesel buff
-	noteload lang("scene1.hsp", "scene2.hsp")
+	noteload lang(localText("scene1.hsp","scene-cn.hsp"), "scene2.hsp")
 	s = "{" + sceneid + "}"
 	scidx = instr(buff, 0, s)
 	if ( scidx == (-1) ) {
@@ -46,7 +46,7 @@
 		goto *scene_end
 	}
 	notesel buff
-	noteload lang("scene1.hsp", "scene2.hsp")
+	noteload lang(localText("scene1.hsp","scene-cn.hsp"), "scene2.hsp")
 	cs = 0
 	key_list = key_enter
 	scidxtop = scidx
@@ -452,8 +452,8 @@
 	repeat noteinfo(0)
 		y = y3 + 31 + cnt * 20
 		noteget s, cnt
-		x = windoww / 2 - strlen(s) * 4
-		dx = 80 + strlen(s) * 8
+		x = windoww / 2 - textWidth(s) * 4
+		dx = 80 + textWidth(s) * 8
 		if ( dx < 180 ) {
 			dx = 0
 		}
@@ -466,7 +466,7 @@
 	repeat noteinfo(0)
 		y = y3 + 28 + cnt * 20
 		noteget s, cnt
-		x = windoww / 2 - strlen(s) * 4
+		x = windoww / 2 - textWidth(s) * 4
 		color 10, 10, 10
 		pos x, y
 		bmes s, 240, 240, 240

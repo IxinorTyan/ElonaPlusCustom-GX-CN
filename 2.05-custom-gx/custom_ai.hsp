@@ -893,10 +893,10 @@
 	; Failure
 	if ( CAIQuiet(cc) == 0 ) {
 		if ( cc < MAX_CHARA_FOLLOWER ) {
-			txt lang("" + name(cc) + "はあなたの指示によって、どのように対応すればいいのか分からない！", "" + name(cc) + " doesn't know how to respond to the situation based on the instructions you've given " + him(cc) + "!")
+			txt lang("" + name(cc) + localText("はあなたの指示によって、どのように対応すればいいのか分からない！", "根据你的指示，不知该如何应对！"), "" + name(cc) + " doesn't know how to respond to the situation based on the instructions you've given " + him(cc) + "!")
 		}
 		else {
-			txt lang("" + name(cc) + "は自分の指示によって、どのように対応すればいいのか分からない！", "" + name(cc) + " doesn't know how to respond to the situation based on the instructions " + he(cc) + " " + have(cc) + " been given!")
+			txt lang("" + name(cc) + localText("は自分の指示によって、どのように対応すればいいのか分からない！", "根据自己的指示，不知该如何应对！"), "" + name(cc) + " doesn't know how to respond to the situation based on the instructions " + he(cc) + " " + have(cc) + " been given!")
 		}
 	}
 	if ( CAIActDoAsYouPlease(cc) ) {
@@ -1527,7 +1527,7 @@
 *AIConfigMenu
 	GoConfig = 0
 	redraw 0
-	s = "Tactical Instructions", lang("Shift,Esc [戻る]  * [入れ替]  / [消去] ", "Shift,Esc [Back]  * [Swap]  / [Clear Row] ")
+	s = "Tactical Instructions", lang3("Shift,Esc [戻る]  * [入れ替]  / [消去] ", "Shift,Esc [Back]  * [Swap]  / [Clear Row] ", "Shift,Esc [返回]  * [交换]  / [清除] ")
 	display_window (windoww - 680) / 2 + inf_screenx, winposy(500, 1) + 20, 680, 500
 	display_topic "Entity", wx + 28, wy + 30
 	display_topic "Condition", wx + 128, wy + 30
@@ -3443,7 +3443,7 @@
 *AIOtherSettingsMenu
 	redraw 0
 	txtnew
-	txt lang("[カスタムAI]何をする？", "[Customize AI] What to do when confused?")
+	txt lang3("[カスタムAI]何をする？", "[Customize AI] What to do when confused?", "[自定义AI]要做什么？")
 	if ( CAIQuiet(tc) == 0 ) {
 		promptAdd "(Current: Tell me.)", "a"
 	} else {
@@ -3469,7 +3469,7 @@
 *AIExportImportMenu
 	redraw 0
 	txtnew
-	txt lang("[カスタムAI]何をする？", "[Customize AI] What do you want to do?")
+	txt lang3("[カスタムAI]何をする？", "[Customize AI] What do you want to do?", "[自定义AI]要做什么？")
 	promptAdd "Export AI Instructions", "a"
 	promptAdd "Import AI Instructions", "b"
 	promptAdd "Reset Current AI", "c"
@@ -3477,7 +3477,7 @@
 	gosub *prompt_key
 	gosub *screen_draw
 	if ( rtval == 0 ) {
-		txt lang("どのファイル名で保存する？", "Enter file name.")
+		txt lang3("どのファイル名で保存する？", "Enter file name.", "用什么文件名保存？")
 		redraw 1
 		fileext = "txt"
 		filedsc = "ElonaPlus CGX custom AI"
@@ -3495,7 +3495,7 @@
 		return
 	}
 	if ( rtval == 1 ) {
-		txt lang("どのファイルからAIを作成する？", "Choose the AI file.")
+		txt lang3("どのファイルからAIを作成する？", "Choose the AI file.", "从哪个文件创建AI？")
 		redraw 1
 		fileext = "txt"
 		filedsc = "ElonaPlus CGX custom AI"

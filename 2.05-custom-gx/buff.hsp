@@ -4,288 +4,288 @@
 	sdim bufftxt, 30, 2, MAX_BUFF
 	sdim buffdesc, 200
 	bdataref(0, BUFF_HOLY_SHIELD) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_HOLY_SHIELD) = lang("聖なる盾", "Holy Shield")
-	bufftxt(0, BUFF_HOLY_SHIELD) = lang("は光り輝いた。", " begin"), " to shine."
+	buffname(BUFF_HOLY_SHIELD) = lang3("聖なる盾", "Holy Shield", "神圣之盾")
+	bufftxt(0, BUFF_HOLY_SHIELD) = lang3("は光り輝いた。", " begin", "闪耀着光辉。"), " to shine."
 
 	bdataref(0, BUFF_MIST_OF_SILENCE) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_MIST_OF_SILENCE) = lang("沈黙の霧", "Mist of Silence")
-	bufftxt(0, BUFF_MIST_OF_SILENCE) = lang("はぼやけた霧に覆われた。", " get"), " surrounded by a hazy mist."
+	buffname(BUFF_MIST_OF_SILENCE) = lang3("沈黙の霧", "Mist of Silence", "沉默之雾")
+	bufftxt(0, BUFF_MIST_OF_SILENCE) = lang3("はぼやけた霧に覆われた。", " get", "被朦胧的雾气笼罩。"), " surrounded by a hazy mist."
 
 	bdataref(0, BUFF_REGENERATION) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_REGENERATION) = lang("リジェネレーション", "Regeneration")
-	bufftxt(0, BUFF_REGENERATION) = lang("の代謝が活性化した。", " start"), " to regenerate."
+	buffname(BUFF_REGENERATION) = lang3("リジェネレーション", "Regeneration", "再生")
+	bufftxt(0, BUFF_REGENERATION) = lang3("の代謝が活性化した。", " start", "的新陈代谢被激活了。"), " to regenerate."
 
 	bdataref(0, BUFF_ATTRIBUTE_SHIELD) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_ATTRIBUTE_SHIELD) = lang("属性保護", "Attribute Shield")
-	bufftxt(0, BUFF_ATTRIBUTE_SHIELD) = lang("は属性への耐性を得た。", " gain"), " resistance to attributes."
+	buffname(BUFF_ATTRIBUTE_SHIELD) = lang3("属性保護", "Attribute Shield", "属性保护")
+	bufftxt(0, BUFF_ATTRIBUTE_SHIELD) = lang3("は属性への耐性を得た。", " gain", "获得了属性抗性。"), " resistance to attributes."
 
 	bdataref(0, BUFF_MOGRANIC_AURA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_MOGRANIC_AURA) = lang("土竜闘気", "Mogranic Aura")
-	bufftxt(0, BUFF_MOGRANIC_AURA) = lang("は闘気を纏った。", " wore"), " an anti-magic aura."
+	buffname(BUFF_MOGRANIC_AURA) = lang3("土竜闘気", "Mogranic Aura", "土龙斗气")
+	bufftxt(0, BUFF_MOGRANIC_AURA) = lang3("は闘気を纏った。", " wore", "缠绕着斗气。"), " an anti-magic aura."
 
 	bdataref(0, BUFF_SPEED) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_SPEED) = lang("加速", "Speed")
-	bufftxt(0, BUFF_SPEED) = lang("は機敏になった。", " speed"), " up."
+	bufftxt(0, BUFF_SPEED) = lang3("は機敏になった。", " speed", "变得敏捷了。"), " up."
 
 	bdataref(0, BUFF_SLOW) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_SLOW) = lang("鈍足", "Slow")
-	bufftxt(0, BUFF_SLOW) = lang("は鈍重になった。", " slow"), " down."
+	buffname(BUFF_SLOW) = lang3("鈍足", "Slow", "钝足")
+	bufftxt(0, BUFF_SLOW) = lang3("は鈍重になった。", " slow", "变得迟钝了。"), " down."
 
 	bdataref(0, BUFF_HERO) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_HERO) = lang("英雄", "Hero")
-	bufftxt(0, BUFF_HERO) = lang("の士気が向上した。", " feel"), " heroic."
+	bufftxt(0, BUFF_HERO) = lang3("の士気が向上した。", " feel", "的士气提升了。"), " heroic."
 
 	bdataref(0, BUFF_MIST_OF_FRAILNESS) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_MIST_OF_FRAILNESS) = lang("脆弱の霧", "Mist of Frailness")
-	bufftxt(0, BUFF_MIST_OF_FRAILNESS) = lang("は脆くなった。", " feel"), " weak."
+	buffname(BUFF_MIST_OF_FRAILNESS) = lang3("脆弱の霧", "Mist of Frailness", "脆弱之雾")
+	bufftxt(0, BUFF_MIST_OF_FRAILNESS) = lang3("は脆くなった。", " feel", "变得脆弱了。"), " weak."
 
 	bdataref(0, BUFF_ELEMENT_SCAR) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_ELEMENT_SCAR) = lang("元素の傷跡", "Element Scar")
-	bufftxt(0, BUFF_ELEMENT_SCAR) = lang("は元素への耐性を失った。", " lose"), " resistance to elements."
+	buffname(BUFF_ELEMENT_SCAR) = lang3("元素の傷跡", "Element Scar", "元素伤痕")
+	bufftxt(0, BUFF_ELEMENT_SCAR) = lang3("は元素への耐性を失った。", " lose", "失去了元素抗性。"), " resistance to elements."
 
 	bdataref(0, BUFF_HOLY_VEIL) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_HOLY_VEIL) = lang("ホーリーヴェイル", "Holy Veil")
-	bufftxt(0, BUFF_HOLY_VEIL) = lang("は聖なる衣に保護された。", " receive"), " holy protection."
+	buffname(BUFF_HOLY_VEIL) = lang3("ホーリーヴェイル", "Holy Veil", "神圣帷幕")
+	bufftxt(0, BUFF_HOLY_VEIL) = lang3("は聖なる衣に保護された。", " receive", "受到神圣衣物的保护。"), " holy protection."
 
 	bdataref(0, BUFF_NIGHTMARE) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_NIGHTMARE) = lang("ナイトメア", "Nightmare")
-	bufftxt(0, BUFF_NIGHTMARE) = lang("は悪夢に襲われた。", " start"), " to suffer."
+	buffname(BUFF_NIGHTMARE) = lang3("ナイトメア", "Nightmare", "噩梦")
+	bufftxt(0, BUFF_NIGHTMARE) = lang3("は悪夢に襲われた。", " start", "被噩梦侵袭了。"), " to suffer."
 
 	bdataref(0, BUFF_DIVINE_WISDOM) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_DIVINE_WISDOM) = lang("知者の加護", "Divine Wisdom")
-	bufftxt(0, BUFF_DIVINE_WISDOM) = lang("の思考は冴え渡った。", " start"), " to think clearly."
+	buffname(BUFF_DIVINE_WISDOM) = lang3("知者の加護", "Divine Wisdom", "贤者的加护")
+	bufftxt(0, BUFF_DIVINE_WISDOM) = lang3("の思考は冴え渡った。", " start", "的思维变得清晰。"), " to think clearly."
 
 	bdataref(0, BUFF_PUNISHMENT) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_PUNISHMENT) = lang("天罰", "Punishment")
-	bufftxt(0, BUFF_PUNISHMENT) = lang("は雷に打たれた！", " incur"), " the wrath of the gods."
+	buffname(BUFF_PUNISHMENT) = lang3("天罰", "Punishment", "天罚")
+	bufftxt(0, BUFF_PUNISHMENT) = lang3("は雷に打たれた！", " incur", "被雷击中！"), " the wrath of the gods."
 
 	bdataref(0, BUFF_LULWYS_TRICK) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_LULWYS_TRICK) = lang("ルルウィの憑依", "Lulwy's Trick")
-	bufftxt(0, BUFF_LULWYS_TRICK) = lang("にルルウィが乗り移った。", " repeat"), " the name of Lulwy."
+	buffname(BUFF_LULWYS_TRICK) = lang3("ルルウィの憑依", "Lulwy's Trick", "露露薇的附身")
+	bufftxt(0, BUFF_LULWYS_TRICK) = lang3("にルルウィが乗り移った。", " repeat", "被露露薇附身了。"), " the name of Lulwy."
 
 	bdataref(0, BUFF_INCOGNITO) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_INCOGNITO) = lang("インコグニート", "Incognito")
-	bufftxt(0, BUFF_INCOGNITO) = lang("は別人になりすました。", " start"), " to disguise."
+	buffname(BUFF_INCOGNITO) = lang3("インコグニート", "Incognito", "隐姓埋名")
+	bufftxt(0, BUFF_INCOGNITO) = lang3("は別人になりすました。", " start", "伪装成了别人。"), " to disguise."
 
 	bdataref(0, BUFF_DEATH_WORD) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_DEATH_WORD) = lang("死の宣告", "Death Word")
-	bufftxt(0, BUFF_DEATH_WORD) = lang("は死の宣告を受けた！", " receive"), " a death sentence."
+	buffname(BUFF_DEATH_WORD) = lang3("死の宣告", "Death Word", "死亡宣告")
+	bufftxt(0, BUFF_DEATH_WORD) = lang3("は死の宣告を受けた！", " receive", "受到了死亡宣告！"), " a death sentence."
 
 	bdataref(0, BUFF_BOOST) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_BOOST) = lang("ブースト", "Boost")
-	bufftxt(0, BUFF_BOOST) = lang("はブーストした！", " gain"), " massive power."
+	buffname(BUFF_BOOST) = lang3("ブースト", "Boost", "加速")
+	bufftxt(0, BUFF_BOOST) = lang3("はブーストした！", " gain", "加速了！"), " massive power."
 
 	bdataref(0, BUFF_CONTINGENCY) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_CONTINGENCY) = lang("契約", "Contingency")
-	bufftxt(0, BUFF_CONTINGENCY) = lang("は死神と契約した。", " sign"), " a contract with the Reaper."
+	buffname(BUFF_CONTINGENCY) = lang3("契約", "Contingency", "契约")
+	bufftxt(0, BUFF_CONTINGENCY) = lang3("は死神と契約した。", " sign", "与死神签订了契约。"), " a contract with the Reaper."
 
 	bdataref(0, BUFF_LUCK) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_LUCK) = lang("幸運", "Luck")
-	bufftxt(0, BUFF_LUCK) = lang("に幸運な日が訪れた！", " feel"), " very lucky today!"
+	buffname(BUFF_LUCK) = lang3("幸運", "Luck", "幸运")
+	bufftxt(0, BUFF_LUCK) = lang3("に幸運な日が訪れた！", " feel", "幸运的日子到来了！"), " very lucky today!"
 
 	bdataref(0, BUFF_LIFE_TASTING) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_LIFE_TASTING) = lang("人生の含味", "Life Tasting")
-	bufftxt(0, BUFF_LIFE_TASTING) = lang("はスキルの成長期に突入した。", " enter"), " a period of rapid skill growth."
+	buffname(BUFF_LIFE_TASTING) = lang3("人生の含味", "Life Tasting", "人生的体味")
+	bufftxt(0, BUFF_LIFE_TASTING) = lang3("はスキルの成長期に突入した。", " enter", "进入了技能成长期。"), " a period of rapid skill growth."
 
 	bdataref(0, BUFF_GROW_STRENGTH) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_STRENGTH) = lang("筋力の成長", "Grow Strength")
-	bufftxt(0, BUFF_GROW_STRENGTH) = lang("は筋力の成長期に突入した。", " enter"), " a period of rapid STR growth."
+	buffname(BUFF_GROW_STRENGTH) = lang3("筋力の成長", "Grow Strength", "力量的成长")
+	bufftxt(0, BUFF_GROW_STRENGTH) = lang3("は筋力の成長期に突入した。", " enter", "进入了力量成长期。"), " a period of rapid STR growth."
 
 	bdataref(0, BUFF_GROW_CONSTITUTION) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_CONSTITUTION) = lang("耐久の成長", "Grow Constitution")
-	bufftxt(0, BUFF_GROW_CONSTITUTION) = lang("は耐久の成長期に突入した。", " enter"), " a period of rapid CON growth."
+	buffname(BUFF_GROW_CONSTITUTION) = lang3("耐久の成長", "Grow Constitution", "耐久的成长")
+	bufftxt(0, BUFF_GROW_CONSTITUTION) = lang3("は耐久の成長期に突入した。", " enter", "进入了耐久成长期。"), " a period of rapid CON growth."
 
 	bdataref(0, BUFF_GROW_DEXTERITY) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_DEXTERITY) = lang("器用の成長", "Grow Dexterity")
-	bufftxt(0, BUFF_GROW_DEXTERITY) = lang("は器用の成長期に突入した。", " enter"), " a period of rapid DEX growth."
+	buffname(BUFF_GROW_DEXTERITY) = lang3("器用の成長", "Grow Dexterity", "灵巧的成长")
+	bufftxt(0, BUFF_GROW_DEXTERITY) = lang3("は器用の成長期に突入した。", " enter", "进入了灵巧成长期。"), " a period of rapid DEX growth."
 
 	bdataref(0, BUFF_GROW_PERCEPTION) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_PERCEPTION) = lang("感覚の成長", "Grow Perception")
-	bufftxt(0, BUFF_GROW_PERCEPTION) = lang("は感覚の成長期に突入した。", " enter"), " a period of rapid PER growth."
+	buffname(BUFF_GROW_PERCEPTION) = lang3("感覚の成長", "Grow Perception", "感觉的成长")
+	bufftxt(0, BUFF_GROW_PERCEPTION) = lang3("は感覚の成長期に突入した。", " enter", "进入了感觉成长期。"), " a period of rapid PER growth."
 
 	bdataref(0, BUFF_GROW_LEARNING) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_LEARNING) = lang("習得の成長", "Grow Learning")
-	bufftxt(0, BUFF_GROW_LEARNING) = lang("は習得の成長期に突入した。", " enter"), " a period of rapid LER growth."
+	buffname(BUFF_GROW_LEARNING) = lang3("習得の成長", "Grow Learning", "习得的成长")
+	bufftxt(0, BUFF_GROW_LEARNING) = lang3("は習得の成長期に突入した。", " enter", "进入了习得的成长期。"), " a period of rapid LER growth."
 
 	bdataref(0, BUFF_GROW_WILL) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_WILL) = lang("意志の成長", "Grow Will")
-	bufftxt(0, BUFF_GROW_WILL) = lang("は意志の成長期に突入した。", " enter"), " a period of rapid WIL growth."
+	buffname(BUFF_GROW_WILL) = lang3("意志の成長", "Grow Will", "意志的成长")
+	bufftxt(0, BUFF_GROW_WILL) = lang3("は意志の成長期に突入した。", " enter", "进入了意志的成长期。"), " a period of rapid WIL growth."
 
 	bdataref(0, BUFF_GROW_MAGIC) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_MAGIC) = lang("魔力の成長", "Grow Magic")
-	bufftxt(0, BUFF_GROW_MAGIC) = lang("は魔力の成長期に突入した。", " enter"), " a period of rapid MAG growth."
+	buffname(BUFF_GROW_MAGIC) = lang3("魔力の成長", "Grow Magic", "魔力的成长")
+	bufftxt(0, BUFF_GROW_MAGIC) = lang3("は魔力の成長期に突入した。", " enter", "进入了魔力的成长期。"), " a period of rapid MAG growth."
 
 	bdataref(0, BUFF_GROW_CHARISMA) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_CHARISMA) = lang("魅力の成長", "Grow Charisma")
-	bufftxt(0, BUFF_GROW_CHARISMA) = lang("は魅力の成長期に突入した。", " enter"), " a period of rapid CHR growth."
+	buffname(BUFF_GROW_CHARISMA) = lang3("魅力の成長", "Grow Charisma", "魅力的成长")
+	bufftxt(0, BUFF_GROW_CHARISMA) = lang3("は魅力の成長期に突入した。", " enter", "进入了魅力的成长期。"), " a period of rapid CHR growth."
 
 	bdataref(0, BUFF_GROW_SPEED) = BUFF_TYPE_FOOD, 1, 0
-	buffname(BUFF_GROW_SPEED) = lang("速度の成長", "Grow Speed")
-	bufftxt(0, BUFF_GROW_SPEED) = lang("は速度の成長期に突入した。", " enter"), " a period of rapid SPD growth."
+	buffname(BUFF_GROW_SPEED) = lang3("速度の成長", "Grow Speed", "速度的成长")
+	bufftxt(0, BUFF_GROW_SPEED) = lang3("は速度の成長期に突入した。", " enter", "进入了速度的成长期。"), " a period of rapid SPD growth."
 
 	bdataref(0, BUFF_CLEAR_MIND) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_CLEAR_MIND) = lang("明鏡止水", "Clear Mind")
-	bufftxt(0, BUFF_CLEAR_MIND) = lang("は己の心を研ぎ澄ました…。", " sharpen"), " the mind..."
+	buffname(BUFF_CLEAR_MIND) = lang3("明鏡止水", "Clear Mind", "明镜止水")
+	bufftxt(0, BUFF_CLEAR_MIND) = lang3("は己の心を研ぎ澄ました…。", " sharpen", "磨砺了自己的心志……。"), " the mind..."
 
 	bdataref(0, BUFF_SUPER_REGEN) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_SUPER_REGEN) = lang("超再生", "Super Regen")
-	bufftxt(0, BUFF_SUPER_REGEN) = lang("の体は超再生を始めた。", "'s body regenerate"), " quickly."
+	bufftxt(0, BUFF_SUPER_REGEN) = lang3("の体は超再生を始めた。", "'s body regenerate", "的身体开始了超再生。"), " quickly."
 
 	bdataref(0, BUFF_FEATHER) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FEATHER) = lang("フェザー", "Feather")
-	bufftxt(0, BUFF_FEATHER) = lang("の体が羽のように軽くなった。", "'s body become"), " as light as a feather."
+	buffname(BUFF_FEATHER) = lang3("フェザー", "Feather", "羽毛")
+	bufftxt(0, BUFF_FEATHER) = lang3("の体が羽のように軽くなった。", "'s body become", "的身体变得像羽毛一样轻盈。"), " as light as a feather."
 
 	bdataref(0, BUFF_CHARGE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_CHARGE) = lang("チャージ", "Charge")
-	bufftxt(0, BUFF_CHARGE) = lang("の力が最大限に達した。", " attain"), " full power."
+	buffname(BUFF_CHARGE) = lang3("チャージ", "Charge", "充能")
+	bufftxt(0, BUFF_CHARGE) = lang3("の力が最大限に達した。", " attain", "的力量达到了极限。"), " full power."
 
 	bdataref(0, BUFF_EMERGENCY_EVASION) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_EMERGENCY_EVASION) = lang("緊急回避", "Emergency Evasion")
-	bufftxt(0, BUFF_EMERGENCY_EVASION) = lang("は装備の力を引き出した。", " bring"), " out the power of the armor."
+	buffname(BUFF_EMERGENCY_EVASION) = lang3("緊急回避", "Emergency Evasion", "紧急回避")
+	bufftxt(0, BUFF_EMERGENCY_EVASION) = lang3("は装備の力を引き出した。", " bring", "引出了装备的力量。"), " out the power of the armor."
 
 	bdataref(0, BUFF_MAGIC_EQUIP) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_MAGIC_EQUIP) = lang("魔装", "Magic Equip")
-	bufftxt(0, BUFF_MAGIC_EQUIP) = lang("は装備の力を引き出した。", " bring"), " out the power of the armor."
+	bufftxt(0, BUFF_MAGIC_EQUIP) = lang3("は装備の力を引き出した。", " bring", "引出了装备的力量。"), " out the power of the armor."
 
 	bdataref(0, BUFF_SUPER_ARMOR) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_SUPER_ARMOR) = lang("超重装", "Super Armor")
-	bufftxt(0, BUFF_SUPER_ARMOR) = lang("は装備の力を引き出した。", " bring"), " out the power of the armor."
+	bufftxt(0, BUFF_SUPER_ARMOR) = lang3("は装備の力を引き出した。", " bring", "引出了装备的力量。"), " out the power of the armor."
 
 	bdataref(0, BUFF_ATTRIBUTE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_ATTRIBUTE) = lang("アトリビウト", "Attribute")
-	bufftxt(0, BUFF_ATTRIBUTE) = lang("は己の属性を纏った。", " wield"), " their own attributes."
+	buffname(BUFF_ATTRIBUTE) = lang3("アトリビウト", "Attribute", "属性")
+	bufftxt(0, BUFF_ATTRIBUTE) = lang3("は己の属性を纏った。", " wield", "将自己的属性缠绕于身。"), " their own attributes."
 
 	bdataref(0, BUFF_AUTO_GUARD) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_AUTO_GUARD) = lang("絶対防衛", "Auto Guard")
-	bufftxt(0, BUFF_AUTO_GUARD) = lang("は仲間を庇う体勢に入った。", " take"), " a posture to better protect allies."
+	buffname(BUFF_AUTO_GUARD) = lang3("絶対防衛", "Auto Guard", "绝对防卫")
+	bufftxt(0, BUFF_AUTO_GUARD) = lang3("は仲間を庇う体勢に入った。", " take", "进入庇护同伴的架势。"), " a posture to better protect allies."
 
 	bdataref(0, BUFF_POWER_ITEM) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_POWER_ITEM) = lang("パワーアイテム", "Power Item")
-	bufftxt(0, BUFF_POWER_ITEM) = lang("はアイテムの力を引き出した。", " bring out"), " the power of Items."
+	buffname(BUFF_POWER_ITEM) = lang3("パワーアイテム", "Power Item", "力量道具")
+	bufftxt(0, BUFF_POWER_ITEM) = lang3("はアイテムの力を引き出した。", " bring out", "引出了道具的力量。"), " the power of Items."
 
 	bdataref(0, BUFF_UNLUCKY) = BUFF_TYPE_HEX, 1, 0
 	buffname(BUFF_UNLUCKY) = lang("不幸", "Unlucky")
-	bufftxt(0, BUFF_UNLUCKY) = lang("に不幸な日が訪れた！", " feel"), " very unlucky today..."
+	bufftxt(0, BUFF_UNLUCKY) = lang3("に不幸な日が訪れた！", " feel", "不幸的日子降临了！"), " very unlucky today..."
 
 	bdataref(0, BUFF_RUN_WILDLY) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_RUN_WILDLY) = lang("暴走", "Run Wildly")
-	bufftxt(0, BUFF_RUN_WILDLY) = lang("は暴走を始めた。", " begin"), " to run wildly."
+	bufftxt(0, BUFF_RUN_WILDLY) = lang3("は暴走を始めた。", " begin", "开始暴走了。"), " to run wildly."
 
 	bdataref(0, BUFF_RETENTION) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_RETENTION) = lang("空間掌握", "Retention")
-	bufftxt(0, BUFF_RETENTION) = lang("は周囲の空間を掌握した。", " stabilize"), " the space around."
+	buffname(BUFF_RETENTION) = lang3("空間掌握", "Retention", "空间掌握")
+	bufftxt(0, BUFF_RETENTION) = lang3("は周囲の空間を掌握した。", " stabilize", "掌握了周围的空间。"), " the space around."
 
 	bdataref(0, BUFF_TAG_FORCE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_TAG_FORCE) = lang("タッグフォース", "Tag Force")
-	bufftxt(0, BUFF_TAG_FORCE) = lang("は結束した。", " shine"), " with the tag partner."
+	buffname(BUFF_TAG_FORCE) = lang3("タッグフォース", "Tag Force", "联合之力")
+	bufftxt(0, BUFF_TAG_FORCE) = lang3("は結束した。", " shine", "团结起来了。"), " with the tag partner."
 
 	bdataref(0, BUFF_CONCENTRATION) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_CONCENTRATION) = lang("集中", "Concentration")
-	bufftxt(0, BUFF_CONCENTRATION) = lang("の集中力が向上した。", " feel"), " concentrated."
+	bufftxt(0, BUFF_CONCENTRATION) = lang3("の集中力が向上した。", " feel", "的注意力提升了。"), " concentrated."
 
 	bdataref(BDATAREF_BUFF_TYPE, BUFF_MIASMA_OF_HELL) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_MIASMA_OF_HELL) = lang("冥界の瘴気", "Miasma of Hell")
-	bufftxt(0, BUFF_MIASMA_OF_HELL) = lang("は瘴気に包み込まれた。", "surrounded"), " in miasma."
+	buffname(BUFF_MIASMA_OF_HELL) = lang3("冥界の瘴気", "Miasma of Hell", "冥界瘴气")
+	bufftxt(0, BUFF_MIASMA_OF_HELL) = lang3("は瘴気に包み込まれた。", "surrounded", "被瘴气包围了。"), " in miasma."
 
 	bdataref(0, BUFF_FORM_SHIFT_ALPHA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FORM_SHIFT_ALPHA) = lang("フォルムシフト", "Form Shift (A)")
-	bufftxt(0, BUFF_FORM_SHIFT_ALPHA) = lang("に変化した。", " change"), " form."
+	buffname(BUFF_FORM_SHIFT_ALPHA) = lang3("フォルムシフト", "Form Shift (A)", "形态转换")
+	bufftxt(0, BUFF_FORM_SHIFT_ALPHA) = lang3("に変化した。", " change", "变化了。"), " form."
 
 	bdataref(0, BUFF_FORM_SHIFT_BETA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FORM_SHIFT_BETA) = lang("フォルムシフト", "Form Shift (B)")
-	bufftxt(0, BUFF_FORM_SHIFT_BETA) = lang("に変化した。", " change"), " form."
+	buffname(BUFF_FORM_SHIFT_BETA) = lang3("フォルムシフト", "Form Shift (B)", "形态转换")
+	bufftxt(0, BUFF_FORM_SHIFT_BETA) = lang3("に変化した。", " change", "变化了。"), " form."
 
 	bdataref(0, BUFF_FORM_SHIFT_GAMMA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FORM_SHIFT_GAMMA) = lang("フォルムシフト", "Form Shift (G)")
-	bufftxt(0, BUFF_FORM_SHIFT_GAMMA) = lang("に変化した。", " change"), " form."
+	buffname(BUFF_FORM_SHIFT_GAMMA) = lang3("フォルムシフト", "Form Shift (G)", "形态转换")
+	bufftxt(0, BUFF_FORM_SHIFT_GAMMA) = lang3("に変化した。", " change", "变化了。"), " form."
 
 	bdataref(0, BUFF_FORM_SHIFT_DELTA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FORM_SHIFT_DELTA) = lang("フォルムシフト", "Form Shift (D)")
-	bufftxt(0, BUFF_FORM_SHIFT_DELTA) = lang("に変化した。", " change"), " form."
+	buffname(BUFF_FORM_SHIFT_DELTA) = lang3("フォルムシフト", "Form Shift (D)", "形态转换")
+	bufftxt(0, BUFF_FORM_SHIFT_DELTA) = lang3("に変化した。", " change", "变化了。"), " form."
 
 	bdataref(0, BUFF_FORM_SHIFT_OMEGA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FORM_SHIFT_OMEGA) = lang("ファイナルシフト", "Final Form Shift")
-	bufftxt(0, BUFF_FORM_SHIFT_OMEGA) = lang("に変化した。", " change"), " form."
+	buffname(BUFF_FORM_SHIFT_OMEGA) = lang3("ファイナルシフト", "Final Form Shift", "最终转换")
+	bufftxt(0, BUFF_FORM_SHIFT_OMEGA) = lang3("に変化した。", " change", "变化了。"), " form."
 
 	bdataref(0, BUFF_RESOLUTION_HAND) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_RESOLUTION_HAND) = lang("錬成掌", "Resolution Hand")
-	bufftxt(0, BUFF_RESOLUTION_HAND) = lang("の手が光りだした。", "'s hand"), " shine."
+	buffname(BUFF_RESOLUTION_HAND) = lang3("錬成掌", "Resolution Hand", "炼成掌")
+	bufftxt(0, BUFF_RESOLUTION_HAND) = lang3("の手が光りだした。", "'s hand", "的手开始发光。"), " shine."
 
 	bdataref(0, BUFF_ABYSS_IN_THE_EYE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_ABYSS_IN_THE_EYE) = lang("瞳の奥の深淵", "Abyss in the eye")
-	bufftxt(0, BUFF_ABYSS_IN_THE_EYE) = lang("の眼に深みが増した。", " represent"), " the abyss in own eye."
+	buffname(BUFF_ABYSS_IN_THE_EYE) = lang3("瞳の奥の深淵", "Abyss in the eye", "眼底深渊")
+	bufftxt(0, BUFF_ABYSS_IN_THE_EYE) = lang3("の眼に深みが増した。", " represent", "的眼神更深邃了。"), " the abyss in own eye."
 
 	bdataref(0, BUFF_SHIELD_PARRY) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_SHIELD_PARRY) = lang("シールドパリィ", "Shield Parry")
-	bufftxt(0, BUFF_SHIELD_PARRY) = lang("は盾の力を引き出した。", " bring"), " out the power of the shield."
+	buffname(BUFF_SHIELD_PARRY) = lang3("シールドパリィ", "Shield Parry", "盾牌格挡")
+	bufftxt(0, BUFF_SHIELD_PARRY) = lang3("は盾の力を引き出した。", " bring", "引出了盾牌的力量。"), " out the power of the shield."
 
 	bdataref(0, BUFF_JYUSOU_GOUSHIN) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_JYUSOU_GOUSHIN) = lang("呪装豪身", "Jyusou Goushin")
-	bufftxt(0, BUFF_JYUSOU_GOUSHIN) = lang("は呪いの力を引き出した。", " bring out"), " the power of curse."
+	buffname(BUFF_JYUSOU_GOUSHIN) = lang3("呪装豪身", "Jyusou Goushin", "咒装豪身")
+	bufftxt(0, BUFF_JYUSOU_GOUSHIN) = lang3("は呪いの力を引き出した。", " bring out", "引出了诅咒之力。"), " the power of curse."
 
 	bdataref(0, BUFF_HARMONIC_ASSAULT) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_HARMONIC_ASSAULT) = lang("ハーモニックアサルト", "Harmonic Assault")
-	bufftxt(0, BUFF_HARMONIC_ASSAULT) = lang("は言葉の力を引き出した。", " bring out"), " the power of voice."
+	buffname(BUFF_HARMONIC_ASSAULT) = lang3("ハーモニックアサルト", "Harmonic Assault", "谐波强袭")
+	bufftxt(0, BUFF_HARMONIC_ASSAULT) = lang3("は言葉の力を引き出した。", " bring out", "引出了言语之力。"), " the power of voice."
 
 	bdataref(0, BUFF_GRAVITY_ACCEL) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_GRAVITY_ACCEL) = lang("重力偏向", "Gravity Accel")
-	bufftxt(0, BUFF_GRAVITY_ACCEL) = lang("の重力の向きが変わった。", " accelerate"), " through gravity."
+	bufftxt(0, BUFF_GRAVITY_ACCEL) = lang3("の重力の向きが変わった。", " accelerate", "的重力方向改变了。"), " through gravity."
 
 	bdataref(0, BUFF_HYPER_DASH) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_HYPER_DASH) = lang("烈走破", "Hyper Dash")
-	bufftxt(0, BUFF_HYPER_DASH) = lang("は脚に力を込めた。", " put"), " power on the legs."
+	bufftxt(0, BUFF_HYPER_DASH) = lang3("は脚に力を込めた。", " put", "将力量注入双腿。"), " power on the legs."
 
 	bdataref(0, BUFF_BLACK_MIRROR) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_BLACK_MIRROR) = lang("黒曜鏡", "Black Mirror")
-	bufftxt(0, BUFF_BLACK_MIRROR) = lang("はあなたの力を写し取った。", " copy"), " your power."
+	buffname(BUFF_BLACK_MIRROR) = lang3("黒曜鏡", "Black Mirror", "黑曜镜")
+	bufftxt(0, BUFF_BLACK_MIRROR) = lang3("はあなたの力を写し取った。", " copy", "复制了你的力量。"), " your power."
 
 	bdataref(0, BUFF_GEM_POWER) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_GEM_POWER) = lang("守護石", "Gem Power")
-	bufftxt(0, BUFF_GEM_POWER) = lang("は宝石の輝きを纏った。", " wear"), " the glow of gem."
+	buffname(BUFF_GEM_POWER) = lang3("守護石", "Gem Power", "守护石")
+	bufftxt(0, BUFF_GEM_POWER) = lang3("は宝石の輝きを纏った。", " wear", "披上了宝石的光辉。"), " the glow of gem."
 
 	bdataref(0, BUFF_DISTRACTED) = BUFF_TYPE_HEX, 1, 0
 	buffname(BUFF_DISTRACTED) = lang("散漫", "Distracted")
-	bufftxt(0, BUFF_DISTRACTED) = lang("は気が散り始めた。", " feel"), " distracted."
+	bufftxt(0, BUFF_DISTRACTED) = lang3("は気が散り始めた。", " feel", "开始分心了。"), " distracted."
 
 	bdataref(0, BUFF_MELANCHOLY) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_MELANCHOLY) = lang("鬱", "Melancholy")
-	bufftxt(0, BUFF_MELANCHOLY) = lang("は鬱になった。", " became"), " melancholic."
+	buffname(BUFF_MELANCHOLY) = lang3("鬱", "Melancholy", "抑郁")
+	bufftxt(0, BUFF_MELANCHOLY) = lang3("は鬱になった。", " became", "变得抑郁了。"), " melancholic."
 
 	bdataref(0, BUFF_KILLING_DANCE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_KILLING_DANCE) = lang("死神の舞踏", "Killing Dance")
-	bufftxt(0, BUFF_KILLING_DANCE) = lang("は戦闘動作を最適化した。", " optimize"), " the killing pattern."
+	buffname(BUFF_KILLING_DANCE) = lang3("死神の舞踏", "Killing Dance", "死神之舞")
+	bufftxt(0, BUFF_KILLING_DANCE) = lang3("は戦闘動作を最適化した。", " optimize", "优化了战斗动作。"), " the killing pattern."
 
 	bdataref(0, BUFF_SHOOTING_MODE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_SHOOTING_MODE) = lang("シューティングモード", "Shooting Mode")
-	bufftxt(0, BUFF_SHOOTING_MODE) = lang("は姿勢を固定した。", " shift"), " to shooting mode."
+	buffname(BUFF_SHOOTING_MODE) = lang3("シューティングモード", "Shooting Mode", "射击模式")
+	bufftxt(0, BUFF_SHOOTING_MODE) = lang3("は姿勢を固定した。", " shift", "固定了姿势。"), " to shooting mode."
 
 	bdataref(0, BUFF_OVERLIMIT_THROW) = BUFF_TYPE_BUFF, 1, 0
 	buffname(BUFF_OVERLIMIT_THROW) = lang("一投入魂", "OverLimit-Throw")
-	bufftxt(0, BUFF_OVERLIMIT_THROW) = lang("は投擲に魂を込めた。", " pour"), " mana into throwing."
+	bufftxt(0, BUFF_OVERLIMIT_THROW) = lang3("は投擲に魂を込めた。", " pour", "将灵魂注入投掷。"), " mana into throwing."
 
 	bdataref(0, BUFF_DATA_SCAN) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_DATA_SCAN) = lang("データスキャン", "Data scan")
-	bufftxt(0, BUFF_DATA_SCAN) = lang("はスキャンモードに移行した。", " shift"), " to the scanning mode."
+	buffname(BUFF_DATA_SCAN) = lang3("データスキャン", "Data scan", "数据扫描")
+	bufftxt(0, BUFF_DATA_SCAN) = lang3("はスキャンモードに移行した。", " shift", "切换至扫描模式。"), " to the scanning mode."
 
 	bdataref(0, BUFF_DISINFECTION) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_DISINFECTION) = lang("ディスインフェクション", "Disinfection")
-	bufftxt(0, BUFF_DISINFECTION) = lang("は汚染から守られた。", " receive"), " pollution protection."
+	buffname(BUFF_DISINFECTION) = lang3("ディスインフェクション", "Disinfection", "净化")
+	bufftxt(0, BUFF_DISINFECTION) = lang3("は汚染から守られた。", " receive", "免受污染。"), " pollution protection."
 	
 	bdataref(0, BUFF_CURSE_OF_HUNGER) = BUFF_TYPE_HEX, 1, 0
-	buffname(BUFF_CURSE_OF_HUNGER) = lang("飢餓の呪い", "Curse of Hunger")
-	bufftxt(0, BUFF_CURSE_OF_HUNGER) = lang("はお腹が減りやすくなった。", "feel"), " hungry."
+	buffname(BUFF_CURSE_OF_HUNGER) = lang3("飢餓の呪い", "Curse of Hunger", "饥饿诅咒")
+	bufftxt(0, BUFF_CURSE_OF_HUNGER) = lang3("はお腹が減りやすくなった。", "feel", "变得容易饥饿。"), " hungry."
 
 	bdataref(BDATAREF_BUFF_TYPE, BUFF_CHAIN_OF_MANA) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_CHAIN_OF_MANA) = lang("操魔の鎖", "Chain of Mana")
-	bufftxt(0, BUFF_CHAIN_OF_MANA) = lang("は魔力を帯びた鎖に繋がれた。", "was chained"), " with enchanted chain."
+	buffname(BUFF_CHAIN_OF_MANA) = lang3("操魔の鎖", "Chain of Mana", "操魔之锁")
+	bufftxt(0, BUFF_CHAIN_OF_MANA) = lang3("は魔力を帯びた鎖に繋がれた。", "was chained", "被魔力之锁束缚。"), " with enchanted chain."
 	
 	bdataref(BDATAREF_BUFF_TYPE, BUFF_FLAME_OF_LIFE) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_FLAME_OF_LIFE) = lang("偽命の灯", "Flame of Life")
-	bufftxt(0, BUFF_FLAME_OF_LIFE) = lang("の身体に生命力が満ち始めた。", "gained"), " life force temporarily."
+	buffname(BUFF_FLAME_OF_LIFE) = lang3("偽命の灯", "Flame of Life", "伪命之灯")
+	bufftxt(0, BUFF_FLAME_OF_LIFE) = lang3("の身体に生命力が満ち始めた。", "gained", "身体开始充满生命力。"), " life force temporarily."
 	
 	bdataref(BDATAREF_BUFF_TYPE, BUFF_ENERGY_MAX) = BUFF_TYPE_BUFF, 1, 0
-	buffname(BUFF_ENERGY_MAX) = lang("エナジーマックス", "Energy MAX")
-	bufftxt(0, BUFF_ENERGY_MAX) = lang("に労働エナジーがみなぎった。", "get"), " Toil-Energy."
+	buffname(BUFF_ENERGY_MAX) = lang3("エナジーマックス", "Energy MAX", "能量上限")
+	bufftxt(0, BUFF_ENERGY_MAX) = lang3("に労働エナジーがみなぎった。", "get", "劳动能量充盈。"), " Toil-Energy."
 
 	return
 
@@ -298,7 +298,7 @@
 				return
 			}
 			else {
-				buffdesc = lang(skillname(calcbuff_buffid - BUFF_GROW_STRENGTH + SKILL_ATTR_STR) + "の成長率を" + locvar_calcbuff_p + "%上昇", "Increases " + skillname(calcbuff_buffid - BUFF_GROW_STRENGTH + SKILL_ATTR_STR) + " growth rate by " + locvar_calcbuff_p + "%")
+				buffdesc = lang(skillname(calcbuff_buffid - BUFF_GROW_STRENGTH + SKILL_ATTR_STR) + localText("の成長率を", "的成长率") + locvar_calcbuff_p + localText("%上昇", "%上升"), "Increases " + skillname(calcbuff_buffid - BUFF_GROW_STRENGTH + SKILL_ATTR_STR) + " growth rate by " + locvar_calcbuff_p + "%")
 				return
 			}
 		}
@@ -313,7 +313,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("全スキルの成長率を" + locvar_calcbuff_p + "%上昇", "Increases rate of skill growth by " + locvar_calcbuff_p + "%")
+				buffdesc = lang(localText("全スキルの成長率を", "所有技能的成长率") + locvar_calcbuff_p + localText("%上昇", "%上升"), "Increases rate of skill growth by " + locvar_calcbuff_p + "%")
 				return
 			}
 		}
@@ -328,7 +328,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("PVを10%と" + locvar_calcbuff_p + "上昇/盾20%上昇/耐恐怖", "PV +10% and +" + locvar_calcbuff_p + "/Shield +20%/RES+ fear")
+				buffdesc = lang(localText("PVを10%と", "PV10%与") + locvar_calcbuff_p + localText("上昇/盾20%上昇/耐恐怖", "上升/盾20%上升/耐恐怖"), "PV +10% and +" + locvar_calcbuff_p + "/Shield +20%/RES+ fear")
 				return
 			}
 		}
@@ -347,7 +347,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("魔法の詠唱成功率低下", "Decreased success rate of spellcasting")
+				buffdesc = lang3("魔法の詠唱成功率低下", "Decreased success rate of spellcasting", "魔法咏唱成功率下降")
 				return
 			}
 		}
@@ -361,7 +361,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("体力、スタミナの回復強化/震え耐性", "Enhances regeneration/RES+ chills")
+				buffdesc = lang3("体力、スタミナの回復強化/震え耐性", "Enhances regeneration/RES+ chills", "体力、耐力恢复强化/抗震")
 				return
 			}
 		}
@@ -376,7 +376,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("体力の超回復", "Enhances regeneration hard")
+				buffdesc = lang3("体力の超回復", "Enhances regeneration hard", "体力超回复")
 				return
 			}
 		}
@@ -390,7 +390,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("火冷雷闇幻毒獄音神混耐性の獲得", "RES+ fire,cold,lightning,mind,nerve,nether,poison,sound,chaos,darkness")
+				buffdesc = lang3("火冷雷闇幻毒獄音神混耐性の獲得", "RES+ fire,cold,lightning,mind,nerve,nether,poison,sound,chaos,darkness", "获得火冷雷暗幻毒狱音神混抗性")
 				return
 			}
 		}
@@ -413,7 +413,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("魔法耐性の獲得", "RES+ magic")
+				buffdesc = lang3("魔法耐性の獲得", "RES+ magic", "获得魔法抗性")
 				return
 			}
 		}
@@ -427,7 +427,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("毎ターンHPと状態異常回復/火炎耐性の獲得", "Recovery every turn/RES+ fire")
+				buffdesc = lang3("毎ターンHPと状態異常回復/火炎耐性の獲得", "Recovery every turn/RES+ fire", "每回合回复HP与状态异常/获得火焰抗性")
 				return
 			}
 		}
@@ -442,7 +442,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("戦術魔力制御詠唱" + locvar_calcbuff_p + "上昇/物理攻撃に魔法属性追加", "Increases Tact/MagCtl/Cast " + locvar_calcbuff_p + "/Add magic to attack")
+				buffdesc = lang(localText("戦術魔力制御詠唱", "战术魔力控制咏唱") + locvar_calcbuff_p + localText("上昇/物理攻撃に魔法属性追加", "提升/普通攻击附加魔法属性"), "Increases Tact/MagCtl/Cast " + locvar_calcbuff_p + "/Add magic to attack")
 				return
 			}
 		}
@@ -458,7 +458,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("筋力・感覚の上昇/魔法反射", "Increases STR & PER/Magic Reflection")
+				buffdesc = lang3("筋力・感覚の上昇/魔法反射", "Increases STR & PER/Magic Reflection", "力量、感知提升/魔法反射")
 				return
 			}
 		}
@@ -474,7 +474,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("器用・魔力・魔法耐性の上昇", "Increases DEX & MAG/RES+ magic")
+				buffdesc = lang3("器用・魔力・魔法耐性の上昇", "Increases DEX & MAG/RES+ magic", "灵巧、魔力、魔法抗性提升")
 				return
 			}
 		}
@@ -490,7 +490,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("速度・DVの上昇/部位減速無視", "Increases Speed & DV/Immunity to Speed reduction")
+				buffdesc = lang3("速度・DVの上昇/部位減速無視", "Increases Speed & DV/Immunity to Speed reduction", "速度、DV提升/无视部位减速")
 				return
 			}
 		}
@@ -508,7 +508,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("耐久・PV・回復効果の上昇/ダメージ無効率上昇", "Increases CON & PV/Amplified Healing/Chance to nullify damage")
+				buffdesc = lang3("耐久・PV・回復効果の上昇/ダメージ無効率上昇", "Increases CON & PV/Amplified Healing/Chance to nullify damage", "耐久、PV、回复效果提升/伤害无效率提升")
 				return
 			}
 		}
@@ -527,7 +527,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("能力と魔法耐性の上昇/HPMP消耗/ゲージ逓減オフ", "Attribute bonus & RES+ magic/Consumes HP & MP/Negates gauge depletion")
+				buffdesc = lang3("能力と魔法耐性の上昇/HPMP消耗/ゲージ逓減オフ", "Attribute bonus & RES+ magic/Consumes HP & MP/Negates gauge depletion", "能力与魔法抗性提升/HPMP消耗/计量递减关闭")
 				return
 			}
 		}
@@ -548,7 +548,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("押しのけ移動しつつ乗馬依存ダメージ", "Run through and riding attack")
+				buffdesc = lang3("押しのけ移動しつつ乗馬依存ダメージ", "Run through and riding attack", "边推挤移动边造成骑乘依赖伤害")
 				return
 			}
 		}
@@ -565,7 +565,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("通常攻撃＋10％と通常防御＋5％と" + locvar_calcbuff_p + "の加速", "Attack +10%/Defense +5%/Speed +" + locvar_calcbuff_p)
+				buffdesc = lang(localText("通常攻撃＋10％と通常防御＋5％と", "普通攻击+10%与普通防御+5%与") + locvar_calcbuff_p + localText("の加速", "的加速"), "Attack +10%/Defense +5%/Speed +" + locvar_calcbuff_p)
 				return
 			}
 		}
@@ -588,7 +588,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("" + locvar_calcbuff_p + "の加速", "Speed +" + locvar_calcbuff_p)
+				buffdesc = lang("" + locvar_calcbuff_p + localText("の加速", "的加速"), "Speed +" + locvar_calcbuff_p)
 				return
 			}
 		}
@@ -608,7 +608,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("" + locvar_calcbuff_p + "割合の鈍足", "Speed Decrease by " + locvar_calcbuff_p + "%")
+				buffdesc = lang("" + locvar_calcbuff_p + localText("割合の鈍足", "比例的减速"), "Speed Decrease by " + locvar_calcbuff_p + "%")
 				return
 			}
 		}
@@ -629,7 +629,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("筋力・器用を10%と" + locvar_calcbuff_p + "上昇/耐恐怖/耐混乱", "STR & DEX +10% and +" + locvar_calcbuff_p + "/RES+ fear,confusion")
+				buffdesc = lang(localText("筋力・器用を10%と", "力量·灵巧10%与") + locvar_calcbuff_p + localText("上昇/耐恐怖/耐混乱", "上升/耐恐怖/耐混乱"), "STR & DEX +10% and +" + locvar_calcbuff_p + "/RES+ fear,confusion")
 				return
 			}
 		}
@@ -653,7 +653,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("筋力耐久器用感覚意志魔力速度を" + locvar_calcbuff_p + "上昇/耐恐怖/魔法耐性上昇", "Increases attribute by 10% and " + locvar_calcbuff_p + "/RES+ fear,confusion")
+				buffdesc = lang(localText("筋力耐久器用感覚意志魔力速度を", "力量耐久灵巧感知意志魔力速度") + locvar_calcbuff_p + localText("上昇/耐恐怖/魔法耐性上昇", "上升/耐恐怖/魔法耐性上升"), "Increases attribute by 10% and " + locvar_calcbuff_p + "/RES+ fear,confusion")
 				return
 			}
 		}
@@ -676,7 +676,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("装備スキルで射撃力上昇/命中率上昇/不動", "Enhance shooting by equipped skill/Immobility")
+				buffdesc = lang3("装備スキルで射撃力上昇/命中率上昇/不動", "Enhance shooting by equipped skill/Immobility", "装备技能提升射击力/命中率提升/不动")
 				return
 			}
 		}
@@ -690,7 +690,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("分析率を上げやすくするが毎ターン微疲労", "Makes it easier to increase analysis rate/Expends stamina each turn")
+				buffdesc = lang3("分析率を上げやすくするが毎ターン微疲労", "Makes it easier to increase analysis rate/Expends stamina each turn", "更易提升分析率但每回合微疲劳")
 				return
 			}
 		}
@@ -704,7 +704,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("瞑想依存で通常投擲強化/MP消費", "Throwing reinforced with meditation/MP expend")
+				buffdesc = lang3("瞑想依存で通常投擲強化/MP消費", "Throwing reinforced with meditation/MP expend", "依赖冥想强化普通投掷/MP消耗")
 				return
 			}
 		}
@@ -718,7 +718,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("能力低下効果を一部無効化/耐毒", "Partially invalidates reduction effects/RES+ poison")
+				buffdesc = lang3("能力低下効果を一部無効化/耐毒", "Partially invalidates reduction effects/RES+ poison", "部分无效化能力下降效果/抗毒")
 				return
 			}
 		}
@@ -732,7 +732,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("スタミナの減少を無効化", "Cancels stamina reduction")
+				buffdesc = lang3("スタミナの減少を無効化", "Cancels stamina reduction", "无效化耐力减少")
 				return
 			}
 		}
@@ -749,7 +749,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("耐久・魅力を10%と" + locvar_calcbuff_p + "上昇/耐麻痺/耐盲目", "CON & CHR +10% and +" + locvar_calcbuff_p + "/RES+ paralyze,blind")
+				buffdesc = lang(localText("耐久・魅力を10%と", "耐久・魅力提升10%") + locvar_calcbuff_p + localText("上昇/耐麻痺/耐盲目", "上升/耐麻痺/耐盲目"), "CON & CHR +10% and +" + locvar_calcbuff_p + "/RES+ paralyze,blind")
 				return
 			}
 		}
@@ -773,7 +773,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("能力の平均化", "Averaging")
+				buffdesc = lang3("能力の平均化", "Averaging", "能力平均化")
 				return
 			}
 		}
@@ -798,7 +798,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("感覚・意志を10%と" + locvar_calcbuff_p + "上昇/耐睡眠/耐混乱", "PER & WIL +10% and +" + locvar_calcbuff_p + "/RES+ sleep,confusion")
+				buffdesc = lang(localText("感覚・意志を10%と", "感觉・意志提升10%") + locvar_calcbuff_p + localText("上昇/耐睡眠/耐混乱", "上升/耐睡眠/耐混乱"), "PER & WIL +10% and +" + locvar_calcbuff_p + "/RES+ sleep,confusion")
 				return
 			}
 		}
@@ -822,7 +822,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("感覚・意志が20％減少/詠唱成功率3％減少", "PER and WIL -20%, Casting chance -3%")
+				buffdesc = lang3("感覚・意志が20％減少/詠唱成功率3％減少", "PER and WIL -20%, Casting chance -3%", "感官·意志减少20%/咏唱成功率减少3%")
 				return
 			}
 		}
@@ -842,7 +842,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("10％の確率で行動ターン放棄/パワーゲージ逓減", "Skip turn with 10% chance/Diminishes power gauge")
+				buffdesc = lang3("10％の確率で行動ターン放棄/パワーゲージ逓減", "Skip turn with 10% chance/Diminishes power gauge", "10%概率放弃行动回合/能量槽递减")
 				return
 			}
 		}
@@ -856,7 +856,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("飢えと渇きが激しくなる", "Increase rate of hunger and thirst")
+				buffdesc = lang3("飢えと渇きが激しくなる", "Increase rate of hunger and thirst", "饥饿与口渴加剧")
 				return
 			}
 		}
@@ -870,7 +870,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("毒や侵蝕によって弱体化する", "Weakened by Poison and Erosion")
+				buffdesc = lang3("毒や侵蝕によって弱体化する", "Weakened by Poison and Erosion", "因毒与侵蚀而弱化")
 				return
 			}
 		}
@@ -883,7 +883,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("被ダメージ割合増加/与ダメージ割合減少", "Reduced ATK and DEF")
+				buffdesc = lang3("被ダメージ割合増加/与ダメージ割合減少", "Reduced ATK and DEF", "受到伤害比例增加/造成伤害比例减少")
 				return
 			}
 		}
@@ -899,7 +899,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("火炎冷気電撃耐性減少/自然回復阻害", "RES- fire,cold,lightning/Inhibits regeneration")
+				buffdesc = lang3("火炎冷気電撃耐性減少/自然回復阻害", "RES- fire,cold,lightning/Inhibits regeneration", "火焰冷气电击抗性减少/自然恢复受阻")
 				return
 			}
 		}
@@ -916,7 +916,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("ﾊﾟﾜｰ" + locvar_calcbuff_p + "デバフ抵抗/耐怯み/耐侵蝕", "HexProtect(power: " + locvar_calcbuff_p + ")/RES+ wince/RES+ erosion")
+				buffdesc = lang("ﾊﾟﾜｰ" + locvar_calcbuff_p + localText("デバフ抵抗/耐怯み/耐侵蝕", "抗减益/抗胆怯/抗侵蚀"), "HexProtect(power: " + locvar_calcbuff_p + ")/RES+ wince/RES+ erosion")
 				return
 			}
 		}
@@ -930,7 +930,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("闇幻毒獄音神混耐性の減少", "RES- mind,nerve,nether,poison,sound,chaos,darkness")
+				buffdesc = lang3("闇幻毒獄音神混耐性の減少", "RES- mind,nerve,nether,poison,sound,chaos,darkness", "暗幻毒狱音神混抗性减少")
 				return
 			}
 		}
@@ -954,7 +954,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("習得・魔力を10%と" + locvar_calcbuff_p + "上昇/読書を10%と" + locvar_calcbuff_p(1) + "上昇", "LER & MAG +10% and +" + locvar_calcbuff_p + "/Literacy +10% and +" + locvar_calcbuff_p(1))
+				buffdesc = lang(localText("習得・魔力を10%と", "学习・魔力提升10%") + locvar_calcbuff_p + localText("上昇/読書を10%と", "提升/读书提升10%") + locvar_calcbuff_p(1) + localText("上昇", "上升"), "LER & MAG +10% and +" + locvar_calcbuff_p + "/Literacy +10% and +" + locvar_calcbuff_p(1))
 				return
 			}
 		}
@@ -980,7 +980,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("DV・PV・速度を20%減少", "Speed, PV and DV -20%")
+				buffdesc = lang3("DV・PV・速度を20%減少", "Speed, PV and DV -20%", "DV·PV·速度减少20%")
 				return
 			}
 		}
@@ -1003,7 +1003,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("現在の速度の20%＋" + locvar_calcbuff_p + "の加速", "Speed +20% and +" + locvar_calcbuff_p)
+				buffdesc = lang(localText("現在の速度の20%＋", "当前速度的20%+") + locvar_calcbuff_p + localText("の加速", "的加速"), "Speed +20% and +" + locvar_calcbuff_p)
 				return
 			}
 		}
@@ -1017,7 +1017,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("変装", "Disguise")
+				buffdesc = lang3("変装", "Disguise", "变装")
 				return
 			}
 		}
@@ -1031,7 +1031,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("呪いが完了したときに9999のダメージを受ける", "Receives 9999 damage when the curse ends")
+				buffdesc = lang3("呪いが完了したときに9999のダメージを受ける", "Receives 9999 damage when the curse ends", "诅咒完成时受到9999伤害")
 				return
 			}
 		}
@@ -1046,7 +1046,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("" + locvar_calcbuff_p + "の加速と能力のアップ", "Speed & Attributes +" + locvar_calcbuff_p)
+				buffdesc = lang("" + locvar_calcbuff_p + localText("の加速と能力のアップ", "的加速与能力提升"), "Speed & Attributes +" + locvar_calcbuff_p)
 				return
 			}
 		}
@@ -1064,7 +1064,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("交渉系技能に分析スキルで連携・中断耐性", "Cooperation chance/interrupt resist for performance-type skills")
+				buffdesc = lang3("交渉系技能に分析スキルで連携・中断耐性", "Cooperation chance/interrupt resist for performance-type skills", "交涉系技能以分析技能联动·中断抗性")
 				return
 			}
 		}
@@ -1078,7 +1078,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("致命傷を負ったとき" + locvar_calcbuff_p + "%の確率で一度だけダメージを0にする", "" + locvar_calcbuff_p + "% chance of nullifying lethal damage")
+				buffdesc = lang(localText("致命傷を負ったとき", "受到致命伤时") + locvar_calcbuff_p + localText("%の確率で一度だけダメージを0にする", "%概率仅一次使伤害归零"), "" + locvar_calcbuff_p + "% chance of nullifying lethal damage")
 				return
 			}
 		}
@@ -1093,7 +1093,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("能力のアップ", "Increases Attributes")
+				buffdesc = lang3("能力のアップ", "Increases Attributes", "能力提升")
 				return
 			}
 		}
@@ -1112,7 +1112,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("魔力上昇/手系攻撃に錬金術ダメージ追加", "Increases MAG/Alchemy damage added to Hand-skills")
+				buffdesc = lang3("魔力上昇/手系攻撃に錬金術ダメージ追加", "Increases MAG/Alchemy damage added to Hand-skills", "魔力上升/手系攻击附加炼金术伤害")
 				return
 			}
 		}
@@ -1127,7 +1127,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("心眼上昇/眼差し系にゲージ、HP、MPの吸収追加", "Enhances Eye of Mind/HP, MP and Gauge absorption added to Eye-skills")
+				buffdesc = lang3("心眼上昇/眼差し系にゲージ、HP、MPの吸収追加", "Enhances Eye of Mind/HP, MP and Gauge absorption added to Eye-skills", "心眼上升/凝视系附加能量槽、HP、MP吸收")
 				return
 			}
 		}
@@ -1142,7 +1142,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("能力の変動/耐恐怖", "Fluctuating Attributes/RES+ fear")
+				buffdesc = lang3("能力の変動/耐恐怖", "Fluctuating Attributes/RES+ fear", "能力波动/耐恐惧")
 				return
 			}
 		}
@@ -1162,7 +1162,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("" + locvar_calcbuff_p + "の幸運の上昇", "Luck +" + locvar_calcbuff_p)
+				buffdesc = lang("" + locvar_calcbuff_p + localText("の幸運の上昇", "的幸运提升"), "Luck +" + locvar_calcbuff_p)
 				return
 			}
 		}
@@ -1177,7 +1177,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("666の幸運の低下", "Luck -666")
+				buffdesc = lang3("666の幸運の低下", "Luck -666", "666幸运降低")
 				return
 			}
 		}
@@ -1192,7 +1192,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("DVを10%と" + locvar_calcbuff_p + "上昇/軽装備20%上昇/耐重力/浮遊", "DV +10% and +" + locvar_calcbuff_p + "/Float/RES+ Gravity")
+				buffdesc = lang(localText("DVを10%と", "DV提升10%") + locvar_calcbuff_p + localText("上昇/軽装備20%上昇/耐重力/浮遊", "上升/轻装备20%上升/耐重力/浮游"), "DV +10% and +" + locvar_calcbuff_p + "/Float/RES+ Gravity")
 				return
 			}
 		}
@@ -1213,7 +1213,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("一度だけ通常攻撃/魔法/放射技能での攻撃力上昇", "Strengthens Physical/Magical/Breath damage for one attack")
+				buffdesc = lang3("一度だけ通常攻撃/魔法/放射技能での攻撃力上昇", "Strengthens Physical/Magical/Breath damage for one attack", "仅一次通常攻击/魔法/放射技能攻击力上升")
 				return
 			}
 		}
@@ -1227,7 +1227,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("軽装備時、クリティカル発生を無効化/通常ダメージ小軽減", "Light equipment prevents criticals/Small physical damage reduction")
+				buffdesc = lang3("軽装備時、クリティカル発生を無効化/通常ダメージ小軽減", "Light equipment prevents criticals/Small physical damage reduction", "轻装备时，暴击无效化/通常伤害小幅减轻")
 				return
 			}
 		}
@@ -1241,7 +1241,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("中装備時、魔法威力上昇/魔法属性ダメージ小軽減", "Medium equipment increases magical power/Magic damage reduction")
+				buffdesc = lang3("中装備時、魔法威力上昇/魔法属性ダメージ小軽減", "Medium equipment increases magical power/Magic damage reduction", "中装备时，魔法威力上升/魔法属性伤害小幅减轻")
 				return
 			}
 		}
@@ -1255,7 +1255,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("重装備時、通常大ダメージ軽減/重量命中ペナルティ無効/耐朦朧", "Heavy equipment reduces physical damage taken/No weight hit penalty/RES+ dim")
+				buffdesc = lang3("重装備時、通常大ダメージ軽減/重量命中ペナルティ無効/耐朦朧", "Heavy equipment reduces physical damage taken/No weight hit penalty/RES+ dim", "重装备时，通常大伤害减轻/重量命中惩罚无效/耐朦胧")
 				return
 			}
 		}
@@ -1269,7 +1269,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("手に装備した盾で攻撃を弾き転倒させる", "Parry and overturn the attacker when equipped with a shield")
+				buffdesc = lang3("手に装備した盾で攻撃を弾き転倒させる", "Parry and overturn the attacker when equipped with a shield", "以手持盾牌弹开攻击并使其跌倒")
 				return
 			}
 		}
@@ -1283,7 +1283,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("回避成功時反撃/戦術見切り依存の回避スキル上昇", "Increase Evasion with Tactics & Greater Evasion, counterattack when evading")
+				buffdesc = lang3("回避成功時反撃/戦術見切り依存の回避スキル上昇", "Increase Evasion with Tactics & Greater Evasion, counterattack when evading", "闪避成功时反击/战术看破依赖的闪避技能上升")
 				return
 			}
 		}
@@ -1298,7 +1298,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("最も耐性が高い属性を格闘に付加", "Add most resistant element damage to martial arts")
+				buffdesc = lang3("最も耐性が高い属性を格闘に付加", "Add most resistant element damage to martial arts", "将抗性最高的属性附加于格斗")
 				return
 			}
 		}
@@ -1312,7 +1312,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("特定スキル上昇/一部アイテム使用時ゲージ増加", "Increases Magic Device, Throw, Alchemy, Literacy")
+				buffdesc = lang3("特定スキル上昇/一部アイテム使用時ゲージ増加", "Increases Magic Device, Throw, Alchemy, Literacy", "特定技能上升/使用部分道具时能量槽增加")
 				return
 			}
 		}
@@ -1330,7 +1330,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("仲間が受けるダメージを肩代わりする", "Takes damage in place of an ally")
+				buffdesc = lang3("仲間が受けるダメージを肩代わりする", "Takes damage in place of an ally", "替伙伴承受伤害")
 				return
 			}
 		}
@@ -1344,7 +1344,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("テレポート妨害/速度上昇/狂気半減", "Prevent teleport/Increases speed/Halve insane")
+				buffdesc = lang3("テレポート妨害/速度上昇/狂気半減", "Prevent teleport/Increases speed/Halve insane", "传送干扰/速度提升/疯狂减半")
 				return
 			}
 		}
@@ -1359,7 +1359,7 @@
 				return
 			}
 			else {
-				buffdesc = lang("スキル値上昇/耐洗脳", "Increases skill level/RES+ brainwash")
+				buffdesc = lang3("スキル値上昇/耐洗脳", "Increases skill level/RES+ brainwash", "技能值提升/抗洗脑")
 				return
 			}
 		}

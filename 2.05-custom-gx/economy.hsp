@@ -61,7 +61,7 @@
 	page_check
 *com_politics_chart_loop
 	redraw 0
-	s = lang("ポストチャート", "City Chart"), strhint3b
+	s = lang3("ポストチャート", "City Chart", "岗位表"), strhint3b
 	display_window (windoww - 580) / 2 + inf_screenx, winposy(400), 580, 400
 	keyrange = 0
 	j = 0
@@ -71,16 +71,16 @@
 	if ( adata(ADATA_ECONOMY, gdata(GDATA_AREA)) == 0 | adata(ADATA_ECONOMY, gdata(GDATA_AREA)) == 9 | gdata(GDATA_LEVEL) != 1 ) {
 		font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 		pos wx + 40, wy + 50
-		mes lang("この場所は情報がない。", "There's no information in this area.")
+		mes lang3("この場所は情報がない。", "There's no information in this area.", "此处没有信息。")
 	}
 	else {
 		if ( adata(ADATA_PARENT, gdata(GDATA_AREA)) == AREA_LOST_YLVA ) {
 			font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 			pos wx + 40, wy + 50
-			mes lang("この場所は情報がない。", "There's no information in this area.")
+			mes lang3("この場所は情報がない。", "There's no information in this area.", "此处没有信息。")
 		}
 		else {
-			display_topic lang(mapname(adata(ADATA_ID, gdata(GDATA_AREA))) + "のチャート", "" + mapname(adata(ADATA_ID, gdata(GDATA_AREA))) + " City Chart"), wx + 40, wy + 34
+			display_topic lang(mapname(adata(ADATA_ID, gdata(GDATA_AREA))) + localText("のチャート", "的图表"), "" + mapname(adata(ADATA_ID, gdata(GDATA_AREA))) + " City Chart"), wx + 40, wy + 34
 			repeat
 				if ( pochart(j, n, lv) == 0 | cnt == 0 ) {
 					if ( cnt != 0 ) {
@@ -224,12 +224,12 @@
 	color 0, 0, 0
 	if ( adata(ADATA_ECONOMY, gdata(GDATA_AREA)) == 0 | adata(ADATA_ECONOMY, gdata(GDATA_AREA)) == 9 | gdata(GDATA_LEVEL) != 1 ) {
 		pos wx + 40, wy + 60
-		mes lang("この場所は情報がない。", "There's no information in this area.")
+		mes lang3("この場所は情報がない。", "There's no information in this area.", "此处没有信息。")
 	}
 	else {
 		if ( adata(ADATA_PARENT, gdata(GDATA_AREA)) == AREA_LOST_YLVA ) {
 			pos wx + 40, wy + 60
-			mes lang("この場所は情報がない。", "There's no information in this area.")
+			mes lang3("この場所は情報がない。", "There's no information in this area.", "此处没有信息。")
 		}
 		else {
 			city = adata(ADATA_ECONOMY, gdata(GDATA_AREA))
@@ -276,41 +276,41 @@
 			loop
 			imp = imp * 100 / kazu
 			if ( imp < 5 ) {
-				s2 = lang("<税金泥棒>", "<Tax-Thief>")
+				s2 = lang3("<税金泥棒>", "<Tax-Thief>", "<税金小偷>")
 			}
 			if ( imp >= 5 & imp < 20 ) {
-				s2 = lang("期待外れ", "Disappointment")
+				s2 = lang3("期待外れ", "Disappointment", "令人失望")
 			}
 			if ( imp >= 20 & imp < 40 ) {
-				s2 = lang("正直微妙", "No Voice Raised")
+				s2 = lang3("正直微妙", "No Voice Raised", "老实说很微妙")
 			}
 			if ( imp >= 40 & imp < 60 ) {
-				s2 = lang("まぁこんなもん", "No Opinion")
+				s2 = lang3("まぁこんなもん", "No Opinion", "还算过得去")
 			}
 			if ( imp >= 60 & imp < 80 ) {
-				s2 = lang("特に不満無し", "No Complaints")
+				s2 = lang3("特に不満無し", "No Complaints", "没什么特别不满")
 			}
 			if ( imp >= 80 & imp < 95 ) {
-				s2 = lang("管理者の模範", "Role Model")
+				s2 = lang3("管理者の模範", "Role Model", "管理者之典范")
 			}
 			if ( imp >= 95 ) {
-				s2 = lang("<街の希望>", "<the Hope of " + mdatan(MDATAN_NAME) + ">")
+				s2 = lang(localText("<街の希望>", "<城市的希望>"), "<the Hope of " + mdatan(MDATAN_NAME) + ">")
 			}
 			taiki = mdata(MDATA_CITY_ETHER_CORRUPTION)
 			if ( gdata(GDATA_WEATHER) == WEATHER_ETHER ) {
 				taiki += 5000
 			}
 			display_topic lang("概要", "Town Information"), wx + 65, wy + 50
-			display_topic lang("財政", "Town Finance"), wx + 65, wy + 150
+			display_topic lang3("財政", "Town Finance", "财政"), wx + 65, wy + 150
 			if ( mdata(MDATA_CITY_COMPLAINTS) > 0 ) {
-				display_topic lang("管理代行者評価", "Administrator"), wx + 65, wy + 250
+				display_topic lang3("管理代行者評価", "Administrator", "管理代行者评价"), wx + 65, wy + 250
 			}
 			font lang(cfg_font1, cfg_font2), 14 - en * 2, 0
 			color 0, 0, 0
 			x = wx + 50
 			y = wy + 80
 			pos x, y
-			mes lang("街属性値　　 (" + mdata(MDATA_CITY_PROPERTY_VALUE) + ")　" + s1 + " ", "Security           (" + mdata(MDATA_CITY_PROPERTY_VALUE) + ") " + s1 + " ")
+			mes lang(localText("街属性値　　 (", "城市属性值　　 (") + mdata(MDATA_CITY_PROPERTY_VALUE) + ")　" + s1 + " ", "Security           (" + mdata(MDATA_CITY_PROPERTY_VALUE) + ") " + s1 + " ")
 			x = wx + 50
 			y = wy + 96
 			pos x, y
@@ -318,19 +318,19 @@
 			x = wx + 50
 			y = wy + 112
 			pos x, y
-			mes lang("水質汚染度　　" + mdata(MDATA_CITY_WATER_POLLUTION) + " (今までの死者" + mdata(MDATA_CITY_DEAD_PEOPLE) + "人）", "Water pollution     " + mdata(MDATA_CITY_WATER_POLLUTION) + " (dead " + mdata(MDATA_CITY_DEAD_PEOPLE) + " people) ")
+			mes lang(localText("水質汚染度　　", "水质污染度　　") + mdata(MDATA_CITY_WATER_POLLUTION) + localText(" (今までの死者", "（至今的死者") + mdata(MDATA_CITY_DEAD_PEOPLE) + "人）", "Water pollution     " + mdata(MDATA_CITY_WATER_POLLUTION) + " (dead " + mdata(MDATA_CITY_DEAD_PEOPLE) + " people) ")
 			x = wx + 50
 			y = wy + 128
 			pos x, y
-			mes lang("エーテル指数　" + taiki + " ", "Ether concentration " + taiki + " ")
+			mes lang(localText("エーテル指数　", "以太指数　") + taiki + " ", "Ether concentration " + taiki + " ")
 			x = wx + 50
 			y = wy + 180
 			pos x, y
-			mes lang("消費税　　　　" + mdata(MDATA_CITY_TAXES) + "%　", "Tax                 " + mdata(MDATA_CITY_TAXES) + "% ")
+			mes lang(localText("消費税　　　　", "消费税　　　　") + mdata(MDATA_CITY_TAXES) + "%　", "Tax                 " + mdata(MDATA_CITY_TAXES) + "% ")
 			x = wx + 50
 			y = wy + 196
 			pos x, y
-			mes lang("観光収入　　　" + mdata(MDATA_CITY_TOURISM_REVENUE) + "cgp　", "Tourism revenue     " + mdata(MDATA_CITY_TOURISM_REVENUE) + " cgp ")
+			mes lang(localText("観光収入　　　", "旅游收入　　　") + mdata(MDATA_CITY_TOURISM_REVENUE) + "cgp　", "Tourism revenue     " + mdata(MDATA_CITY_TOURISM_REVENUE) + " cgp ")
 			cost = mdata(MDATA_CITY_MAINTENANCE_COST)
 			if ( mdata(MDATA_CITY_APPROVAL_RATE) > 0 ) {
 				cost = mdata(MDATA_CITY_MAINTENANCE_COST) / 2
@@ -338,21 +338,21 @@
 			x = wx + 50
 			y = wy + 212
 			pos x, y
-			mes lang("維持費　　　　" + cost + "cgp　", "Maintenance costs   " + cost + " cgp ")
+			mes lang(localText("維持費　　　　", "维护费　　　　") + cost + "cgp　", "Maintenance costs   " + cost + " cgp ")
 			x = wx + 50
 			y = wy + 228
 			pos x, y
-			mes lang("運営予算　　　" + mdata(MDATA_CITY_BUDGET) + "cgp　", "Budget              " + mdata(MDATA_CITY_BUDGET) + " cgp ")
+			mes lang(localText("運営予算　　　", "运营预算　　　") + mdata(MDATA_CITY_BUDGET) + "cgp　", "Budget              " + mdata(MDATA_CITY_BUDGET) + " cgp ")
 			if ( mdata(MDATA_CITY_COMPLAINTS) > 0 ) {
 				mdata(MDATA_CITY_COMPLAINTS) = limit(mdata(MDATA_CITY_WATER_POLLUTION) - 15 + mdata(MDATA_CITY_ETHER_CORRUPTION) - 15 + mdata(MDATA_CITY_TAXES), 1, 99)
 				x = wx + 50
 				y = wy + 280
 				pos x, y
-				mes lang("苦情数　　　　" + mdata(MDATA_CITY_COMPLAINTS) + "　", "Complaint           " + mdata(MDATA_CITY_COMPLAINTS) + " ")
+				mes lang(localText("苦情数　　　　", "投诉数　　　　") + mdata(MDATA_CITY_COMPLAINTS) + "　", "Complaint           " + mdata(MDATA_CITY_COMPLAINTS) + " ")
 				x = wx + 50
 				y = wy + 296
 				pos x, y
-				mes lang("発言力　　　　" + mdata(MDATA_CITY_AUTHORITY) + "　", "Authority           " + mdata(MDATA_CITY_AUTHORITY) + " ")
+				mes lang(localText("発言力　　　　", "发言力　　　　") + mdata(MDATA_CITY_AUTHORITY) + "　", "Authority           " + mdata(MDATA_CITY_AUTHORITY) + " ")
 				x = wx + 50
 				y = wy + 312
 				pos x, y
@@ -435,8 +435,8 @@
 	if ( adata(ADATA_PARENT, gdata(GDATA_AREA)) == AREA_LOST_YLVA ) {
 		goto *skip_rule
 	}
-	chatList 0, lang("この街の消費税は" + mdata(MDATA_CITY_TAXES) + "%だ。", "The consumption tax of this town is " + mdata(MDATA_CITY_TAXES) + ".")
-	chatList 0, lang("この街では殺人が許される。", "Allow murder in this town.")
+	chatList 0, lang(localText("この街の消費税は", "这座城市的消费税是") + mdata(MDATA_CITY_TAXES) + localText("%だ。", "%。"), "The consumption tax of this town is " + mdata(MDATA_CITY_TAXES) + ".")
+	chatList 0, lang3("この街では殺人が許される。", "Allow murder in this town.", "在这座城市，杀人是被允许的。")
 *skip_rule
 	redraw 0
 	gsel 3
@@ -470,7 +470,7 @@
 	mes lang("国法", "Global")
 	if ( mdata(MDATA_TYPE) == MAP_TYPE_TOWN ) {
 		pos wx + 285, wy + 52
-		mes lang("" + mapname(gdata(GDATA_AREA)) + "の法", "Law of " + mapname(gdata(GDATA_AREA)))
+		mes lang("" + mapname(gdata(GDATA_AREA)) + localText("の法", "之法"), "Law of " + mapname(gdata(GDATA_AREA)))
 	}
 	pos wx + 155, wy + 46
 	gmode 2
@@ -631,14 +631,14 @@
 		if ( p >= citybuilding ) {
 			txtnew
 			snd SOUNDLIST_FAIL1
-			txt lang("この街はこれ以上の施設を所有できない。", "The city can't hold any more building.")
+			txt lang3("この街はこれ以上の施設を所有できない。", "The city can't hold any more building.", "这座城市无法拥有更多设施。")
 			goto *com_build_WHILE1_CONTINUE
 		}
 		cell_featread tlocx, tlocy
 		if ( feat(0) != 0 ) {
 			txtnew
 			snd SOUNDLIST_FAIL1
-			txt lang("その場所には建てられない。", "You can't build here.")
+			txt lang3("その場所には建てられない。", "You can't build here.", "那个地方不能建造。")
 			goto *com_build_WHILE1_CONTINUE
 		}
 		if ( dist(tlocx, tlocy, tlocinitx, tlocinity) < cityfov ) {
@@ -647,7 +647,7 @@
 		else {
 			txtnew
 			snd SOUNDLIST_FAIL1
-			txt lang("その場所は街から離れすぎている。", "This location is too far from the town.")
+			txt lang3("その場所は街から離れすぎている。", "This location is too far from the town.", "那个地方离城市太远了。")
 		}
 		goto *com_build_WHILE1_CONTINUE
 	}
@@ -681,10 +681,10 @@
 	redraw 0
 	page_check
 	txtnew
-	txt lang("どの設備を建設する？", "What do you want to build?")
+	txt lang3("どの設備を建設する？", "What do you want to build?", "要建设哪种设备？")
 *com_select_building_loop_WHILE1
 	redraw 0
-	s = lang("設備一覧", "Building List"), strhint2 + strhint3
+	s = lang3("設備一覧", "Building List", "设备列表"), strhint2 + strhint3
 	display_window (windoww - 500) / 2 + inf_screenx, winposy(400), 500, 400
 	keyrange = 0
 	repeat pagesize
@@ -741,13 +741,13 @@
 		if ( mdata(MDATA_CITY_BUDGET) < bdref(1, p) ) {
 			snd SOUNDLIST_FAIL1
 			txtnew
-			txt lang("予算が足りない…", "Your city can't afford it...")
+			txt lang3("予算が足りない…", "Your city can't afford it...", "预算不足…")
 			goto *com_select_building_loop_WHILE1_CONTINUE
 		}
 		mdata(MDATA_CITY_BUDGET) -= bdref(1, p)
 		snd SOUNDLIST_BUILD1
 		txtnew
-		txt lang(bdrefn(p) + "を建設した！", "You have built a " + bdrefn(p) + "!")
+		txt lang(bdrefn(p) + localText("を建設した！", "建设了！"), "You have built a " + bdrefn(p) + "!")
 		bddata(0, city, cbd) = p, tlocx, tlocy, bdref(0, p) + 363
 		gosub *world_refresh
 		return p
@@ -773,6 +773,6 @@
 	pos x - 28, y + 2
 	gcopy 3, 0, 392, 24, 24
 	pos x + 12, y + 7 - en * 2
-	mes lang("予算:", "Budget:") + " " + mdata(MDATA_CITY_BUDGET) + "k gp"
+	mes lang3("予算:", "Budget:", "预算：") + " " + mdata(MDATA_CITY_BUDGET) + "k gp"
 	return
 

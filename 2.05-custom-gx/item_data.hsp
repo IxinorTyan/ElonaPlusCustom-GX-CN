@@ -195,7 +195,7 @@
 	encammoref(0, ENCHANT_AMMO_PIERCING) = 20, 30, 2
 	encammoref(0, ENCHANT_AMMO_TIME_STOP) = 2, 5, 25
 	encammoref(0, ENCHANT_AMMO_BURST) = 5, 10, 15
-	ammoname = lang("連射弾", "rapid ammo"), lang("炸裂弾", "explosive ammo"), lang("貫通弾", "piercing ammo"), lang("魔弾", "magic ammo"), lang("時止弾", "time stop ammo"), lang("バースト", "burst ammo")
+	ammoname = lang3("連射弾", "rapid ammo", "连射弹"), lang3("炸裂弾", "explosive ammo", "炸裂弹"), lang3("貫通弾", "piercing ammo", "贯通弹"), lang3("魔弾", "magic ammo", "魔弹"), lang3("時止弾", "time stop ammo", "时止弹"), lang3("バースト", "burst ammo", "爆发")
 	// level, value%, rarity, filter types
 	encref(0, ENCHANT_RANDOM_TELEPORT) = -1, 50, 75, FILTER_NOTHING
 	encref(0, ENCHANT_SUCK_BLOOD) = -1, 50, 100, FILTER_NOTHING
@@ -348,9 +348,9 @@
 			rtval = 2
 			if ( val(1) / 50 + 1 < 0 ) {
 				rtval = 9
-				s = lang("" + skillname(sid) + "を" + abs(val(1) / 50 + 1) + "下げる", "decreases your " + skillname(sid) + " by " + abs(val(1) / 50 + 1) + ".")
+				s = lang("" + skillname(sid) + localText("を", "把") + abs(val(1) / 50 + 1) + localText("下げる", "降低"), "decreases your " + skillname(sid) + " by " + abs(val(1) / 50 + 1) + ".")
 				if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-					s = lang("" + skillname(sid) + "を減衰させる毒素を含んでいる", "has toxins that deteriorate your " + skillname(sid) + ".") + " ["
+					s = lang("" + skillname(sid) + localText("を減衰させる毒素を含んでいる", "含有削弱毒素"), "has toxins that deteriorate your " + skillname(sid) + ".") + " ["
 					putenclv val(1) / 50
 					s += "]"
 
@@ -378,9 +378,9 @@
                 }
 			}
 			else {
-				s = lang("" + skillname(sid) + "を" + abs(val(1) / 50 + 1) + "上げる", "increases your " + skillname(sid) + " by " + abs(val(1) / 50 + 1) + ".")
+				s = lang("" + skillname(sid) + localText("を", "把") + abs(val(1) / 50 + 1) + localText("上げる", "提升"), "increases your " + skillname(sid) + " by " + abs(val(1) / 50 + 1) + ".")
 				if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-					s = lang("" + skillname(sid) + "を増強させる栄養をもっている", "has essential nutrients to enhance your " + skillname(sid) + ".") + " ["
+					s = lang("" + skillname(sid) + localText("を増強させる栄養をもっている", "含有增强营养"), "has essential nutrients to enhance your " + skillname(sid) + ".") + " ["
 					putenclv val(1) / 50
 					s += "]"
 
@@ -412,12 +412,12 @@
 			rtval = 2
 			if ( val(1) / 50 + 1 < 0 ) {
 				rtval = 9
-				s = lang("" + skillname(sid) + "を消耗させる毒素を含んでいる", "has toxins which hurt your " + skillname(sid) + ".") + " ["
+				s = lang("" + skillname(sid) + localText("を消耗させる毒素を含んでいる", "含有消耗毒素"), "has toxins which hurt your " + skillname(sid) + ".") + " ["
 				putenclv val(1) / 50
 				s += "]"
 			}
 			else {
-				s = lang("" + skillname(sid) + "を回復させる栄養をもっている", "has essential nutrients to heal your " + skillname(sid) + ".") + " ["
+				s = lang("" + skillname(sid) + localText("を回復させる栄養をもっている", "含有恢复营养"), "has essential nutrients to heal your " + skillname(sid) + ".") + " ["
 				putenclv val(1) / 50
 				s += "]"
 			}
@@ -437,12 +437,12 @@
 			i = val(1) / 2 / 50
 			if ( val(1) / 2 < 0 ) {
 				rtval = 9
-				s = lang("" + skillname(sid) + "への耐性を弱化する", "weakens your resistance to " + skillname(sid) + ".")
+				s = lang("" + skillname(sid) + localText("への耐性を弱化する", "弱化对{}的耐性"), "weakens your resistance to " + skillname(sid) + ".")
 			}
 			else {
 				s = skillencdesc(sid)
 				if ( s == "" ) {
-					s = lang("" + skillname(sid) + "への耐性を授ける", "grants you resistance to " + skillname(sid) + ".")
+					s = lang("" + skillname(sid) + localText("への耐性を授ける", "赋予对{}的耐性"), "grants you resistance to " + skillname(sid) + ".")
 				}
 			}
 			s += " ["
@@ -464,18 +464,18 @@
 			i = val(1) / 50 + 1
 			if ( val(1) / 50 + 1 < 0 ) {
 				rtval = 9
-				s = lang("" + skillname(sid) + "の技能を下げる", "decreases your " + skillname(sid) + " skill.")
+				s = lang("" + skillname(sid) + localText("の技能を下げる", "降低{}的技能"), "decreases your " + skillname(sid) + " skill.")
 				if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-					s = lang("" + skillname(sid) + "の技術を損なう", "impairs your " + skillname(sid) + " skill.")
+					s = lang("" + skillname(sid) + localText("の技術を損なう", "损害{}的技术"), "impairs your " + skillname(sid) + " skill.")
 				}
 			}
 			else {
 				s = skillencdesc(sid)
 				if ( s == "" ) {
-					s = lang("" + skillname(sid) + "の技能を上げる", "improves your " + skillname(sid) + " skill.")
+					s = lang("" + skillname(sid) + localText("の技能を上げる", "提升{}的技能"), "improves your " + skillname(sid) + " skill.")
 				}
 				if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-					s = lang("" + skillname(sid) + "の見識を深める", "deepens your understanding of " + skillname(sid) + ".")
+					s = lang("" + skillname(sid) + localText("の見識を深める", "加深{}的见识"), "deepens your understanding of " + skillname(sid) + ".")
 				}
 			}
 			s += " ["
@@ -494,9 +494,9 @@
 		}
 		if ( val(10) == ENCHANT_SUSTAIN ) {
 			rtval = 8
-			s = lang(skillname(sid) + "を弱体化から守る", "protects " + skillname(sid) + " from weakening.")
+			s = lang(skillname(sid) + localText("を弱体化から守る", "保护{}免受弱化"), "protects " + skillname(sid) + " from weakening.")
 			if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-				s = lang("" + skillname(sid) + "の成長を助ける栄養をもっている", "can help you exercise your " + skillname(sid) + " faster.") + " ["
+				s = lang("" + skillname(sid) + localText("の成長を助ける栄養をもっている", "含有助{}成长的营养"), "can help you exercise your " + skillname(sid) + " faster.") + " ["
 				putenclv val(1) / 50
 				s += "]"
 
@@ -526,7 +526,7 @@
 			i = val(1) / 2 / 50
 			s = skillencdesc(sid)
 			if ( s == "" ) {
-				s = lang("" + skillname(sid) + "属性の追加ダメージを与える", "deals " + skillname(sid) + " damage.")
+				s = lang("" + skillname(sid) + localText("属性の追加ダメージを与える", "造成{}属性的追加伤害"), "deals " + skillname(sid) + " damage.")
 			}
 			s += " ["
 			putenclv i
@@ -546,7 +546,7 @@
 			rtval = 4
 			i = val(1) / 50
 			sid = encprocref(0, sid)
-			s = lang("" + skillname(sid) + "を発動する", "invokes " + skillname(sid) + ".")
+			s = lang("" + skillname(sid) + localText("を発動する", "发动{}"), "invokes " + skillname(sid) + ".")
 			s += " ["
 			putenclv i
 			s += "]"
@@ -563,8 +563,8 @@
 		}
 		if ( val(10) == ENCHANT_AMMO ) {
 			rtval = 4
-			s = lang("" + ammoname(sid) + "を装填できる", "can be loaded with " + ammoname(sid) + ".")
-			s += lang(" [最大", " [Max ") + val(1) / EXT_ENCHANTMENT_AMMO + lang("発]", "]")
+			s = lang("" + ammoname(sid) + localText("を装填できる", "可装填{}"), "can be loaded with " + ammoname(sid) + ".")
+			s += lang(" [最大", " [Max ") + val(1) / EXT_ENCHANTMENT_AMMO + lang3("発]", "]", "发]")
 
 			/********** ANNA CUSTOM - BEGINNING **********/ // Show Enchant Strength With Objet of Heart
 
@@ -579,11 +579,11 @@
 	}
 	if ( val == ENCHANT_ABSORB_MP ) {
 		rtval = 4
-		s = lang("攻撃対象からMPを吸収する", "absorbs MP from an enemy.") + " ["
+		s = lang3("攻撃対象からMPを吸収する", "absorbs MP from an enemy.", "从攻击对象吸收MP") + " ["
 		putenclv val(1) / 50
 		s += "]"
 		if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-			s = lang("MPを回復する成分を含む", "can heal your MP.") + " ["
+			s = lang3("MPを回復する成分を含む", "can heal your MP.", "含有恢复MP的成分") + " ["
 			putenclv val(1) / 50
 			s += "]"
 
@@ -610,11 +610,11 @@
 	}
 	if ( val == ENCHANT_ABSORB_STAMINA ) {
 		rtval = 4
-		s = lang("攻撃対象からスタミナを吸収する", "absorbs stamina from an enemy.") + " ["
+		s = lang3("攻撃対象からスタミナを吸収する", "absorbs stamina from an enemy.", "从攻击对象吸取体力") + " ["
 		putenclv val(1) / 50
 		s += "]"
 		if ( val(3) == FILTER_ITEM_FOOD | val(3) == FILTER_JUNK ) {
-			s = lang("スタミナを回復する成分を含む", "can heal your SP.") + " ["
+			s = lang3("スタミナを回復する成分を含む", "can heal your SP.", "含有恢复体力的成分") + " ["
 			putenclv val(1) / 50
 			s += "]"
 
@@ -644,69 +644,69 @@
 		s = "?????"
 	}
 
-	encDisp ENCHANT_RANDOM_TELEPORT,              9, lang("ランダムなテレポートを引き起こす", "causes random teleport."), val(1) / 50
-	encDisp ENCHANT_SUCK_BLOOD,                   9, lang("使用者の生き血を吸う", "sucks the blood of the wielder."), val(1) / 50
-	encDisp ENCHANT_SUCK_MP,                      9, lang("使用者のＭＰを吸う", "sucks MP of the wielder."), val(1) / 50
-	encDisp ENCHANT_DISTURB_GROWTH,               9, lang("あなたの成長を妨げる", "disturbs your growth."), val(1) / 50
-	encDisp ENCHANT_ATTRACT_MONSTER,              9, lang("魔物を呼び寄せる", "attracts monsters."), val(1) / 50
-	encDisp ENCHANT_PREVENT_TELEPORT,             4, lang("テレポートを妨害する", "prevents you from teleporting.")
-	encDisp ENCHANT_RES_BLIND,                    4, lang("盲目を無効にする", "negates the effect of blindness.")
-	encDisp ENCHANT_RES_PARALYZE,                 4, lang("麻痺を無効にする", "negates the effect of paralysis.")
-	encDisp ENCHANT_RES_CONFUSE,                  4, lang("混乱を無効にする", "negates the effect of confusion.")
-	encDisp ENCHANT_RES_FEAR,                     4, lang("恐怖を無効にする", "negates the effect of fear.")
-	encDisp ENCHANT_RES_SLEEP,                    4, lang("睡眠を無効にする", "negates the effect of sleep.")
-	encDisp ENCHANT_RES_POISON,                   4, lang("毒を無効にする", "negates the effect of poison.")
-	encDisp ENCHANT_RES_STEAL,                    4, lang("アイテムを盗まれなくする", "protects you from thieves.")
-	encDisp ENCHANT_EAT_ROTTEN,                   4, lang("腐ったものを難なく消化させる", "allows you to digest rotten food.")
-	encDisp ENCHANT_FAST_TRAVEL,                  4, lang("速度を上げ、ワールドマップでの移動時間を短くする", "speeds up your travel progress."), val(1) / 100
-	encDisp ENCHANT_RES_ETHERWIND,                4, lang("エーテルの風からあなたを保護する", "protects you from Etherwind.")
-	encDisp ENCHANT_RES_WEATHER,                  4, lang("雷雨と雪による足止めを無効にする", "negates the effect of being stranded by bad weather.")
-	encDisp ENCHANT_RES_PREGNANCY,                4, lang("異物の体内への侵入を防ぐ", "prevents aliens from entering your body.")
-	encDisp ENCHANT_FLOAT,                        4, lang("あなたを浮遊させる", "floats you.")
-	encDisp ENCHANT_RES_MUTATION,                 4, lang("あなたを変異から保護する", "protects you from mutation.")
-	encDisp ENCHANT_ENHANCE_SPELL,                4, lang("魔法の威力を高める", "enhances your spells."), val(1) / 50
-	encDisp ENCHANT_ENHANCE_BREATH,               4, lang("放射の威力を高める", "enhances your breath."), val(1) / 50
-	encDisp ENCHANT_ROCK_THROWING,                4, lang("投石の性能を高める", "enhances your rock throwing.")
-	encDisp ENCHANT_FIRE_AND_COLD,                4, lang("火炎と冷気の複合詠唱を可能にする", "combines fire and cold spells."), val(1) / 50
-	encDisp ENCHANT_MIND_AND_SOUND,               4, lang("幻惑と音の複合詠唱を可能にする", "combines mind and sound spells."), val(1) / 50
-	encDisp ENCHANT_POISON_AND_NERVE,             4, lang("毒と神経の複合詠唱を可能にする", "combines poison and nerve spells."), val(1) / 50
-	encDisp ENCHANT_CHARGING,                     4, lang("チャージ時に性能を高める", "enhances when charging.")
-	encDisp ENCHANT_QUICK_SHOOTING,               4, lang("早撃ちを可能にする", "allows quick shooting.")
-	encDisp ENCHANT_SEE_INVISIBLE,                4, lang("透明な存在を見ることを可能にする", "allows you to see invisible creatures.")
-	encDisp ENCHANT_RAGNAROK,                     4, lang("全てを終結させる", "brings an end.")
-	encDisp ENCHANT_PIERCING_CHANCE,              4, lang("完全貫通攻撃発動の機会を増やす", "gives you a chance to throw an absolute piercing attack."), val(1) / 50
-	encDisp ENCHANT_KALPA_HAND,                   4, lang("時を纏っている", "is covered with time.")
-	encDisp ENCHANT_CRIT_CHANCE,                  4, lang("クリティカルヒットの機会を増やす", "increases your chance to deliver critical hits."), val(1) / 50
-	encDisp ENCHANT_EXTRA_MELEE,                  4, lang("追加打撃の機会を増やす", "increases the chance of an extra melee attack."), val(1) / 50
-	encDisp ENCHANT_EXTRA_RANGED,                 4, lang("追加射撃の機会を増やす", "increases the chance of an extra ranged attack."), val(1) / 50
-	encDisp ENCHANT_TIME_STOP,                    4, lang("稀に時を止める", "occasionally stops time."), val(1) / 100
-	encDisp ENCHANT_DEC_ENEMY_CRIT_CHANCE,        4, lang("クリティカルを受ける機会を減らす", "decreases enemy chance to deliver critical hits."), val(1) / 50
-	encDisp ENCHANT_SHOOTING_MECHANISM,           4, lang("連動射撃機構を備える", "provides an interlocking shooting mechanism."), val(1) / 50
-	encDisp ENCHANT_PROXIMITY_ASSIST,             4, lang("近接補助武器を備える", "provides a proximity assist weapon."), val(1) / 50
-	encDisp ENCHANT_MANA_TO_ATTACK,               4, lang("使用者のマナを攻撃力に変える", "change mana to attack power.")
-	encDisp ENCHANT_RES_CURSE,                    4, lang("呪いの言葉から保護する", "protects you from cursing words."), val(1) / 50
-	encDisp ENCHANT_REWARD_QUALITY,               4, lang("演奏報酬の品質を上げる", "increases the quality of rewards.")
-	encDisp ENCHANT_RES_PHYSICAL,                 4, lang("被る物理ダメージを軽減する", "decreases physical damage you take."), val(1) / 50
-	encDisp ENCHANT_IMMUNE_DAMAGE,                4, lang("被るダメージを稀に無効にする", "sometimes nullifies the damage you take."), val(1) / 50
-	encDisp ENCHANT_REFLECT_DAMAGE,               4, lang("攻撃された時、相手に切り傷のダメージを与える", "deals cut damage to the attacker."), val(1) / 50
-	encDisp ENCHANT_CURE_BLEEDING,                4, lang("出血を抑える", "diminishes bleeding.")
-	encDisp ENCHANT_GOD_SIGNALS,                  4, lang("神が発する電波をキャッチする", "catches signals from the gods.")
-	encDisp ENCHANT_BANE_DRAGON,                  4, lang("竜族に対して強力な威力を発揮する", "inflicts massive damage to dragons."), val(1) / 50
-	encDisp ENCHANT_BANE_UNDEAD,                  4, lang("不死者に対して強力な威力を発揮する", "inflicts massive damage to undeads."), val(1) / 50
-	encDisp ENCHANT_BANE_FLYING,                  4, lang("空中の敵に対して威力を発揮する", "inflicts massive damage to enemy in flight."), val(1) / 50
-	encDisp ENCHANT_PRESERVE_PIETY,               4, lang("信仰の深さの自然減少を防ぐ", "prevents the natural decline in Piety.")
-	encDisp ENCHANT_DRUNK_LISTENER,               4, lang("深い音色で聴衆を酔わす", "makes audience drunk with haunting tones.")
-	encDisp ENCHANT_BANE_GOD,                     4, lang("神に対して強力な威力を発揮する", "inflicts massive damage to gods."), val(1) / 50
-	encDisp ENCHANT_REFLECT_MAGIC,                4, lang("魔法攻撃された時、相手にその属性のダメージを与える", "deals magic damage to the magic attacker."), val(1) / 50
-	encDisp ENCHANT_REMOTE_BLOW,                  4, lang("遠隔打撃を可能とする", "makes it possible to remote blow.")
-	encDisp ENCHANT_POTIOMAN_ROTATION,            4, lang("弾に凄まじい回転をかける", "gives a tremendous rotation to plug.")
-	encDisp ENCHANT_POTIOMAN_POWER,               4, lang("基本威力が高い", "has high basic power.")
-	encDisp ENCHANT_POTIOMAN_TWO_SHOTS,           4, lang("二発同時発射できる", "fires two shots at the same time.")
-	encDisp ENCHANT_POTIOMAN_CONTINUOUS_SHOT,     4, lang("絶え間なく射撃できる", "can shoot continuously.")
-	encDisp ENCHANT_POTIOMAN_PRECISE_SHOT,        4, lang("精密な射撃を可能にする", "allows precise shooting.")
-	encDisp ENCHANT_POTIOMAN_CHANGING_TRAJECTORY, 4, lang("変幻自在の弾道で翻弄する", "confuses with a changing trajectory.")
-	encDisp ENCHANT_BANE_METAL,                   4, lang("特殊金属にも絶大な威力を発揮する", "inflicts massive damage to metals."), val(1) / 50
-	encDisp ENCHANT_DARKNESS_AND_NETHER,          4, lang("暗黒と地獄の複合詠唱を可能にする", "combine darkness and nether spells."), val(1) / 50
+	encDisp ENCHANT_RANDOM_TELEPORT,              9, lang3("ランダムなテレポートを引き起こす", "causes random teleport.", "引发随机传送"), val(1) / 50
+	encDisp ENCHANT_SUCK_BLOOD,                   9, lang3("使用者の生き血を吸う", "sucks the blood of the wielder.", "吸取使用者的鲜血"), val(1) / 50
+	encDisp ENCHANT_SUCK_MP,                      9, lang3("使用者のＭＰを吸う", "sucks MP of the wielder.", "吸取使用者的MP"), val(1) / 50
+	encDisp ENCHANT_DISTURB_GROWTH,               9, lang3("あなたの成長を妨げる", "disturbs your growth.", "阻碍你的成长"), val(1) / 50
+	encDisp ENCHANT_ATTRACT_MONSTER,              9, lang3("魔物を呼び寄せる", "attracts monsters.", "召唤魔物"), val(1) / 50
+	encDisp ENCHANT_PREVENT_TELEPORT,             4, lang3("テレポートを妨害する", "prevents you from teleporting.", "干扰传送")
+	encDisp ENCHANT_RES_BLIND,                    4, lang3("盲目を無効にする", "negates the effect of blindness.", "无效化盲目")
+	encDisp ENCHANT_RES_PARALYZE,                 4, lang3("麻痺を無効にする", "negates the effect of paralysis.", "无效化麻痹")
+	encDisp ENCHANT_RES_CONFUSE,                  4, lang3("混乱を無効にする", "negates the effect of confusion.", "无效化混乱")
+	encDisp ENCHANT_RES_FEAR,                     4, lang3("恐怖を無効にする", "negates the effect of fear.", "无效化恐惧")
+	encDisp ENCHANT_RES_SLEEP,                    4, lang3("睡眠を無効にする", "negates the effect of sleep.", "无效化睡眠")
+	encDisp ENCHANT_RES_POISON,                   4, lang3("毒を無効にする", "negates the effect of poison.", "无效化中毒")
+	encDisp ENCHANT_RES_STEAL,                    4, lang3("アイテムを盗まれなくする", "protects you from thieves.", "防止物品被盗")
+	encDisp ENCHANT_EAT_ROTTEN,                   4, lang3("腐ったものを難なく消化させる", "allows you to digest rotten food.", "轻松消化腐烂食物")
+	encDisp ENCHANT_FAST_TRAVEL,                  4, lang3("速度を上げ、ワールドマップでの移動時間を短くする", "speeds up your travel progress.", "提升速度，缩短世界地图移动时间"), val(1) / 100
+	encDisp ENCHANT_RES_ETHERWIND,                4, lang3("エーテルの風からあなたを保護する", "protects you from Etherwind.", "保护你免受以太之风影响")
+	encDisp ENCHANT_RES_WEATHER,                  4, lang3("雷雨と雪による足止めを無効にする", "negates the effect of being stranded by bad weather.", "无效化雷雨与积雪的阻碍")
+	encDisp ENCHANT_RES_PREGNANCY,                4, lang3("異物の体内への侵入を防ぐ", "prevents aliens from entering your body.", "防止异物侵入体内")
+	encDisp ENCHANT_FLOAT,                        4, lang3("あなたを浮遊させる", "floats you.", "使你漂浮")
+	encDisp ENCHANT_RES_MUTATION,                 4, lang3("あなたを変異から保護する", "protects you from mutation.", "保护你免受变异")
+	encDisp ENCHANT_ENHANCE_SPELL,                4, lang3("魔法の威力を高める", "enhances your spells.", "提升魔法威力"), val(1) / 50
+	encDisp ENCHANT_ENHANCE_BREATH,               4, lang3("放射の威力を高める", "enhances your breath.", "提升放射威力"), val(1) / 50
+	encDisp ENCHANT_ROCK_THROWING,                4, lang3("投石の性能を高める", "enhances your rock throwing.", "提升投石性能")
+	encDisp ENCHANT_FIRE_AND_COLD,                4, lang3("火炎と冷気の複合詠唱を可能にする", "combines fire and cold spells.", "可进行火焰与冷气的复合咏唱"), val(1) / 50
+	encDisp ENCHANT_MIND_AND_SOUND,               4, lang3("幻惑と音の複合詠唱を可能にする", "combines mind and sound spells.", "可进行幻惑与音波的复合咏唱"), val(1) / 50
+	encDisp ENCHANT_POISON_AND_NERVE,             4, lang3("毒と神経の複合詠唱を可能にする", "combines poison and nerve spells.", "可进行毒与神经的复合咏唱"), val(1) / 50
+	encDisp ENCHANT_CHARGING,                     4, lang3("チャージ時に性能を高める", "enhances when charging.", "蓄力时提升性能")
+	encDisp ENCHANT_QUICK_SHOOTING,               4, lang3("早撃ちを可能にする", "allows quick shooting.", "可快速射击")
+	encDisp ENCHANT_SEE_INVISIBLE,                4, lang3("透明な存在を見ることを可能にする", "allows you to see invisible creatures.", "可看见透明存在")
+	encDisp ENCHANT_RAGNAROK,                     4, lang3("全てを終結させる", "brings an end.", "终结一切")
+	encDisp ENCHANT_PIERCING_CHANCE,              4, lang3("完全貫通攻撃発動の機会を増やす", "gives you a chance to throw an absolute piercing attack.", "增加发动完全贯通攻击的机会"), val(1) / 50
+	encDisp ENCHANT_KALPA_HAND,                   4, lang3("時を纏っている", "is covered with time.", "身缠时间")
+	encDisp ENCHANT_CRIT_CHANCE,                  4, lang3("クリティカルヒットの機会を増やす", "increases your chance to deliver critical hits.", "增加暴击机会"), val(1) / 50
+	encDisp ENCHANT_EXTRA_MELEE,                  4, lang3("追加打撃の機会を増やす", "increases the chance of an extra melee attack.", "增加追加打击机会"), val(1) / 50
+	encDisp ENCHANT_EXTRA_RANGED,                 4, lang3("追加射撃の機会を増やす", "increases the chance of an extra ranged attack.", "增加追加射击机会"), val(1) / 50
+	encDisp ENCHANT_TIME_STOP,                    4, lang3("稀に時を止める", "occasionally stops time.", "偶尔停止时间"), val(1) / 100
+	encDisp ENCHANT_DEC_ENEMY_CRIT_CHANCE,        4, lang3("クリティカルを受ける機会を減らす", "decreases enemy chance to deliver critical hits.", "减少被暴击的机会"), val(1) / 50
+	encDisp ENCHANT_SHOOTING_MECHANISM,           4, lang3("連動射撃機構を備える", "provides an interlocking shooting mechanism.", "配备联动射击机构"), val(1) / 50
+	encDisp ENCHANT_PROXIMITY_ASSIST,             4, lang3("近接補助武器を備える", "provides a proximity assist weapon.", "配备近战辅助武器"), val(1) / 50
+	encDisp ENCHANT_MANA_TO_ATTACK,               4, lang3("使用者のマナを攻撃力に変える", "change mana to attack power.", "将使用者的魔力转化为攻击力")
+	encDisp ENCHANT_RES_CURSE,                    4, lang3("呪いの言葉から保護する", "protects you from cursing words.", "保护免受诅咒之言"), val(1) / 50
+	encDisp ENCHANT_REWARD_QUALITY,               4, lang3("演奏報酬の品質を上げる", "increases the quality of rewards.", "提升演奏报酬品质")
+	encDisp ENCHANT_RES_PHYSICAL,                 4, lang3("被る物理ダメージを軽減する", "decreases physical damage you take.", "减轻受到的物理伤害"), val(1) / 50
+	encDisp ENCHANT_IMMUNE_DAMAGE,                4, lang3("被るダメージを稀に無効にする", "sometimes nullifies the damage you take.", "偶尔无效化受到的伤害"), val(1) / 50
+	encDisp ENCHANT_REFLECT_DAMAGE,               4, lang3("攻撃された時、相手に切り傷のダメージを与える", "deals cut damage to the attacker.", "被攻击时，对对方造成割伤伤害"), val(1) / 50
+	encDisp ENCHANT_CURE_BLEEDING,                4, lang3("出血を抑える", "diminishes bleeding.", "抑制出血")
+	encDisp ENCHANT_GOD_SIGNALS,                  4, lang3("神が発する電波をキャッチする", "catches signals from the gods.", "捕捉神发出的电波")
+	encDisp ENCHANT_BANE_DRAGON,                  4, lang3("竜族に対して強力な威力を発揮する", "inflicts massive damage to dragons.", "对龙族发挥强大威力"), val(1) / 50
+	encDisp ENCHANT_BANE_UNDEAD,                  4, lang3("不死者に対して強力な威力を発揮する", "inflicts massive damage to undeads.", "对不死者发挥强大威力"), val(1) / 50
+	encDisp ENCHANT_BANE_FLYING,                  4, lang3("空中の敵に対して威力を発揮する", "inflicts massive damage to enemy in flight.", "对空中敌人发挥威力"), val(1) / 50
+	encDisp ENCHANT_PRESERVE_PIETY,               4, lang3("信仰の深さの自然減少を防ぐ", "prevents the natural decline in Piety.", "防止信仰深度自然减少")
+	encDisp ENCHANT_DRUNK_LISTENER,               4, lang3("深い音色で聴衆を酔わす", "makes audience drunk with haunting tones.", "以深沉音色令听众陶醉")
+	encDisp ENCHANT_BANE_GOD,                     4, lang3("神に対して強力な威力を発揮する", "inflicts massive damage to gods.", "对神发挥强大威力"), val(1) / 50
+	encDisp ENCHANT_REFLECT_MAGIC,                4, lang3("魔法攻撃された時、相手にその属性のダメージを与える", "deals magic damage to the magic attacker.", "受魔法攻击时，对敌方造成同属性伤害"), val(1) / 50
+	encDisp ENCHANT_REMOTE_BLOW,                  4, lang3("遠隔打撃を可能とする", "makes it possible to remote blow.", "可进行远程打击")
+	encDisp ENCHANT_POTIOMAN_ROTATION,            4, lang3("弾に凄まじい回転をかける", "gives a tremendous rotation to plug.", "使子弹剧烈旋转")
+	encDisp ENCHANT_POTIOMAN_POWER,               4, lang3("基本威力が高い", "has high basic power.", "基础威力高")
+	encDisp ENCHANT_POTIOMAN_TWO_SHOTS,           4, lang3("二発同時発射できる", "fires two shots at the same time.", "可同时发射两发")
+	encDisp ENCHANT_POTIOMAN_CONTINUOUS_SHOT,     4, lang3("絶え間なく射撃できる", "can shoot continuously.", "可连续射击")
+	encDisp ENCHANT_POTIOMAN_PRECISE_SHOT,        4, lang3("精密な射撃を可能にする", "allows precise shooting.", "可进行精准射击")
+	encDisp ENCHANT_POTIOMAN_CHANGING_TRAJECTORY, 4, lang3("変幻自在の弾道で翻弄する", "confuses with a changing trajectory.", "以变幻自如的弹道迷惑敌人")
+	encDisp ENCHANT_BANE_METAL,                   4, lang3("特殊金属にも絶大な威力を発揮する", "inflicts massive damage to metals.", "对特殊金属也发挥巨大威力"), val(1) / 50
+	encDisp ENCHANT_DARKNESS_AND_NETHER,          4, lang3("暗黒と地獄の複合詠唱を可能にする", "combine darkness and nether spells.", "可复合咏唱暗黑与地狱"), val(1) / 50
 	return
 
 #defcfunc randomenc int randomenc_arg1
@@ -1017,84 +1017,84 @@
 	dim egolist, 19
 
 	p = 0
-	egoname(p) = lang("烈火の", "of fire")
+	egoname(p) = lang3("烈火の", "of fire", "烈火的")
 	egoref(0, p) = 1, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_FIRE, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_FIRE, 120
 	p++
-	egoname(p) = lang("静寂の", "of silence")
+	egoname(p) = lang3("静寂の", "of silence", "寂静的")
 	egoref(0, p) = 0, 1
 	egoenc(0, p) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_STEALTH, 100, ENCHANT_PREVENT_TELEPORT, 100
 	p++
-	egoname(p) = lang("氷結の", "of cold")
+	egoname(p) = lang3("氷結の", "of cold", "冰结的")
 	egoref(0, p) = 1, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_COLD, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_COLD, 120
 	p++
-	egoname(p) = lang("稲妻の", "of lightning")
+	egoname(p) = lang3("稲妻の", "of lightning", "闪电的")
 	egoref(0, p) = 1, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_LIGHTNING, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_LIGHTNING, 120
 	p++
-	egoname(p) = lang("防衛者の", "of defender")
+	egoname(p) = lang3("防衛者の", "of defender", "防卫者的")
 	egoref(0, p) = 3, 10000
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_FIRE, 100, ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_COLD, 100, ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_LIGHTNING, 100
 	p++
-	egoname(p) = lang("癒し手の", "of healing")
+	egoname(p) = lang3("癒し手の", "of healing", "治愈者的")
 	egoref(0, p) = 1, 1
 	egoenc(0, p) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_HEALING, 100
 	p++
-	egoname(p) = lang("耐盲目の", "of resist blind")
+	egoname(p) = lang3("耐盲目の", "of resist blind", "耐盲目的")
 	egoref(0, p) = 1, 1
 	egoenc(0, p) = ENCHANT_RES_BLIND, 100
 	p++
-	egoname(p) = lang("耐麻痺の", "of resist paralysis")
+	egoname(p) = lang3("耐麻痺の", "of resist paralysis", "耐麻痹的")
 	egoref(0, p) = 1, 1
 	egoenc(0, p) = ENCHANT_RES_PARALYZE, 100
 	p++
-	egoname(p) = lang("耐混乱の", "of resist confusion")
+	egoname(p) = lang3("耐混乱の", "of resist confusion", "耐混乱的")
 	egoref(0, p) = 1, 1
 	egoenc(0, p) = ENCHANT_RES_CONFUSE, 100
 	p++
-	egoname(p) = lang("耐恐怖の", "of resist fear")
+	egoname(p) = lang3("耐恐怖の", "of resist fear", "耐恐惧的")
 	egoref(0, p) = 0, 1
 	egoenc(0, p) = ENCHANT_RES_FEAR, 100
 	p++
-	egoname(p) = lang("睡眠防止の", "of resist sleep")
+	egoname(p) = lang3("睡眠防止の", "of resist sleep", "防睡眠的")
 	egoref(0, p) = 0, 1
 	egoenc(0, p) = ENCHANT_RES_SLEEP, 100
 	p++
-	egoname(p) = lang("闇夜の", "of night")
+	egoname(p) = lang3("闇夜の", "of night", "暗夜的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_DARKNESS, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_DARKNESS, 120
 	p++
-	egoname(p) = lang("幻の", "of illusion")
+	egoname(p) = lang3("幻の", "of illusion", "幻影的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_MIND, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_MIND, 120
 	p++
-	egoname(p) = lang("蠱毒の", "of Poison")
+	egoname(p) = lang3("蠱毒の", "of Poison", "蛊毒的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_POISON, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_POISON, 120
 	p++
-	egoname(p) = lang("冥府の", "of hell")
+	egoname(p) = lang3("冥府の", "of hell", "冥府的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_NETHER, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_NETHER, 120
 	p++
-	egoname(p) = lang("旋律の", "of sound")
+	egoname(p) = lang3("旋律の", "of sound", "旋律的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_SOUND, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_SOUND, 120
 	p++
-	egoname(p) = lang("神経の", "of nerve")
+	egoname(p) = lang3("神経の", "of nerve", "神经的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_NERVE, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_NERVE, 120
 	p++
-	egoname(p) = lang("混沌の", "of chaos")
+	egoname(p) = lang3("混沌の", "of chaos", "混沌的")
 	egoref(0, p) = 2, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_CHAOS, 120, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_CHAOS, 120
 	p++
-	egoname(p) = lang("魔の", "of magic")
+	egoname(p) = lang3("魔の", "of magic", "魔性的")
 	egoref(0, p) = 3, 3
 	egoenc(0, p) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_MAGIC, 100, ENCHANT_ELEMENTAL_DMG * EXT_ENCHANTMENT + SKILL_RES_MAGIC, 100
 
-	egominorn(0) = lang("唄う", "singing"), lang("召使の", "servant's"), lang("従者の", "follower's"), lang("呻く", "howling"), lang("輝く", "glowing")
-	egominorn(5) = lang("異彩の", "conspicuous"), lang("魔力を帯びた", "magical"), lang("闇を砕く", "enchanted"), lang("強力な", "mighty"), lang("頼れる", "trustworthy")
+	egominorn(0) = lang3("唄う", "singing", "歌唱的"), lang3("召使の", "servant's", "仆从的"), lang3("従者の", "follower's", "随从的"), lang3("呻く", "howling", "呻吟的"), lang3("輝く", "glowing", "闪耀的")
+	egominorn(5) = lang3("異彩の", "conspicuous", "异彩的"), lang3("魔力を帯びた", "magical", "带魔力的"), lang3("闇を砕く", "enchanted", "碎暗的"), lang3("強力な", "mighty", "强力的"), lang3("頼れる", "trustworthy", "可靠的")
 	maxegominorn = length(egominorn)
 	return
 
@@ -1268,188 +1268,188 @@
 	dim mtenc, MAX_ITEM_MATERIAL_ENCHANT * 2, ITEM_MATERIAL_MAX
 	dim mtbit, 10, ITEM_MATERIAL_MAX
 
-	mtname(0, ITEM_MATERIAL_SAND) = lang("砂", "sand"), lang("子供のおもちゃの", "toy")
+	mtname(0, ITEM_MATERIAL_SAND) = lang3("砂", "sand", "沙"), lang3("子供のおもちゃの", "toy", "儿童玩具的")
 	mtref(0, ITEM_MATERIAL_SAND) = 10, 80, -5, -5, -5, -5, 100
 	mtenc(0, ITEM_MATERIAL_SAND) = ENCHANT_NONE
 
-	mtname(0, ITEM_MATERIAL_LEATHER) = lang("革", "leather"), lang("全てを包む", "mysterious")
+	mtname(0, ITEM_MATERIAL_LEATHER) = lang3("革", "leather", "皮革"), lang3("全てを包む", "mysterious", "包容万物的")
 	mtref(0, ITEM_MATERIAL_LEATHER) = 100, 150, 12, 2, 13, 6, 100, 6
 	mtenc(0, ITEM_MATERIAL_LEATHER) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_SOUND, 25
 	mtbit(0, ITEM_MATERIAL_LEATHER) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_SILK) = lang("シルク", "silk"), lang("美しき", "beautiful")
+	mtname(0, ITEM_MATERIAL_SILK) = lang3("シルク", "silk", "丝绸"), lang3("美しき", "beautiful", "美丽的")
 	mtref(0, ITEM_MATERIAL_SILK) = 40, 190, 9, -2, 10, 2, 100, 5
 	mtenc(0, ITEM_MATERIAL_SILK) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_MIND, 50
 	mtbit(0, ITEM_MATERIAL_SILK) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_CLOTH) = lang("布", "cloth"), lang("艶やかなる", "charming")
+	mtname(0, ITEM_MATERIAL_CLOTH) = lang("布", "cloth"), lang3("艶やかなる", "charming", "艳丽的")
 	mtref(0, ITEM_MATERIAL_CLOTH) = 20, 30, 6, -5, 7, 2, 100, 10
 	mtenc(0, ITEM_MATERIAL_CLOTH) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_COLD, 25
 	mtbit(0, ITEM_MATERIAL_CLOTH) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_SCALE) = lang("鱗", "scale"), lang("逆鱗に触れし", "wrath")
+	mtname(0, ITEM_MATERIAL_SCALE) = lang3("鱗", "scale", "鳞"), lang3("逆鱗に触れし", "wrath", "触逆鳞的")
 	mtref(0, ITEM_MATERIAL_SCALE) = 180, 250, 14, 6, 12, 11, 120, 10
 	mtenc(0, ITEM_MATERIAL_SCALE) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_FIRE, 50
 
-	mtname(0, ITEM_MATERIAL_GLASS) = lang("硝子", "glass"), lang("透き通る", "transparent")
+	mtname(0, ITEM_MATERIAL_GLASS) = lang3("硝子", "glass", "玻璃"), lang3("透き通る", "transparent", "通透的")
 	mtref(0, ITEM_MATERIAL_GLASS) = 180, 150, 19, 0, 17, 0, 100, 4
 	mtenc(0, ITEM_MATERIAL_GLASS) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_SPD, 150
 	mtbit(0, ITEM_MATERIAL_GLASS) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_MITHRIL) = lang("ミスリル", "mithril"), lang("古なる", "ancient")
+	mtname(0, ITEM_MATERIAL_MITHRIL) = lang3("ミスリル", "mithril", "秘银"), lang3("古なる", "ancient", "古老的")
 	mtref(0, ITEM_MATERIAL_MITHRIL) = 200, 750, 20, 18, 25, 17, 190, 2
 	mtenc(0, ITEM_MATERIAL_MITHRIL) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_CASTING, 100
 	mtbit(0, ITEM_MATERIAL_MITHRIL) = ITEM_BIT_ACIDPROOF, ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_ETHER) = lang("エーテル", "ether"), lang("永遠なる", "eternal")
+	mtname(0, ITEM_MATERIAL_ETHER) = lang3("エーテル", "ether", "以太"), lang3("永遠なる", "eternal", "永恒的")
 	mtref(0, ITEM_MATERIAL_ETHER) = 80, 1200, 8, 45, 35, 8, 250, 4
 	mtenc(0, ITEM_MATERIAL_ETHER) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_SPD, 200
 	mtbit(0, ITEM_MATERIAL_ETHER) = ITEM_BIT_ACIDPROOF, ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_STEEL) = lang("スティール", "steel"), lang("由緒ある", "historic")
+	mtname(0, ITEM_MATERIAL_STEEL) = lang3("スティール", "steel", "钢铁"), lang3("由緒ある", "historic", "有来历的")
 	mtref(0, ITEM_MATERIAL_STEEL) = 270, 280, 12, 13, 8, 18, 140, 0
 	mtenc(0, ITEM_MATERIAL_STEEL) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_WIL, 100
 	mtbit(0, ITEM_MATERIAL_STEEL) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_METAL) = lang("鉄", "metal"), lang("鉄塊と呼ばれる", "mass")
+	mtname(0, ITEM_MATERIAL_METAL) = lang3("鉄", "metal", "铁"), lang3("鉄塊と呼ばれる", "mass", "被称为铁块的")
 	mtref(0, ITEM_MATERIAL_METAL) = 280, 190, 8, 8, 3, 14, 130, 0
 	mtenc(0, ITEM_MATERIAL_METAL) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_FIRE, 25
 	mtbit(0, ITEM_MATERIAL_METAL) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_CRYSTAL) = lang("水晶", "crystal"), lang("異光を放つ", "rainbow")
+	mtname(0, ITEM_MATERIAL_CRYSTAL) = lang("水晶", "crystal"), lang3("異光を放つ", "rainbow", "散发异光的")
 	mtref(0, ITEM_MATERIAL_CRYSTAL) = 200, 800, 19, 14, 16, 19, 150, 12
 	mtenc(0, ITEM_MATERIAL_CRYSTAL) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_MAG, 100
 
-	mtname(0, ITEM_MATERIAL_BRONZE) = lang("ブロンズ", "bronze"), lang("気高き", "noble")
+	mtname(0, ITEM_MATERIAL_BRONZE) = lang3("ブロンズ", "bronze", "青铜"), lang3("気高き", "noble", "高贵的")
 	mtref(0, ITEM_MATERIAL_BRONZE) = 200, 70, 2, 5, 1, 5, 100, 6
 	mtenc(0, ITEM_MATERIAL_BRONZE) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_LIGHTNING, 50
 
-	mtname(0, ITEM_MATERIAL_DIAMOND) = lang("ダイヤ", "diamond"), lang("うつろいなき", "ever lasting")
+	mtname(0, ITEM_MATERIAL_DIAMOND) = lang3("ダイヤ", "diamond", "钻石"), lang3("うつろいなき", "ever lasting", "不变的")
 	mtref(0, ITEM_MATERIAL_DIAMOND) = 330, 1100, 19, 27, 13, 31, 220, 0
 	mtenc(0, ITEM_MATERIAL_DIAMOND) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_LIGHTNING, 100
 
-	mtname(0, ITEM_MATERIAL_SPIRIT) = lang("霊布", "spirit cloth"), lang("この世ならざる", "amazing")
+	mtname(0, ITEM_MATERIAL_SPIRIT) = lang3("霊布", "spirit cloth", "灵布"), lang3("この世ならざる", "amazing", "非此世之物")
 	mtref(0, ITEM_MATERIAL_SPIRIT) = 40, 750, 3, 2, 34, 6, 100, 4
 	mtenc(0, ITEM_MATERIAL_SPIRIT) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_SPD, 200
 	mtbit(0, ITEM_MATERIAL_SPIRIT) = ITEM_BIT_ACIDPROOF, ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_RUBYNUS) = lang("ルビナス", "rubynus"), lang("赤く染まった", "crimson")
+	mtname(0, ITEM_MATERIAL_RUBYNUS) = lang3("ルビナス", "rubynus", "鲁冰花"), lang3("赤く染まった", "crimson", "染成红色的")
 	mtref(0, ITEM_MATERIAL_RUBYNUS) = 250, 1000, 38, 18, 31, 24, 190, 3
 	mtenc(0, ITEM_MATERIAL_RUBYNUS) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_LIFE, 125
 	mtbit(0, ITEM_MATERIAL_RUBYNUS) = ITEM_BIT_ACIDPROOF, ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_PAPER) = lang("紙", "paper"), lang("ふざけた", "silly")
+	mtname(0, ITEM_MATERIAL_PAPER) = lang3("紙", "paper", "纸"), lang3("ふざけた", "silly", "胡闹的")
 	mtref(0, ITEM_MATERIAL_PAPER) = 10, 20, 15, -10, 12, 0, 100, 0
 	mtenc(0, ITEM_MATERIAL_PAPER) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_EVASION, 100
 	mtbit(0, ITEM_MATERIAL_PAPER) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_DUSK) = lang("宵晒", "dawn cloth"), lang("宵闇を纏いし", "dawn")
+	mtname(0, ITEM_MATERIAL_DUSK) = lang3("宵晒", "dawn cloth", "晒皮"), lang3("宵闇を纏いし", "dawn", "身披暮色的")
 	mtref(0, ITEM_MATERIAL_DUSK) = 45, 850, 10, 8, 35, 15, 100, 4
 	mtenc(0, ITEM_MATERIAL_DUSK) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_MANA, 200
 	mtbit(0, ITEM_MATERIAL_DUSK) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_BONE) = lang("ボーン", "bone"), lang("不死なる", "immortal")
+	mtname(0, ITEM_MATERIAL_BONE) = lang3("ボーン", "bone", "骨头"), lang3("不死なる", "immortal", "不死的")
 	mtref(0, ITEM_MATERIAL_BONE) = 120, 300, 10, 6, 12, 11, 140, 0
 	mtenc(0, ITEM_MATERIAL_BONE) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_NETHER, 100
 	mtbit(0, ITEM_MATERIAL_BONE) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_CHAIN) = lang("鉄鎖", "chain"), lang("連鎖せし", "spiral")
+	mtname(0, ITEM_MATERIAL_CHAIN) = lang3("鉄鎖", "chain", "铁链"), lang3("連鎖せし", "spiral", "连锁的")
 	mtref(0, ITEM_MATERIAL_CHAIN) = 200, 300, 11, 8, 17, 14, 100, 0
 	mtenc(0, ITEM_MATERIAL_CHAIN) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_DARKNESS, 50
 	mtbit(0, ITEM_MATERIAL_CHAIN) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_OBSIDIAN) = lang("オブシディアン", "obsidian"), lang("神殺しの", "godbane")
+	mtname(0, ITEM_MATERIAL_OBSIDIAN) = lang3("オブシディアン", "obsidian", "黑曜石"), lang3("神殺しの", "godbane", "弑神的")
 	mtref(0, ITEM_MATERIAL_OBSIDIAN) = 160, 350, 16, 10, 13, 14, 130, 0
 	mtenc(0, ITEM_MATERIAL_OBSIDIAN) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_CHAOS, 100
 
-	mtname(0, ITEM_MATERIAL_MICA) = lang("ミカ", "mica"), lang("儚き", "ephemeral")
+	mtname(0, ITEM_MATERIAL_MICA) = lang3("ミカ", "mica", "米卡"), lang3("儚き", "ephemeral", "虚幻的")
 	mtref(0, ITEM_MATERIAL_MICA) = 40, 150, 10, -2, 12, 0, 100, 0
 	mtenc(0, ITEM_MATERIAL_MICA) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_LUC, 100
 
-	mtname(0, ITEM_MATERIAL_PEARL) = lang("真珠", "pearl"), lang("闇を照らす", "shining")
+	mtname(0, ITEM_MATERIAL_PEARL) = lang3("真珠", "pearl", "珍珠"), lang3("闇を照らす", "shining", "照亮黑暗的")
 	mtref(0, ITEM_MATERIAL_PEARL) = 240, 400, 18, 6, 18, 12, 140, 10
 	mtenc(0, ITEM_MATERIAL_PEARL) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_PER, 100
 
-	mtname(0, ITEM_MATERIAL_EMERALD) = lang("エメラルド", "emerald"), lang("奇跡を呼ぶ", "miracle")
+	mtname(0, ITEM_MATERIAL_EMERALD) = lang3("エメラルド", "emerald", "祖母绿"), lang3("奇跡を呼ぶ", "miracle", "唤来奇迹的")
 	mtref(0, ITEM_MATERIAL_EMERALD) = 240, 1050, 22, 23, 18, 28, 190, 2
 	mtenc(0, ITEM_MATERIAL_EMERALD) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_NERVE, 100
 
-	mtname(0, ITEM_MATERIAL_DRAGON) = lang("竜鱗", "dragon scale"), lang("竜を統べし", "dragonbane")
+	mtname(0, ITEM_MATERIAL_DRAGON) = lang3("竜鱗", "dragon scale", "龙鳞"), lang3("竜を統べし", "dragonbane", "统御巨龙的")
 	mtref(0, ITEM_MATERIAL_DRAGON) = 220, 800, 26, 27, 29, 26, 190, 2
 	mtenc(0, ITEM_MATERIAL_DRAGON) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_FIRE, 50, 2 * EXT_ENCHANTMENT + SKILL_RES_COLD, 50
 	mtbit(0, ITEM_MATERIAL_DRAGON) = ITEM_BIT_ACIDPROOF, ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_SILVER) = lang("シルバー", "silver"), lang("闇を砕く", "dreadbane")
+	mtname(0, ITEM_MATERIAL_SILVER) = lang3("シルバー", "silver", "银"), lang3("闇を砕く", "dreadbane", "碎暗的")
 	mtref(0, ITEM_MATERIAL_SILVER) = 230, 250, 10, 7, 7, 11, 130, 0
 	mtenc(0, ITEM_MATERIAL_SILVER) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_DARKNESS, 50
 	mtbit(0, ITEM_MATERIAL_SILVER) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_PLATINUM) = lang("白銀", "platinum"), lang("光を纏いし", "brilliant")
+	mtname(0, ITEM_MATERIAL_PLATINUM) = lang3("白銀", "platinum", "白银"), lang3("光を纏いし", "brilliant", "身披光芒的")
 	mtref(0, ITEM_MATERIAL_PLATINUM) = 260, 350, 16, 11, 14, 17, 140, 0
 	mtenc(0, ITEM_MATERIAL_PLATINUM) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_DARKNESS, 100
 	mtbit(0, ITEM_MATERIAL_PLATINUM) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_ZYLON) = lang("ザイロン", "zylon"), lang("異国からもたらされし", "foreign")
+	mtname(0, ITEM_MATERIAL_ZYLON) = lang3("ザイロン", "zylon", "赛隆"), lang3("異国からもたらされし", "foreign", "来自异国的")
 	mtref(0, ITEM_MATERIAL_ZYLON) = 50, 500, 5, 4, 21, 16, 100, 4
 	mtenc(0, ITEM_MATERIAL_ZYLON) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_NETHER, 50
 	mtbit(0, ITEM_MATERIAL_ZYLON) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_GRIFFON) = lang("翼鳥鱗", "griffon scale"), lang("翼を折られし", "fallen")
+	mtname(0, ITEM_MATERIAL_GRIFFON) = lang3("翼鳥鱗", "griffon scale", "翼鸟鳞"), lang3("翼を折られし", "fallen", "折翼的")
 	mtref(0, ITEM_MATERIAL_GRIFFON) = 70, 1000, 16, 17, 32, 24, 120, 2
 	mtenc(0, ITEM_MATERIAL_GRIFFON) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_EVASION, 100
 	mtbit(0, ITEM_MATERIAL_GRIFFON) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_TITANIUM) = lang("チタン", "titanium"), lang("色褪せぬ", "fadeless")
+	mtname(0, ITEM_MATERIAL_TITANIUM) = lang3("チタン", "titanium", "钛"), lang3("色褪せぬ", "fadeless", "不褪色的")
 	mtref(0, ITEM_MATERIAL_TITANIUM) = 200, 750, 21, 18, 19, 22, 160, 0
 	mtenc(0, ITEM_MATERIAL_TITANIUM) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_STR, 100
 	mtbit(0, ITEM_MATERIAL_TITANIUM) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_CHROME) = lang("クロム", "chrome"), lang("真実を暴く", "pure")
+	mtname(0, ITEM_MATERIAL_CHROME) = lang3("クロム", "chrome", "铬"), lang3("真実を暴く", "pure", "揭露真相的")
 	mtref(0, ITEM_MATERIAL_CHROME) = 320, 500, 15, 17, 12, 22, 150, 0
 	mtenc(0, ITEM_MATERIAL_CHROME) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_POISON, 100
 
-	mtname(0, ITEM_MATERIAL_ADAMANTIUM) = lang("アダマンタイト", "adamantium"), lang("大地を揺るがす", "earth")
+	mtname(0, ITEM_MATERIAL_ADAMANTIUM) = lang3("アダマンタイト", "adamantium", "精金"), lang3("大地を揺るがす", "earth", "撼动大地的")
 	mtref(0, ITEM_MATERIAL_ADAMANTIUM) = 360, 1150, 11, 38, 8, 42, 240, 10
 	mtenc(0, ITEM_MATERIAL_ADAMANTIUM) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_CON, 100
 	mtbit(0, ITEM_MATERIAL_ADAMANTIUM) = ITEM_BIT_ACIDPROOF, ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_GOLD) = lang("ゴールデン", "gold"), lang("黄金に輝く", "golden")
+	mtname(0, ITEM_MATERIAL_GOLD) = lang3("ゴールデン", "gold", "黄金"), lang3("黄金に輝く", "golden", "闪耀着金色光辉的")
 	mtref(0, ITEM_MATERIAL_GOLD) = 300, 800, 13, 18, 14, 22, 140, 5
 	mtenc(0, ITEM_MATERIAL_GOLD) = ENCHANT_ATTRIBUTE * EXT_ENCHANTMENT + SKILL_ATTR_STR, 100
 	mtbit(0, ITEM_MATERIAL_GOLD) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_CORAL) = lang("珊瑚", "coral"), lang("海からもたらされし", "ocean")
+	mtname(0, ITEM_MATERIAL_CORAL) = lang("珊瑚", "coral"), lang3("海からもたらされし", "ocean", "自大海而来的")
 	mtref(0, ITEM_MATERIAL_CORAL) = 180, 240, 7, 2, 10, 7, 120, 5
 	mtenc(0, ITEM_MATERIAL_CORAL) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_LIGHTNING, 100
 
-	mtname(0, ITEM_MATERIAL_IRON) = lang("鉛", "iron"), lang("重き", "heavy")
+	mtname(0, ITEM_MATERIAL_IRON) = lang3("鉛", "iron", "铅"), lang3("重き", "heavy", "沉重的")
 	mtref(0, ITEM_MATERIAL_IRON) = 300, 50, 3, 4, -3, 11, 100, 0
 	mtenc(0, ITEM_MATERIAL_IRON) = ENCHANT_RESISTANCE * EXT_ENCHANTMENT + SKILL_RES_POISON, 50
 	mtbit(0, ITEM_MATERIAL_IRON) = ITEM_BIT_ACIDPROOF
 
-	mtname(0, ITEM_MATERIAL_RAW) = lang("生もの", "raw"), lang("食用", "candy")
+	mtname(0, ITEM_MATERIAL_RAW) = lang3("生もの", "raw", "生鲜"), lang("食用", "candy")
 	mtref(0, ITEM_MATERIAL_RAW) = 100, 50, -5, -5, -5, -5, 100, 0
 	mtenc(0, ITEM_MATERIAL_RAW) = ENCHANT_NONE
 
-	mtname(0, ITEM_MATERIAL_BAMBOO) = lang("竹", "bamboo"), lang("渋い", "tasteful")
+	mtname(0, ITEM_MATERIAL_BAMBOO) = lang("竹", "bamboo"), lang3("渋い", "tasteful", "苦涩的")
 	mtref(0, ITEM_MATERIAL_BAMBOO) = 120, 30, 17, 3, 14, 9, 100, 2
 	mtenc(0, ITEM_MATERIAL_BAMBOO) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_MEDITATION, 100
 	mtbit(0, ITEM_MATERIAL_BAMBOO) = ITEM_BIT_COLDPROOF
 
-	mtname(0, ITEM_MATERIAL_NANOMACHINE) = lang("ナノマシン", "nanomachine"), lang("変形する", "variable")
+	mtname(0, ITEM_MATERIAL_NANOMACHINE) = lang3("ナノマシン", "nanomachine", "纳米机器"), lang3("変形する", "variable", "会变形的")
 	mtref(0, ITEM_MATERIAL_NANOMACHINE) = 230, 900, 13, 30, 26, 30, 200, 9
 	mtenc(0, ITEM_MATERIAL_NANOMACHINE) = ENCHANT_SKILL * EXT_ENCHANTMENT + SKILL_NORMAL_HEALING, 100
 	mtbit(0, ITEM_MATERIAL_NANOMACHINE) = ITEM_BIT_FIREPROOF
 
-	mtname(0, ITEM_MATERIAL_PLANT_VEGETABLE) = lang("野菜", "a vegetable plant")
-	mtname(0, ITEM_MATERIAL_PLANT_FRUIT) = lang("果実", "a fruit plant")
-	mtname(0, ITEM_MATERIAL_PLANT_HERB) = lang("ハーブ", "an herb plant")
-	mtname(0, ITEM_MATERIAL_PLANT_UNKNOWN) = lang("謎の物体", "an unknown plant")
-	mtname(0, ITEM_MATERIAL_PLANT_ARTIFACT) = lang("アーティファクト", "an artifact plant")
+	mtname(0, ITEM_MATERIAL_PLANT_VEGETABLE) = lang3("野菜", "a vegetable plant", "蔬菜")
+	mtname(0, ITEM_MATERIAL_PLANT_FRUIT) = lang3("果実", "a fruit plant", "果实")
+	mtname(0, ITEM_MATERIAL_PLANT_HERB) = lang3("ハーブ", "an herb plant", "香草")
+	mtname(0, ITEM_MATERIAL_PLANT_UNKNOWN) = lang3("謎の物体", "an unknown plant", "神秘物体")
+	mtname(0, ITEM_MATERIAL_PLANT_ARTIFACT) = lang3("アーティファクト", "an artifact plant", "神器")
 	mtname(0, ITEM_MATERIAL_PLANT_GEM) = lang("宝石", "a gem plant")
-	mtname(0, ITEM_MATERIAL_PLANT_MAGIC) = lang("魔法の木", "a magic plant")
+	mtname(0, ITEM_MATERIAL_PLANT_MAGIC) = lang3("魔法の木", "a magic plant", "魔法之树")
 
-	mtname(0, ITEM_MATERIAL_WOOD) = lang("木", "wood"), lang("古き", "old")
+	mtname(0, ITEM_MATERIAL_WOOD) = lang("木", "wood"), lang3("古き", "old", "古老的")
 	mtref(0, ITEM_MATERIAL_WOOD) = 150, 80, 14, 7, 20, 13, 120, 6
 	mtenc(0, ITEM_MATERIAL_WOOD) = 2 * 10000 + 54, 100
 	mtbit(0, ITEM_MATERIAL_WOOD) = ITEM_BIT_COLDPROOF
@@ -1706,343 +1706,343 @@
 	p = 0
 	dim fishdata, 10, MAX_FISH
 	sdim fishdatan, 24, MAX_FISH
-	fishdatan(p) = lang("バグ", "bug")
+	fishdatan(p) = lang3("バグ", "bug", "Bug")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 0), 0, 0, 0, 100, 250, 100, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("金魚", "goldfish")
+	fishdatan(p) = lang3("金魚", "goldfish", "金鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 25), 0, 1000, 2, 100, 200, 180, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("亀", "turtle")
+	fishdatan(p) = lang3("亀", "turtle", "乌龟")
 	fishdata(FISHDATA_PIC, p) = xy2pic(1, 25), 0, 250, 4, 100, 250, 450, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ゼニタナゴ", "bitterling")
+	fishdatan(p) = lang3("ゼニタナゴ", "bitterling", "钱鳑鲏")
 	fishdata(FISHDATA_PIC, p) = xy2pic(2, 25), 0, 50, 5, 100, 1500, 2200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("おたまじゃくし", "tadpole")
+	fishdatan(p) = lang3("おたまじゃくし", "tadpole", "蝌蚪")
 	fishdata(FISHDATA_PIC, p) = xy2pic(3, 25), 0, 1000, 0, 100, 150, 80, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("海水パンツ", "swimming trunks")
+	fishdatan(p) = lang3("海水パンツ", "swimming trunks", "泳裤")
 	fishdata(FISHDATA_PIC, p) = xy2pic(4, 25), 0, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("小汚い長靴", "dirty long boots")
+	fishdatan(p) = lang3("小汚い長靴", "dirty long boots", "脏兮兮的长靴")
 	fishdata(FISHDATA_PIC, p) = xy2pic(5, 25), 0, 100, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("コイ", "carp")
+	fishdatan(p) = lang3("コイ", "carp", "鲤鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(6, 25), 1, 1000, 4, 100, 350, 400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ウナギ", "eel")
+	fishdatan(p) = lang3("ウナギ", "eel", "鳗鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(7, 25), 1, 800, 6, 100, 300, 750, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ハゼ", "goby")
+	fishdatan(p) = lang3("ハゼ", "goby", "虾虎鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(8, 25), 1, 250, 8, 100, 400, 1250, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("キンメダイ", "alfonsino")
+	fishdatan(p) = lang3("キンメダイ", "alfonsino", "金目鲷")
 	fishdata(FISHDATA_PIC, p) = xy2pic(9, 25), 1, 50, 12, 100, 350, 3500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("空き缶", "empty can")
+	fishdatan(p) = lang3("空き缶", "empty can", "空罐")
 	fishdata(FISHDATA_PIC, p) = xy2pic(10, 25), 1, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("壊れた機械", "broken machine")
+	fishdatan(p) = lang3("壊れた機械", "broken machine", "损坏的机械")
 	fishdata(FISHDATA_PIC, p) = xy2pic(11, 25), 1, 400, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("カジカ", "sculpin")
+	fishdatan(p) = lang3("カジカ", "sculpin", "杜父鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(12, 25), 2, 1000, 8, 100, 250, 800, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("スズキ", "sea bass")
+	fishdatan(p) = lang3("スズキ", "sea bass", "鲈鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(13, 25), 2, 800, 10, 100, 300, 1200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ウニ", "sea urchin")
+	fishdatan(p) = lang3("ウニ", "sea urchin", "海胆")
 	fishdata(FISHDATA_PIC, p) = xy2pic(19, 35), 2, 250, 12, 100, 400, 1800, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("シロアマダイ", "red tilefish")
+	fishdatan(p) = lang3("シロアマダイ", "red tilefish", "白甘鲷")
 	fishdata(FISHDATA_PIC, p) = xy2pic(15, 25), 2, 50, 16, 100, 350, 4500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("空きビン", "empty bottle")
+	fishdatan(p) = lang3("空きビン", "empty bottle", "空瓶")
 	fishdata(FISHDATA_PIC, p) = xy2pic(16, 25), 2, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("汚い指輪", "dirty ring")
+	fishdatan(p) = lang3("汚い指輪", "dirty ring", "脏戒指")
 	fishdata(FISHDATA_PIC, p) = xy2pic(17, 25), 2, 400, 0, 100, 250, 325, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("キレアジ", "sword fish")
+	fishdatan(p) = lang3("キレアジ", "sword fish", "竹荚鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(18, 25), 3, 1000, 15, 100, 250, 1500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("アロワナ", "moonfish")
+	fishdatan(p) = lang3("アロワナ", "moonfish", "金龙鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(19, 25), 3, 800, 18, 100, 1300, 1900, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ハリマグロ", "tuna fish")
+	fishdatan(p) = lang3("ハリマグロ", "tuna fish", "针金枪鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(20, 25), 3, 250, 22, 100, 1400, 2400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("古代魚", "ancient fish")
+	fishdatan(p) = lang3("古代魚", "ancient fish", "古代鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(21, 25), 3, 50, 28, 100, 1350, 7200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("破れた傘", "broken umbrella")
+	fishdatan(p) = lang3("破れた傘", "broken umbrella", "破伞")
 	fishdata(FISHDATA_PIC, p) = xy2pic(22, 25), 3, 1000, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("かつら", "hairpiece")
+	fishdatan(p) = lang3("かつら", "hairpiece", "假发")
 	fishdata(FISHDATA_PIC, p) = xy2pic(23, 25), 3, 1000, 0, 100, 250, 425, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("カツオ", "bonito")
+	fishdatan(p) = lang3("カツオ", "bonito", "鲣鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(24, 25), 4, 1000, 19, 100, 1250, 2200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("アユ", "sweetfish")
+	fishdatan(p) = lang3("アユ", "sweetfish", "香鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(25, 25), 4, 800, 22, 100, 300, 2600, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("シマアジ", "yellow jack")
+	fishdatan(p) = lang3("シマアジ", "yellow jack", "缟鲹")
 	fishdata(FISHDATA_PIC, p) = xy2pic(26, 25), 4, 250, 25, 100, 400, 4500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ブラックバス", "black bass")
+	fishdatan(p) = lang3("ブラックバス", "black bass", "黑鲈")
 	fishdata(FISHDATA_PIC, p) = xy2pic(27, 25), 4, 50, 30, 100, 850, 11200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("北からの漂着物", "ashore from the north")
+	fishdatan(p) = lang3("北からの漂着物", "ashore from the north", "北方漂流物")
 	fishdata(FISHDATA_PIC, p) = xy2pic(28, 25), 4, 400, 0, 100, 250, 240, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("エロ本", "pornographic book")
+	fishdatan(p) = lang3("エロ本", "pornographic book", "色情书")
 	fishdata(FISHDATA_PIC, p) = xy2pic(29, 25), 4, 400, 0, 100, 250, 525, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("サバ", "mackerel")
+	fishdatan(p) = lang3("サバ", "mackerel", "鲭鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(30, 25), 5, 1000, 25, 100, 350, 3500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("大食いマグロ", "big tuna fish")
+	fishdatan(p) = lang3("大食いマグロ", "big tuna fish", "大食金枪鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(31, 25), 5, 800, 29, 100, 2000, 6400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("コバンザメ", "remora")
+	fishdatan(p) = lang3("コバンザメ", "remora", "吸盘鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(32, 25), 5, 250, 33, 100, 800, 9550, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クジラ", "whale")
+	fishdatan(p) = lang3("クジラ", "whale", "鲸鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 26), 5, 50, 40, 100, 13500, 25000, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("空き箱", "empty box")
+	fishdatan(p) = lang3("空き箱", "empty box", "空箱")
 	fishdata(FISHDATA_PIC, p) = xy2pic(1, 26), 5, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("壊れた携帯", "broken cell phone")
+	fishdatan(p) = lang3("壊れた携帯", "broken cell phone", "坏手机")
 	fishdata(FISHDATA_PIC, p) = xy2pic(2, 26), 5, 400, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ムーピー", "moopy")
+	fishdatan(p) = lang3("ムーピー", "moopy", "姆比")
 	fishdata(FISHDATA_PIC, p) = xy2pic(17, 9), 6, 1000, 3, 100, 380, 200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("カラウオ", "hollow fish")
+	fishdatan(p) = lang3("カラウオ", "hollow fish", "空鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(21, 9), 6, 800, 9, 100, 240, 300, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ロックフィッシュ", " rock fish")
+	fishdatan(p) = lang3("ロックフィッシュ", " rock fish", "岩鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(14, 9), 6, 250, 13, 100, 960, 1000, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("マンサ", "yruas")
+	fishdatan(p) = lang3("マンサ", "yruas", "曼萨")
 	fishdata(FISHDATA_PIC, p) = xy2pic(13, 9), 6, 50, 20, 100, 1150, 3000, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("キンブナ", "buergeri")
+	fishdatan(p) = lang3("キンブナ", "buergeri", "金鲫")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 25), 200, 1000, 2, 100, 200, 180, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("石亀", "pond turtle")
+	fishdatan(p) = lang3("石亀", "pond turtle", "石龟")
 	fishdata(FISHDATA_PIC, p) = xy2pic(1, 25), 200, 250, 4, 100, 250, 450, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ビワタナゴ", "longipinnis")
+	fishdatan(p) = lang3("ビワタナゴ", "longipinnis", "琵琶鳑鲏")
 	fishdata(FISHDATA_PIC, p) = xy2pic(2, 25), 200, 50, 5, 100, 1500, 2200, ITEM_ID_FISH
 	p++
 	fishdatan(p) = lang("金珠杓子", "eartadpole")
 	fishdata(FISHDATA_PIC, p) = xy2pic(3, 25), 200, 1000, 200, 100, 150, 80, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("半ズボン", "knickerbockers")
+	fishdatan(p) = lang3("半ズボン", "knickerbockers", "短裤")
 	fishdata(FISHDATA_PIC, p) = xy2pic(4, 25), 200, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("穴あきブーツ", "tattered boots")
+	fishdatan(p) = lang3("穴あきブーツ", "tattered boots", "破洞靴")
 	fishdata(FISHDATA_PIC, p) = xy2pic(5, 25), 200, 100, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ニゴロブナ", "grandoculis")
+	fishdatan(p) = lang3("ニゴロブナ", "grandoculis", "二五郎鮒")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 25), 300, 1000, 2, 100, 200, 180, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("スッポン", "soft turtle")
+	fishdatan(p) = lang3("スッポン", "soft turtle", "甲鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(1, 25), 300, 250, 4, 100, 250, 450, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("カネヒラ", "rhombeus")
+	fishdatan(p) = lang3("カネヒラ", "rhombeus", "钟鲏")
 	fishdata(FISHDATA_PIC, p) = xy2pic(2, 25), 300, 50, 5, 100, 1500, 2200, ITEM_ID_FISH
 	p++
 	fishdatan(p) = lang("御魂杓子", "spiritadpole")
 	fishdata(FISHDATA_PIC, p) = xy2pic(3, 25), 300, 1000, 300, 100, 150, 80, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("スパッツ", "leggings")
+	fishdatan(p) = lang3("スパッツ", "leggings", "紧身裤")
 	fishdata(FISHDATA_PIC, p) = xy2pic(4, 25), 300, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("カビ臭いブーツ", "moldy boots")
+	fishdatan(p) = lang3("カビ臭いブーツ", "moldy boots", "霉臭靴")
 	fishdata(FISHDATA_PIC, p) = xy2pic(5, 25), 300, 100, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ニゴイ", "barbus")
+	fishdatan(p) = lang3("ニゴイ", "barbus", "似鮈")
 	fishdata(FISHDATA_PIC, p) = xy2pic(6, 25), 201, 1000, 4, 100, 350, 400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("デンキウナギ", "electric eel")
+	fishdatan(p) = lang3("デンキウナギ", "electric eel", "电鳗")
 	fishdata(FISHDATA_PIC, p) = xy2pic(7, 25), 201, 800, 6, 100, 300, 750, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ボウズハゼ", "sicy goby")
+	fishdatan(p) = lang3("ボウズハゼ", "sicy goby", "秃头虾虎")
 	fishdata(FISHDATA_PIC, p) = xy2pic(8, 25), 201, 250, 8, 100, 400, 1250, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("キラメダイ", "kiralfonsino")
+	fishdatan(p) = lang3("キラメダイ", "kiralfonsino", "闪光鲷")
 	fishdata(FISHDATA_PIC, p) = xy2pic(9, 25), 201, 50, 12, 100, 350, 3500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("潰れた缶", "collapsed can")
+	fishdatan(p) = lang3("潰れた缶", "collapsed can", "瘪罐")
 	fishdata(FISHDATA_PIC, p) = xy2pic(10, 25), 201, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ジャンクパーツ", "junk parts")
+	fishdatan(p) = lang3("ジャンクパーツ", "junk parts", "废零件")
 	fishdata(FISHDATA_PIC, p) = xy2pic(11, 25), 201, 400, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("マゴイ", "koi")
+	fishdatan(p) = lang3("マゴイ", "koi", "真鲤")
 	fishdata(FISHDATA_PIC, p) = xy2pic(6, 25), 301, 1000, 4, 100, 350, 400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロウナギ", "marbled eel")
+	fishdatan(p) = lang3("クロウナギ", "marbled eel", "黑鳗")
 	fishdata(FISHDATA_PIC, p) = xy2pic(7, 25), 301, 800, 6, 100, 300, 750, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ウロハゼ", "glosso goby")
+	fishdatan(p) = lang3("ウロハゼ", "glosso goby", "洞虾虎")
 	fishdata(FISHDATA_PIC, p) = xy2pic(8, 25), 301, 250, 8, 100, 400, 1250, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロメダイ", "black porgy")
+	fishdatan(p) = lang3("クロメダイ", "black porgy", "黑目鲷")
 	fishdata(FISHDATA_PIC, p) = xy2pic(9, 25), 301, 50, 12, 100, 350, 3500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("腐食した缶", "corrosed can")
+	fishdatan(p) = lang3("腐食した缶", "corrosed can", "腐蚀罐")
 	fishdata(FISHDATA_PIC, p) = xy2pic(10, 25), 301, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("錆びた機械", "rusted machine")
+	fishdatan(p) = lang3("錆びた機械", "rusted machine", "锈蚀机械")
 	fishdata(FISHDATA_PIC, p) = xy2pic(11, 25), 301, 400, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ハナカジカ", "nozawae sculpin")
+	fishdatan(p) = lang3("ハナカジカ", "nozawae sculpin", "花鲡")
 	fishdata(FISHDATA_PIC, p) = xy2pic(12, 25), 202, 1000, 8, 100, 250, 800, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ホシスズキ", "spotted sea bass")
+	fishdatan(p) = lang3("ホシスズキ", "spotted sea bass", "星鲈")
 	fishdata(FISHDATA_PIC, p) = xy2pic(13, 25), 202, 800, 10, 100, 300, 1200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("シマウニ", "striped sea urchin")
+	fishdatan(p) = lang3("シマウニ", "striped sea urchin", "岛海胆")
 	fishdata(FISHDATA_PIC, p) = xy2pic(19, 35), 202, 250, 12, 100, 400, 1800, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("キアマダイ", "yellow tilefish")
+	fishdatan(p) = lang3("キアマダイ", "yellow tilefish", "黄甘鲷")
 	fishdata(FISHDATA_PIC, p) = xy2pic(15, 25), 202, 50, 16, 100, 350, 4500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ヒビ入りビン", "cracked bottle")
+	fishdatan(p) = lang3("ヒビ入りビン", "cracked bottle", "裂纹瓶")
 	fishdata(FISHDATA_PIC, p) = xy2pic(16, 25), 202, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("割れた指輪", "broken ring")
+	fishdatan(p) = lang3("割れた指輪", "broken ring", "破损戒指")
 	fishdata(FISHDATA_PIC, p) = xy2pic(17, 25), 202, 400, 0, 100, 250, 325, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("アユカケ", "fourspine sculpin")
+	fishdatan(p) = lang3("アユカケ", "fourspine sculpin", "鲇挂")
 	fishdata(FISHDATA_PIC, p) = xy2pic(12, 25), 302, 1000, 8, 100, 250, 800, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ヒラスズキ", "blackfin sea bass")
+	fishdatan(p) = lang3("ヒラスズキ", "blackfin sea bass", "平鲈")
 	fishdata(FISHDATA_PIC, p) = xy2pic(13, 25), 302, 800, 10, 100, 300, 1200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロヒゲウニ", "dark sea urchin")
+	fishdatan(p) = lang3("クロヒゲウニ", "dark sea urchin", "黑须海胆")
 	fishdata(FISHDATA_PIC, p) = xy2pic(19, 35), 302, 250, 12, 100, 400, 1800, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("スミツキアマダイ", "charcoal tilefish")
+	fishdatan(p) = lang3("スミツキアマダイ", "charcoal tilefish", "墨点甘鲷")
 	fishdata(FISHDATA_PIC, p) = xy2pic(15, 25), 302, 50, 16, 100, 350, 4500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("欠けたビン", "chipped bottle")
+	fishdatan(p) = lang3("欠けたビン", "chipped bottle", "缺角瓶")
 	fishdata(FISHDATA_PIC, p) = xy2pic(16, 25), 302, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("玩具の指輪", "toy ring")
+	fishdatan(p) = lang3("玩具の指輪", "toy ring", "玩具戒指")
 	fishdata(FISHDATA_PIC, p) = xy2pic(17, 25), 302, 400, 0, 100, 250, 325, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("カキアジ", "write fish")
+	fishdatan(p) = lang3("カキアジ", "write fish", "牡蛎鲹")
 	fishdata(FISHDATA_PIC, p) = xy2pic(18, 25), 203, 1000, 15, 100, 250, 1500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("バラムンディ", "gulf saratoga")
+	fishdatan(p) = lang3("バラムンディ", "gulf saratoga", "玫瑰鲳")
 	fishdata(FISHDATA_PIC, p) = xy2pic(19, 25), 203, 800, 18, 100, 1300, 1900, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("キハダマグロ", "yellowfin tuna")
+	fishdatan(p) = lang3("キハダマグロ", "yellowfin tuna", "黄鳍金枪鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(20, 25), 203, 250, 22, 100, 1400, 2400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("億年魚", "billion year fish")
+	fishdatan(p) = lang3("億年魚", "billion year fish", "亿年鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(21, 25), 203, 50, 28, 100, 1350, 7200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("傘の残骸", "umbrella wreckage")
+	fishdatan(p) = lang3("傘の残骸", "umbrella wreckage", "伞之残骸")
 	fishdata(FISHDATA_PIC, p) = xy2pic(22, 25), 203, 1000, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("汚れたウィッグ", "dirty wig")
+	fishdatan(p) = lang3("汚れたウィッグ", "dirty wig", "脏假发")
 	fishdata(FISHDATA_PIC, p) = xy2pic(23, 25), 203, 1000, 0, 100, 250, 425, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("カクシアジ", "hide fish")
+	fishdatan(p) = lang3("カクシアジ", "hide fish", "角鲹")
 	fishdata(FISHDATA_PIC, p) = xy2pic(18, 25), 303, 1000, 15, 100, 250, 1500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ブラックアロワナ", "black arowana")
+	fishdatan(p) = lang3("ブラックアロワナ", "black arowana", "黑龙鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(19, 25), 303, 800, 18, 100, 1300, 1900, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロマグロ", "bluefin tuna")
+	fishdatan(p) = lang3("クロマグロ", "bluefin tuna", "蓝鳍金枪鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(20, 25), 303, 250, 22, 100, 1400, 2400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("化石魚", "fossil fish")
+	fishdatan(p) = lang3("化石魚", "fossil fish", "化石鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(21, 25), 303, 50, 28, 100, 1350, 7200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ゾンビ傘", "zombie umbrella")
+	fishdatan(p) = lang3("ゾンビ傘", "zombie umbrella", "僵尸伞")
 	fishdata(FISHDATA_PIC, p) = xy2pic(22, 25), 303, 1000, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("カビの生えたモップ", "moldy mop")
+	fishdatan(p) = lang3("カビの生えたモップ", "moldy mop", "发霉拖把")
 	fishdata(FISHDATA_PIC, p) = xy2pic(23, 25), 303, 1000, 0, 100, 250, 425, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ハガツオ", "striped bonito")
+	fishdatan(p) = lang3("ハガツオ", "striped bonito", "齿鲣")
 	fishdata(FISHDATA_PIC, p) = xy2pic(24, 25), 204, 1000, 19, 100, 1250, 2200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ワカサギ", "wakasagi")
+	fishdatan(p) = lang3("ワカサギ", "wakasagi", "公鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(25, 25), 204, 800, 22, 100, 300, 2600, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("コガネアジ", "spotted trevally")
+	fishdatan(p) = lang3("コガネアジ", "spotted trevally", "黄金鲹")
 	fishdata(FISHDATA_PIC, p) = xy2pic(26, 25), 204, 250, 25, 100, 400, 4500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("サンフィッシュ", "centrarchidae")
+	fishdatan(p) = lang3("サンフィッシュ", "centrarchidae", "太阳鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(27, 25), 204, 50, 30, 100, 850, 11200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("球形ブイ", "spherical buoy")
+	fishdatan(p) = lang3("球形ブイ", "spherical buoy", "球形浮标")
 	fishdata(FISHDATA_PIC, p) = xy2pic(28, 25), 204, 400, 0, 100, 250, 240, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("アダルト雑誌", "adult magazine")
+	fishdatan(p) = lang3("アダルト雑誌", "adult magazine", "成人杂志")
 	fishdata(FISHDATA_PIC, p) = xy2pic(29, 25), 204, 400, 0, 100, 250, 525, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("マナガツオ", "mana bonito")
+	fishdatan(p) = lang3("マナガツオ", "mana bonito", "鲣鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(24, 25), 304, 1000, 19, 100, 1250, 2200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("シシャモ", "shishamo")
+	fishdatan(p) = lang3("シシャモ", "shishamo", "柳叶鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(25, 25), 304, 800, 22, 100, 300, 2600, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロヒラアジ", "black trevally")
+	fishdatan(p) = lang3("クロヒラアジ", "black trevally", "黑平鲹")
 	fishdata(FISHDATA_PIC, p) = xy2pic(26, 25), 304, 250, 25, 100, 400, 4500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ブラックサンバス", "black sun bass")
+	fishdatan(p) = lang3("ブラックサンバス", "black sun bass", "黑莓鲈")
 	fishdata(FISHDATA_PIC, p) = xy2pic(27, 25), 304, 50, 30, 100, 850, 11200, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("絡まった玉", "entangled ball")
+	fishdatan(p) = lang3("絡まった玉", "entangled ball", "缠结的球")
 	fishdata(FISHDATA_PIC, p) = xy2pic(28, 25), 304, 400, 0, 100, 250, 240, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("エロ同人", "erotic doujin")
+	fishdatan(p) = lang3("エロ同人", "erotic doujin", "色情同人志")
 	fishdata(FISHDATA_PIC, p) = xy2pic(29, 25), 304, 400, 0, 100, 250, 525, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ニジョウサバ", "lined mackerel")
+	fishdatan(p) = lang3("ニジョウサバ", "lined mackerel", "双线鲭")
 	fishdata(FISHDATA_PIC, p) = xy2pic(30, 25), 205, 1000, 25, 100, 350, 3500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("人食いマグロ", "biting tuna fish")
+	fishdatan(p) = lang3("人食いマグロ", "biting tuna fish", "食人金枪鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(31, 25), 205, 800, 29, 100, 2000, 6400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ナガコバン", "shark sucker")
+	fishdatan(p) = lang3("ナガコバン", "shark sucker", "长小判")
 	fishdata(FISHDATA_PIC, p) = xy2pic(32, 25), 205, 250, 33, 100, 800, 9550, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("ニタリクジラ", "tropical whale")
+	fishdatan(p) = lang3("ニタリクジラ", "tropical whale", "似鲸")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 26), 205, 50, 40, 100, 13500, 25000, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("傷んだ木箱", "damaged box")
+	fishdatan(p) = lang3("傷んだ木箱", "damaged box", "破损的木箱")
 	fishdata(FISHDATA_PIC, p) = xy2pic(1, 26), 205, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("古代の端末", "ancient device")
+	fishdatan(p) = lang3("古代の端末", "ancient device", "古代终端")
 	fishdata(FISHDATA_PIC, p) = xy2pic(2, 26), 205, 400, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ゴマサバ", "black mackerel")
+	fishdatan(p) = lang3("ゴマサバ", "black mackerel", "芝麻鲭")
 	fishdata(FISHDATA_PIC, p) = xy2pic(30, 25), 305, 1000, 25, 100, 350, 3500, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("共食いマグロ", "boring tuna fish")
+	fishdatan(p) = lang3("共食いマグロ", "boring tuna fish", "同类相食金枪鱼")
 	fishdata(FISHDATA_PIC, p) = xy2pic(31, 25), 305, 800, 29, 100, 2000, 6400, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロコバン", "spearfish remora")
+	fishdatan(p) = lang3("クロコバン", "spearfish remora", "黑小判")
 	fishdata(FISHDATA_PIC, p) = xy2pic(32, 25), 305, 250, 33, 100, 800, 9550, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("クロナガスクジラ", "fin whale")
+	fishdatan(p) = lang3("クロナガスクジラ", "fin whale", "黑长须鲸")
 	fishdata(FISHDATA_PIC, p) = xy2pic(0, 26), 305, 50, 40, 100, 13500, 25000, ITEM_ID_FISH
 	p++
-	fishdatan(p) = lang("焦げたコンテナ", "burnt container")
+	fishdatan(p) = lang3("焦げたコンテナ", "burnt container", "烧焦的集装箱")
 	fishdata(FISHDATA_PIC, p) = xy2pic(1, 26), 305, 400, 0, 100, 250, 40, ITEM_ID_FISH_JUNK
 	p++
-	fishdatan(p) = lang("ガラケー", "feature phone")
+	fishdatan(p) = lang3("ガラケー", "feature phone", "翻盖手机")
 	fishdata(FISHDATA_PIC, p) = xy2pic(2, 26), 305, 400, 0, 100, 250, 25, ITEM_ID_FISH_JUNK
 	p++
 	return

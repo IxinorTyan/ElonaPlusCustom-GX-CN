@@ -46,7 +46,7 @@
 	}
 	goto *convertartifact_WHILE1
 *convertartifact_WEND1
-	txt lang(locvar_convertartifact_n + "はスターダストに形を変えた。", locvar_convertartifact_n + " turns its shape into stardust.")
+	txt lang(locvar_convertartifact_n + localText("はスターダストに形を変えた。", "变成了星尘。"), locvar_convertartifact_n + " turns its shape into stardust.")
 	return convertartifact_arg1
 
 *item_fltInit
@@ -104,12 +104,12 @@
 	asettowns = AREA_EIREL, AREA_MELKAWN, AREA_KURUALM, AREA_VALM, AREA_MELUGAS, AREA_ARCBELC, AREA_LUDUS
 	moneybox = 500, 2000, 10000, 50000, 500000, 5000000, 100000000
 	giftvalue = 10, 20, 30, 50, 75, 100
-	giftn = lang("つまらない", "cheap"), lang("普通の", "so-so"), lang("ちょっとドキドキする", "exciting"), lang("高価な", "expensive"), lang("気絶しそうなほど素晴らしい", "hot and gorgeous"), lang("王様が羨むほどの", "crazy epic"), "bug"
-	moneyboxn = lang("5百金貨", "500 GP"), lang("2千金貨", "2k GP"), lang("1万金貨", "10K GP"), lang("5万金貨", "50K GP"), lang("50万金貨", "500K GP"), lang("500万金貨", "5M GP"), lang("1億金貨", "100M GP")
-	biten = lang("ミジンコ", "water flea"), lang("バッタ", "grasshopper"), lang("テントウ", "ladybug"), lang("トンボ", "dragonfly"), lang("セミ", "locust"), lang("ヘラクレス", "beetle")
-	evitemn = lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("残りカス", "remnant"), lang("王の器", "king heart"), lang("マシンソウル", "machine heart"), lang("ヨロテオトル", "god heart"), lang("進化の側枝", "another heart"), lang("進化の導石", "evolution heart"), lang("魔族の角飾り", "magic heart")
+	giftn = lang3("つまらない", "cheap", "无聊的"), lang3("普通の", "so-so", "普通的"), lang3("ちょっとドキドキする", "exciting", "有点心跳加速的"), lang3("高価な", "expensive", "昂贵的"), lang3("気絶しそうなほど素晴らしい", "hot and gorgeous", "令人晕厥般绝妙的"), lang3("王様が羨むほどの", "crazy epic", "连国王都羡慕的"), "bug"
+	moneyboxn = lang3("5百金貨", "500 GP", "5百金币"), lang3("2千金貨", "2k GP", "2千金币"), lang3("1万金貨", "10K GP", "1万金币"), lang3("5万金貨", "50K GP", "5万金币"), lang3("50万金貨", "500K GP", "50万金币"), lang3("500万金貨", "5M GP", "500万金币"), lang3("1億金貨", "100M GP", "1亿金币")
+	biten = lang3("ミジンコ", "water flea", "水蚤"), lang3("バッタ", "grasshopper", "蚱蜢"), lang3("テントウ", "ladybug", "瓢虫"), lang3("トンボ", "dragonfly", "蜻蜓"), lang3("セミ", "locust", "蝉"), lang3("ヘラクレス", "beetle", "赫拉克勒斯")
+	evitemn = lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("残りカス", "remnant", "残渣"), lang3("王の器", "king heart", "王之器"), lang3("マシンソウル", "machine heart", "机械之魂"), lang3("ヨロテオトル", "god heart", "约洛特奥特尔"), lang3("進化の側枝", "another heart", "进化侧枝"), lang3("進化の導石", "evolution heart", "进化导石"), lang3("魔族の角飾り", "magic heart", "魔族角饰")
 	notesel buff
-	noteload exedir + "data\\book.txt"
+	noteload exedir + localText("data\\book.txt", "data\\cn\\book.txt")
 	p = instr(buff, 0, "%DEFINE")
 	buff = strmid(buff, p, instr(buff, p, "%END"))
 	notedel 0
@@ -124,7 +124,7 @@
 			p++
 		}
 	loop
-	magebookn = lang("ヴォイニッチ写本", "Voynich Manuscript"), lang("ドール賛歌", "Dhol Chants"), lang("ポナペ教教典", "Ponape Scripture"), lang("グラーキ黙示録", "Revelations of Glaaki"), lang("グ＝ハーン断章", "G'harne Fragments"), lang("断罪の書", "Liber Damnatus"), lang("ドジアンの書", "Book of Dzyan"), lang("エイボンの書", "Book of Eibon"), lang("大いなる教書", "Grand Grimoire"), lang("セラエノ断章", "Celaeno Fragments"), lang("ネクロノミコン", "Necronomicon"), lang("ルルイエ異本", "The R'lyeh Text"), lang("エルトダウン・シャールズ", "Eltdown Shards"), lang("金枝篇", "The Golden Bough"), lang("終焉の書", "Apocalypse"), lang("真なる終焉の書", "True Apocalypse")
+	magebookn = lang3("ヴォイニッチ写本", "Voynich Manuscript", "伏尼契手稿"), lang3("ドール賛歌", "Dhol Chants", "玩偶赞歌"), lang3("ポナペ教教典", "Ponape Scripture", "波纳佩教典"), lang3("グラーキ黙示録", "Revelations of Glaaki", "格拉基启示录"), lang3("グ＝ハーン断章", "G'harne Fragments", "古＝哈恩断章"), lang3("断罪の書", "Liber Damnatus", "断罪之书"), lang3("ドジアンの書", "Book of Dzyan", "多吉安之书"), lang3("エイボンの書", "Book of Eibon", "艾邦之书"), lang3("大いなる教書", "Grand Grimoire", "大教典"), lang3("セラエノ断章", "Celaeno Fragments", "塞拉伊诺断章"), lang3("ネクロノミコン", "Necronomicon", "死灵之书"), lang3("ルルイエ異本", "The R'lyeh Text", "鲁鲁耶异本"), lang3("エルトダウン・シャールズ", "Eltdown Shards", "埃尔特当·沙尔斯"), lang("金枝篇", "The Golden Bough"), lang3("終焉の書", "Apocalypse", "终焉之书"), lang3("真なる終焉の書", "True Apocalypse", "真正的终焉之书")
 	return
 
 /********** JAMES CUSTOM - BOOKS COMPATIABILITY - BEGINNING **********/
@@ -334,7 +334,7 @@
 				if ( refitem(inv(INV_ITEM_ID, ci), DBSPEC_TYPE) < FILTER_ITEM_MIN ) {
 					if ( inv(INV_ITEM_QUALITY, ci) >= FIX_QUALITY_GREAT ) {
 						txtef COLOR_SKY_BLUE
-						txt lang(name(catitem) + "は" + itemname(ci) + "をぺろぺろと舐めた。", name(catitem) + " licks " + itemname(ci))
+						txt lang(name(catitem) + localText("は", "是") + itemname(ci) + localText("をぺろぺろと舐めた。", "舔了舔。"), name(catitem) + " licks " + itemname(ci))
 						ibitmod ITEM_BIT_REMAKE, ci, 1
 						reftype = refitem(inv(INV_ITEM_ID, ci), DBSPEC_TYPE)
 						if ( (sdata(SKILL_ATTR_MAG, rc) + sdata(SKILL_ATTR_MAG, catitem)) \ 2 == 0 ) {
@@ -1874,7 +1874,7 @@
 											continue
 										}
 										txtmore
-										txt lang(itemname(cnt) + "は上手い具合に干された。", itemname(cnt) + is2(inv(INV_ITEM_NUM, cnt)) + " dried up in the sun.")
+										txt lang(itemname(cnt) + localText("は上手い具合に干された。", "被巧妙地晾干了。"), itemname(cnt) + is2(inv(INV_ITEM_NUM, cnt)) + " dried up in the sun.")
 										if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_CORPSE ) {
 											inv(INV_ITEM_PARAM3, cnt) = 0
 											inv(INV_ITEM_PIC, cnt) = xy2pic(7, 10)
@@ -1939,7 +1939,7 @@
 							}
 							if ( p != (-1) ) {
 								if ( p < MAX_CHARA_FOLLOWER ) {
-									txt lang(itemname(cnt) + "は腐った。", itemname(cnt) + " rot" + _s2(inv(INV_ITEM_NUM, cnt)) + ".")
+									txt lang(itemname(cnt) + localText("は腐った。", "腐烂了。"), itemname(cnt) + " rot" + _s2(inv(INV_ITEM_NUM, cnt)) + ".")
 								}
 							}
 							inv(INV_ITEM_ROT, cnt) = -1
@@ -1982,7 +1982,7 @@
 			cdata(CDATA_GOLD, cc) -= p
 			if ( synccheck(cc, -1) ) {
 				txtef COLOR_PURPLE
-				txt lang("悪意のある手が" + name(cc) + "の財布から金貨を抜き去った。", "A malicious hand filches some gold pieces from " + name(cc) + your(cc) + " wallet.")
+				txt lang(localText("悪意のある手が", "恶意之手") + name(cc) + localText("の財布から金貨を抜き去った。", "从的钱包中抽走了金币。"), "A malicious hand filches some gold pieces from " + name(cc) + your(cc) + " wallet.")
 			}
 			return
 		}
@@ -1993,14 +1993,14 @@
 		if ( rnd(10) == 0 ) {
 			if ( synccheck(cc, -1) ) {
 				if ( gdata(GDATA_MIN) \ 2 == 0 ) {
-					txt lang(name(cc) + "は不安げに頭を押さえた。", name(cc) + " pat" + _s(cc) + " " + his(cc) + " head uneasily.")
+					txt lang(name(cc) + localText("は不安げに頭を押さえた。", "不安地按住了头。"), name(cc) + " pat" + _s(cc) + " " + his(cc) + " head uneasily.")
 					txtvalid = 0
-					txt lang("「そうか、頭の中に寄生虫が！」", cnvtalk("There must've been a parasite in my head!"))
+					txt lang(localText("「そうか、頭の中に寄生虫が！」", "「原来如此，脑子里有寄生虫！」"), cnvtalk("There must've been a parasite in my head!"))
 				}
 				if ( gdata(GDATA_MIN) \ 2 == 1 ) {
-					txt lang(name(cc) + "は必死に自我を保とうとしている。", name(cc) + " desperately tried to maintain the sense of self.")
+					txt lang(name(cc) + localText("は必死に自我を保とうとしている。", "拼命试图保持自我。"), name(cc) + " desperately tried to maintain the sense of self.")
 					txtvalid = 0
-					txt lang("「やめろ…出ていけぇ…」", cnvtalk("Stop...get it out..."))
+					txt lang(localText("「やめろ…出ていけぇ…」", "「住手…滚出去…」"), cnvtalk("Stop...get it out..."))
 				}
 			}
 		}
@@ -2008,9 +2008,9 @@
 			if ( rnd(5) == 0 ) {
 				if ( synccheck(cc, -1) ) {
 					txtef COLOR_RED2
-					txt lang(name(cc) + "は脳髄を寄生虫に侵され思考がおかしくなっている！", "The brain parasite has messed up " + name(cc) + " thinking!")
+					txt lang(name(cc) + localText("は脳髄を寄生虫に侵され思考がおかしくなっている！", "的脑髓被寄生虫侵蚀，思维变得异常！"), "The brain parasite has messed up " + name(cc) + " thinking!")
 					txtvalid = 0
-					txt lang("「そうか、これは世界中に広めるべき祝福なんだ」", cnvtalk("This is a blessing that should be spread throughout the world!"))
+					txt lang(localText("「そうか、これは世界中に広めるべき祝福なんだ」", "「原来如此，这是应该传播到全世界的祝福」"), cnvtalk("This is a blessing that should be spread throughout the world!"))
 				}
 				cdata(CDATA_CONDITION_BRAINWASH, cc) += 15
 				cdata(CDATA_CONDITION_CONFUSE, cc) += 15
@@ -2022,15 +2022,15 @@
 *pregnant
 	if ( rnd(15) == 0 ) {
 		if ( synccheck(cc, -1) ) {
-			txt lang(name(cc) + "は不安げに腹を押さえた。", name(cc) + " pat" + _s(cc) + " " + his(cc) + " stomach uneasily.")
+			txt lang(name(cc) + localText("は不安げに腹を押さえた。", "不安地按住了肚子。"), name(cc) + " pat" + _s(cc) + " " + his(cc) + " stomach uneasily.")
 			chatc@DP = cc
-			txt lang("「なにかが産まれそうだよ！」", cnvtalk("I'm going to have a baby!")), lang("「腹になにかが…」", cnvtalk("Something is wrong with my stomach..."))
+			txt lang(localText("「なにかが産まれそうだよ！」", "「好像有什么要生出来了！」"), cnvtalk("I'm going to have a baby!")), lang(localText("「腹になにかが…」", "「肚子里有什么…」"), cnvtalk("Something is wrong with my stomach..."))
 		}
 	}
 	if ( mdata(MDATA_TYPE) != MAP_TYPE_WORLD ) {
 		if ( rnd(3) == 0 ) {
 			if ( synccheck(cc, -1) ) {
-				txt lang("何かが" + name(cc) + "の腹を破り飛び出した！", "Something splits " + name(cc) + your(cc) + " body and breaks out!")
+				txt lang(localText("何かが", "有什么东西") + name(cc) + localText("の腹を破り飛び出した！", "破腹而出！"), "Something splits " + name(cc) + your(cc) + " body and breaks out!")
 			}
 			cdata(CDATA_CONDITION_BLEED, cc) += 15
 			kodomo = cdata(CDATA_INFANT, cc)
@@ -2047,12 +2047,12 @@
 			if ( stat != 0 ) {
 				if ( strlen(cdatan(CDATAN_NAME, cc)) > 10 | instr(cdatan(CDATAN_NAME, cc), 0, lang("の子供", "child")) != (-1) ) {
 					if ( kodomo != CREATURE_ID_SUNBARARIAN	| mdata(MDATA_TYPE) != MAP_TYPE_TOWN ) {
-						cdatan(CDATAN_NAME, rc) = lang("寄生生物の子供", "parasite kid")
+						cdatan(CDATAN_NAME, rc) = lang3("寄生生物の子供", "parasite kid", "寄生生物的孩子")
 					}
 				}
 				else {
 					if ( kodomo != CREATURE_ID_SUNBARARIAN | mdata(MDATA_TYPE) != MAP_TYPE_TOWN ) {
-						cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, cc) + "の子供", "child of " + cdatan(CDATAN_NAME, cc))
+						cdatan(CDATAN_NAME, rc) = lang(cdatan(CDATAN_NAME, cc) + localText("の子供", "的孩子"), "child of " + cdatan(CDATAN_NAME, cc))
 					}
 				}
 			}
@@ -2085,7 +2085,7 @@
 				if ( rnd(4) == 0 ) {
 					if ( synccheck(cc, -1) ) {
 						txtef COLOR_PURPLE
-						txt lang("何かが" + name(cc) + "の血を吸った。", "Something sucks " + name(cc) + your(cc) + " blood.")
+						txt lang(localText("何かが", "有什么东西") + name(cc) + localText("の血を吸った。", "吸了的血。"), "Something sucks " + name(cc) + your(cc) + " blood.")
 					}
 					cdata(CDATA_CONDITION_BLEED, cc) += abs(inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci)) / 25 + 3
 					continue
@@ -2095,7 +2095,7 @@
 				if ( rnd(5) == 0 ) {
 					if ( synccheck(cc, -1) ) {
 						txtef COLOR_PURPLE
-						txt lang("何かが" + name(cc) + "のMPを吸った。", "Something sucks " + name(cc) + your(cc) + " MP.")
+						txt lang(localText("何かが", "有什么东西") + name(cc) + localText("のMPを吸った。", "吸了的MP。"), "Something sucks " + name(cc) + your(cc) + " MP.")
 					}
 					cdata(CDATA_CONDITION_MPOISON, cc) += abs(inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci)) / 50 + 3
 					continue
@@ -2105,7 +2105,7 @@
 				if ( rnd(20) == 0 ) {
 					if ( synccheck(cc, -1) ) {
 						txtef COLOR_PURPLE
-						txt lang(name(cc) + "は未熟になった。", name(cc) + " become" + _s(cc) + " inexperienced.")
+						txt lang(name(cc) + localText("は未熟になった。", "变得不熟练了。"), name(cc) + " become" + _s(cc) + " inexperienced.")
 					}
 					cdata(CDATA_EXP, cc) -= cdata(CDATA_EXP_TO_NEXT_LVL, cc) / (300 - limit(abs(inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci)) / 2, 0, 50)) + rnd(100)
 					if ( cdata(CDATA_EXP, cc) < 0 ) {
@@ -2120,7 +2120,7 @@
 						if ( rnd(50) < limit(abs(inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci)) / 50, 1, 50) ) {
 							if ( synccheck(cc, -1) ) {
 								txtef COLOR_PURPLE
-								txt lang("魔力の渦が何かを召喚した！", "Several creatures are summoned from a magical vortex.")
+								txt lang3("魔力の渦が何かを召喚した！", "Several creatures are summoned from a magical vortex.", "魔力漩涡召唤出了什么东西！")
 							}
 							repeat 1 + rnd(3)
 								flt calcobjlv(cdata(CDATA_LEVEL, CHARA_PLAYER) * 3 / 2 + 3), calcfixlv(FIX_QUALITY_GOOD)
@@ -2159,7 +2159,7 @@
 			itemmemory(0, inv(INV_ITEM_ID, ci)) = 1
 			if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE) < FILTER_ITEM_MIN ) {
 				if ( cfg_hideautoidentify <= 1 ) {
-					txt lang("バックパックの中の" + s + "は" + itemname(ci) + "だと判明した。", "You appraise " + s + " as " + itemname(ci) + ".")
+					txt lang(localText("バックパックの中の", "背包里的") + s + localText("は", "是") + itemname(ci) + localText("だと判明した。", "发现是"), "You appraise " + s + " as " + itemname(ci) + ".")
 				}
 			}
 			if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE) >= FILTER_ITEM_MIN ) {
@@ -2172,7 +2172,7 @@
 			if ( inv(INV_ITEM_KNOWN, ci) < ITEM_KNOWN_QUALITY ) {
 				if ( p > rnd(p(1)) ) {
 					if ( cfg_hideautoidentify == 0 ) {
-						txt lang("バックパックの中の" + itemname(ci) + "は" + _quality(inv(INV_ITEM_QUALITY, ci)) + "だという感じがする。", "You sense the quality of " + itemname(ci) + " is " + _quality(inv(INV_ITEM_QUALITY, ci)) + ".")
+						txt lang(localText("バックパックの中の", "背包里的") + itemname(ci) + localText("は", "是") + _quality(inv(INV_ITEM_QUALITY, ci)) + localText("だという感じがする。", "感觉像是"), "You sense the quality of " + itemname(ci) + " is " + _quality(inv(INV_ITEM_QUALITY, ci)) + ".")
 					}
 					item_identify ci, ITEM_KNOWN_QUALITY
 					skillexp SKILL_NORMAL_SENSE_QUALITY, CHARA_PLAYER, 50
@@ -2182,7 +2182,7 @@
 	loop
 	if ( sensep > 0 ) {
 		sensep = 0
-		txt lang("バックパックの中のいくつかのアイテムの詳細が判明した。", "You appraise some items in your backpack.")
+		txt lang3("バックパックの中のいくつかのアイテムの詳細が判明した。", "You appraise some items in your backpack.", "背包中若干物品的详情已判明。")
 	}
 	return
 
@@ -2390,14 +2390,14 @@
 					ii_p = inv_getowner(ci)
 					if ( ii_p != (-1) ) {
 						if ( cdata(CDATA_ROLE, ii_p) == ROLE_ADVENTURER ) {
-							artifactlocation += lang(iknownnameref(inv(INV_ITEM_ID, ci)) + "は" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月に" + mapname(cdata(CDATA_AREA, ii_p)) + "の" + cdatan(CDATAN_NAME, ii_p) + "の手に渡った。\n", cnven(iknownnameref(inv(INV_ITEM_ID, ci))) + " was held by " + cdatan(CDATAN_NAME, ii_p) + " at " + mapname(cdata(CDATA_AREA, ii_p)) + " in " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", " + gdata(GDATA_YEAR) + ".\n")
+							artifactlocation += lang(iknownnameref(inv(INV_ITEM_ID, ci)) + localText("は", "是") + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + localText("月に", "在月") + mapname(cdata(CDATA_AREA, ii_p)) + localText("の", "的") + cdatan(CDATAN_NAME, ii_p) + localText("の手に渡った。\n", "落入了之手。\n"), cnven(iknownnameref(inv(INV_ITEM_ID, ci))) + " was held by " + cdatan(CDATAN_NAME, ii_p) + " at " + mapname(cdata(CDATA_AREA, ii_p)) + " in " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", " + gdata(GDATA_YEAR) + ".\n")
 						}
 						else {
 							ii_p = -1
 						}
 					}
 					if ( ii_p == (-1) ) {
-						artifactlocation += lang(iknownnameref(inv(INV_ITEM_ID, ci)) + "は" + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + "月に" + mdatan(MDATAN_NAME) + "で生成された。\n", cnven(iknownnameref(inv(INV_ITEM_ID, ci))) + " was created at " + mdatan(MDATAN_NAME) + " in " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", " + gdata(GDATA_YEAR) + ".\n")
+						artifactlocation += lang(iknownnameref(inv(INV_ITEM_ID, ci)) + localText("は", "是") + gdata(GDATA_YEAR) + "年" + gdata(GDATA_MONTH) + localText("月に", "在月") + mdatan(MDATAN_NAME) + localText("で生成された。\n", "由生成。\n"), cnven(iknownnameref(inv(INV_ITEM_ID, ci))) + " was created at " + mdatan(MDATAN_NAME) + " in " + gdata(GDATA_DAY) + "/" + gdata(GDATA_MONTH) + ", " + gdata(GDATA_YEAR) + ".\n")
 					}
 				}
 			}
@@ -2840,7 +2840,7 @@
 	txtmore
 	txtef COLOR_SKY_BLUE
 	chatc@DP = lovemiracle_arg1
-	txt lang("「あ…！」", cnvtalk("Uh...!"))
+	txt lang(localText("「あ…！」", "「啊…！」"), cnvtalk("Uh...!"))
 	flt
 	if ( rnd(2) ) {
 		itemcreate -1, ITEM_ID_EGG, cdata(CDATA_X, lovemiracle_arg1), cdata(CDATA_Y, lovemiracle_arg1), 0
@@ -2891,7 +2891,7 @@
 *foodRotten
 	if ( cbit(CHARA_BIT_EAT_ROTTEN, cc) == 1 ) {
 		txtmore
-		txt lang("しかし、" + name(cc) + "は何ともなかった。", "But " + name(cc) + your(cc) + " stomach isn't affected.")
+		txt lang(localText("しかし、", "但是，") + name(cc) + localText("は何ともなかった。", "毫发无伤。"), "But " + name(cc) + your(cc) + " stomach isn't affected.")
 		return
 	}
 	fdmax = 0
@@ -2940,7 +2940,7 @@
 		itzp = stat
 		if ( inv(INV_ITEM_NUM, itzp) >= 1 ) {
 			snd SOUNDLIST_ATK_FIRE
-			txt lang("胸像の炎も使った。「浄化せよ」", "Used the flame from the sculpture. \"Purify it.\"")
+			txt lang3("胸像の炎も使った。「浄化せよ」", "Used the flame from the sculpture. \"Purify it.\"", "也使用了胸像之炎。「净化吧」")
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_NORMAL
 		}
 	}
@@ -3009,7 +3009,7 @@
 		}
 	}
 	make_dish ci, p
-	txt lang(itemname(cooktool) + "で" + s + "を料理して、" + itemname(ci, 1) + "を作った。", "You cook " + s + " with " + itemname(cooktool, 1) + " and make " + itemname(ci, 1) + ".")
+	txt lang(itemname(cooktool) + localText("で", "用{xxx}") + s + localText("を料理して、", "烹饪了，") + itemname(ci, 1) + localText("を作った。", "制作了{xxx}。"), "You cook " + s + " with " + itemname(cooktool, 1) + " and make " + itemname(ci, 1) + ".")
 	r1 = inv(INV_ITEM_PARAM2, ci)
 	ibitmod ITEM_BIT_HERBED_IN, ci, 0
 	if ( TweakData(TWEAK_GAMEPLAY_REVERT_POST_217_COOKING_CHANGES, TWEAK_CATEGORY_GAMEPLAY) == TRUE ) { 
@@ -3337,7 +3337,7 @@
 					if ( inv(INV_ITEM_ID, ci) == ITEM_ID_CORPSE ) {
 						s = refchara(inv(INV_ITEM_SUB_NAME, ci), DBSPEC_CHARA_FILTER, 1)
 						if ( instr(s, 0, "/man/") != (-1) ) {
-							txt lang("ウマイ！", "Delicious!")
+							txt lang3("ウマイ！", "Delicious!", "好吃！")
 							break
 						}
 					}
@@ -3345,63 +3345,63 @@
 			}
 			if ( inv(INV_ITEM_MATERIAL, ci) == ITEM_MATERIAL_RAW ) {
 				if ( inv(INV_ITEM_ROT, ci) < 0 ) {
-					txt lang("うげっ！腐ったものを食べてしまった…うわ…", "Ugh! Rotten food!")
+					txt lang3("うげっ！腐ったものを食べてしまった…うわ…", "Ugh! Rotten food!", "呃！吃到腐烂的东西了…哇…")
 					break
 				}
 			}
 			if ( inv(INV_ITEM_PARAM2, ci) == 0 ) {
 				if ( p == 1 ) {
-					txt lang("生肉だ…", "Ugh... Raw meat...")
+					txt lang3("生肉だ…", "Ugh... Raw meat...", "是生肉…")
 					break
 				}
 				if ( p == 7 ) {
-					txt lang("粉の味がする…", "It tastes like... powder...")
+					txt lang3("粉の味がする…", "It tastes like... powder...", "有粉末的味道…")
 					break
 				}
 				if ( p == 5 ) {
-					txt lang("生で食べるものじゃないな…", "Er... this needs to be cooked.")
+					txt lang3("生で食べるものじゃないな…", "Er... this needs to be cooked.", "不是能生吃的东西啊…")
 					break
 				}
-				txt lang("まずいわけではないが…", "It doesn't taste awful but..."), lang("平凡な味だ。", "Very boring food.")
+				txt lang3("まずいわけではないが…", "It doesn't taste awful but...", "不算难吃但…"), lang3("平凡な味だ。", "Very boring food.", "味道平平。")
 				break
 			}
 			if ( inv(INV_ITEM_PARAM2, ci) < 3 ) {
 				if ( inv(INV_ITEM_ID, ci) == ITEM_ID_SHAVED_ICE ) {
-					txt lang("つめたい！", "Wow! Cool!"), lang("頭がキーンとする！", "Yummy!")
+					txt lang3("つめたい！", "Wow! Cool!", "好冰！"), lang3("頭がキーンとする！", "Yummy!", "脑袋一阵刺痛！")
 					break
 				}
 				else {
 					if ( inv(INV_ITEM_ID, ci) == ITEM_ID_BOTTLE_SALT | inv(INV_ITEM_ID, ci) == ITEM_ID_SACK_SUGAR | inv(INV_ITEM_ID, ci) == ITEM_ID_BOTTLE_PEPPER | inv(INV_ITEM_ID, ci) == ITEM_ID_BOTTLE_SOY_SAUCE ) {
-						txt lang("舌がおかしくなりそうだ…", "Er... my tongue feels weird.")
+						txt lang3("舌がおかしくなりそうだ…", "Er... my tongue feels weird.", "舌头要不对劲了…")
 						break
 					}
 					if ( inv(INV_ITEM_ID, ci) == ITEM_ID_CHEWED_UP_GUM ) {
-						txt lang("まずい！", "Ugh! Yuk!"), lang("ゴムっぽい味だ！", "Awful taste!!")
+						txt lang3("まずい！", "Ugh! Yuk!", "难吃！"), lang3("ゴムっぽい味だ！", "Awful taste!!", "一股橡胶味！")
 						break
 					}
-					txt lang("うぅ…腹を壊しそうだ。", "Boy, it gives your stomach trouble!"), lang("まずい！", "Ugh! Yuk!"), lang("ひどい味だ！", "Awful taste!!")
+					txt lang3("うぅ…腹を壊しそうだ。", "Boy, it gives your stomach trouble!", "呜…要闹肚子了。"), lang3("まずい！", "Ugh! Yuk!", "难吃！"), lang3("ひどい味だ！", "Awful taste!!", "味道糟透了！")
 					break
 				}
 			}
 			if ( inv(INV_ITEM_PARAM2, ci) < 5 ) {
-				txt lang("まあまあの味だ。", "Uh-uh, the taste is so-so."), lang("悪くない味だ。", "The taste is not bad.")
+				txt lang3("まあまあの味だ。", "Uh-uh, the taste is so-so.", "味道还行。"), lang3("悪くない味だ。", "The taste is not bad.", "味道不错。")
 				break
 			}
 			if ( inv(INV_ITEM_PARAM2, ci) < 7 ) {
-				txt lang("かなりいける。", "It tasted good."), lang("それなりに美味しかった。", "Decent meal.")
+				txt lang3("かなりいける。", "It tasted good.", "相当可以。"), lang3("それなりに美味しかった。", "Decent meal.", "还算好吃。")
 				break
 			}
 			if ( inv(INV_ITEM_PARAM2, ci) < 9 ) {
-				txt lang("美味しい！", "Delicious!"), lang("これはいける！", "Gee what a good taste!"), lang("いい味だ！", "It tasted pretty good!")
+				txt lang3("美味しい！", "Delicious!", "好吃！"), lang3("これはいける！", "Gee what a good taste!", "这个行！"), lang3("いい味だ！", "It tasted pretty good!", "好味道！")
 				break
 			}
-			txt lang("最高に美味しい！", "Wow! Terrific food!"), lang("まさに絶品だ！", "Yummy! Absolutely yummy!"), lang("天にも昇る味だ！", "It tasted like seventh heaven!")
+			txt lang3("最高に美味しい！", "Wow! Terrific food!", "超级好吃！"), lang3("まさに絶品だ！", "Yummy! Absolutely yummy!", "简直是绝品！"), lang3("天にも昇る味だ！", "It tasted like seventh heaven!", "简直美味得飘飘欲仙！")
 		loop
 	}
 	else {
 		if ( inv(INV_ITEM_MATERIAL, ci) == ITEM_MATERIAL_RAW ) {
 			if ( inv(INV_ITEM_ROT, ci) < 0 ) {
-				txt lang(name(cc) + "は渋い顔をした。", name(cc) + " looks glum.")
+				txt lang(name(cc) + localText("は渋い顔をした。", "露出了苦涩的表情。"), name(cc) + " looks glum.")
 			}
 		}
 	}
@@ -3410,27 +3410,27 @@
 		fatal = rnd(6)
 		if ( fatal == 0 ) {
 			txtef COLOR_RED
-			txt lang(name(cc) + "は頑張って飲み込んだが胃に拒絶された。", name(cc) + " tried hard to swallow, but " + his(cc, 1) + " stomach rejected it.")
+			txt lang(name(cc) + localText("は頑張って飲み込んだが胃に拒絶された。", "努力咽了下去，但被胃拒绝了。"), name(cc) + " tried hard to swallow, but " + his(cc, 1) + " stomach rejected it.")
 		}
 		if ( fatal == 1 ) {
 			txtef COLOR_RED
-			txt lang(name(cc) + "は生まれてきたことを後悔した。", name(cc) + " regretted being born.")
+			txt lang(name(cc) + localText("は生まれてきたことを後悔した。", "后悔出生了。"), name(cc) + " regretted being born.")
 		}
 		if ( fatal == 2 ) {
 			txtef COLOR_RED
-			txt lang(name(cc) + "は涙を流して悶絶した！", name(cc) + " cried in agony to the point of fainting!")
+			txt lang(name(cc) + localText("は涙を流して悶絶した！", "泪流满面地痛苦挣扎！"), name(cc) + " cried in agony to the point of fainting!")
 		}
 		if ( fatal == 3 ) {
 			txtef COLOR_RED
-			txt lang(name(cc) + "は口から妙にカラフルな煙を吹き出した。", name(cc) + " lets out a strangely colorful smoke from " + his(cc, 1) + " mouth.")
+			txt lang(name(cc) + localText("は口から妙にカラフルな煙を吹き出した。", "嘴里喷出了奇怪的彩色烟雾。"), name(cc) + " lets out a strangely colorful smoke from " + his(cc, 1) + " mouth.")
 		}
 		if ( fatal == 4 ) {
 			txtef COLOR_RED
-			txt lang(name(cc) + "は痙攣しつつ口から泡を吹いた。", name(cc) + " foams from " + his(cc, 1) + " mouth while consulsing.")
+			txt lang(name(cc) + localText("は痙攣しつつ口から泡を吹いた。", "一边痉挛一边口吐白沫。"), name(cc) + " foams from " + his(cc, 1) + " mouth while consulsing.")
 		}
 		if ( fatal == 5 ) {
 			txtef COLOR_RED
-			txt lang(name(cc) + "は白目を剥いてぶっ倒れた。", name(cc) + " rolls back " + his(cc, 1) + " eyes and collapses.")
+			txt lang(name(cc) + localText("は白目を剥いてぶっ倒れた。", "翻白眼倒下了。"), name(cc) + " rolls back " + his(cc, 1) + " eyes and collapses.")
 		}
 		dmghp tc, (sdata(SKILL_NORMAL_GENE_ENGINEER, CHARA_PLAYER) / 5 + 5) * ((sdata(SKILL_NORMAL_GENE_ENGINEER, CHARA_PLAYER) + 1) / 5 + 5) + rnd(sdata(SKILL_NORMAL_GENE_ENGINEER, CHARA_PLAYER) * 2 + 5) + calcLevelDmg(CHARA_PLAYER), DAMAGE_FROM_CHARA, SKILL_RESDMG_CONSTITUTION, 1000
 		if ( cdata(CDATA_EXIST, cc) == CHAR_STATE_ALIVE ) {
@@ -3504,7 +3504,7 @@
 		if ( cc == CHARA_PLAYER ) {
 			txtmore
 			txtef COLOR_GREEN
-			txt lang("このハーブは活力の源だ。", "This herb invigorates you.")
+			txt lang3("このハーブは活力の源だ。", "This herb invigorates you.", "这香草是活力之源。")
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_MORGIA ) {
@@ -3551,7 +3551,7 @@
 		if ( cc == CHARA_PLAYER ) {
 			txtmore
 			txtef COLOR_GREEN
-			txt lang("新たな力が湧きあがってくる。", "You feel might flowing through your body.")
+			txt lang3("新たな力が湧きあがってくる。", "You feel might flowing through your body.", "新的力量涌了上来。")
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_MAREILON ) {
@@ -3598,7 +3598,7 @@
 		if ( cc == CHARA_PLAYER ) {
 			txtmore
 			txtef COLOR_GREEN
-			txt lang("魔力の向上を感じる。", "You feel magical power spring up inside you.")
+			txt lang3("魔力の向上を感じる。", "You feel magical power spring up inside you.", "感觉魔力提升了。")
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_SPENSEWEED ) {
@@ -3645,7 +3645,7 @@
 		if ( cc == CHARA_PLAYER ) {
 			txtmore
 			txtef COLOR_GREEN
-			txt lang("感覚が研ぎ澄まされるようだ。", "You feel your senses sharpen.")
+			txt lang3("感覚が研ぎ澄まされるようだ。", "You feel your senses sharpen.", "感官似乎变得敏锐了。")
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_ALRAUNIA ) {
@@ -3692,7 +3692,7 @@
 		if ( cc == CHARA_PLAYER ) {
 			txtmore
 			txtef COLOR_GREEN
-			txt lang("ホルモンが活発化した。", "Your hormones are activated.")
+			txt lang3("ホルモンが活発化した。", "Your hormones are activated.", "荷尔蒙活跃起来了。")
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_STOMAFILLIA ) {
@@ -3751,10 +3751,10 @@
 			if ( instr(s, 0, "/man/") != (-1) ) {
 				gdata(GDATA_FLAG_HUMANS_EATEN)++
 				if ( trait(TRAIT_NORMAL_OTHER_CANNIBALISM) ) {
-					txt lang("これはあなたの大好きな人肉だ！", "It's your favorite, human flesh!")
+					txt lang3("これはあなたの大好きな人肉だ！", "It's your favorite, human flesh!", "这是你最爱的人肉！")
 				}
 				else {
-					txt lang("これは人肉だ…うぇぇ！", "Eeeek! It's human flesh!")
+					txt lang3("これは人肉だ…うぇぇ！", "Eeeek! It's human flesh!", "这是人肉…呕呕！")
 					txtmore
 					dmgsan cc, 15
 					dmgcon cc, CONDITION_INSANE, 150
@@ -3772,7 +3772,7 @@
 			}
 			else {
 				if ( trait(TRAIT_NORMAL_OTHER_CANNIBALISM) ) {
-					txt lang("人肉の方が好みだが…", "You would've rather eaten human flesh.")
+					txt lang3("人肉の方が好みだが…", "You would've rather eaten human flesh.", "虽然更喜欢人肉…")
 				}
 			}
 		}
@@ -3851,7 +3851,7 @@
 					cbitmod CHARA_BIT_EXCLUSIVE_SKILL_CHARGE, cc, 0
 					txtef COLOR_SKY_BLUE
 					txtmore
-					txt lang("「げふぅ」" + name(cc) + "は種を吐き出した。", "「Ugh-Ughu」 " + name(cc) + " spew" + _s(cc) + " up " + itemname(ci, 1) + ".")
+					txt lang(localText("「げふぅ」", "「嗝」") + name(cc) + localText("は種を吐き出した。", "吐出了种子。"), "「Ugh-Ughu」 " + name(cc) + " spew" + _s(cc) + " up " + itemname(ci, 1) + ".")
 					ci = cibk
 				}
 			}
@@ -3868,7 +3868,7 @@
 					cbitmod CHARA_BIT_EXCLUSIVE_SKILL_CHARGE, cc, 0
 					txtef COLOR_SKY_BLUE
 					txtmore
-					txt lang(name(cc) + "の産んだ卵が割れて中からプラチナが出てきた。", "「Ugh-Ughu」 " + name(cc) + " laid a platinum coin.")
+					txt lang(name(cc) + localText("の産んだ卵が割れて中からプラチナが出てきた。", "产下的蛋裂开了，里面出现了白金。"), "「Ugh-Ughu」 " + name(cc) + " laid a platinum coin.")
 					ci = cibk
 				}
 			}
@@ -3880,16 +3880,16 @@
 			txtef COLOR_GREEN
 			chatc@DP = cc
 			if ( kaiwa == 0 ) {
-				txt lang("「あぶらあげぇ…♪1」", name(cc) + " muttered " + cnvtalk("Abura-Age...!"))
+				txt lang(localText("「あぶらあげぇ…♪1」", "「油炸豆腐…♪1」"), name(cc) + " muttered " + cnvtalk("Abura-Age...!"))
 			}
 			if ( kaiwa == 1 ) {
-				txt lang("「おかわり！！」", name(cc) + " muttered " + cnvtalk("I want to eat more!"))
+				txt lang(localText("「おかわり！！」", "「再来一碗！！」"), name(cc) + " muttered " + cnvtalk("I want to eat more!"))
 			}
 			if ( kaiwa == 2 ) {
-				txt lang("「油揚げ最高っ…♪」", name(cc) + " muttered " + cnvtalk("Ah, fried tofu is the best... ♪"))
+				txt lang(localText("「油揚げ最高っ…♪」", "「油炸豆腐最棒…♪」"), name(cc) + " muttered " + cnvtalk("Ah, fried tofu is the best... ♪"))
 			}
 			if ( kaiwa == 3 ) {
-				txt lang(name(cc) + "は心配になるくらい幸せそうな表情を浮かべている…。", name(cc) + " looks worrisomely happy...")
+				txt lang(name(cc) + localText("は心配になるくらい幸せそうな表情を浮かべている…。", "露出了令人担心的幸福表情…。"), name(cc) + " looks worrisomely happy...")
 			}
 			cdata(CDATA_EMO_ICON, cc) = 17 + 100 * 3
 			if ( cdata(CDATA_EVOCHAT_POINTS, cc) < 5 ) {
@@ -3901,7 +3901,7 @@
 		if ( cc == CHARA_PLAYER ) {
 			snd SOUNDLIST_PRAY1
 			txtef COLOR_GREEN
-			txt lang("エーテルの抗体があなたの体内に行き渡った。", "Your Ether Disease is cured greatly.")
+			txt lang3("エーテルの抗体があなたの体内に行き渡った。", "Your Ether Disease is cured greatly.", "以太抗体已遍布你体内。")
 			modcorrupt 100 * (-10)
 		}
 	}
@@ -3910,18 +3910,18 @@
 		if ( stat == (-1) ) {
 			if ( cc != CHARA_PLAYER ) {
 				chatc@DP = cc
-				txt lang("「パッサパサ！」", cnvtalk("This is hard!")), lang("「パッサパサ！」", cnvtalk("This is hard!")), lang("「口のなかパッサパサ！」", cnvtalk("This dries your mouth!")), lang("「口の中パッサパサだよ！」", cnvtalk("Ugh, this is so dry!")), lang("「パッサパサだよ！」", cnvtalk("Ugh, this is hard!")), lang("「パッサパサだよ」", cnvtalk("Ugh, this is hard."))
+				txt lang(localText("「パッサパサ！」", "「干巴巴！」"), cnvtalk("This is hard!")), lang(localText("「パッサパサ！」", "「干巴巴！」"), cnvtalk("This is hard!")), lang(localText("「口のなかパッサパサ！」", "「嘴里干巴巴的！」"), cnvtalk("This dries your mouth!")), lang(localText("「口の中パッサパサだよ！」", "「嘴里干巴巴的哦！」"), cnvtalk("Ugh, this is so dry!")), lang(localText("「パッサパサだよ！」", "「干巴巴的哦！」"), cnvtalk("Ugh, this is hard!")), lang(localText("「パッサパサだよ」", "「干巴巴的哦」"), cnvtalk("Ugh, this is hard."))
 			}
 			omosa = limit(cdata(CDATA_WEIGHT, cc), 1, 100000000)
 			cdata(CDATA_WEIGHT, cc) += omosa * (inv(INV_ITEM_LEVEL, ci) + 1) / 100 + inv(INV_ITEM_LEVEL, ci) + 1
-			txt lang(name(cc) + "は太って" + cdata(CDATA_WEIGHT, cc) + "kgになった。", name(cc) + " grew fatter and now weighs " + cdata(CDATA_WEIGHT, cc) + "kg.")
+			txt lang(name(cc) + localText("は太って", "变胖了") + cdata(CDATA_WEIGHT, cc) + localText("kgになった。", "kg了。"), name(cc) + " grew fatter and now weighs " + cdata(CDATA_WEIGHT, cc) + "kg.")
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_CORPSE ) {
 		if ( inv(INV_ITEM_SUB_NAME, ci) == CREATURE_ID_LITTLE_SISTER ) {
 			if ( inv(INV_ITEM_AMUR_CAGE, ci) != 1 ) {
 				txtef COLOR_GREEN
-				txt lang(name(cc) + "は進化した。", name(cc) + " evolve" + _s(cc) + ".")
+				txt lang(name(cc) + localText("は進化した。", "进化了。"), name(cc) + " evolve" + _s(cc) + ".")
 				gdata(GDATA_FLAG_LITTLE_SISTER_CORPSES_FED_TO_ALLIES)++
 				if ( gdata(GDATA_FLAG_LITTLE_SISTER_CORPSES_FED_TO_ALLIES) \ 3 == 0 ) {
 					skillmod SKILL_ATTR_MANA, cc, 1000
@@ -3958,14 +3958,14 @@
 			gosub *anime
 			dmghp cc, limit(cdata(CDATA_MAX_HP, cc) * 10 / 100, 1, 999)
 			if ( cc == CHARA_PLAYER ) {
-				txt lang("ぐわぁぁぁぁぁっ！！！", "Arrrrg!")
+				txt lang3("ぐわぁぁぁぁぁっ！！！", "Arrrrg!", "咕哇啊啊啊啊啊！！！")
 			}
 			else {
-				txt lang("まさに味の火薬箱だ！", "It tastes just like cocoa powder!")
+				txt lang3("まさに味の火薬箱だ！", "It tastes just like cocoa powder!", "简直是味道的火药库！")
 			}
 		}
 		if ( inv(INV_ITEM_PARAM3, ci) == 1 ) {
-			txt lang("チョコの中に髪の毛や爪が入っていた…。", "There were hair and nails in the chocolate...")
+			txt lang3("チョコの中に髪の毛や爪が入っていた…。", "There were hair and nails in the chocolate...", "巧克力里混着头发和指甲…。")
 			dmgcon cc, CONDITION_INSANE, 200
 			if ( rnd(5) == 0 ) {
 				dmgcon cc, CONDITION_BLEED, 200
@@ -3973,21 +3973,21 @@
 		}
 		if ( inv(INV_ITEM_PARAM3, ci) == 3 ) {
 			if ( cc != CHARA_PLAYER ) {
-				txt lang("味に違和感があったのか、" + name(cc) + "は首をかしげている。", "There was a sense of incompatibility in the taste... " + name(cc) + " tilts " + his(cc) + " head, pondering.")
+				txt lang(localText("味に違和感があったのか、", "是不是觉得味道有点怪，") + name(cc) + localText("は首をかしげている。", "歪着头。"), "There was a sense of incompatibility in the taste... " + name(cc) + " tilts " + his(cc) + " head, pondering.")
 			}
 		}
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_MESUGAKI ) {
 		if ( gdata(GDATA_AREA) == AREA_SHOW_HOUSE | (gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_LEVEL) == 179) | (gdata(GDATA_AREA) == AREA_AMUR_CAGE & gdata(GDATA_LEVEL) >= 10) ) {
-			txt lang("「考えることまで雑魚♪1」", cnvtalk("You're a Zako even in terms of ideas♪1 "))
+			txt lang(localText("「考えることまで雑魚♪1」", "“连思考都是杂鱼♪1”"), cnvtalk("You're a Zako even in terms of ideas♪1 "))
 		}
 		else {
 			kaiwa = rnd(10) + 1
 			if ( kaiwa == 1 ) {
 				txtef COLOR_RED
-				txt lang("これは…大当たりだ！！！", "<Jackpot>")
+				txt lang3("これは…大当たりだ！！！", "<Jackpot>", "这是…中大奖了！！！")
 				txtvalid = 0
-				txt lang("「うっわぁ♪1雑魚すぎ♪1♪1♪1」", cnvtalk("Wow♪1 Zaaaako♪1♪1♪1 "))
+				txt lang(localText("「うっわぁ♪1雑魚すぎ♪1♪1♪1」", "“哇♪1太杂鱼了♪1♪1♪1”"), cnvtalk("Wow♪1 Zaaaako♪1♪1♪1 "))
 				dmgcon tc, CONDITION_SICK, 300
 				chara_vomit cc
 				chara_vomit cc
@@ -3995,14 +3995,14 @@
 			}
 			if ( kaiwa >= 2 & kaiwa <= 4 ) {
 				txtef COLOR_PURPLE
-				txt lang("これは…当たりだ！", "Jackpot!")
+				txt lang3("これは…当たりだ！", "Jackpot!", "这是…中奖了！")
 				txtvalid = 0
-				txt lang("「胃腸よわよわ♪1」", cnvtalk("Your stomach is weak and weak♪1 "))
+				txt lang(localText("「胃腸よわよわ♪1」", "“肠胃弱爆了♪1”"), cnvtalk("Your stomach is weak and weak♪1 "))
 				dmgcon tc, CONDITION_SICK, 100
 				chara_vomit cc
 			}
 			if ( kaiwa >= 5 ) {
-				txt lang("運が良くなった気がする…。", "You felt like you were in luck...")
+				txt lang3("運が良くなった気がする…。", "You felt like you were in luck...", "感觉运气变好了…。")
 				skillexp SKILL_ATTR_LUC, cc, 2200
 			}
 			autosave = 1 * (gdata(GDATA_AREA) != AREA_SHOW_HOUSE)
@@ -4021,11 +4021,11 @@
 			inv(INV_ITEM_STATUS, ci) = ITEM_STATUS_NORMAL
 			item_stack cc, ci
 		}
-		txt lang("「んべっ」", name(cc) + " spew" + _s(cc) + " up " + itemname(ci, 1) + ".")
+		txt lang(localText("「んべっ」", "“嗯呗”"), name(cc) + " spew" + _s(cc) + " up " + itemname(ci, 1) + ".")
 		ci = cibk
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_KAGAMI_MOCHI ) {
-		txt lang("これは縁起がいい！", "This is auspicious!")
+		txt lang3("これは縁起がいい！", "This is auspicious!", "这很吉利！")
 		skillmod SKILL_ATTR_LUC, cc, 3000
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_OZOUNI | inv(INV_ITEM_ID, ci) == ITEM_ID_OSIRUKO ) {
@@ -4046,7 +4046,7 @@
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_YITH_YAKI ) {
 		if ( synccheck(cc, -1) ) {
 			txtef COLOR_PURPLE
-			txt lang(name(cc) + "は頭がぼんやりしてきた。", "Sheer madness!")
+			txt lang(name(cc) + localText("は頭がぼんやりしてきた。", "的脑袋开始发晕。"), "Sheer madness!")
 		}
 		resistmodh cc, SKILL_RES_MIND, 50
 		dmgcon cc, CONDITION_INSANE, 80
@@ -4055,13 +4055,13 @@
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_CRIMBERRY ) {
 		if ( synccheck(cc, -1) ) {
 			txtef COLOR_PURPLE
-			txt lang(name(cc) + "は頭がクラクラした。", "Sheer madness!")
+			txt lang(name(cc) + localText("は頭がクラクラした。", "感到头晕目眩。"), "Sheer madness!")
 		}
 		dmgsan cc, rnd(10) + 1
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_FORTUNE_COOKIE ) {
 		if ( cc < MAX_CHARA_FOLLOWER ) {
-			txt lang(name(cc) + "はクッキーの中のおみくじを読んだ。", name(cc) + " read" + _s(cc) + " the paper fortune.")
+			txt lang(name(cc) + localText("はクッキーの中のおみくじを読んだ。", "读了饼干里的签文。"), name(cc) + " read" + _s(cc) + " the paper fortune.")
 			valn = "%COOKIE2"
 			gosub *spec_talk
 			if ( inv(INV_ITEM_STATUS, ci) >= ITEM_STATUS_BLESSED | (inv(INV_ITEM_STATUS, ci) == ITEM_STATUS_NORMAL & rnd(2)) ) {
@@ -4074,12 +4074,12 @@
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_SISTERS_LOVE_FUELED_LUNCH ) {
 		txtmore
-		txt lang(name(cc) + "の心はすこし癒された。", name(cc) + your(cc) + " heart is warmed.")
+		txt lang(name(cc) + localText("の心はすこし癒された。", "的心稍微被治愈了。"), name(cc) + your(cc) + " heart is warmed.")
 		healsan cc, 30
 	}
 	if ( inv(INV_ITEM_ID, ci) == ITEM_ID_ABYSS_LUNCH ) {
 		txtmore
-		txt lang(name(cc) + "の身体を魔力が優しく包み込んだ。", name(cc) + your(cc) + " heart is warmed.")
+		txt lang(name(cc) + localText("の身体を魔力が優しく包み込んだ。", "魔力温柔地包裹住了的身体。"), name(cc) + your(cc) + " heart is warmed.")
 		snd SOUNDLIST_FISH_GET
 		addbuff cc, BUFF_SUPER_REGEN, 2500, 15
 		addbuff cc, BUFF_REGENERATION, 500, 15
@@ -4099,7 +4099,7 @@
 		}
 		if ( synccheck(cc, -1) ) {
 			txtef COLOR_GREEN
-			txt lang(name(cc) + "は一気に歳をとった。", name(cc) + your(cc) + " suddenly aged.")
+			txt lang(name(cc) + localText("は一気に歳をとった。", "一口气变老了。"), name(cc) + your(cc) + " suddenly aged.")
 		}
 		r1 = cc
 		gosub *charaRefresh
@@ -4126,7 +4126,7 @@
 		}
 		if ( synccheck(cc, -1) ) {
 			txtef COLOR_GREEN
-			txt lang(name(cc) + "は子供になってしまった。", name(cc) + " became a child.")
+			txt lang(name(cc) + localText("は子供になってしまった。", "变成了小孩。"), name(cc) + " became a child.")
 		}
 		r1 = cc
 		gosub *charaRefresh
@@ -4139,7 +4139,7 @@
 			animeload 8, cc
 			if ( synccheck(cc, -1) ) {
 				txtef COLOR_BLUE
-				txt lang("食べ終えた瞬間、" + name(cc) + "の体が激しく伸び縮みした。", "After eating, " + name(cc) + "'s body violently expanded and contracted.")
+				txt lang(localText("食べ終えた瞬間、", "吃完的瞬间，") + name(cc) + localText("の体が激しく伸び縮みした。", "的身体剧烈伸缩。"), "After eating, " + name(cc) + "'s body violently expanded and contracted.")
 			}
 			r1 = cc
 			gosub *charaRefresh
@@ -4168,7 +4168,7 @@
 					cdatan(CDATAN_NEWSEX, cc) = lang("男性", "male")
 				}
 			}
-			txt lang(name(cc) + "は性転換した！", name(cc) + " became the opposite sex!")
+			txt lang(name(cc) + localText("は性転換した！", "性转了！"), name(cc) + " became the opposite sex!")
 		}
 		if ( inv(INV_ITEM_STATUS, ci) == ITEM_STATUS_NORMAL ) {
 			if ( cdatan(CDATAN_NEWSEX, cc) != "" ) {
@@ -4193,7 +4193,7 @@
 			else {
 				cdata(CDATA_SEX, cc) = SEX_MALE
 			}
-			txt lang(name(cc) + "は性転換した…？", name(cc) + " became the opposite sex...?")
+			txt lang(name(cc) + localText("は性転換した…？", "性转了…？"), name(cc) + " became the opposite sex...?")
 		}
 		if ( inv(INV_ITEM_STATUS, ci) <= ITEM_STATUS_CURSED ) {
 			if ( cdatan(CDATAN_NEWSEX, cc) != lang("両性具有", "hermaphrodite") ) {
@@ -4212,14 +4212,14 @@
 					}
 				}
 			}
-			txt lang(name(cc) + "は性転換した！", name(cc) + " became the opposite sex!")
+			txt lang(name(cc) + localText("は性転換した！", "性转了！"), name(cc) + " became the opposite sex!")
 		}
 	}
 	if ( ibit(ITEM_BIT_POISON_BLEND, ci) == 1 ) {
 		if ( synccheck(cc, -1) ) {
-			txt lang("これは毒されている！" + name(cc) + "はもがき苦しみのたうちまわった！", "It's poisoned! " + name(cc) + " writhe" + _s(cc) + " in agony!")
+			txt lang(localText("これは毒されている！", "这是中毒了！") + name(cc) + localText("はもがき苦しみのたうちまわった！", "痛苦地翻滚挣扎！"), "It's poisoned! " + name(cc) + " writhe" + _s(cc) + " in agony!")
 			chatc@DP = cc
-			txt lang("「ギャァァ…！」", cnvtalk("Gyaaaaa...!")), lang("「ブッ！」", cnvtalk("Ugh!"))
+			txt lang(localText("「ギャァァ…！」", "“嘎啊啊…！”"), cnvtalk("Gyaaaaa...!")), lang(localText("「ブッ！」", "“噗！”"), cnvtalk("Ugh!"))
 		}
 		dmghp cc, rnd(250) + 250, DAMAGE_FROM_POISON
 		if ( cdata(CDATA_EXIST, cc) != CHAR_STATE_ALIVE ) {
@@ -4245,12 +4245,12 @@
 	}
 	if ( ibit(ITEM_BIT_LOVE_BLEND, ci) == 1 ) {
 		if ( cc == CHARA_PLAYER ) {
-			txt lang("あなたは興奮した！", "You are excited!")
+			txt lang3("あなたは興奮した！", "You are excited!", "你兴奋起来了！")
 		}
 		else {
 			txtef COLOR_SKY_BLUE
 			chatc@DP = cc
-			txt name(cc) + lang("「なんだか…変な気分なの…」", " gasps, " + cnvtalk("I f-feel...strange...")), name(cc) + lang("「あれ…なにこの感じは…」", "gasps " + cnvtalk("Uh.. uh.. What is this feeling..."))
+			txt name(cc) + lang(localText("「なんだか…変な気分なの…」", "「总觉得…感觉怪怪的…」"), " gasps, " + cnvtalk("I f-feel...strange...")), name(cc) + lang(localText("「あれ…なにこの感じは…」", "「咦…这是什么感觉…」"), "gasps " + cnvtalk("Uh.. uh.. What is this feeling..."))
 			cdata(CDATA_EMO_ICON, cc) = 17 + 100 * 3
 			if ( cdata(CDATA_IMPRESSION, cc) < 100 ) {
 				modimp cc, 30
@@ -4301,10 +4301,10 @@
 			if ( enc2 == ENCHANT_SKILL ) {
 				skillexp enc, cc, (inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci) / 50 + 1) * 100 * (1 + (cc != CHARA_PLAYER) * 5)
 				if ( inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci) / 50 + 1 >= 0 ) {
-					txt lang(skillname(enc) + "の参考になる！", skillname(enc) + " develops.")
+					txt lang(skillname(enc) + localText("の参考になる！", "可以作为的参考！"), skillname(enc) + " develops.")
 				}
 				else {
-					txt lang(skillname(enc) + "がよくわからなくなった。", skillname(enc) + " deteriorates.")
+					txt lang(skillname(enc) + localText("がよくわからなくなった。", "变得不太明白了。"), skillname(enc) + " deteriorates.")
 				}
 				continue
 			}
@@ -4323,20 +4323,20 @@
 				/********** ANNA CUSTOM - ENDING **********/
 
 				if ( inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci) / 50 + 1 >= 0 ) {
-					txt lang(skillname(enc) + "が発達した。", his2(cc) + your2(cc) + " " + skillname(enc) + " develops.")
+					txt lang(skillname(enc) + localText("が発達した。", "发达了。"), his2(cc) + your2(cc) + " " + skillname(enc) + " develops.")
 				}
 				else {
-					txt lang(skillname(enc) + "が衰えた。", his2(cc) + your2(cc) + " " + skillname(enc) + " deteriorates.")
+					txt lang(skillname(enc) + localText("が衰えた。", "衰退了。"), his2(cc) + your2(cc) + " " + skillname(enc) + " deteriorates.")
 				}
 				continue
 			}
 			if ( enc2 == ENCHANT_FOOD ) {
 				modgrowth cc, enc, limit((inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci) / 50 + 1) * 5, -50, 50)
 				if ( inv(STARTING_INV_ITEM_ENCHANT + cnt * 2 + 1, ci) / 50 + 1 >= 0 ) {
-					txt lang(skillname(enc) + "が回復した。", skillname(enc) + " is restored.")
+					txt lang(skillname(enc) + localText("が回復した。", "恢复了。"), skillname(enc) + " is restored.")
 				}
 				else {
-					txt lang(skillname(enc) + "が消耗した。", skillname(enc) + " is exhausted.")
+					txt lang(skillname(enc) + localText("が消耗した。", "消耗了。"), skillname(enc) + " is exhausted.")
 				}
 				continue
 			}
@@ -4351,12 +4351,12 @@
 		sintyoku = (cdata(CDATA_PREGNANCY_PROGRESS, cc) + 2000000) * (-1) / 100000
 		if ( cdata(CDATA_PREGNANCY_PROGRESS, cc) > (-12000000) ) {
 			txtef COLOR_YELLOW
-			txt lang("[フェイズ2進捗率：" + sintyoku + "％]", "[Phase 2 progress " + sintyoku + " %]")
+			txt lang(localText("[フェイズ2進捗率：", "[阶段2进度：") + sintyoku + "％]", "[Phase 2 progress " + sintyoku + " %]")
 		}
 		if ( cdata(CDATA_PREGNANCY_PROGRESS, cc) <= (-12000000) ) {
 			snd SOUNDLIST_DING1
 			txtef COLOR_GREEN
-			txt lang("[HAPPY BIRTHDAY！！]　フェイズ2が完了した。", "[HAPPY BIRTHDAY!!] Phase 2 completed.")
+			txt lang3("[HAPPY BIRTHDAY！！]　フェイズ2が完了した。", "[HAPPY BIRTHDAY!!] Phase 2 completed.", "[HAPPY BIRTHDAY！！]　阶段2已完成。")
 			ccbk = cc
 			evadd EVENT_BIRTH
 		}
@@ -4366,7 +4366,7 @@
 			if ( rnd(100) == 0 ) {
 				snd SOUNDLIST_BOLT1
 				if ( synccheck(cc, -1) ) {
-					txt lang("なぜかキツツキが飛んできた！", "For some reason, a woodpecker flew in!")
+					txt lang3("なぜかキツツキが飛んできた！", "For some reason, a woodpecker flew in!", "不知从哪儿飞来一只啄木鸟！")
 				}
 				flt
 				characreate -1, CREATURE_ID_CLASHING_WOODPECKER, cdata(CDATA_X, cc), cdata(CDATA_Y, cc)
@@ -4381,7 +4381,7 @@
 *eatHard
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang("まるで鉄のように硬い！" + name(cc) + "の胃は悲鳴をあげた。", "It's too hard! " + name(cc) + your(cc) + " stomach screams.")
+		txt lang(localText("まるで鉄のように硬い！", "硬如钢铁！") + name(cc) + localText("の胃は悲鳴をあげた。", "的胃发出了哀鸣。"), "It's too hard! " + name(cc) + your(cc) + " stomach screams.")
 	}
 	dmgcon cc, CONDITION_DIM, 200
 	return
@@ -4389,7 +4389,7 @@
 *eatInsane
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang("気が変になりそうな味だ。", "It tastes really, really strange.")
+		txt lang3("気が変になりそうな味だ。", "It tastes really, really strange.", "令人发狂的味道。")
 	}
 	dmgsan cc, 25
 	dmgcon cc, CONDITION_INSANE, 500
@@ -4398,7 +4398,7 @@
 *eatHealWorm
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang(name(cc) + "の病気は軽くなった。", name(cc) + " feel" + _s(cc) + " less sick.")
+		txt lang(name(cc) + localText("の病気は軽くなった。", "的病情减轻了。"), name(cc) + " feel" + _s(cc) + " less sick.")
 	}
 	healcon cc, CONDITION_SICK, 10
 	return
@@ -4406,7 +4406,7 @@
 *eatHorse
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("馬肉だ！これは精がつきそうだ。", "A horsemeat! It's nourishing.")
+		txt lang3("馬肉だ！これは精がつきそうだ。", "A horsemeat! It's nourishing.", "马肉！这能让人精力充沛。")
 	}
 	skillexp SKILL_ATTR_CON, cc, 100
 	return
@@ -4414,14 +4414,14 @@
 *eatHoly
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang(name(cc) + "は神聖なものを汚した気がした。", name(cc) + " feel" + _s(cc) + " as " + he(cc) + " " + have(cc) + " been corrupted.")
+		txt lang(name(cc) + localText("は神聖なものを汚した気がした。", "感觉亵渎了神圣之物。"), name(cc) + " feel" + _s(cc) + " as " + he(cc) + " " + have(cc) + " been corrupted.")
 	}
 	resistmodh cc, SKILL_RES_DARKNESS, 50
 	return
 
 *eatPlayer
 	if ( synccheck(cc, -1) ) {
-		txt lang("＠を食べるなんて…", "You dare to eat @...")
+		txt lang3("＠を食べるなんて…", "You dare to eat @...", "竟然吃＠…")
 	}
 	return
 
@@ -4431,7 +4431,7 @@
 	}
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang("ガード達はあなたを憎悪した。", "Guards hate you.")
+		txt lang3("ガード達はあなたを憎悪した。", "Guards hate you.", "守卫们憎恨你。")
 	}
 	modkarma cc, -15
 	return
@@ -4440,7 +4440,7 @@
 	if ( inv(INV_ITEM_AMUR_CAGE, ci) != 1 ) {
 		if ( synccheck(cc, -1) ) {
 			txtef COLOR_GREEN
-			txt lang(name(cc) + "の体は一瞬燃え上がった。", name(cc) + your(cc) + " body burns up for a second.")
+			txt lang(name(cc) + localText("の体は一瞬燃え上がった。", "的身体瞬间燃烧起来。"), name(cc) + your(cc) + " body burns up for a second.")
 		}
 		resistmodh cc, SKILL_RES_FIRE, 50
 	}
@@ -4450,7 +4450,7 @@
 	if ( inv(INV_ITEM_AMUR_CAGE, ci) != 1 ) {
 		if ( synccheck(cc, -1) ) {
 			txtef COLOR_PURPLE
-			txt lang(name(cc) + "の胃は狂気で満たされた。", "Sheer madness!")
+			txt lang(name(cc) + localText("の胃は狂気で満たされた。", "的胃被疯狂填满。"), "Sheer madness!")
 		}
 		resistmodh cc, SKILL_RES_MIND, 50
 		dmgsan cc, 200
@@ -4461,7 +4461,7 @@
 *eatPutit
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("肌がつるつるになりそうだ。", name(cc) + your(cc) + " skin becomes smooth.")
+		txt lang(localText("肌がつるつるになりそうだ。", "皮肤似乎变得光滑了。"), name(cc) + your(cc) + " skin becomes smooth.")
 	}
 	skillexp SKILL_ATTR_CHA, cc, 150
 	return
@@ -4469,7 +4469,7 @@
 *eatCupid
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang(name(cc) + "は恋をしている気分になった！", name(cc) + " feel" + _s(cc) + " love!")
+		txt lang(name(cc) + localText("は恋をしている気分になった！", "感觉坠入了爱河！"), name(cc) + " feel" + _s(cc) + " love!")
 	}
 	skillexp SKILL_ATTR_CHA, cc, 400
 	return
@@ -4477,7 +4477,7 @@
 *eatPoison
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang("これは有毒だ！", "Argh! It's poisonous!")
+		txt lang3("これは有毒だ！", "Argh! It's poisonous!", "这是有毒的！")
 	}
 	dmgcon cc, CONDITION_POISON, 100
 	return
@@ -4485,7 +4485,7 @@
 *eatTroll
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("血が沸き立つようだ。", "A troll meat. This must be good for your body.")
+		txt lang3("血が沸き立つようだ。", "A troll meat. This must be good for your body.", "血液仿佛沸腾起来。")
 	}
 	skillexp SKILL_NORMAL_HEALING, cc, 200
 	return
@@ -4493,7 +4493,7 @@
 *eatRotten
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang("腐ってるなんて分かりきっていたのに…うげぇ", "Of course, it's rotten! Urgh...")
+		txt lang3("腐ってるなんて分かりきっていたのに…うげぇ", "Of course, it's rotten! Urgh...", "明知道已经腐烂了……呃")
 	}
 	gosub *foodRotten
 	return
@@ -4501,7 +4501,7 @@
 *eatBeetle
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("力が湧いてくるようだ。", "Mighty taste!")
+		txt lang3("力が湧いてくるようだ。", "Mighty taste!", "力量不断涌出。")
 	}
 	skillexp SKILL_ATTR_STR, cc, 250
 	return
@@ -4509,7 +4509,7 @@
 *eatMandrake
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("微かな魔力の刺激を感じた。", name(cc) + " " + is(cc) + " magically stimulated.")
+		txt lang(localText("微かな魔力の刺激を感じた。", "感到了微弱的魔力刺激。"), name(cc) + " " + is(cc) + " magically stimulated.")
 	}
 	skillexp SKILL_NORMAL_MEDITATION, cc, 250
 	resistmodh cc, SKILL_RES_SOUND, 50
@@ -4518,7 +4518,7 @@
 *eatGhost
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang("胃の調子がおかしい…", "Something is wrong with " + name(cc) + your(cc) + " stomach...")
+		txt lang(localText("胃の調子がおかしい…", "胃里不太舒服……"), "Something is wrong with " + name(cc) + your(cc) + " stomach...")
 	}
 	dmgcon cc, CONDITION_CONFUSE, 200
 	return
@@ -4526,7 +4526,7 @@
 *eatHealSan
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("この肉は心を落ち着かせる効果があるようだ。", "Eating this brings " + name(cc) + " inner peace.")
+		txt lang(localText("この肉は心を落ち着かせる効果があるようだ。", "这肉似乎有镇定心神的效果。"), "Eating this brings " + name(cc) + " inner peace.")
 	}
 	healsan cc, 20
 	return
@@ -4534,7 +4534,7 @@
 *eatYith
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang(name(cc) + "の胃は狂気で満たされた。", "Sheer madness!")
+		txt lang(name(cc) + localText("の胃は狂気で満たされた。", "的胃被疯狂填满。"), "Sheer madness!")
 	}
 	dmgsan cc, 50
 	resistmodh cc, SKILL_RES_MIND, 50
@@ -4543,7 +4543,7 @@
 *eatChaos
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang(name(cc) + "の胃は混沌で満たされた。", name(cc) + " " + is(cc) + " shaken by a chaotic power.")
+		txt lang(name(cc) + localText("の胃は混沌で満たされた。", "的胃被混沌填满。"), name(cc) + " " + is(cc) + " shaken by a chaotic power.")
 	}
 	dmgcon cc, CONDITION_CONFUSE, 300
 	return
@@ -4551,7 +4551,7 @@
 *eatEye
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang(name(cc) + "の神経に電流が走った。", name(cc) + your(cc) + " nerve is damaged.")
+		txt lang(name(cc) + localText("の神経に電流が走った。", "的神经流过电流。"), name(cc) + your(cc) + " nerve is damaged.")
 	}
 	dmgcon cc, CONDITION_PARALYZE, 300
 	return
@@ -4561,7 +4561,7 @@
 		return
 	}
 	if ( synccheck(cc, -1) ) {
-		txt lang("猫を食べるなんて！！", "How can you eat a cat!!")
+		txt lang3("猫を食べるなんて！！", "How can you eat a cat!!", "竟然吃猫！！")
 	}
 	modkarma CHARA_PLAYER, -5
 	return
@@ -4572,7 +4572,7 @@
 	}
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_PURPLE
-		txt lang(name(cc) + "の体内はエーテルで満たされた。", "Ether corrupts your body.")
+		txt lang(name(cc) + localText("の体内はエーテルで満たされた。", "的体内充满了以太。"), "Ether corrupts your body.")
 	}
 	modcorrupt 1000
 	return
@@ -4580,35 +4580,35 @@
 *eatEND
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("体力がつきそうだ。", "This food is good for your endurance.")
+		txt lang3("体力がつきそうだ。", "This food is good for your endurance.", "体力似乎会增强。")
 	}
 	return
 
 *eatMAG
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("魔力が鍛えられる。", "This food is good for your magic.")
+		txt lang3("魔力が鍛えられる。", "This food is good for your magic.", "魔力得到锻炼。")
 	}
 	return
 
 *eatSTR
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("力がつきそうだ。", "This food is good for your strength.")
+		txt lang3("力がつきそうだ。", "This food is good for your strength.", "力量似乎会增强。")
 	}
 	return
 
 *eatWIL
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("精神が少しずぶとくなった。", "This food is good for your willpower.")
+		txt lang3("精神が少しずぶとくなった。", "This food is good for your willpower.", "精神稍微变得迟钝了。")
 	}
 	return
 
 *eatQuickling
 	if ( synccheck(cc, -1) ) {
 		txtef COLOR_GREEN
-		txt lang("ワアーォ、" + name(cc) + "は速くなった気がする！", "Wow, " + name(cc) + " speed" + _s(cc) + " up!")
+		txt lang(localText("ワアーォ、", "哇啊—，") + name(cc) + localText("は速くなった気がする！", "感觉自己变快了！"), "Wow, " + name(cc) + " speed" + _s(cc) + " up!")
 	}
 	if ( cc == CHARA_PLAYER ) {
 		skillexp SKILL_ATTR_SPD, cc, 2000
@@ -4620,7 +4620,7 @@
 
 *eatBrainParasite
 	if ( synccheck(cc, -1) ) {
-		txt lang("何かが" + name(cc) + "の体内に入り込んだ。", "Something gets into " + name(cc) + your(cc) + " brain.")
+		txt lang(localText("何かが", "有什么东西") + name(cc) + localText("の体内に入り込んだ。", "侵入了体内。"), "Something gets into " + name(cc) + your(cc) + " brain.")
 	}
 	tc = cc
 	gosub *brainParasite_effect
@@ -4629,27 +4629,27 @@
 *brainParasite_effect
 	if ( cdata(CDATA_PREGNANCY_PROGRESS, tc) <= (-1000000) ) {
 		if ( synccheck(tc, -1) ) {
-			txt lang("しかしすぐに分解された。", "But it was immediately turned into fetus nutrients.")
+			txt lang3("しかしすぐに分解された。", "But it was immediately turned into fetus nutrients.", "但很快就被分解了。")
 		}
 		return
 	}
 	if ( tc == CHARA_PLAYER ) {
 		if ( trait(TRAIT_ETHER_BLOOMING_FLOWER) != 0 ) {
 			if ( synccheck(tc, -1) ) {
-				txt lang("しかしすぐに花の養分に変えられた。", "But it was immediately turned into flower nutrients.")
+				txt lang3("しかしすぐに花の養分に変えられた。", "But it was immediately turned into flower nutrients.", "但很快就被转化为花的养分。")
 			}
 			return
 		}
 	}
 	if ( encfind(tc, ENCHANT_RES_PREGNANCY) != (-1) ) {
 		if ( synccheck(tc, -1) ) {
-			txt lang("しかしすぐに弾き出した。", "But " + he(tc) + " eject" + _s(tc) + " it out quickly.")
+			txt lang(localText("しかしすぐに弾き出した。", "但很快就被弹了出来。"), "But " + he(tc) + " eject" + _s(tc) + " it out quickly.")
 		}
 		return
 	}
 	if ( cbit(CHARA_BIT_BRAIN_PARASITE, tc) == FALSE ) {
 		txtef COLOR_RED
-		txt lang(name(tc) + "は脳髄に寄生された。", name(tc) + " get" + _s(tc) + " parasitized in the brain.")
+		txt lang(name(tc) + localText("は脳髄に寄生された。", "的脑髓被寄生了。"), name(tc) + " get" + _s(tc) + " parasitized in the brain.")
 		if ( meal == 0 ) {
 			animeload 8, tc
 		}
@@ -4662,7 +4662,7 @@
 
 *eatAlien
 	if ( synccheck(cc, -1) ) {
-		txt lang("何かが" + name(cc) + "の体内に入り込んだ。", "Something gets into " + name(cc) + your(cc) + " body.")
+		txt lang(localText("何かが", "有什么东西") + name(cc) + localText("の体内に入り込んだ。", "侵入了体内。"), "Something gets into " + name(cc) + your(cc) + " body.")
 	}
 	tc = cc
 	gosub *alien_effect
@@ -4671,7 +4671,7 @@
 *alien_effect
 	if ( cdata(CDATA_PREGNANCY_PROGRESS, tc) <= (-1000000) ) {
 		if ( synccheck(tc, -1) ) {
-			txt lang("しかしすぐに分解された。", "But it was immediately turned into fetus nutrients.")
+			txt lang3("しかしすぐに分解された。", "But it was immediately turned into fetus nutrients.", "但很快就被分解了。")
 		}
 		ninsin = 0
 		return
@@ -4679,7 +4679,7 @@
 	if ( tc == CHARA_PLAYER ) {
 		if ( trait(TRAIT_ETHER_BLOOMING_FLOWER) != 0 ) {
 			if ( synccheck(tc, -1) ) {
-				txt lang("しかしすぐに花の養分に変えられた。", "But " + he(tc) + " rapidly break" + _s(tc) + " it down into nutrients for " + his(tc) + " flowers.")
+				txt lang(localText("しかしすぐに花の養分に変えられた。", "但很快就被转化为花的养分。"), "But " + he(tc) + " rapidly break" + _s(tc) + " it down into nutrients for " + his(tc) + " flowers.")
 			}
 			ninsin = 0
 			return
@@ -4687,14 +4687,14 @@
 	}
 	if ( encfind(tc, ENCHANT_RES_PREGNANCY) != (-1) ) {
 		if ( synccheck(tc, -1) ) {
-			txt lang("しかしすぐに吐き出した。", "But " + he(tc) + " puke" + _s(tc) + " it out quickly.")
+			txt lang(localText("しかしすぐに吐き出した。", "但很快就吐了出来。"), "But " + he(tc) + " puke" + _s(tc) + " it out quickly.")
 		}
 		ninsin = 0
 		return
 	}
 	if ( cbit(CHARA_BIT_PREGNANT, tc) == 0 ) {
 		txtef COLOR_YELLOW
-		txt lang(name(tc) + "は寄生された。", name(tc) + " get" + _s(tc) + " parasitized in the abdomen.")
+		txt lang(name(tc) + localText("は寄生された。", "被寄生了。"), name(tc) + " get" + _s(tc) + " parasitized in the abdomen.")
 		if ( meal == 0 ) {
 			animeload 8, tc
 		}

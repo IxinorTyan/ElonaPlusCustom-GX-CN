@@ -32,46 +32,46 @@
 	cellobjname(maxobjid) = "dummy"
 	maxobjid++
 	cellobjdata(0, maxobjid) = 21, tile_doorclosed, 99, tile_doorclosed
-	cellobjname(maxobjid) = "扉99"
+	cellobjname(maxobjid) = localText("扉99", "门99")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 21, tile_doorclosed, 0, tile_doorclosed
-	cellobjname(maxobjid) = "扉0"
+	cellobjname(maxobjid) = localText("扉0", "门0")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 14, tile_trap, 100, 0
-	cellobjname(maxobjid) = "罠"
+	cellobjname(maxobjid) = localText("罠", "陷阱")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 14, tile_trap, 100, 0
-	cellobjname(maxobjid) = "罠"
+	cellobjname(maxobjid) = localText("罠", "陷阱")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 10, tile_upstairs, 0, tile_upstairs
-	cellobjname(maxobjid) = "昇り階段"
+	cellobjname(maxobjid) = localText("昇り階段", "上楼梯")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 11, tile_downstairs, 0, tile_downstairs
-	cellobjname(maxobjid) = "降り階段"
+	cellobjname(maxobjid) = localText("降り階段", "下楼梯")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 21, tile_doorclosed2, 0, tile_doorclosed2
-	cellobjname(maxobjid) = "扉SF"
+	cellobjname(maxobjid) = localText("扉SF", "门SF")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 23, tile_board, 0, tile_board
-	cellobjname(maxobjid) = "掲示板"
+	cellobjname(maxobjid) = localText("掲示板", "告示板")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 31, tile_votebox, 0, tile_votebox
 	cellobjname(maxobjid) = "投票箱"
 	maxobjid++
 	cellobjdata(0, maxobjid) = 32, tile_trap, 0, 0
-	cellobjname(maxobjid) = "メダル"
+	cellobjname(maxobjid) = localText("メダル", "奖章")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 21, tile_doorclosed3, 0, tile_doorclosed3
-	cellobjname(maxobjid) = "扉JP"
+	cellobjname(maxobjid) = localText("扉JP", "门JP")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 33, tile_townboard, 0, tile_townboard
-	cellobjname(maxobjid) = "街掲示板"
+	cellobjname(maxobjid) = localText("街掲示板", "街头告示板")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 21, tile_doorclosed4, 0, tile_doorclosed4
-	cellobjname(maxobjid) = "扉JAIL"
+	cellobjname(maxobjid) = localText("扉JAIL", "门JAIL")
 	maxobjid++
 	cellobjdata(0, maxobjid) = 21, tile_doorclosed5, 0, tile_doorclosed5
-	cellobjname(maxobjid) = "扉EW"
+	cellobjname(maxobjid) = localText("扉EW", "门EW")
 	maxobjid++
 	return
 
