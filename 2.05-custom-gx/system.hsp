@@ -4109,6 +4109,15 @@
 	return
 
 *prompt_direction
+	if ( gxAimed ) {
+		gxAimed = 0
+		x = gxTileX
+		y = gxTileY
+		tlocx = x
+		tlocy = y
+		keyhalt = 1
+		return 1
+	}
 	snd SOUNDLIST_POP2
 	redraw 0
 	gsel 4
@@ -4336,7 +4345,16 @@
 	cursor_check
 	/********** MMAHACK - MOUSE OPERATION - BEGINNING **********/
 	if ( cfg_mmah_mouseoperation ) {
-		cursor_check@MMAH sy + 21, 20
+		; This popup has its own bounds, independent of the last inventory window.
+		if ( click_right@MMAH ) : key = key_cancel
+		if ( mousex >= sx + 8 & mousex < sx + val(2) - 8 & mousey >= sy + 21 & mousey < sy + 21 + promptmax * 20 ) {
+			if ( click_left@MMAH | mousex != mousebx@MMAH | mousey != mouseby@MMAH ) {
+				cs = (mousey - sy - 21) / 20
+				if ( click_left@MMAH ) : key = key_list(cs)
+			}
+		}
+		mousebx@MMAH = mousex
+		mouseby@MMAH = mousey
 	}
 	/********** MMAHACK - MOUSE OPERATION - ENDING **********/
 	rtval = -1

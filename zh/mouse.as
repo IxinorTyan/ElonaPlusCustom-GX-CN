@@ -1,0 +1,172 @@
+; Map input: keep the clicked tile fixed while the pointer moves over the menu.
+	goto *gxMouseEnd
+
+*gxMapMouse
+	gxAimed = 0
+	mousemove = 0
+	getkey gxDownLeft, 1
+	if ( gxDownLeft == 0 ) : gxWalking = 0
+	if ( click_right@MMAH ) : gxWalking = 0
+	if ( click_left@MMAH == 0 & click_right@MMAH == 0 & gxWalking == 0 ) : return
+	gxMX = mousex
+	gxMY = mousey
+	if ( gxMX < 0 | gxMX >= windoww | gxMY < 0 | gxMY >= windowh ) {
+		gxWalking = 0
+		return
+	}
+	if ( gxMY >= inf_ver & gxMY < inf_ver + inf_verh ) {
+		gxWalking = 0
+		if ( click_left@MMAH & gxMX >= inf_msgx & gxMY >= inf_msgy & gxMY < inf_msgy + inf_msgh ) : key = key_msglog
+		if ( click_right@MMAH ) : key = key_quick
+		return
+	}
+	gxTileX = scx + (gxMX - inf_screenx) / inf_tiles
+	gxTileY = scy + (gxMY - inf_screeny) / inf_tiles
+	gxDX = gxTileX - cdata(CDATA_X, CHARA_PLAYER)
+	gxDY = gxTileY - cdata(CDATA_Y, CHARA_PLAYER)
+	gxNear = (abs(gxDX) <= 1 & abs(gxDY) <= 1)
+	gxSelf = (gxDX == 0 & gxDY == 0)
+	; Use eight sectors for distant clicks, but keep adjacent tiles exact.
+	if ( abs(gxDX) * 100 < abs(gxDY) * 41 ) : gxDX = 0
+	if ( abs(gxDY) * 100 < abs(gxDX) * 41 ) : gxDY = 0
+	gxDirections = key_northwest, key_north, key_northeast, key_west, key_enter, key_east, key_southwest, key_south, key_southeast
+	gxStep = gxDirections(4 + limit(gxDY, -1, 1) * 3 + limit(gxDX, -1, 1))
+	if ( click_right@MMAH ) {
+		if ( gdata(GDATA_FLAG_MAIN) >= 875 & gdata(GDATA_FLAG_MAIN) < 900 ) : return
+		if ( gxTileX < 0 | gxTileY < 0 | gxTileX >= mdata(MDATA_WIDTH) | gxTileY >= mdata(MDATA_HEIGHT) ) : return
+		gosub *gxMapMenu
+		return
+	}
+	if ( click_left@MMAH ) {
+		gxWalking = (gxNear == 0)
+		gxNextStep = timeGetTime() + 300
+		key = gxStep
+		return
+	}
+	if ( gxSelf | key != "" ) {
+		gxWalking = 0
+		return
+	}
+	if ( timeGetTime() - gxNextStep >= 0 ) {
+		gxNextStep = timeGetTime() + 120
+		key = gxStep
+	}
+	return
+
+#deffunc gxChoice str gxJPLabel, str gxENLabel, str gxCNLabel, str gxCommand, int gxAim
+	gxLabels(gxRows) = gxLoc(lang(gxJPLabel, gxENLabel), gxCNLabel)
+	gxKeys(gxRows) = gxCommand
+	gxDirect(gxRows) = gxAim
+	gxRows++
+	return
+
+*gxMapMenu
+	sdim gxLabels, 48, 20
+	sdim gxKeys, 8, 20
+	dim gxDirect, 20
+	gxRows = 0
+	gxWorld = (mdata(MDATA_TYPE) == MAP_TYPE_WORLD)
+	if ( gxSelf ) {
+		cell_featread gxTileX, gxTileY
+		if ( gxWorld | feat(1) == CELL_FEATURE_DOWNSTAIRS ) {
+			gxChoice "入る・降りる", "Enter / descend", "进入 / 下楼", key_godown, 0
+		} else {
+			if ( feat(1) == CELL_FEATURE_UPSTAIRS ) {
+				gxChoice "上る", "Go upstairs", "上楼", key_goup, 0
+			} else {
+				gxChoice "足元を調べる", "Use here", "脚下交互", key_enter, 0
+			}
+		}
+		if ( gxWorld == 0 ) {
+			gxChoice "拾う", "Pick up", "拾取", key_get, 0
+			gxChoice "置く", "Drop", "放下", key_drop, 0
+			gxChoice "開ける", "Open", "打开容器", key_open, 0
+		}
+		gxChoice "休息", "Rest", "休息", key_rest, 0
+	} else {
+		if ( gxNear & gxWorld == 0 ) {
+			gxNPC = charaIsVisible(map(gxTileX, gxTileY, MAP_CHARA_INDEX_PLUS_ONE) - 1)
+			cell_featread gxTileX, gxTileY
+			if ( gxNPC > 0 ) {
+				gxChoice "干渉", "Interact", "交互 / 对话", key_interact, 1
+				gxChoice "渡す", "Give", "交付物品", key_give, 1
+			} else {
+				if ( feat(1) == CELL_FEATURE_DOOR_OPENED ) : gxChoice "閉める", "Close door", "关门", key_close, 1
+				if ( feat(1) == CELL_FEATURE_DOOR_CLOSED ) {
+					gxChoice "開ける", "Open door", "开门", gxStep, 0
+				} else {
+					if ( chipm(CHIPM_ATTRIB, map(gxTileX, gxTileY, MAP_TILE_ID)) & CHIPM_ATTRIB_CANT_PASS ) {
+						gxChoice "掘る", "Dig", "挖掘", key_dig, 1
+					} else {
+						gxChoice "移動", "Move", "移动", gxStep, 0
+					}
+				}
+			}
+			gxChoice "体当たり", "Bash", "撞击", key_bash, 1
+		} else {
+			gxChoice "一歩進む", "Step towards", "朝这里走一步", gxStep, 0
+		}
+		if ( gxWorld == 0 ) : gxChoice "照準", "Aim here", "瞄准这里", key_target, 1
+	}
+	gxChoice "待機", "Wait one turn", "等待一回合", key_wait, 0
+	gxChoice "所持品", "Inventory", "背包", key_inventory, 0
+	gxChoice "装備", "Equipment", "装备", key_wear, 0
+	if ( gxWorld == 0 ) {
+		gxChoice "技能", "Skills", "技能", key_skill, 0
+		gxChoice "魔法", "Spells", "魔法", key_cast, 0
+	}
+	gxChoice "コマンド", "More actions", "更多指令", key_quick, 0
+	gxChoice "メニュー", "Game menu", "游戏菜单", key_save, 0
+
+	gxMenuW = 176
+	gxRowH = 26
+	gxMenuH = gxRows * gxRowH + 24
+	gxMenuX = gxMX + 12
+	if ( gxMenuX + gxMenuW > windoww ) : gxMenuX = gxMX - gxMenuW - 12
+	gxMapTop = (inf_ver == 0) * inf_verh
+	gxMenuY = limit(gxMY - 24, gxMapTop, gxMapTop + windowh - inf_verh - gxMenuH - 16)
+	gxLast = -2
+	snd SOUNDLIST_POP2
+	repeat
+		await 12
+		key_check 1
+		gxHover = -1
+		gxLocalX = mousex - gxMenuX
+		gxLocalY = mousey - gxMenuY - 12
+		if ( gxLocalX >= 10 & gxLocalX < gxMenuW - 10 & gxLocalY >= 0 & gxLocalY < gxRows * gxRowH ) : gxHover = gxLocalY / gxRowH
+		if ( gxHover != gxLast ) {
+			redraw 0
+			gmode 2
+			window2 gxMenuX, gxMenuY, gxMenuW, gxMenuH, 0, 0
+			font lang(cfg_font1, cfg_font2), 16, 0
+			repeat gxRows
+				gxRowY = gxMenuY + 12 + cnt * gxRowH
+				color 58, 40, 27
+				if ( cnt == gxHover ) {
+					color 103, 63, 37
+					boxf gxMenuX + 10, gxRowY, gxMenuX + gxMenuW - 11, gxRowY + gxRowH - 1
+					color 255, 246, 209
+				}
+				pos gxMenuX + 21, gxRowY + 4
+				gxMes gxLabels(cnt)
+			loop
+			redraw 1
+			gxLast = gxHover
+		}
+		if ( ginfo(2) != 0 | click_right@MMAH | key == key_cancel ) {
+			gxHover = -1
+			break
+		}
+		if ( click_left@MMAH | (key == key_enter & gxHover >= 0) ) : break
+	loop
+	click_left@MMAH = 0
+	click_right@MMAH = 0
+	gosub *screen_draw
+	key = ""
+	if ( gxHover >= 0 ) {
+		key = gxKeys(gxHover)
+		gxAimed = gxDirect(gxHover)
+	}
+	return
+
+*gxMouseEnd

@@ -50,6 +50,7 @@
 	return
 
 *config_init
+	cfg_mmah_mouseoperation = 1
 	sdim key_buff, 4, 66
 	dup key_identify, key_buff(2)
 	dup key_pageup, key_buff(3)

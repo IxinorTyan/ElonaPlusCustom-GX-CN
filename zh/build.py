@@ -94,6 +94,7 @@ def source(f):
         return text
     text = localize(name, text)
     if name=='main':
+        text = text.replace('#include "help.hsp"', '#include "help.hsp"\n#include "mouse.as"')
         text = text.replace('#include "highdpi.hsp"', '#include "highdpi.hsp"\n' + (HERE/'render.as').read_text('ascii'))
         hook = '\tdevfile = ""'
         assert text.count(hook)==1
@@ -161,8 +162,10 @@ def make_font(chars, mapping):
 def run():
     shutil.copytree(ROOT,SRC,dirs_exist_ok=True)
     GAME.mkdir(exist_ok=True)
+    shutil.copyfile(HERE/'README.md',GAME/'README-CN.md')
     (GAME/'data'/'cn').mkdir(parents=True,exist_ok=True)
     translated={SRC/f.name:source(f) for f in ROOT.glob('*.hsp')}
+    translated[SRC/'mouse.as']=(HERE/'mouse.as').read_text('utf8')
     translated[SRC/'scene-cn.hsp']=translated.pop(SRC/'scene1.hsp')
     with ZipFile(DRAFT) as z:
         for entry in z.namelist():

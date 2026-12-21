@@ -4016,8 +4016,10 @@
 	goto *turn_end
 
 *act_close
-	txt lang("何を閉める？", "Which door do you want to close? ")
-	gosub *screen_draw
+	if ( gxAimed == 0 ) {
+		txt lang("何を閉める？", "Which door do you want to close? ")
+		gosub *screen_draw
+	}
 	val = 0
 	gosub *prompt_direction
 	if ( stat == 0 ) {

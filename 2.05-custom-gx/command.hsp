@@ -612,6 +612,14 @@
 			}
 		loop
 	}
+	if ( gxAimed ) {
+		gxAimed = 0
+		scposval = 0
+		tlocx = gxTileX
+		tlocy = gxTileY
+		mousebx@MMAH = mousex
+		mouseby@MMAH = mousey
+	}
 *findLocation_WHILE1
 	if ( tlochomex != 0 | tlochomey != 0 ) {
 		tlocx = tlochomex
@@ -5328,7 +5336,9 @@
 	goto *pc_turn
 
 *com_dig
-	txt lang("どの方向を掘る？ ", "Which direction do you want to dig? ")
+	if ( gxAimed == 0 ) {
+		txt lang("どの方向を掘る？ ", "Which direction do you want to dig? ")
+	}
 	val = 0
 	gosub *prompt_direction
 	if ( stat == 0 ) {
@@ -5357,7 +5367,9 @@
 	goto *act_dig
 
 *com_bash
-	txt lang("どの方向に体当たりする？ ", "Which direction do you want to bash? ")
+	if ( gxAimed == 0 ) {
+		txt lang("どの方向に体当たりする？ ", "Which direction do you want to bash? ")
+	}
 	val = 0
 	gosub *prompt_direction
 	if ( stat == 0 ) {
@@ -5828,8 +5840,10 @@
 	goto *pc_turn
 
 *com_give
-	txt lang("どの方向に？ ", "Which direction? ")
-	gosub *screen_draw
+	if ( gxAimed == 0 ) {
+		txt lang("どの方向に？ ", "Which direction? ")
+		gosub *screen_draw
+	}
 	val = 0
 	gosub *prompt_direction
 	if ( stat == 0 ) {
@@ -5883,7 +5897,9 @@
 	goto *pc_turn
 
 *com_interact
-	txt lang("操作する対象の方向は？", "Choose the direction of the target.")
+	if ( gxAimed == 0 ) {
+		txt lang("操作する対象の方向は？", "Choose the direction of the target.")
+	}
 	val = 0
 	gosub *prompt_direction
 	if ( stat == 0 ) {
