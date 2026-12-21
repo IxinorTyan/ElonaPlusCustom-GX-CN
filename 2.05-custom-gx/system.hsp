@@ -3428,9 +3428,10 @@
 	fmode = 4
 	gosub *game_ctrlFile
 	file = exedir + "save\\" + playerid
-	exist file + "\\header.txt"
-	if ( strsize == (-1) ) {
-		mkdir file
+	if ( gxPathExists(file + "\\header.txt") == 0 ) {
+		sdim gxSaveDirW, (strlen(file) + 1) * 2
+		gxWide 932, 0, file, -1, gxSaveDirW, strlen(file) + 1
+		gxCreateDirectoryW gxSaveDirW, 0
 	}
 	file += "\\"
 	notesel filemod

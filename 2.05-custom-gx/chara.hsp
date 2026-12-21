@@ -4383,8 +4383,7 @@
 		cmname = randomname()
 	}
 	playerid = "sav_" + cmname
-	exist exedir + "save\\" + playerid + "\\header.txt"
-	f = (strsize != (-1))
+	f = gxPathExists(exedir + "save\\" + playerid + "\\header.txt")
 	if ( f == 1 ) {
 		redraw 0
 		gmode 0

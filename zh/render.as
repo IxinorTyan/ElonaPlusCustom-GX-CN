@@ -1,6 +1,8 @@
 ; HSP 3.6 stores strings in CP932. Draw with the Unicode API regardless of ACP.
 #uselib "kernel32.dll"
 #func gxWide "MultiByteToWideChar" int,int,str,int,var,int
+#func gxFileAttributesW "GetFileAttributesW" var
+#func gxCreateDirectoryW "CreateDirectoryW" var,int
 #uselib "gdi32.dll"
 #func gxText "TextOutW" int,int,int,var,int
 #func gxInk "SetTextColor" int,int
@@ -11,6 +13,12 @@
 #defcfunc gxLoc str gxOriginal, str gxChinese
     if gxCN : return gxChinese
     return gxOriginal
+
+#defcfunc gxPathExists str gxPath
+    sdim gxWidePath, (strlen(gxPath) + 1) * 2
+    gxWide 932, 0, gxPath, -1, gxWidePath, strlen(gxPath) + 1
+    gxFileAttributesW gxWidePath
+    return (stat != -1)
 
 #deffunc gxMes str gxString
     if en {
