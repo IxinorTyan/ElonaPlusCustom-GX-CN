@@ -110,8 +110,25 @@
 		gxBarDirty = 0
 	}
 	if gxHot == gxBarHover : return
-	if ( gxHot >= 16 | gxBarHover >= 16 | gxBarHover == -2 ) : gosub *gxDrawQuick
+	if ( (gxHot >= 16 & gxHot < 28) | (gxBarHover >= 16 & gxBarHover < 28) | gxBarHover == -2 ) : gosub *gxDrawQuick
 	gsel 997
+	if (gxSL & (gxHot >= 28 | gxBarHover >= 28 | gxBarHover == -2)) {
+		repeat 2
+			gxBX = cnt * GX_BAR_W + 10
+			gxLit = (gxHot == 28 + cnt)
+			color 158 + gxLit * 97, 120 + gxLit * 87, 80 + gxLit * 40
+			boxf gxBX, 5, gxBX + 111, 32
+			color 60 + gxLit * 70, 42 + gxLit * 40, 29
+			boxf gxBX + 1, 6, gxBX + 110, 31
+			color 255, 226, 172
+			pos gxBX + 26, 10
+			if cnt == 0 : mes "快存 F1"
+			if cnt == 1 {
+				pos gxBX + 24, 10
+				mes "最近存档"
+			}
+		loop
+	}
 	repeat 16
 		if ( gxBarHover != -2 & cnt != gxHot & cnt != gxBarHover ) : continue
 		gxBX = cnt / 8 * GX_BAR_W + 10

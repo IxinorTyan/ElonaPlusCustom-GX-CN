@@ -201,6 +201,7 @@
 	bx = bx * GX_BAR_W / sideW
 	if ( bx < 10 | bx >= GX_BAR_W - 10 ) : return -1
 	by = (mousey@HSP - viewY) * GX_BAR_H / viewH - 39
+	if (gxSL@ & by >= -34 & by < -6) : return 28 + (mousex@HSP >= viewX + viewW)
 	if ( by >= 256 & by < 276 ) : return -1
 	if by >= 276 : by -= 20
 	if ( by < 0 | by >= 512 | by \ 64 >= 55 ) : return -1

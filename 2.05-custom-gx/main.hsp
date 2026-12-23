@@ -3107,6 +3107,7 @@
 	gxBarDirty = 1
 
 *pc_turn
+	gxSL = (cn & (gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_ESSENTIAL | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_OVERDOSE | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_PURGE))
 	if ( cn & cfg_fullscreen == 0 ) : gosub *gxUpdateBars
 	if ( firstturn == 1 ) {
 		if ( gdata(GDATA_GOD_TALK) ) {
@@ -3204,7 +3205,55 @@
 
 	/********** BLOODYSHADE/ANNA CUSTOM - BEGINNING **********/ // Re-enable save-scumming. + Confirm Reload With F2.
 
-	if ( TweakData(TWEAK_GAMEPLAY_ENABLE_SAVE_SCUMMING, TWEAK_CATEGORY_GAMEPLAY) == 1 | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_PURGE ) {
+	if gxSL {
+		getkey gxF1, 112
+		getkey gxF2, 113
+		gxSaveTap = (gxF1 & gxHeldSave == 0)
+		gxLoadTap = (gxF2 & gxHeldLoad == 0)
+		gxHeldSave = gxF1
+		gxHeldLoad = gxF2
+		if (gxSaveTap | gxBarClick == 28) {
+			gxWalking = 0
+			gosub *game_save
+			if gxSaved {
+				snd SOUNDLIST_WRITE1
+				txtef COLOR_YELLOW
+				txt "已快速保存：" + mdatan(MDATAN_NAME) + " " + strf("%02d:%02d", gdata(GDATA_HOUR), gdata(GDATA_MIN))
+				gosub *screen_draw
+			}
+			goto *pc_turn
+		}
+		if (gxLoadTap | gxBarClick == 29) {
+			gxWalking = 0
+			if gxBarClick == 29 {
+				gosub *gxRecentMenu
+				if gxChoiceSL < 0 {
+					gosub *screen_draw
+					goto *pc_turn
+				}
+			}
+			if gxPathExists(exedir + "save\\" + playerid + "\\header.txt") == 0 {
+				txt "暂无存档，请先按 F1 保存。"
+				gosub *screen_draw
+				goto *pc_turn
+			}
+			if TweakData(TWEAK_MISC_CONFIRM_RELOAD_F2, TWEAK_CATEGORY_MISC) {
+				dialog "读取存档？当前未保存的进度将丢失。", 3
+				if stat != 6 {
+					gxReadSlot = 0
+					gosub *screen_draw
+					goto *pc_turn
+				}
+			}
+			msg_newline
+			msgtemp = "  "
+			firstturn = 1
+			gosub *game_load
+			mode = MODELIST_CONTINUE
+			goto *map_init
+		}
+	}
+	if ( gxSL == 0 & (TweakData(TWEAK_GAMEPLAY_ENABLE_SAVE_SCUMMING, TWEAK_CATEGORY_GAMEPLAY) == 1 | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_PURGE) ) {
 		getkey a, 113
 
 		if ( a ) {
@@ -3239,7 +3288,7 @@
 	if ( gdata(GDATA_WIZARD) ) {
 		// Wizard F2. loads save.
 		getkey a, 113
-		if ( a ) {
+		if ( a & gxSL == 0 ) {
 			msg_newline
 			msgtemp = "  "
 			firstturn = 1
@@ -3308,7 +3357,7 @@
 		}
 	}
 	getkey a, 112
-	if ( a ) {
+	if ( a & gxSL == 0 ) {
 		gosub *game_save
 		if ( gdata(GDATA_AREA) != AREA_CHAOS_CRADLE | gdata(GDATA_LEVEL) != 179 ) {
 			snd SOUNDLIST_WRITE1

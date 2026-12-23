@@ -1266,7 +1266,7 @@
 	return
 
 #deffunc zipend2
-	bsave locvar_zipinit2_zipfolder + locvar_zipinit2_zipfinalfile, locvar_zipinit2_filebuff
+	bsave locvar_zipinit2_zipfolder + locvar_zipinit2_zipfinalfile, locvar_zipinit2_filebuff, locvar_zipinit2_lensum
 	return
 
 #deffunc unzip2 str unzip2_arg1, str unzip2_arg2
@@ -1287,7 +1287,7 @@
 		}
 		sdim locvar_zipadd2_filetemp, locvar_zipadd2_len - locvar_zipadd2_p
 		memcpy locvar_zipadd2_filetemp, locvar_zipinit2_filebuff, locvar_zipadd2_len - locvar_zipadd2_p, 0, locvar_zipadd2_lenhead + locvar_zipadd2_p
-		bsave unzip2_arg1 + locvar_zipadd2_ziptmp1, locvar_zipadd2_filetemp
+		bsave unzip2_arg1 + locvar_zipadd2_ziptmp1, locvar_zipadd2_filetemp, locvar_zipadd2_len - locvar_zipadd2_p
 		locvar_zipadd2_lenhead += locvar_zipadd2_len
 		if ( locvar_zipadd2_lenhead >= locvar_unzip2_zipsize ) {
 			break
@@ -2120,6 +2120,7 @@
 	if ( fmode == 8 | fmode == 7 ) {
 		proc "ctrlFile:game" + fread
 		folder = exedir + "save\\" + playerid + "\\"
+		if ( fmode == 7 & gxReadSlot > 0 ) : folder = exedir + "tmp\\"
 		if ( fmode == 8 ) {
 			fread = 0
 		}
@@ -3380,6 +3381,163 @@
 	loop
 	return
 
+; The regular save is row 1. The four previous saves are packed in a ring.
+#uselib "kernel32.dll"
+#func gxFileInfo "GetFileAttributesExW" var,int,var
+#func gxLocalTime "FileTimeToLocalFileTime" int,var
+#func gxSystemTime "FileTimeToSystemTime" var,var
+
+#defcfunc gxSaveStamp str path, local wide, local attrs, local ft, local dt
+	sdim wide, (strlen(path) + 1) * 2
+	gxWide 65001, 0, path, -1, wide, strlen(path) + 1
+	dim attrs, 9
+	dim ft, 2
+	dim dt, 4
+	gxFileInfo wide, 0, attrs
+	gxLocalTime varptr(attrs(5)), ft
+	gxSystemTime ft, dt
+	return strf("%04d-%02d-%02d  %02d:%02d:%02d", wpeek(dt,0), wpeek(dt,2), wpeek(dt,6), wpeek(dt,8), wpeek(dt,10), wpeek(dt,12))
+
+*gxReadHistory
+	gxRoot = exedir + "save\\" + playerid + "\\"
+	gxHistory = ""
+	notesel gxHistory
+	exist gxRoot + "recent.txt"
+	if strsize > 0 : noteload gxRoot + "recent.txt"
+	gxCountSL = noteinfo(0)
+	noteunsel
+	return
+
+*gxArchive
+	gosub *gxReadHistory
+	gxSlotSL = gxCountSL + 1
+	notesel gxHistory
+	if gxCountSL == 4 {
+		noteget gxLineSL, 3
+		gxSlotSL = int(strmid(gxLineSL, 0, 1))
+		notedel 3
+	}
+	sdim gxHeaderSL, 100
+	bload gxRoot + "header.txt", gxHeaderSL, 100
+	gxLineSL = "" + gxSlotSL + " " + gxSaveStamp(gxRoot + "header.txt") + " " + gxHeaderSL
+	noteadd gxLineSL, 0
+	noteunsel
+	zipinit2 gxRoot, "recent" + gxSlotSL + ".gx"
+	gxMasks = "*.s1", "*.s2", "art.log", "news.log", "header.txt"
+	repeat length(gxMasks)
+		dirlist gxFiles, gxRoot + gxMasks(cnt)
+		notesel gxFiles
+		repeat noteinfo(0)
+			noteget gxLeaf, cnt
+			zipadd2 gxLeaf
+		loop
+		noteunsel
+	loop
+	zipend2
+	notesel gxHistory
+	notesave gxRoot + "recent.txt"
+	noteunsel
+	return
+
+; Stage the selected save without changing the latest save. Include maps
+; removed or created between revisions in the next normal save's change set.
+*gxStageHistory
+	gxTempSL = exedir + "tmp\\"
+	gxArchiveName = "recent" + gxReadSlot + ".gx"
+	bcopy folder + gxArchiveName, gxTempSL + gxArchiveName
+	unzip2 gxTempSL, gxArchiveName
+	dirlist gxFiles, folder + "*.s2"
+	notesel gxFiles
+	repeat noteinfo(0)
+		noteget gxLeaf, cnt
+		exist gxTempSL + gxLeaf
+		if strsize == -1 : fileadd gxTempSL + gxLeaf, 1
+	loop
+	noteunsel
+	dirlist gxFiles, gxTempSL + "*.s2"
+	notesel gxFiles
+	repeat noteinfo(0)
+		noteget gxLeaf, cnt
+		fileadd gxTempSL + gxLeaf
+	loop
+	noteunsel
+	return
+
+*gxRecentMenu
+	gosub *gxReadHistory
+	gxReadSlot = 0
+	gxChoiceSL = -1
+	if gxPathExists(gxRoot + "header.txt") == 0 : return
+	sdim gxRowsSL, 256, 5
+	sdim gxHeaderSL, 100
+	bload gxRoot + "header.txt", gxHeaderSL, 100
+	gxRowsSL = "0 " + gxSaveStamp(gxRoot + "header.txt") + " " + gxHeaderSL
+	notesel gxHistory
+	repeat gxCountSL
+		noteget gxRowsSL(cnt + 1), cnt
+	loop
+	noteunsel
+	gxSX = (windoww - 592) / 2
+	gxSY = (windowh - 384) / 2
+	gxCursorSL = 0
+	gxLastSL = -1
+	gxPrevMY = mousey
+	gxPrevMX = mousex
+	repeat
+		if gxLastSL != gxCursorSL {
+			redraw 0
+			gmode 2
+			window2 gxSX, gxSY, 592, 384, 0, 0
+			font cfg_font1, 19, 1
+			color 81, 48, 26
+			pos gxSX + 24, gxSY + 23
+			mes "最近存档"
+			font cfg_font1, 16, 0
+			gxButton gxSX + 478, gxSY + 16, 90, "返回", 0
+			repeat gxCountSL + 1
+				gxRY = gxSY + 64 + cnt * 60
+				color 234, 215, 180
+				if gxCursorSL == cnt : color 99, 61, 37
+				boxf gxSX + 24, gxRY, gxSX + 567, gxRY + 54
+				color 75, 47, 25
+				if gxCursorSL == cnt : color 255, 238, 202
+				pos gxSX + 40, gxRY + 18
+				if cnt == 0 : mes "最新"
+				if cnt > 0 : mes strf("%02d", cnt + 1)
+				gxLineSL = gxRowsSL(cnt)
+				pos gxSX + 105, gxRY + 7
+				mes strmid(gxLineSL, 2, 20)
+				pos gxSX + 105, gxRY + 30
+				mes textLeft(strmid(gxLineSL, 23, 200), 52)
+			loop
+			redraw 1
+			gxLastSL = gxCursorSL
+		}
+		await 16
+		key_check
+		if (key == key_cancel | click_right@MMAH) : break
+		if key == key_north : gxCursorSL = (gxCursorSL + gxCountSL) \ (gxCountSL + 1)
+		if key == key_south : gxCursorSL = (gxCursorSL + 1) \ (gxCountSL + 1)
+		if key == key_enter : gxChoiceSL = gxCursorSL
+		if cfg_mmah_mouseoperation {
+			if (click_left@MMAH & gxOver(gxSX + 478, gxSY + 16, 90, 32)) : break
+			gxDYSL = mousey - gxSY - 64
+			if (gxOver(gxSX + 24, gxSY + 64, 544, (gxCountSL + 1) * 60) & gxDYSL \ 60 < 55) {
+				if (mousey != gxPrevMY | mousex != gxPrevMX) : gxCursorSL = gxDYSL / 60
+				if click_left@MMAH : gxChoiceSL = gxDYSL / 60
+			}
+			gxPrevMY = mousey
+			gxPrevMX = mousex
+		}
+		if gxChoiceSL >= 0 : break
+	loop
+	if gxChoiceSL >= 0 {
+		gxLineSL = gxRowsSL(gxChoiceSL)
+		gxReadSlot = int(strmid(gxLineSL, 0, 1))
+	}
+	return
+
+
 *game_load
 	/********** JAMES CUSTOM - ASYNC ANIMATION - BEGINNING **********/
 	init_drawing_infomation
@@ -3393,9 +3551,13 @@
 		delete folder + "filelist.txt"
 	}
 	AutoPickLoadSettingsFile AutoPickCurrentSettingsFileIndex
+	if gxReadSlot > 0 : gosub *gxStageHistory
 	fmode = 7
 	gosub *game_ctrlFile
 	gosub *fixSave
+	; Do not turn an ordinary load into another history entry.
+	if (cn & (gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_ESSENTIAL | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_OVERDOSE | gdata(GDATA_FLAG_GAME_MODE) == GAMEMODE_PURGE)) : deru = 0
+	gxReadSlot = 0
 	gosub *db_setItem
 	repeat MAX_CHARA_FOLLOWER
 		if ( cbit(CHARA_BIT_PCC, cnt) == 1 | cnt == CHARA_PLAYER ) {
@@ -3415,6 +3577,7 @@
 	return
 
 *game_save
+	gxSaved = 0
 	if ( gdata(GDATA_AREA) == AREA_SHOW_HOUSE | (gdata(GDATA_AREA) == AREA_CHAOS_CRADLE & gdata(GDATA_LEVEL) == 179) | (gdata(GDATA_AREA) == AREA_AMUR_CAGE & gdata(GDATA_LEVEL) >= 10) ) {
 		txtef COLOR_RED
 		txt lang3("ここではセーブされない。", "The game is not saved in this map.", "此处不会保存。")
@@ -3434,6 +3597,7 @@
 		gxCreateDirectoryW gxSaveDirW, 0
 	}
 	file += "\\"
+	if ( cn & gxPathExists(file + "header.txt") ) : gosub *gxArchive
 	notesel filemod
 	repeat noteinfo(0)
 		noteget save_s, cnt
@@ -3457,6 +3621,7 @@
 	fmode = 8
 	gosub *game_ctrlFile
 	filemod = ""
+	gxSaved = 1
 	return
 
 *extract_map
@@ -3725,6 +3890,10 @@
 	loop
 	if ( p != (-1) ) {
 		playerid = listn(0, p)
+		if cn {
+			gosub *gxRecentMenu
+			if gxChoiceSL < 0 : goto *game_title_selectID
+		}
 		snd SOUNDLIST_OK1
 		await 200
 		mode = MODELIST_CONTINUE

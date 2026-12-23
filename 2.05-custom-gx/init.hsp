@@ -908,7 +908,7 @@ if instr(s,0,%1)!-1{	%c\
 			}
 			if ( locvar_key_check_p == 512 ) {
 				click_right@MMAH = gxInsideView()
-				if ( click_right@MMAH == 0 & gxBarHit() >= 17 ) {
+				if ( click_right@MMAH == 0 & gxBarHit() >= 17 & gxBarHit() < 28 ) {
 					gxBarClick = gxBarHit()
 					gxBarEdit = 1
 				}
