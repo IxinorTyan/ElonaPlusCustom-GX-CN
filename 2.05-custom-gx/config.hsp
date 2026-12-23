@@ -114,6 +114,7 @@
 	dup key_mode2, key_buff(63)
 	dup key_itemstack, key_buff(64)
 	dup key_hijump, key_buff(65)
+	gosub *gxInitCommands
 	sdim jkey, 2, 12
 	cfg_highdpi_scaling = 1.0
 	cfg_highdpi_smoothing = FALSE

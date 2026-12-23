@@ -1,12 +1,18 @@
 ; The ten number keys and their modified bank are the existing save slots.
 	goto *gxQuickEnd
 
+*gxInitCommands
+	; Negative entries store the key_buff action index, independent of the configured key.
+	gxCommands = "", "", "鉴定", "上页", "下页", "取消", "帮助", "日志", "确认", "菜单", "北", "东北", "东", "东南", "南", "西南", "西", "西北", "技能", "关门", "魔法", "", "饮用", "阅读", "挥杖", "射击", "搜索", "瞄准", "挖掘", "", "等待", "背包", "放下", "拾取", "范围技能", "角色", "进食", "装备", "下楼", "上楼", "交互", "休息", "使用", "撞击", "打开", "浸泡", "祈祷", "献祭", "手记", "材料", "更多", "拾取", "特性", "查看", "交付", "", "", "快捷背包", "投掷", "返回", "", "", "弹药", "", "堆叠", "跳跃"
+	return
+
 #defcfunc gxSlotKey int slot
 	if (slot >= 10 & cn) : return "Ctrl+" + (slot \ 10)
 	return str(slot)
 
 #defcfunc gxSlotName int entry
 	if entry == 0 : return "—"
+	if entry < 0 : return gxCommands(-entry)
 	if entry >= 10000 : return cnvitemname(entry \ 10000)
 	return skillname(entry)
 
@@ -176,28 +182,34 @@
 			gxCount++
 		}
 	loop
-	gxSpellStart = gxCount
+	dim gxStarts, 4
+	gxStarts(1) = gxCount
 	repeat MAX_SPELL_COUNT
 		if (spell(cnt) > 0 & spells(cnt) == 0) {
 			gxChoices(gxCount) = cnt + STARTING_SKILL_SPELL
 			gxCount++
 		}
 	loop
+	gxStarts(2) = gxCount
+	gxActions = 25, 27, 33, 30, 26, 40, 28, 43, 19, 41, 31, 35, 37, 48, 36, 22, 42, 58, 38, 39, 53, 62, 45, 46, 47, 23, 24, 44, 7, 65
+	repeat length(gxActions)
+		gxChoices(gxCount) = -gxActions(cnt)
+		gxCount++
+	loop
+	gxStarts(3) = gxCount
 	sdim gxTaken, 128, 10
-	gxCommands = "", "", "鉴定", "上页", "下页", "取消", "帮助", "日志", "确认", "菜单", "北", "东北", "东", "东南", "南", "西南", "西", "西北", "技能", "关门", "魔法", "", "饮用", "阅读", "挥杖", "射击", "搜索", "瞄准", "挖掘", "", "等待", "背包", "放下", "拾取", "范围技能", "角色", "进食", "装备", "下楼", "上楼", "交互", "休息", "使用", "撞击", "打开", "浸泡", "祈祷", "献祭", "手记", "材料", "更多", "拾取", "特性", "查看", "交付", "", "", "快捷背包", "投掷", "返回", "", "", "弹药", "", "堆叠", "跳跃"
 	repeat length(key_buff)
 		if (strlen(key_buff(cnt)) != 1 | gxCommands(cnt) == "") : continue
 		gxDigit = int(key_buff(cnt))
 		if key_buff(cnt) == str(gxDigit) : gxTaken(gxDigit) += " " + gxCommands(cnt)
 	loop
 	gxPage = 0
-	gxTab = (gxSpellStart == 0)
+	gxTab = 2
 	gxSelected = sc
 
 *gxBindDraw
-	gxFirst = gxTab * gxSpellStart
-	gxTotal = gxSpellStart
-	if gxTab : gxTotal = gxCount - gxSpellStart
+	gxFirst = gxStarts(gxTab)
+	gxTotal = gxStarts(gxTab + 1) - gxFirst
 	gxPages = (gxTotal + 9) / 10
 	if gxPages == 0 : gxPages = 1
 	redraw 0
@@ -206,18 +218,19 @@
 	font cfg_font1, 19, 1
 	color 69, 40, 23
 	pos gxPX + 24, gxPY + 21
-	mes "快捷施法"
+	mes "快捷绑定"
 	font cfg_font1, 15, 0
 	pos gxPX + 142, gxPY + 24
-	mes "选择按键，再点技能或魔法绑定"
+	mes "选择按键，再点右侧项目绑定"
 	gxButton gxPX + 652, gxPY + 16, 90, "关闭", 0
 	color 95, 61, 38
 	pos gxPX + 24, gxPY + 65
 	mes "数字键"
 	pos gxPX + 234, gxPY + 65
 	mes "Ctrl / Shift + 数字键"
-	gxButton gxPX + 466, gxPY + 56, 132, "技能", gxTab == 0
-	gxButton gxPX + 606, gxPY + 56, 136, "魔法", gxTab == 1
+	gxButton gxPX + 466, gxPY + 56, 88, "动作", gxTab == 2
+	gxButton gxPX + 560, gxPY + 56, 88, "技能", gxTab == 0
+	gxButton gxPX + 654, gxPY + 56, 88, "魔法", gxTab == 1
 	repeat 20
 		gxIndex = cnt / 10 * 10 + ((cnt + 1) \ 10)
 		gxX = gxPX + 24 + cnt / 10 * 210
@@ -249,7 +262,7 @@
 		boxf gxPX + 466, gxY, gxPX + 741, gxY + 30
 		color 65, 41, 27
 		pos gxPX + 475, gxY + 8
-		mes textLeft(skillname(gxEntry), 24)
+		mes textLeft(gxSlotName(gxEntry), 24)
 		gxFrom = gxFindSlot(gxEntry)
 		if gxFrom >= 0 {
 			color 142, 65, 29
@@ -297,7 +310,7 @@
 			break
 		}
 		if gxOver(gxPX + 466, gxPY + 56, 276, 32) {
-			gxTab = (mousex >= gxPX + 606)
+			gxTab = ((mousex - gxPX - 466) / 94 + 2) \ 3
 			gxPage = 0
 			break
 		}

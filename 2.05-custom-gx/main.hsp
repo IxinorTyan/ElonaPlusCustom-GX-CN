@@ -3470,6 +3470,14 @@
 		gosub *pcQuitY
 	}
 	if ( gdata(GDATA_FLAG_MAIN) < 875 | gdata(GDATA_FLAG_MAIN) >= 900 ) {
+		gxQuickFire = (gxBarClick == 8)
+		if key == "sc" {
+			gxAction = -gdata(STARTING_GDATA_SHORTCUT + sc)
+			if gxAction > 0 {
+				key = key_buff(gxAction)
+				gxQuickFire = (gxAction == 25)
+			}
+		}
 		if ( key == key_quick ) {
 			gosub *com_quick
 			gosub *screen_draw

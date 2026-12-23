@@ -17338,9 +17338,37 @@
 		return 0
 	}
 
+; The native list is distance ordered and already checks line of sight and invisibility.
+*gxFireTarget
+	gxEnemy = 0
+	if cdata(CDATA_CONDITION_BLIND, cc) == 0 {
+		gosub *com_findTarget
+		gosub *gxReadTile
+		repeat listmax
+			gxWho = list(0, cnt)
+			if (cdata(CDATA_RELATION, gxWho) >= 0 | synccheck(gxWho, -1) == 0) : continue
+			if (gxOnMap & cfg_mmah_mouseoperation & list(1, cnt) == gxTileX & list(2, cnt) == gxTileY) {
+				gxEnemy = gxWho
+				break
+			}
+			if (gxEnemy == 0 | gxWho == cdata(CDATA_TARGET, cc)) : gxEnemy = gxWho
+		loop
+	}
+	if gxEnemy == 0 {
+		txt lang3("ターゲットが見当たらない。", "You find no target.", "找不到目标。")
+		gosub *screen_draw
+		return 0
+	}
+	cdata(CDATA_TARGET, cc) = gxEnemy
+	return 1
+
 *com_fire
 	cc = CHARA_PLAYER
-	gosub *findTarget
+	if gxQuickFire {
+		gosub *gxFireTarget
+	} else {
+		gosub *findTarget
+	}
 	if ( stat == 0 ) {
 		goto *pc_turn
 	}

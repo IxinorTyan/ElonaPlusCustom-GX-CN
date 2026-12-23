@@ -4010,7 +4010,7 @@
 		if ( mousex != mousebx@MMAH | mousey != mouseby@MMAH ) {
 			mousebx@MMAH = mousex
 			mouseby@MMAH = mousey
-			if ( cursor_check_ystart != 0 & cursor_check_yskip != 0 ) {
+			if ( gxInsideView() & cursor_check_ystart != 0 & cursor_check_yskip != 0 ) {
 				if ( keyrange ) {
 					cs = limit((mousey - cursor_check_ystart) / cursor_check_yskip, 0, keyrange - 1)
 				}

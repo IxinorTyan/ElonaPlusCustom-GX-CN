@@ -907,10 +907,13 @@ if instr(s,0,%1)!-1{	%c\
 				if click_left@MMAH == 0 : gxBarClick = gxBarHit()
 			}
 			if ( locvar_key_check_p == 512 ) {
-				click_right@MMAH = gxInsideView()
-				if ( click_right@MMAH == 0 & gxBarHit() >= 17 & gxBarHit() < 28 ) {
-					gxBarClick = gxBarHit()
-					gxBarEdit = 1
+				click_right@MMAH = gxInsideUI()
+				if ( click_right@MMAH & gxInsideView() == 0 ) {
+					if key_check_arg1 == 0 : key = key_cancel
+					if ( key_check_arg1 == 1 & gxBarHit() >= 17 & gxBarHit() < 28 ) {
+						gxBarClick = gxBarHit()
+						gxBarEdit = 1
+					}
 				}
 			}
 		}

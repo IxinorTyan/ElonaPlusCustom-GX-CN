@@ -99,6 +99,7 @@
 #func gxInvalidate "InvalidateRect" int,int,int
 #uselib "gdi32.dll"
 #func gxBlit "StretchBlt" int,int,int,int,int,int,int,int,int,int,int
+#func gxCopyFrame "BitBlt" int,int,int,int,int,int,int,int,int
 #func gxBlack "PatBlt" int,int,int,int,int,int
 
 #define global GX_BAR_W 132
@@ -146,6 +147,16 @@
 	viewX = (clientW - viewW) / 2
 	viewY = (clientH - viewH - stripH) / 2
 	zoomed = (barW != 0 | clientW != canvasW | clientH != canvasH)
+	if zoomed {
+		; Scale in a fixed bitmap: clipping on the window DC can change which rows StretchBlt samples.
+		previousBuffer = ginfo_sel
+		buffer@HSP 994, clientW, clientH
+		frameDC = hdc
+		gsel previousBuffer
+		gxBlack frameDC, 0, 0, clientW, clientH, $42
+		gosub *gxScaleView
+		if barW : gosub *gxBlitBars
+	}
 	if editWindow : gosub *gxPlaceEdit
 	gxInvalidate mainWindow, 0, 0
 	return
@@ -172,9 +183,18 @@
 	return
 
 #deffunc gxRefreshBars
-	frameDC = gxGetDC(mainWindow)
 	gosub *gxBlitBars
-	gxReleaseDC mainWindow, frameDC
+	gosub *gxPresent
+	return
+
+*gxScaleView
+	gxBlit frameDC, viewX, viewY, viewW, viewH, canvasDC, 0, 0, canvasW, canvasH, $cc0020
+	return
+
+*gxPresent
+	windowDC = gxGetDC(mainWindow)
+	gxCopyFrame windowDC, 0, 0, clientW, clientH, frameDC, 0, 0, $cc0020
+	gxReleaseDC mainWindow, windowDC
 	return
 
 *gxBlitBars
@@ -210,12 +230,7 @@
 *gxPaint
 	if zoomed == 0 : return
 	paintDC = gxBeginPaint(mainWindow, paintInfo)
-	gxBlack paintDC, 0, 0, clientW, clientH, $42
-	gxBlit paintDC, viewX, viewY, viewW, viewH, canvasDC, 0, 0, canvasW, canvasH, $cc0020
-	if barW {
-		frameDC = paintDC
-		gosub *gxBlitBars
-	}
+	gxCopyFrame paintDC, 0, 0, clientW, clientH, frameDC, 0, 0, $cc0020
 	gxEndPaint mainWindow, paintInfo
 	return 0
 
@@ -235,6 +250,10 @@
 #deffunc gxCloseEdit
 	editWindow = 0
 	return
+
+#defcfunc gxInsideUI
+	if zoomed == 0 : return 1
+	return (mousex@HSP >= viewX - sideW & mousex@HSP < viewX + viewW + sideW & mousey@HSP >= viewY & mousey@HSP < viewY + viewH + stripH)
 
 #defcfunc gxInsideView
 	if zoomed == 0 : return 1
@@ -878,9 +897,8 @@
 
 	if ( zoomed & ginfo_sel == 0 & _p1 == 1 ) {
 		redraw@HSP 0
-		frameDC = gxGetDC(mainWindow)
-		gxBlit frameDC, viewX, viewY, viewW, viewH, canvasDC, 0, 0, canvasW, canvasH, $cc0020
-		gxReleaseDC mainWindow, frameDC
+		gosub *gxScaleView
+		gosub *gxPresent
 	} else {
 		redraw@HSP _p1, _p2, _p3, _p4, _p5
 	}
