@@ -1354,7 +1354,7 @@ if instr(s,0,%1)!-1{	%c\
 		}
 	loop
 	color tcol@txtfunc(0), tcol@txtfunc(1), tcol@txtfunc(2)
-	pos msglen * (inf_mesfont / 2 + inf_mespad) + inf_msgx + 6, (inf_msgline - 1) * inf_msgspace + inf_msgy + 6 - cn * 2
+	pos msglen * (inf_mesfont / 2 + inf_mespad) + inf_msgx + 6, (inf_msgline - 1) * inf_msgspace + inf_msgy + 6 - cn
 	font lang(cfg_font1, cfg_font2), inf_mesfont - en * 2, 0
 	mes msg_write_arg1
 	return
@@ -1467,7 +1467,7 @@ if instr(s,0,%1)!-1{	%c\
 			x@txtfunc = 192
 		}
 		pos cnt * 192 + inf_msgx, inf_msgy + 5 + inf_msgspace * 3 + en * 2
-		gcopy 3, 496, 536 + msgline \ 4 * inf_msgspace, x@txtfunc, inf_msgspace
+		gcopy 3, 496, inf_msgbg + msgline \ 4 * inf_msgspace, x@txtfunc, inf_msgspace
 	loop
 	gmode 2
 	msgtempprev = ""
@@ -1528,7 +1528,7 @@ if instr(s,0,%1)!-1{	%c\
 						x@txtfunc = 192
 					}
 					pos cnt * 192 + inf_msgx, inf_msgy + 5
-					gcopy 3, 496, 536, x@txtfunc, inf_msgspace * 4
+					gcopy 3, 496, inf_msgbg, x@txtfunc, inf_msgspace * 4
 				loop
 			}
 			msg_newline
@@ -2309,7 +2309,7 @@ if instr(s,0,%1)!-1{	%c\
 					x = 192
 				}
 				pos cnt * 192, cnt2 * inf_msgspace
-				gcopy 3, 496, 536 + cnt2 \ 4 * inf_msgspace, x, inf_msgspace
+				gcopy 3, 496, inf_msgbg + cnt2 \ 4 * inf_msgspace, x, inf_msgspace
 			loop
 		loop
 		gsel 0

@@ -666,7 +666,7 @@
 					x = 192
 				}
 				pos cnt * 192 + inf_msgx, inf_msgy - (cnt2 + 1) * inf_msgspace
-				gcopy 3, 496, 536 + cnt2 \ 4 * inf_msgspace, x, inf_msgspace
+				gcopy 3, 496, inf_msgbg + cnt2 \ 4 * inf_msgspace, x, inf_msgspace
 			loop
 		loop
 		repeat p + 1

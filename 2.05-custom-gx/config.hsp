@@ -429,7 +429,7 @@
 	cn = (cfg_language == 2)
 	if cn {
 		cfg_font1 = "Microsoft YaHei"
-		; The scrolling log copies 15 pixels per row, including font leading.
+		; Leave room for YaHei's leading in the 16px message row.
 		inf_mesfont = limit(inf_mesfont, 8, 12)
 	}
 	if ( cfg_language != 1 ) {

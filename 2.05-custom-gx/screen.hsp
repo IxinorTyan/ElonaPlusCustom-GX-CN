@@ -70,7 +70,9 @@
 	inf_spx = (windoww - 84) / 2 + 180
 	inf_spy = inf_ver - 12
 	inf_msgx = inf_raderw
-	inf_msgspace = 15
+	; Four Chinese rows need 64 pixels. Keep the source strip inside the 72px panel borders.
+	inf_msgspace = 15 + cn
+	inf_msgbg = 536 - cn * 4
 	inf_maxmsglen = (windoww - inf_msgx - 28) / inf_mesfont * 2 - 1
 	inf_maxlog = (inf_msgy - 100) / inf_msgspace + 3
 	inf_very = windowh - inf_verh
