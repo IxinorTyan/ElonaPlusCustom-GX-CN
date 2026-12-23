@@ -901,10 +901,10 @@ if instr(s,0,%1)!-1{	%c\
 		}
 		else {
 			if ( locvar_key_check_p == 256 ) {
-				click_left@MMAH = 1
+				click_left@MMAH = gxInsideView()
 			}
 			if ( locvar_key_check_p == 512 ) {
-				click_right@MMAH = 1
+				click_right@MMAH = gxInsideView()
 			}
 		}
 		/********** MMAHACK - MOUSE OPERATION - ENDING **********/
@@ -2283,6 +2283,7 @@ if instr(s,0,%1)!-1{	%c\
 	}
 	else {
 		screen 0, windoww, windowh, 0, windowx, windowy
+		gxEnableMaximize
 	}
 	gsel 0
 	redraw 0

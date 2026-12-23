@@ -82,10 +82,93 @@
 #undef ginfo_sy
 #define global ginfo_sy HIGHDPI_Y_INV(ginfo(27))
 
+; The main window can grow independently of its HSP drawing buffer.
+#uselib "user32.dll"
+#cfunc gxStyle "GetWindowLongW" int,int
+#func gxSetStyle "SetWindowLongW" int,int,int
+#func gxSetPos "SetWindowPos" int,int,int,int,int,int,int
+#cfunc gxGetDC "GetDC" int
+#func gxReleaseDC "ReleaseDC" int,int
+#cfunc gxBeginPaint "BeginPaint" int,var
+#func gxEndPaint "EndPaint" int,var
+#uselib "gdi32.dll"
+#func gxBlit "StretchBlt" int,int,int,int,int,int,int,int,int,int,int
+#func gxBlack "PatBlt" int,int,int,int,int,int
+
+#deffunc gxEnableMaximize
+	mainWindow = hwnd
+	canvasDC = hdc
+	canvasW = ginfo(26)
+	canvasH = ginfo(27)
+	viewW = canvasW
+	viewH = canvasH
+	dim paintInfo, 16
+	oncmd gosub *gxMaxBounds, $24 ; WM_GETMINMAXINFO
+	oncmd gosub *gxResize, $05    ; WM_SIZE
+	oncmd gosub *gxPaint, $0f     ; WM_PAINT
+	gxSetStyle mainWindow, -16, gxStyle(mainWindow, -16) | $10000
+	gxSetPos mainWindow, 0, 0, 0, 0, 0, $37
+	return
+
+*gxMaxBounds
+	; Skip HSP's cap on the maximum window size.
+	return 0
+
+*gxResize
+	if wparam == 1 : return 0
+	clientW = lparam & $ffff
+	clientH = (lparam >> 16) & $ffff
+	viewW = limit(clientH * canvasW / canvasH, 1, clientW)
+	viewH = limit(clientW * canvasH / canvasW, 1, clientH)
+	viewX = (clientW - viewW) / 2
+	viewY = (clientH - viewH) / 2
+	zoomed = (clientW != canvasW | clientH != canvasH)
+	if editWindow : gosub *gxPlaceEdit
+	return 0
+
+*gxPaint
+	if zoomed == 0 : return
+	paintDC = gxBeginPaint(mainWindow, paintInfo)
+	gxBlack paintDC, 0, 0, clientW, clientH, $42
+	gxBlit paintDC, viewX, viewY, viewW, viewH, canvasDC, 0, 0, canvasW, canvasH, $cc0020
+	gxEndPaint mainWindow, paintInfo
+	return 0
+
+*gxPlaceEdit
+	gxSetPos editWindow, 0, viewX + editX * viewW / canvasW, viewY + editY * viewH / canvasH, editW * viewW / canvasW, editH * viewH / canvasH, $14
+	return
+
+#deffunc gxTrackEdit int inputX, int inputY, int inputW, int inputH
+	editWindow = objinfo_hwnd(1)
+	editX = HIGHDPI_X(inputX)
+	editY = HIGHDPI_Y(inputY)
+	editW = HIGHDPI_X(inputW)
+	editH = HIGHDPI_Y(inputH)
+	if zoomed : gosub *gxPlaceEdit
+	return
+
+#deffunc gxCloseEdit
+	editWindow = 0
+	return
+
+#defcfunc gxInsideView
+	if zoomed == 0 : return 1
+	return (mousex@HSP >= viewX & mousex@HSP < viewX + viewW & mousey@HSP >= viewY & mousey@HSP < viewY + viewH)
+
+#defcfunc gxMouseX
+	if zoomed == 0 : return HIGHDPI_X_INV(mousex@HSP)
+	if mousex@HSP < viewX : return -1
+	return HIGHDPI_X_INV((mousex@HSP - viewX) * canvasW / viewW)
+
+#defcfunc gxMouseY
+	if zoomed == 0 : return HIGHDPI_Y_INV(mousey@HSP)
+	if mousey@HSP < viewY : return -1
+	return HIGHDPI_Y_INV((mousey@HSP - viewY) * canvasH / viewH)
+
 #undef mousex
-#define global mousex HIGHDPI_X_INV(mousex@HSP)
+#define global mousex gxMouseX()
 #undef mousey
-#define global mousey HIGHDPI_Y_INV(mousey@HSP)
+#define global mousey gxMouseY()
 
 #defcfunc HIGHDPI_sizeof var soVar, local HSPCTX, local PVALptr, local PVAL, local sizeofval
 	// kz3さんのbufsize関数を参考
@@ -691,7 +774,14 @@
 	_p4 = HIGHDPI_X(p4)
 	_p5 = HIGHDPI_Y(p5)
 
-	redraw@HSP _p1, _p2, _p3, _p4, _p5
+	if ( zoomed & ginfo_sel == 0 & _p1 == 1 ) {
+		redraw@HSP 0
+		frameDC = gxGetDC(mainWindow)
+		gxBlit frameDC, viewX, viewY, viewW, viewH, canvasDC, 0, 0, canvasW, canvasH, $cc0020
+		gxReleaseDC mainWindow, frameDC
+	} else {
+		redraw@HSP _p1, _p2, _p3, _p4, _p5
+	}
 	a@d3m = timeGetTime() / 200
 	fpss@d3m(a@d3m & 31)++
 	if (bktp@d3m != a@d3m) {

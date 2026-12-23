@@ -3989,6 +3989,7 @@
 	if ( cfg_msg_box == 0 ) {
 		pos x + 4, y + 4
 		mesbox inputlog, dx - 8, 26, 1, val(2) * (1 + en)
+		gxTrackEdit x + 4, y + 4, dx - 8, 26
 	}
 	else {
 		pos x, y
@@ -4087,6 +4088,7 @@
 		}
 	loop
 	gmode 2
+	gxCloseEdit
 	clrobj 1
 	if ( inputfail ) {
 		cfg_msg_box = 0
