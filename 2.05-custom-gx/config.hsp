@@ -746,7 +746,7 @@
 				gcopy 3, 336, 336, 24, 24
 			}
 		}
-		pos wx + 250, wy + 66 + cnt * 19
+		pos wx + 250, wy + 66 + cnt * 19 + cn * 2
 		color 0, 0, 0
 		if ( submenu == 1 ) {
 			if ( cnt == 0 ) {

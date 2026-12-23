@@ -23,6 +23,7 @@
 
 #uselib "gdi32.dll"
 #cfunc HIGHDPI_GetDeviceCaps "GetDeviceCaps" int,int
+#func gxTextMetrics "GetTextMetricsW" int,var
 #define HIGHDPI_LOGPIXELSX 88
 #define HIGHDPI_LOGPIXELSY 90
 
@@ -54,6 +55,8 @@
 	HIGHDPI_RATE_Y = double(DPI_Y) / DEFAULT_DPI
 	HIGHDPI_RATE_IY = 1.0 / HIGHDPI_RATE_Y
 	HIGHDPI_SMOOTH_MODE = smooth_mode
+	dim gxMetrics, 16
+	dim gxTextLift, 1024
 	return
 
 #define global ctype HIGHDPI_X(%1) int(double(%1) * HIGHDPI_RATE_X@__HIGH_DPI__)
@@ -436,6 +439,23 @@
 		_p2 |= font_antialias
 	}
 	font@HSP fontname, _p1, _p2
+	; Each drawing buffer keeps its own font. Centre YaHei's extra internal leading.
+	gxTextLift(ginfo_sel) = 0
+	if fontname == "Microsoft YaHei" {
+		gxTextMetrics hdc, gxMetrics
+		; Use the upper centre pixel when the line has an even amount of leading.
+		gxTextLift(ginfo_sel) = gxMetrics(3) / 2 + 1
+	}
+	return
+
+#undef mes
+#define global mes(%1) gxMes str(%1)
+#deffunc gxMes str content, local lift
+	lift = gxTextLift(ginfo_sel)
+	if lift : pos@HSP ginfo(22), ginfo(23) - lift
+	mes@HSP content
+	; Keep the original advance for consecutive lines.
+	if lift : pos@HSP ginfo(22), ginfo(23) + lift
 	return
 
 #undef objsize

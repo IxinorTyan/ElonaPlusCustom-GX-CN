@@ -158,13 +158,13 @@
 	sy = inf_bary + 3 + vfix - en - cn * 3
 	pos inf_raderw + 24, sy
 	if ( textWidth(mdatan(MDATAN_NAME)) > 16 - (maplevel() != "") * 4 ) {
-		mes cnven(textLeft(mdatan(MDATAN_NAME), 16 - (maplevel() != "") * 4))
+		mes@HSP cnven(textLeft(mdatan(MDATAN_NAME), 16 - (maplevel() != "") * 4))
 	}
 	else {
-		mes cnven(mdatan(MDATAN_NAME))
+		mes@HSP cnven(mdatan(MDATAN_NAME))
 	}
 	pos inf_raderw + 114, sy
-	mes maplevel()
+	mes@HSP maplevel()
 *screen_raderRefresh
 	repeat mdata(MDATA_HEIGHT)
 		sy = cnt
@@ -368,7 +368,7 @@
 			}
 			pos sx, sy
 			gcopy 3, 0, 440, 28, 16
-			mes sdata(STARTING_SKILL_ATTR + cnt, CHARA_PLAYER)
+			mes@HSP sdata(STARTING_SKILL_ATTR + cnt, CHARA_PLAYER)
 		}
 		else {
 			if ( cnt == MAX_SKILL_ATTR_BASIC ) {
@@ -385,7 +385,7 @@
 						color 0, 0, 0
 					}
 				}
-				mes "" + gspd
+				mes@HSP "" + gspd
 			}
 			else {
 				color 0, 0, 0
@@ -405,7 +405,7 @@
 					dvpc = 0
 					pvpc = 0
 				}
-				mes "" + dvpc + "/" + pvpc
+				mes@HSP "" + dvpc + "/" + pvpc
 			}
 		}
 	loop
