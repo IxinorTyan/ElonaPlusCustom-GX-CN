@@ -3468,6 +3468,7 @@
 	goto *map_exit
 
 *game_title
+	gxSetBars 0
 
 	/********** ANNA CUSTOM - BEGINNING **********/
 

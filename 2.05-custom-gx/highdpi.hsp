@@ -94,9 +94,15 @@
 #func gxReleaseDC "ReleaseDC" int,int
 #cfunc gxBeginPaint "BeginPaint" int,var
 #func gxEndPaint "EndPaint" int,var
+#func gxGetPlacement "GetWindowPlacement" int,var
+#func gxSetPlacement "SetWindowPlacement" int,var
+#func gxInvalidate "InvalidateRect" int,int,int
 #uselib "gdi32.dll"
 #func gxBlit "StretchBlt" int,int,int,int,int,int,int,int,int,int,int
 #func gxBlack "PatBlt" int,int,int,int,int,int
+
+#define global GX_BAR_W 132
+#define global GX_BAR_H 600
 
 #deffunc gxEnableMaximize
 	mainWindow = hwnd
@@ -105,6 +111,11 @@
 	canvasH = ginfo(27)
 	viewW = canvasW
 	viewH = canvasH
+	clientW = canvasW
+	clientH = canvasH
+	frameW = ginfo(6) - ginfo(4) - clientW
+	dim placement, 11
+	placement(0) = 44
 	dim paintInfo, 16
 	oncmd gosub *gxMaxBounds, $24 ; WM_GETMINMAXINFO
 	oncmd gosub *gxResize, $05    ; WM_SIZE
@@ -121,19 +132,69 @@
 	if wparam == 1 : return 0
 	clientW = lparam & $ffff
 	clientH = (lparam >> 16) & $ffff
-	viewW = limit(clientH * canvasW / canvasH, 1, clientW)
-	viewH = limit(clientW * canvasH / canvasW, 1, clientH)
+	gosub *gxLayout
+	return 0
+
+*gxLayout
+	totalW = canvasW + 2 * barW
+	viewH = limit(clientW * canvasH / totalW, 1, clientH)
+	viewW = viewH * canvasW / canvasH
+	sideW = viewH * barW / canvasH
 	viewX = (clientW - viewW) / 2
 	viewY = (clientH - viewH) / 2
-	zoomed = (clientW != canvasW | clientH != canvasH)
+	zoomed = (barW != 0 | clientW != canvasW | clientH != canvasH)
 	if editWindow : gosub *gxPlaceEdit
-	return 0
+	gxInvalidate mainWindow, 0, 0
+	return
+
+; Change the restored window too when a save is loaded while maximized.
+#deffunc gxSetBars int sourceDC
+	if barDC == sourceDC : return
+	barDC = sourceDC
+	barW = (sourceDC != 0) * (canvasH * GX_BAR_W / GX_BAR_H)
+	gxGetPlacement mainWindow, placement
+	outerW = limit(canvasW + 2 * barW + frameW, 1, ginfo_dispx)
+	placement(7) = limit(placement(7), 0, ginfo_dispx - outerW)
+	placement(9) = placement(7) + outerW
+	gxSetPlacement mainWindow, placement
+	gosub *gxLayout
+	return
+
+#deffunc gxRefreshBars
+	frameDC = gxGetDC(mainWindow)
+	gosub *gxBlitBars
+	gxReleaseDC mainWindow, frameDC
+	return
+
+*gxBlitBars
+	gxBlit frameDC, viewX - sideW, viewY, sideW, viewH, barDC, 0, 0, HIGHDPI_X(GX_BAR_W), HIGHDPI_Y(GX_BAR_H), $cc0020
+	gxBlit frameDC, viewX + viewW, viewY, sideW, viewH, barDC, HIGHDPI_X(GX_BAR_W), 0, HIGHDPI_X(GX_BAR_W), HIGHDPI_Y(GX_BAR_H), $cc0020
+	return
+
+#defcfunc gxBarHit local bx, local by
+	if sideW == 0 : return -1
+	bx = mousex@HSP - viewX
+	if ( bx >= 0 & bx < viewW ) : return -1
+	if bx >= viewW : bx -= viewW
+	if bx < 0 : bx += sideW
+	if ( bx < 0 | bx >= sideW ) : return -1
+	bx = bx * GX_BAR_W / sideW
+	if ( bx < 10 | bx >= GX_BAR_W - 10 ) : return -1
+	by = (mousey@HSP - viewY) * GX_BAR_H / viewH - 39
+	if ( by >= 256 & by < 276 ) : return -1
+	if by >= 276 : by -= 20
+	if ( by < 0 | by >= 512 | by \ 64 >= 55 ) : return -1
+	return by / 64 + (mousex@HSP >= viewX + viewW) * 8
 
 *gxPaint
 	if zoomed == 0 : return
 	paintDC = gxBeginPaint(mainWindow, paintInfo)
 	gxBlack paintDC, 0, 0, clientW, clientH, $42
 	gxBlit paintDC, viewX, viewY, viewW, viewH, canvasDC, 0, 0, canvasW, canvasH, $cc0020
+	if barW {
+		frameDC = paintDC
+		gosub *gxBlitBars
+	}
 	gxEndPaint mainWindow, paintInfo
 	return 0
 

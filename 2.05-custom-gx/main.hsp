@@ -3103,8 +3103,10 @@
 	keylog = ""
 	key = ""
 	objprm 0, ""
+	gxBarDirty = 1
 
 *pc_turn
+	if ( cn & cfg_fullscreen == 0 ) : gosub *gxUpdateBars
 	if ( firstturn == 1 ) {
 		if ( gdata(GDATA_GOD_TALK) ) {
 			txtgod cdata(CDATA_GOD, CHARA_PLAYER), GOD_TEXT_WELCOME
@@ -3393,87 +3395,10 @@
 	if ( key == "" ) {
 		goto *pc_turn
 	}
+	gxBarDirty = 1
 	if ( key == key_enter ) {
-		key = key_search
-		cell_featread cdata(CDATA_X, cc), cdata(CDATA_Y, cc)
-		if ( feat(1) == CELL_FEATURE_DOWNSTAIRS | mdata(MDATA_TYPE) == MAP_TYPE_WORLD ) {
-			key = key_godown
-		}
-		if ( feat(1) == CELL_FEATURE_UPSTAIRS ) {
-			key = key_goup
-		}
-		if ( feat(1) >= CELL_FEATURE_SAMPLING_SPOT_DETECTION & feat(1) <= CELL_FEATURE_SAMPLING_SPOT_GARDENING ) {
-			key = key_search
-		}
-		inv_getheader -1
-		p = 0
-		repeat invrange, invhead
-			if ( inv(INV_ITEM_NUM, cnt) == 0 ) {
-				continue
-			}
-			if ( inv(INV_ITEM_X, cnt) != cdata(CDATA_X, cc) | inv(INV_ITEM_Y, cnt) != cdata(CDATA_Y, cc) ) {
-				continue
-			}
-			if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE) == FILTER_CONTAINER ) {
-				p = 1
-			}
-			if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE_MINOR) == FILTER_FURNITURE_WELL ) {
-				p = 2
-			}
-			if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE) == FILTER_FURNITURE_ALTAR ) {
-				p = 3, cnt
-			}
-			if ( inv(INV_ITEM_EFFECT, cnt) != EFFECT_NONE | refitem(inv(INV_ITEM_ID, cnt), DBSPEC_CAN_USE) != 0 ) {
-				p = 4
-			}
-			if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_CAN_READ) != 0 ) {
-				p = 5
-			}
-			if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_MOON_GATE ) {
-				key = key_godown
-			}
-			if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_UPSTAIRS ) {
-				if ( gdata(GDATA_AREA) == AREA_HOME ) {
-					key = key_goup
-				}
-			}
-			if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_DOWNSTAIRS ) {
-				if ( gdata(GDATA_AREA) == AREA_HOME ) {
-					key = key_godown
-				}
-			}
-			if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_KOTATSU ) {
-				key = key_godown
-			}
-		loop
-		if ( key == key_godown | key == key_goup ) {
-			p = -1
-		}
-		if ( p == 0 ) {
-			if ( key == key_enter ) {
-				key = key_search
-			}
-		}
-		if ( p == 1 ) {
-			key = key_open
-		}
-		if ( p == 2 ) {
-			key = key_dip
-		}
-		if ( p == 3 ) {
-			if ( cdata(CDATA_GOD, CHARA_PLAYER) != GOD_EYTH ) {
-				key = key_offer
-			}
-			else {
-				key = key_pray
-			}
-		}
-		if ( p == 4 ) {
-			key = key_use
-		}
-		if ( p == 5 ) {
-			key = key_read
-		}
+		gosub *gxUnderfoot
+		key = gxHere
 	}
 	if ( mousel == 1 ) {
 		mousemove = 1
@@ -3914,6 +3839,81 @@
 		}
     }
 	goto *pc_turn
+
+*gxUnderfoot
+	gxHere = key_search
+	gxFeature = map(cdata(CDATA_X, cc), cdata(CDATA_Y, cc), MAP_FEATS_ON_TILE) / 1000 \ 100
+	if ( gxFeature == CELL_FEATURE_DOWNSTAIRS | mdata(MDATA_TYPE) == MAP_TYPE_WORLD ) {
+		gxHere = key_godown
+	}
+	if ( gxFeature == CELL_FEATURE_UPSTAIRS ) {
+		gxHere = key_goup
+	}
+	if ( gxFeature >= CELL_FEATURE_SAMPLING_SPOT_DETECTION & gxFeature <= CELL_FEATURE_SAMPLING_SPOT_GARDENING ) {
+		gxHere = key_search
+	}
+	gxAction = 0
+	repeat MAX_INV_DATA - RANGE_INV2, RANGE_INV2
+		if ( inv(INV_ITEM_NUM, cnt) == 0 ) {
+			continue
+		}
+		if ( inv(INV_ITEM_X, cnt) != cdata(CDATA_X, cc) | inv(INV_ITEM_Y, cnt) != cdata(CDATA_Y, cc) ) {
+			continue
+		}
+		if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE) == FILTER_CONTAINER ) {
+			gxAction = 1
+		}
+		if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE_MINOR) == FILTER_FURNITURE_WELL ) {
+			gxAction = 2
+		}
+		if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_TYPE) == FILTER_FURNITURE_ALTAR ) {
+			gxAction = 3
+		}
+		if ( inv(INV_ITEM_EFFECT, cnt) != EFFECT_NONE | refitem(inv(INV_ITEM_ID, cnt), DBSPEC_CAN_USE) != 0 ) {
+			gxAction = 4
+		}
+		if ( refitem(inv(INV_ITEM_ID, cnt), DBSPEC_CAN_READ) != 0 ) {
+			gxAction = 5
+		}
+		if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_MOON_GATE ) {
+			gxHere = key_godown
+		}
+		if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_UPSTAIRS ) {
+			if ( gdata(GDATA_AREA) == AREA_HOME ) {
+				gxHere = key_goup
+			}
+		}
+		if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_DOWNSTAIRS ) {
+			if ( gdata(GDATA_AREA) == AREA_HOME ) {
+				gxHere = key_godown
+			}
+		}
+		if ( inv(INV_ITEM_ID, cnt) == ITEM_ID_KOTATSU ) {
+			gxHere = key_godown
+		}
+	loop
+	if ( gxHere == key_godown | gxHere == key_goup ) : return
+	if ( gxAction == 1 ) {
+		gxHere = key_open
+	}
+	if ( gxAction == 2 ) {
+		gxHere = key_dip
+	}
+	if ( gxAction == 3 ) {
+		if ( cdata(CDATA_GOD, CHARA_PLAYER) != GOD_EYTH ) {
+			gxHere = key_offer
+		}
+		else {
+			gxHere = key_pray
+		}
+	}
+	if ( gxAction == 4 ) {
+		gxHere = key_use
+	}
+	if ( gxAction == 5 ) {
+		gxHere = key_read
+	}
+	return
 
 *pcQuitY
 	if ( gdata(GDATA_QUIT_Y) != (-1) ) {

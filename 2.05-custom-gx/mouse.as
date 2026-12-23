@@ -36,9 +36,111 @@
 	loop
 	return
 
+; Both strips share one offscreen bitmap, separate from the map and menu buffers.
+*gxUpdateBars
+	if cfg_mmah_mouseoperation == 0 {
+		gxSetBars 0
+		return
+	}
+	if gxBarDC == 0 {
+		buffer 997, GX_BAR_W * 2, GX_BAR_H
+		gxBarDC = hdc
+		font cfg_font1, 16, 1
+		sdim gxBarText, 16, 16
+		gxBarText = "角色", "背包", "装备", "手记", "进食", "饮用", "使用", "菜单", "射击", "魔法", "技能", "拾取", "搜索", "等待", "休息", "更多"
+		gxIconX = 7, 22, 13, 11, 7, 5, 5, 2, 21, 21, 14, 6, 1, 6, 0, 8
+		gxIconY = 4, 12, 13, 9, 5, 9, 12, 7, 1, 3, 14, 6, 19, 1, 2, 14
+		; Centre the visible part of each item sprite in a common 32px slot.
+		gxCrop = 46, 32, 38, 34, 24, 26, 48, 48, 48, 48, 40, 44, 42, 32, 48, 44
+		buffer 996, 32 * 16, 32
+		repeat 16
+			gxSize = gxCrop(cnt) * inf_tiles / SPRITE_SIZE_ITEM
+			gxPad = (inf_tiles - gxSize) / 2
+			pos cnt * 32, 0
+			gzoom 32, 32, 1, gxIconX(cnt) * inf_tiles + gxPad, gxIconY(cnt) * inf_tiles + gxPad, gxSize, gxSize
+		loop
+		gsel 997
+		gmode 0
+		repeat 10
+			pos 0, cnt * 60
+			gcopy 3, 498, 532, GX_BAR_W, 60
+			pos GX_BAR_W, cnt * 60
+			gcopy 3, 498, 532, GX_BAR_W, 60
+		loop
+		repeat 2
+			gxBX = cnt * GX_BAR_W
+			color 159, 123, 78
+			boxf gxBX + 2, 0, gxBX + 3, 599
+			boxf gxBX + 128, 0, gxBX + 129, 599
+			repeat 3
+				gxBY = 18 + cnt * 282
+				boxf gxBX + 13, gxBY, gxBX + 118, gxBY + 1
+				pos gxBX + 59, gxBY - 7
+				gmode 2
+				gcopy 3, 0, 360, 14, 14
+			loop
+		loop
+		gsel 0
+		gxBarHover = -2
+	}
+	gxSetBars gxBarDC
+	gxHot = gxBarHit()
+	if ginfo(2) != 0 : gxHot = -1
+	if gxBarDirty {
+		gosub *gxUnderfoot
+		gxLabel = "搜索"
+		if ( gxFeature >= CELL_FEATURE_SAMPLING_SPOT_DETECTION & gxFeature <= CELL_FEATURE_SAMPLING_SPOT_GARDENING ) : gxLabel = "采集"
+		if gxHere == key_godown : gxLabel = "下楼"
+		if mdata(MDATA_TYPE) == MAP_TYPE_WORLD : gxLabel = "进入"
+		if gxHere == key_goup : gxLabel = "上楼"
+		if gxHere == key_open : gxLabel = "开箱"
+		if gxHere == key_dip : gxLabel = "浸泡"
+		if gxHere == key_offer : gxLabel = "献祭"
+		if gxHere == key_pray : gxLabel = "祈祷"
+		if gxHere == key_use : gxLabel = "使用"
+		if gxHere == key_read : gxLabel = "阅读"
+		if gxBarText(12) != gxLabel : gxBarHover = -2
+		gxBarText(12) = gxLabel
+		gxBarDirty = 0
+	}
+	if gxHot == gxBarHover : return
+	gsel 997
+	repeat 16
+		if ( gxBarHover != -2 & cnt != gxHot & cnt != gxBarHover ) : continue
+		gxBX = cnt / 8 * GX_BAR_W + 10
+		gxBY = 39 + (cnt \ 8) * 64 + (cnt \ 8 / 4) * 20
+		gxLit = (cnt == gxHot)
+		color 22, 14, 10
+		boxf gxBX, gxBY, gxBX + 111, gxBY + 54
+		color 158 + gxLit * 97, 120 + gxLit * 87, 80 + gxLit * 40
+		boxf gxBX + 1, gxBY + 1, gxBX + 110, gxBY + 53
+		color 60 + gxLit * 70, 42 + gxLit * 40, 29
+		boxf gxBX + 2, gxBY + 2, gxBX + 109, gxBY + 52
+		gmode 3, 0, 0, 88
+		pos gxBX + 3, gxBY + 3
+		gcopy 3, 498, 532, 106, 49
+		gmode 2
+		pos gxBX + 11, gxBY + 11
+		gcopy 996, cnt * 32, 0, 32, 32
+		color 28, 16, 10
+		pos gxBX + 61, gxBY + 19
+		bmes gxBarText(cnt), 255, 232, 192
+	loop
+	gsel 0
+	gxBarHover = gxHot
+	gxRefreshBars
+	return
+
 *gxMapMouse
 	gxAimed = 0
 	mousemove = 0
+	if gxBarClick >= 0 {
+		gxWalking = 0
+		if ( gdata(GDATA_FLAG_MAIN) >= 875 & gdata(GDATA_FLAG_MAIN) < 900 ) : return
+		gxBarKeys = key_charainfo, key_inventory, key_wear, key_journal, key_eat, key_drink, key_use, key_save, key_fire, key_cast, key_skill, key_get, key_enter, key_wait, key_rest, key_quick
+		key = gxBarKeys(gxBarClick)
+		return
+	}
 	getkey gxDownLeft, 1
 	if ( gxDownLeft == 0 ) : gxWalking = 0
 	if ( click_right@MMAH ) : gxWalking = 0
