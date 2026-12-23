@@ -7,7 +7,7 @@
 #define global txt_saving txt lang(" *保存* ", " *saving* ")
 #define global txt_globalarea txt lang3("その行為は、ワールドマップにいる間はできない。", "You can't do that while you're in a global area.", "在世界地图上时无法进行该行为。")
 #define global txt_impossible txt lang3("それは無理だ。", "It's impossible.", "那不行。")
-#define global txt_shortcut txt lang("{" + sc + localText("}キーにショートカットを割り当てた。", "}键已分配快捷键。"), "You have assigned the shortcut to {" + sc + "} key.")
+#define global txt_shortcut txt lang("{" + gxSlotKey(sc) + localText("}キーにショートカットを割り当てた。", "}键已分配快捷键。"), "You have assigned the shortcut to {" + sc + "} key.")
 #define global txt_createitem txtef COLOR_GREEN:txt lang(itemname(ci, 1) + localText("の作成に成功した！", "成功制作了！"), "You successfully create " + itemname(ci, 1) + "!")
 #define global txt_skillname txtef COLOR_YELLOW:txt "*" + skillname(efid) + lang("* ", "*")
 #define global txt_guard txt lang(name(tc) + localText("は", "是") + name(cdata(CDATA_TAGTEAM_PARTNER, tc)) + localText("をかばった！", "保护了！"), name(tc) + " guarded " + name(cdata(CDATA_TAGTEAM_PARTNER, tc)) + ".")

@@ -887,6 +887,7 @@ if instr(s,0,%1)!-1{	%c\
 	click_left@MMAH = 0
 	click_right@MMAH = 0
 	gxBarClick = -1
+	gxBarEdit = 0
 	/********** MMAHACK - MOUSE OPERATION - ENDING **********/
 	stick locvar_key_check_p, 15
 	if ( locvar_key_check_p != 0 ) {
@@ -907,6 +908,10 @@ if instr(s,0,%1)!-1{	%c\
 			}
 			if ( locvar_key_check_p == 512 ) {
 				click_right@MMAH = gxInsideView()
+				if ( click_right@MMAH == 0 & gxBarHit() >= 17 ) {
+					gxBarClick = gxBarHit()
+					gxBarEdit = 1
+				}
 			}
 		}
 		/********** MMAHACK - MOUSE OPERATION - ENDING **********/

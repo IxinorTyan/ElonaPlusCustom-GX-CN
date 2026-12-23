@@ -103,6 +103,8 @@
 
 #define global GX_BAR_W 132
 #define global GX_BAR_H 600
+#define global GX_QUICK_W 1064
+#define global GX_QUICK_H 56
 
 #deffunc gxEnableMaximize
 	mainWindow = hwnd
@@ -137,25 +139,34 @@
 
 *gxLayout
 	totalW = canvasW + 2 * barW
-	viewH = limit(clientW * canvasH / totalW, 1, clientH)
+	viewH = limit(clientW * canvasH / totalW, 1, clientH * canvasH / (canvasH + extraH))
 	viewW = viewH * canvasW / canvasH
 	sideW = viewH * barW / canvasH
+	stripH = viewH * extraH / canvasH
 	viewX = (clientW - viewW) / 2
-	viewY = (clientH - viewH) / 2
+	viewY = (clientH - viewH - stripH) / 2
 	zoomed = (barW != 0 | clientW != canvasW | clientH != canvasH)
 	if editWindow : gosub *gxPlaceEdit
 	gxInvalidate mainWindow, 0, 0
 	return
 
 ; Change the restored window too when a save is loaded while maximized.
-#deffunc gxSetBars int sourceDC
+#deffunc gxSetBars int sourceDC, int quickDC
 	if barDC == sourceDC : return
 	barDC = sourceDC
+	stripDC = quickDC
+	oldExtra = extraH
+	extraH = (sourceDC != 0) * (canvasH * GX_QUICK_H / GX_BAR_H)
 	barW = (sourceDC != 0) * (canvasH * GX_BAR_W / GX_BAR_H)
 	gxGetPlacement mainWindow, placement
 	outerW = limit(canvasW + 2 * barW + frameW, 1, ginfo_dispx)
 	placement(7) = limit(placement(7), 0, ginfo_dispx - outerW)
 	placement(9) = placement(7) + outerW
+	placement(10) += extraH - oldExtra
+	if placement(10) > ginfo_dispy {
+		placement(8) = limit(placement(8) - placement(10) + ginfo_dispy, 0, ginfo_dispy)
+		placement(10) = ginfo_dispy
+	}
 	gxSetPlacement mainWindow, placement
 	gosub *gxLayout
 	return
@@ -167,6 +178,7 @@
 	return
 
 *gxBlitBars
+	gxBlit frameDC, viewX - sideW, viewY + viewH, viewW + sideW * 2, stripH, stripDC, 0, 0, HIGHDPI_X(GX_QUICK_W), HIGHDPI_Y(GX_QUICK_H), $cc0020
 	gxBlit frameDC, viewX - sideW, viewY, sideW, viewH, barDC, 0, 0, HIGHDPI_X(GX_BAR_W), HIGHDPI_Y(GX_BAR_H), $cc0020
 	gxBlit frameDC, viewX + viewW, viewY, sideW, viewH, barDC, HIGHDPI_X(GX_BAR_W), 0, HIGHDPI_X(GX_BAR_W), HIGHDPI_Y(GX_BAR_H), $cc0020
 	return
@@ -174,6 +186,14 @@
 #defcfunc gxBarHit local bx, local by
 	if sideW == 0 : return -1
 	bx = mousex@HSP - viewX
+	by = mousey@HSP - viewY - viewH
+	if ( by >= 0 & by < stripH ) {
+		if ( bx < -sideW | bx >= viewW + sideW ) : return -1
+		bx = (bx + sideW) * GX_QUICK_W / (viewW + sideW * 2)
+		if ( bx < 82 ) : return 16
+		if ( bx >= 982 ) : return 27
+		return 17 + (bx - 82) / 90
+	}
 	if ( bx >= 0 & bx < viewW ) : return -1
 	if bx >= viewW : bx -= viewW
 	if bx < 0 : bx += sideW

@@ -46,6 +46,9 @@
 		buffer 997, GX_BAR_W * 2, GX_BAR_H
 		gxBarDC = hdc
 		font cfg_font1, 16, 1
+		buffer 995, GX_QUICK_W, GX_QUICK_H
+		gxQuickDC = hdc
+		dim gxShown, 10
 		sdim gxBarText, 16, 16
 		gxBarText = "角色", "背包", "装备", "手记", "进食", "饮用", "使用", "菜单", "射击", "魔法", "技能", "拾取", "搜索", "等待", "休息", "更多"
 		gxIconX = 7, 22, 13, 11, 7, 5, 5, 2, 21, 21, 14, 6, 1, 6, 0, 8
@@ -83,9 +86,12 @@
 		gsel 0
 		gxBarHover = -2
 	}
-	gxSetBars gxBarDC
+	gxSetBars gxBarDC, gxQuickDC
 	gxHot = gxBarHit()
 	if ginfo(2) != 0 : gxHot = -1
+	gxBank = gxPinned
+	if ( key_ctrl | key_shift ) : gxBank = 1
+	if ( gxBank != gxLastBank | gxBarDirty ) : gosub *gxCheckSlots
 	if gxBarDirty {
 		gosub *gxUnderfoot
 		gxLabel = "搜索"
@@ -104,6 +110,7 @@
 		gxBarDirty = 0
 	}
 	if gxHot == gxBarHover : return
+	if ( gxHot >= 16 | gxBarHover >= 16 | gxBarHover == -2 ) : gosub *gxDrawQuick
 	gsel 997
 	repeat 16
 		if ( gxBarHover != -2 & cnt != gxHot & cnt != gxBarHover ) : continue
@@ -137,6 +144,10 @@
 	if gxBarClick >= 0 {
 		gxWalking = 0
 		if ( gdata(GDATA_FLAG_MAIN) >= 875 & gdata(GDATA_FLAG_MAIN) < 900 ) : return
+		if gxBarClick >= 16 {
+			gosub *gxQuickClick
+			return
+		}
 		gxBarKeys = key_charainfo, key_inventory, key_wear, key_journal, key_eat, key_drink, key_use, key_save, key_fire, key_cast, key_skill, key_get, key_enter, key_wait, key_rest, key_quick
 		key = gxBarKeys(gxBarClick)
 		return

@@ -152,6 +152,7 @@
 
 	#include "event.hsp"
 	#include "blend.hsp"
+	#include "quickcast.as"
 	#include "command.hsp"
 	#include "system.hsp"
 	#include "proc.hsp"

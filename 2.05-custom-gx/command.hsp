@@ -5472,7 +5472,7 @@
 		s = ""
 		repeat RANGE_GDATA_SHORTCUT
 			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == list(0, p) ) {
-				s = "{" + cnt + "}"
+				s = "{" + gxSlotKey(cnt) + "}"
 			}
 		loop
 		cs_list skillname(list(0, p)) + s, wx + 84, wy + 66 + cnt * 19 - 1, 19
@@ -5525,18 +5525,10 @@
 		goto *com_skill
 	}
 	if ( key == "sc" ) {
-		snd SOUNDLIST_OK1
 		p = list(0, pagesize * page + cs)
-		if ( gdata(STARTING_GDATA_SHORTCUT + sc) == p ) {
-			gdata(STARTING_GDATA_SHORTCUT + sc) = 0
-			goto *com_applySkill_loop_pgchk
-		}
-		repeat RANGE_GDATA_SHORTCUT
-			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == p ) {
-				gdata(STARTING_GDATA_SHORTCUT + cnt) = 0
-			}
-		loop
-		gdata(STARTING_GDATA_SHORTCUT + sc) = p
+		gxCandidate = p
+		gosub *gxAssign
+		if (gxAccepted == 0 | gxOld == gxCandidate) : goto *com_applySkill_loop_pgchk
 		txt_shortcut
 		display_msg inf_screeny + inf_tiles
 		goto *com_applySkill_loop_pgchk
@@ -5682,7 +5674,7 @@
 		s = ""
 		repeat RANGE_GDATA_SHORTCUT
 			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == list(0, p) ) {
-				s = "{" + cnt + "}"
+				s = "{" + gxSlotKey(cnt) + "}"
 			}
 		loop
 		cs_list skillname(list(0, p)) + s, wx + 84, wy + 66 + cnt * 19 - 1, 19
@@ -5735,18 +5727,10 @@
 		goto *com_skill
 	}
 	if ( key == "sc" ) {
-		snd SOUNDLIST_OK1
 		p = list(0, pagesize * page + cs)
-		if ( gdata(STARTING_GDATA_SHORTCUT + sc) == p ) {
-			gdata(STARTING_GDATA_SHORTCUT + sc) = 0
-			goto *com_applyWideSkill_loop_pgchk
-		}
-		repeat RANGE_GDATA_SHORTCUT
-			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == p ) {
-				gdata(STARTING_GDATA_SHORTCUT + cnt) = 0
-			}
-		loop
-		gdata(STARTING_GDATA_SHORTCUT + sc) = p
+		gxCandidate = p
+		gosub *gxAssign
+		if (gxAccepted == 0 | gxOld == gxCandidate) : goto *com_applyWideSkill_loop_pgchk
 		txt_shortcut
 		display_msg inf_screeny + inf_tiles
 		goto *com_applyWideSkill_loop_pgchk
@@ -9098,7 +9082,7 @@
 		s = ""
 		repeat RANGE_GDATA_SHORTCUT
 			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == list(0, p) ) {
-				s = "{" + cnt + "}"
+				s = "{" + gxSlotKey(cnt) + "}"
 			}
 		loop
 		cs_list skillname(i) + s, wx + 84, wy + 66 + cnt * 19 - 1, 19
@@ -9194,18 +9178,10 @@
 		goto *com_spellcast
 	}
 	if ( key == "sc" ) {
-		snd SOUNDLIST_OK1
 		p = list(0, pagesize * page + cs)
-		if ( gdata(STARTING_GDATA_SHORTCUT + sc) == p ) {
-			gdata(STARTING_GDATA_SHORTCUT + sc) = 0
-			goto *com_spell_loop_pgchk
-		}
-		repeat RANGE_GDATA_SHORTCUT
-			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == p ) {
-				gdata(STARTING_GDATA_SHORTCUT + cnt) = 0
-			}
-		loop
-		gdata(STARTING_GDATA_SHORTCUT + sc) = p
+		gxCandidate = p
+		gosub *gxAssign
+		if (gxAccepted == 0 | gxOld == gxCandidate) : goto *com_spell_loop_pgchk
 		txt_shortcut
 		display_msg inf_screeny + inf_tiles
 		goto *com_spell_loop_pgchk
@@ -14559,7 +14535,7 @@
 		}
 		repeat RANGE_GDATA_SHORTCUT
 			if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == inv(INV_ITEM_ID, p) + invctrl * 10000 ) {
-				s += "{" + cnt + "}"
+				s += "{" + gxSlotKey(cnt) + "}"
 			}
 		loop
 		display_key wx + 58, wy + 60 + cnt * 19 - 2, cnt
@@ -16304,18 +16280,10 @@
 				txt lang3("荷車の荷物は登録できない。", "You can't make a shortcut for cargo stuff.", "货车上的货物无法登记。")
 				goto *com_inventory
 			}
-			snd SOUNDLIST_OK1
 			p = inv(INV_ITEM_ID, list(0, pagesize * page + cs)) + invctrl * 10000
-			if ( gdata(STARTING_GDATA_SHORTCUT + sc) == p ) {
-				gdata(STARTING_GDATA_SHORTCUT + sc) = 0
-				goto *com_inventory_loop
-			}
-			repeat RANGE_GDATA_SHORTCUT
-				if ( gdata(STARTING_GDATA_SHORTCUT + cnt) == p ) {
-					gdata(STARTING_GDATA_SHORTCUT + cnt) = 0
-				}
-			loop
-			gdata(STARTING_GDATA_SHORTCUT + sc) = p
+			gxCandidate = p
+			gosub *gxAssign
+			if (gxAccepted == 0 | gxOld == gxCandidate) : goto *com_inventory_loop
 			txt_shortcut
 			goto *com_inventory_loop
 		}
