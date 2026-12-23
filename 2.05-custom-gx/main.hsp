@@ -3121,10 +3121,14 @@
 	if ( cdata(CDATA_CHAIN_ATTACK_COUNT, CHARA_PLAYER) != 0 ) {
 		cdata(CDATA_CHAIN_ATTACK_COUNT, CHARA_PLAYER) = 0
 	}
-	if ( t \ cfg_scrsync == 1 ) {
-		scrturn++
-		gosub *screen_sync
+	gxSync = (t \ cfg_scrsync == 1)
+	if gxSync : scrturn++
+	if cfg_mmah_mouseoperation {
+		gosub *gxReadTile
+		gxOnMap &= (ginfo(2) == 0)
+		if ( gxOnMap != gxFramed | (gxOnMap & (gxTileX != gxFrameX | gxTileY != gxFrameY)) ) : gxSync = 1
 	}
+	if ( gxSync | gxMoving ) : gosub *screen_sync
 	if ( cfg_net ) {
 		if ( cfg_netwish ) {
 			if ( key == "" ) {
@@ -3160,7 +3164,11 @@
 		txtef COLOR_YELLOW
 		txt s
 	}
-	await cfg_wait1
+	if gxMoving {
+		await 16
+	} else {
+		await cfg_wait1
+	}
 	key_check 1
 	if ( ginfo(2) != 0 ) {
 		goto *pc_turn

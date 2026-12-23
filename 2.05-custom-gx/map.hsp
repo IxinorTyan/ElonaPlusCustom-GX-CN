@@ -1264,6 +1264,8 @@
 	return
 
 *map_init
+	memset gxStepEnd, 0, MAX_CHARA_TOTAL * 4
+	gxMoving = 0
 	proc "map_init"
 	mapupdate = 0
 	if ( gdata(GDATA_LEVEL) > adata(ADATA_MAX_LEVEL, gdata(GDATA_AREA)) ) {

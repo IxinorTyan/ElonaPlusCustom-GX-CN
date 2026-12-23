@@ -35,9 +35,13 @@
 	inf_msgh = 72
 	inf_verh = inf_barh + inf_msgh
 	inf_msgline = 4
+	dim gxStepX, MAX_CHARA_TOTAL
+	dim gxStepY, MAX_CHARA_TOTAL
+	dim gxStepEnd, MAX_CHARA_TOTAL
 	inf_raderx = 1
 	inf_raderw = 136
 	inf_screenw = windoww / inf_tiles + (windoww \ inf_tiles != 0)
+	dim gxLater, 4, inf_screenw + 2
 	inf_screenh = (windowh - inf_verh) / inf_tiles
 	inf_tilecutoffy = (windowh - inf_verh) \ inf_tiles
 	if ( inf_tilecutoffy != 0 ) {
@@ -151,14 +155,15 @@
 	loop
 	font lang(cfg_font1, cfg_font2), 12 + sizefix - en * 2, 0
 	color 0, 0, 0
-	pos inf_raderw + 24, inf_bary + 3 + vfix - en
+	sy = inf_bary + 3 + vfix - en - cn * 3
+	pos inf_raderw + 24, sy
 	if ( textWidth(mdatan(MDATAN_NAME)) > 16 - (maplevel() != "") * 4 ) {
 		mes cnven(textLeft(mdatan(MDATAN_NAME), 16 - (maplevel() != "") * 4))
 	}
 	else {
 		mes cnven(mdatan(MDATAN_NAME))
 	}
-	pos inf_raderw + 114, inf_bary + 3 + vfix - en
+	pos inf_raderw + 114, sy
 	mes maplevel()
 *screen_raderRefresh
 	repeat mdata(MDATA_HEIGHT)
@@ -171,6 +176,7 @@
 		loop
 	loop
 *screen_draw
+	gxFramed = 0
 	screendrawhack = 1
 	gmode 2
 	redraw 0
@@ -207,6 +213,12 @@
 	gosub *los_draw
 	screendrawextras@DP = 1
 	gosub *screen_drawStatus
+	gxFramed = (cfg_mmah_mouseoperation & gxOnMap)
+	if gxFramed {
+		gxFrameX = gxTileX
+		gxFrameY = gxTileY
+		gxTileFrame gxFrameX, gxFrameY
+	}
 	redraw 1
 	screenupdate = 0
 	return
@@ -342,9 +354,9 @@
 	color 0
 	pos sx + 4, sy - 2
 	bmes "" + cdata(CDATA_GUARD_BREAK, CHARA_PLAYER) + "%", 255, 255, 255
-	font lang(cfg_font1, cfg_font2), 13 - en * 2, 0
+	font lang(cfg_font1, cfg_font2), 13 - en * 2 - cn, 0
 	color 0, 0, 0
-	sy = inf_bary + 2 + vfix
+	sy = inf_bary + 2 + vfix - cn * 2
 	repeat STARTING_SKILL_ATTR
 		sx = inf_raderw + cnt * 47 + 168 - 2
 		if ( cnt < MAX_SKILL_ATTR_BASIC ) {
@@ -6360,13 +6372,19 @@
 	scx = scxbk2
 	scy = scybk2
 	scrollanime = 1
-	repeat scrollp - 1, 1
-		if ( cnt \ 2 == 1 ) {
+	gxDuration = (scrollp - 1) * 40
+	gxStart = timeGetTime()
+	gxElapsed = 0
+	repeat
+		if gxElapsed >= gxDuration : break
+		if ( cnt \ 4 == 0 ) {
 			scrturn++
 		}
 		redraw 0
-		sxfix = (cdata(CDATA_X_NEW, CHARA_PLAYER) - cdata(CDATA_X, CHARA_PLAYER)) * cnt * inf_tiles / scrollp * (-1)
-		syfix = (cdata(CDATA_Y_NEW, CHARA_PLAYER) - cdata(CDATA_Y, CHARA_PLAYER)) * cnt * inf_tiles / scrollp * (-1)
+		gxPhase = double(gxElapsed + 16) / (gxDuration + 16)
+		gxTravel = int(gxPhase * gxPhase * (3.0 - 2.0 * gxPhase) * inf_tiles + 0.5)
+		sxfix = (cdata(CDATA_X, CHARA_PLAYER) - cdata(CDATA_X_NEW, CHARA_PLAYER)) * gxTravel
+		syfix = (cdata(CDATA_Y, CHARA_PLAYER) - cdata(CDATA_Y_NEW, CHARA_PLAYER)) * gxTravel
 		gsel 4
 		pos 0, 0
 		gmode 0
@@ -6382,7 +6400,8 @@
 		gosub *screen_drawStatus
 		gmode 2
 		redraw 1
-		await 40
+		await 16
+		gxElapsed = timeGetTime() - gxStart
 	loop
 	scrollanime = 0
 	return

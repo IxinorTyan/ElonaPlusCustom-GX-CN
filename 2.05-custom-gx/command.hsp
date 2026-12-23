@@ -694,6 +694,7 @@
 		loop
 	}
 	txttargetnpc tlocx, tlocy
+	if cfg_mmah_mouseoperation : gxTileFrame tlocx, tlocy
 	redraw 1
 	await cfg_wait1
 	key_check
@@ -723,8 +724,8 @@
 				keyrelease
 			}
 		}
-		tx = limit(mousex - inf_screenx, 0, windoww) / 48
-		ty = limit(mousey - inf_screeny, 0, windowh - inf_verh) / 48
+		tx = limit(mousex - inf_screenx, 0, windoww) / inf_tiles
+		ty = limit(mousey - inf_screeny, 0, windowh - inf_verh) / inf_tiles
 		key_direction
 		if ( stat == 1 ) {
 			cdata(CDATA_X, CHARA_PLAYER) += kdx
@@ -781,10 +782,11 @@
 					scposval = 0
 					mousebx@MMAH = mousex
 					mouseby@MMAH = mousey
-					tx = limit(mousex - inf_screenx, 0, windoww) / 48
-					ty = limit(mousey - inf_screeny, 0, windowh - inf_verh) / 48
-					tlocx = limit(tx + scx, 0, mdata(0) - 1)
-					tlocy = limit(ty + scy, 0, mdata(1) - 1)
+					gosub *gxReadTile
+					if gxOnMap {
+						tlocx = gxTileX
+						tlocy = gxTileY
+					}
 				}
 				if ( click_left@MMAH ) {
 					key = key_enter

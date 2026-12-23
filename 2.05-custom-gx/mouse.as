@@ -1,6 +1,41 @@
 ; Map input: keep the clicked tile fixed while the pointer moves over the menu.
 	goto *gxMouseEnd
 
+*gxReadTile
+	gxMX = mousex
+	gxMY = mousey
+	gxMapTop = (inf_ver == 0) * inf_verh
+	gxTileX = scx + (gxMX - inf_screenx) / inf_tiles
+	gxTileY = scy + (gxMY - inf_screeny) / inf_tiles
+	gxOnMap = (gxMX >= 0 & gxMX < windoww & gxMY >= gxMapTop & gxMY < gxMapTop + windowh - inf_verh)
+	gxOnMap &= (gxTileX >= 0 & gxTileX < mdata(MDATA_WIDTH) & gxTileY >= 0 & gxTileY < mdata(MDATA_HEIGHT))
+	return
+
+; Draw inside the visible part of the tile, including the cut-off top row.
+#deffunc gxTileFrame int tileX, int tileY, local leftX, local topY, local rightX, local bottomY, local arm, local cornerX, local cornerY, local barX, local barY
+	leftX = (tileX - scx) * inf_tiles + inf_screenx
+	topY = (tileY - scy) * inf_tiles + inf_screeny
+	rightX = limit(leftX + inf_tiles, 0, windoww) - 2
+	bottomY = limit(topY + inf_tiles, 0, (inf_ver == 0) * inf_verh + windowh - inf_verh) - 2
+	leftX = limit(leftX, 0, windoww) + 1
+	topY = limit(topY, (inf_ver == 0) * inf_verh, windowh) + 1
+	arm = limit((rightX - leftX) / 2, 0, 11)
+	arm = limit((bottomY - topY) / 2, 0, arm)
+	if arm < 2 : return
+	repeat 4
+		cornerX = leftX + (rightX - leftX - arm) * (cnt & 1)
+		cornerY = topY + (bottomY - topY - arm) * (cnt / 2)
+		barX = cornerX + (arm - 3) * (cnt & 1)
+		barY = cornerY + (arm - 3) * (cnt / 2)
+		color 40, 26, 13
+		boxf cornerX, barY, cornerX + arm, barY + 3
+		boxf barX, cornerY, barX + 3, cornerY + arm
+		color 255, 226, 116
+		boxf cornerX + 1, barY + 1, cornerX + arm - 1, barY + 2
+		boxf barX + 1, cornerY + 1, barX + 2, cornerY + arm - 1
+	loop
+	return
+
 *gxMapMouse
 	gxAimed = 0
 	mousemove = 0
@@ -8,8 +43,7 @@
 	if ( gxDownLeft == 0 ) : gxWalking = 0
 	if ( click_right@MMAH ) : gxWalking = 0
 	if ( click_left@MMAH == 0 & click_right@MMAH == 0 & gxWalking == 0 ) : return
-	gxMX = mousex
-	gxMY = mousey
+	gosub *gxReadTile
 	if ( gxMX < 0 | gxMX >= windoww | gxMY < 0 | gxMY >= windowh ) {
 		gxWalking = 0
 		return
@@ -20,8 +54,6 @@
 		if ( click_right@MMAH ) : key = key_quick
 		return
 	}
-	gxTileX = scx + (gxMX - inf_screenx) / inf_tiles
-	gxTileY = scy + (gxMY - inf_screeny) / inf_tiles
 	gxDX = gxTileX - cdata(CDATA_X, CHARA_PLAYER)
 	gxDY = gxTileY - cdata(CDATA_Y, CHARA_PLAYER)
 	gxNear = (abs(gxDX) <= 1 & abs(gxDY) <= 1)
@@ -33,7 +65,7 @@
 	gxStep = gxDirections(4 + limit(gxDY, -1, 1) * 3 + limit(gxDX, -1, 1))
 	if ( click_right@MMAH ) {
 		if ( gdata(GDATA_FLAG_MAIN) >= 875 & gdata(GDATA_FLAG_MAIN) < 900 ) : return
-		if ( gxTileX < 0 | gxTileY < 0 | gxTileX >= mdata(MDATA_WIDTH) | gxTileY >= mdata(MDATA_HEIGHT) ) : return
+		if gxOnMap == 0 : return
 		gosub *gxMapMenu
 		return
 	}
@@ -123,7 +155,6 @@
 	gxMenuH = gxRows * gxRowH + 24
 	gxMenuX = gxMX + 12
 	if ( gxMenuX + gxMenuW > windoww ) : gxMenuX = gxMX - gxMenuW - 12
-	gxMapTop = (inf_ver == 0) * inf_verh
 	gxMenuY = limit(gxMY - 24, gxMapTop, gxMapTop + windowh - inf_verh - gxMenuH - 16)
 	gxLast = -2
 	snd SOUNDLIST_POP2
@@ -136,6 +167,7 @@
 		if ( gxLocalX >= 10 & gxLocalX < gxMenuW - 10 & gxLocalY >= 0 & gxLocalY < gxRows * gxRowH ) : gxHover = gxLocalY / gxRowH
 		if ( gxHover != gxLast ) {
 			redraw 0
+			gxTileFrame gxTileX, gxTileY
 			gmode 2
 			window2 gxMenuX, gxMenuY, gxMenuW, gxMenuH, 0, 0
 			font lang(cfg_font1, cfg_font2), 16, 0

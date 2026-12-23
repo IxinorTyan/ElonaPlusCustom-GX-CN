@@ -1338,6 +1338,8 @@
 	return
 
 #deffunc cell_draw
+	gxFrameTime = timeGetTime()
+	gxMoving = 0
 	// Calculates scrolling offset.
 	locvar_cell_draw_syfix = (scy != scybk) * syfix
 	locvar_cell_draw_sxfix = (scx != scxbk) * sxfix
@@ -1517,7 +1519,21 @@
 	gmode 2
 	return
 
+#deffunc gxDrawNPC int actor, int drawX, int drawY, int ground, local partner
+	if actor == CHARA_PLAYER : return
+	if cdata(CDATA_IN_TAGTEAM, actor) != 0 {
+		partner = charaIsVisible(cdata(CDATA_TAGTEAM_PARTNER, actor))
+		if partner : cell_draw_chara partner, drawX, drawY, ground, locvar_cell_draw_ani
+	}
+	if charaIsVisible(actor) {
+		cell_draw_chara actor, drawX, drawY, ground, locvar_cell_draw_ani
+		cell_draw_chara_detail_info actor, drawX, drawY, ground
+	}
+	if partner : cell_draw_chara_detail_info partner, drawX, drawY, ground
+	return
+
 #deffunc cell_draw2 int cell_draw2_ignore_seen
+	gxCount = 0
 	screendrawhack = 200
 	locvar_cell_draw_ly = 1
 	locvar_cell_draw_dy = (reph(1) - scy) * inf_tiles + inf_screeny + locvar_cell_draw_syfix
@@ -1844,6 +1860,10 @@
 			locvar_cell_draw_dx -= inf_tiles
 			locvar_cell_draw_lx++
 		loop
+		repeat gxCount
+			gxDrawNPC gxLater(0, cnt), gxLater(1, cnt), gxLater(2, cnt), gxLater(3, cnt)
+		loop
+		gxCount = 0
 		screendrawhack = 209
 		locvar_cell_draw_dx = (repw(1) + repw - 1 - scx) * inf_tiles + inf_screenx + locvar_cell_draw_sxfix
 		locvar_cell_draw_lx = 1
@@ -1877,36 +1897,25 @@
 			// Draw the non-player character on current cell.
 			if ( map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) != 0 ) {
 				if ( synccheck(map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1, -1) | ( cell_draw2_ignore_seen & map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_TILE_ID) == map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_TILE_ID_MEMORY) ) ) {
-					screendrawhack = 210
-					locvar_cell_draw_c = map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1
-					/********** JAMES CUSTOM - RENDERING ORDER - BEGINNING **********/
-					// Draw the tagteam partner before tagteam leader. Moved player tag draw to cell_draw_player
-					if ( cdata(CDATA_IN_TAGTEAM, locvar_cell_draw_c) != 0 & locvar_cell_draw_c != CHARA_PLAYER ) {
-						locvar_cell_draw_c = cdata(CDATA_TAGTEAM_PARTNER, map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1)
-						locvar_cell_draw_c = charaIsVisible(locvar_cell_draw_c)
-						if ( locvar_cell_draw_c != 0 ) {
-							screendrawhack = 211
-							cell_draw_chara locvar_cell_draw_c, locvar_cell_draw_dx, locvar_cell_draw_dy, locvar_cell_draw_ground, locvar_cell_draw_ani
+					gxWho = map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1
+					gxOffset = 0
+					if ( gxStepEnd(gxWho) != 0 & cell_draw2_ignore_seen == FALSE ) {
+						gxLeft = gxStepEnd(gxWho) - gxFrameTime
+						if ( gxLeft > 0 & charaIsVisible(gxWho) != 0 ) {
+							gxMoving = 1
+							gxOffset = inf_tiles * gxLeft / 120
+						} else {
+							gxStepEnd(gxWho) = 0
 						}
-						locvar_cell_draw_c = map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1
 					}
-					/********** JAMES CUSTOM - RENDERING ORDER - ENDING **********/
-					locvar_cell_draw_c = charaIsVisible(locvar_cell_draw_c)
-					if ( locvar_cell_draw_c != 0 ) {
-						screendrawhack = 212
-						cell_draw_chara locvar_cell_draw_c, locvar_cell_draw_dx, locvar_cell_draw_dy, locvar_cell_draw_ground, locvar_cell_draw_ani
-						cell_draw_chara_detail_info locvar_cell_draw_c, locvar_cell_draw_dx, locvar_cell_draw_dy, locvar_cell_draw_ground
-					}
-					// Draw the tagteam partner, if theres any. (Moved player tag draw to cell_draw_player)
-					// if ( cdata(CDATA_IN_TAGTEAM, map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1) != 0 ) {
-					if ( cdata(CDATA_IN_TAGTEAM, map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1) != 0 & (map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1 != CHARA_PLAYER) ) {
-						locvar_cell_draw_c = cdata(CDATA_TAGTEAM_PARTNER, map(locvar_cell_draw_x, locvar_cell_draw_y, MAP_CHARA_INDEX_PLUS_ONE) - 1)
-						locvar_cell_draw_c = charaIsVisible(locvar_cell_draw_c)
-						if ( locvar_cell_draw_c != 0 ) {
-							screendrawhack = 213
-							// cell_draw_chara locvar_cell_draw_c, locvar_cell_draw_dx, locvar_cell_draw_dy, locvar_cell_draw_ground, locvar_cell_draw_ani
-							cell_draw_chara_detail_info locvar_cell_draw_c, locvar_cell_draw_dx, locvar_cell_draw_dy, locvar_cell_draw_ground
-						}
+					gxDrawX = locvar_cell_draw_dx + gxStepX(gxWho) * gxOffset
+					gxDrawY = locvar_cell_draw_dy + gxStepY(gxWho) * gxOffset
+					; A northbound sprite still overlaps the ground of the next row.
+					if ( gxDrawY > locvar_cell_draw_dy & locvar_cell_draw_dy + inf_tiles < windowh - inf_verh ) {
+						gxLater(0, gxCount) = gxWho, gxDrawX, gxDrawY, locvar_cell_draw_ground
+						gxCount++
+					} else {
+						gxDrawNPC gxWho, gxDrawX, gxDrawY, locvar_cell_draw_ground
 					}
 				}
 			}

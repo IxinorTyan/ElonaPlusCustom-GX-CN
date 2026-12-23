@@ -263,6 +263,14 @@
 	return
 
 *procMove
+	if ( cc != CHARA_PLAYER & cfg_animewait > 0 & autoturn == 0 ) {
+		gxStepX(cc) = cdata(CDATA_X, cc) - cdata(CDATA_X_NEW, cc)
+		gxStepY(cc) = cdata(CDATA_Y, cc) - cdata(CDATA_Y_NEW, cc)
+		gxStepEnd(cc) = 0
+		if ( abs(gxStepX(cc)) <= 1 & abs(gxStepY(cc)) <= 1 & synccheck(cc, -1) ) {
+			gxStepEnd(cc) = timeGetTime() + 120
+		}
+	}
 	if ( cfg_scroll ) {
 		if ( cc == CHARA_PLAYER ) {
 			gosub *screen_scroll
