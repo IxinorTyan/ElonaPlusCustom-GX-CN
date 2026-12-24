@@ -51,37 +51,69 @@
 		dim gxShown, 10
 		sdim gxBarText, 16, 16
 		gxBarText = "角色", "背包", "装备", "手记", "进食", "饮用", "使用", "菜单", "射击", "魔法", "技能", "拾取", "搜索", "等待", "休息", "更多"
-		gxIconX = 7, 22, 13, 11, 7, 5, 5, 2, 21, 21, 14, 6, 1, 6, 0, 8
-		gxIconY = 4, 12, 13, 9, 5, 9, 12, 7, 1, 3, 14, 6, 19, 1, 2, 14
-		; Centre the visible part of each item sprite in a common 32px slot.
-		gxCrop = 46, 32, 38, 34, 24, 26, 48, 48, 48, 48, 40, 44, 42, 32, 48, 44
-		buffer 996, 32 * 16, 32
-		repeat 16
-			gxSize = gxCrop(cnt) * inf_tiles / SPRITE_SIZE_ITEM
-			gxPad = (inf_tiles - gxSize) / 2
-			pos cnt * 32, 0
-			gzoom 32, 32, 1, gxIconX(cnt) * inf_tiles + gxPad, gxIconY(cnt) * inf_tiles + gxPad, gxSize, gxSize
-		loop
-		gsel 997
+		; Cache the two scrolls below the source art. Only the labels change during play.
+		buffer 996, 272, 192 + GX_BAR_H
+		picload exedir + "graphic\\ie_scroll.bmp", 1
 		gmode 0
 		repeat 10
-			pos 0, cnt * 60
-			gcopy 3, 498, 532, GX_BAR_W, 60
-			pos GX_BAR_W, cnt * 60
-			gcopy 3, 498, 532, GX_BAR_W, 60
+			pos 0, 192 + cnt * 60
+			gcopy 3, 496, 532, GX_BAR_W, 60
 		loop
+		gmode 2
 		repeat 2
-			gxBX = cnt * GX_BAR_W
-			color 159, 123, 78
-			boxf gxBX + 2, 0, gxBX + 3, 599
-			boxf gxBX + 128, 0, gxBX + 129, 599
-			repeat 3
-				gxBY = 18 + cnt * 282
-				boxf gxBX + 13, gxBY, gxBX + 118, gxBY + 1
-				pos gxBX + 59, gxBY - 7
-				gmode 2
-				gcopy 3, 0, 360, 14, 14
+			gxBX = cnt * 66
+			gxSrc = cnt * (268 - 66)
+			pos gxBX, 192
+			gcopy 996, gxSrc, 0, 66, 24
+			pos gxBX, 192 + 576
+			gcopy 996, gxSrc, 168, 66, 24
+			gxEdge = 12 - cnt * 24
+			pos gxBX, 192 + 24
+			gcopy 996, gxSrc + gxEdge, 24, 66, 40
+			repeat 7
+				pos gxBX, 192 + 64 + cnt * 68
+				gcopy 996, gxSrc + gxEdge, 56, 66, 68
 			loop
+			pos gxBX, 192 + 540
+			gcopy 996, gxSrc + gxEdge, 132, 66, 36
+		loop
+		repeat 7
+			gxBY = 192 + 98 + cnt * 64 + (cnt >= 3) * 10 + (cnt >= 4) * 10
+			color 181, 158, 130
+			line 24, gxBY, 107, gxBY
+			color 246, 231, 200
+			line 24, gxBY + 1, 107, gxBY + 1
+		loop
+		pos 54, 192 + 292
+		gcopy 3, 120, 360, 24, 16
+		gmode 0
+		pos GX_BAR_W, 192
+		gcopy 996, 0, 192, GX_BAR_W, GX_BAR_H
+		gxIcons = 11, 8, 10, 15, 2, 0, 5, 19, -1, 13, 14, 4, 7, -2, -3, 9
+		repeat 16
+			gxBX = cnt / 8 * GX_BAR_W + 15
+			gxBY = 192 + 42 + (cnt \ 8) * 64 + (cnt \ 8 / 4) * 20
+			gmode 2
+			; Skip the atlas row shared with the keyboard labels.
+			pos gxBX, gxBY + 2
+			gxIcon = gxIcons(cnt)
+			if gxIcon < 0 : gxIcon = 9
+			gcopy 3, 288 + gxIcon * 48, 50, 48, 44
+			if gxIcons(cnt) >= 0 : continue
+			; Keep the menu diamond around the bow, hourglass and bed.
+			pos gxBX + 24, gxBY + 24
+			gmode 0, 26, 26
+			grotate 3, 498, 532, 0.785398, 26, 26
+			gmode 2
+			if gxIcons(cnt) == -2 {
+				pos gxBX + 12, gxBY + 12
+				gcopy 3, 72, 392, 24, 24
+			} else {
+				pos gxBX + 24, gxBY + 24
+				gmode 2, inf_tiles, inf_tiles
+				if gxIcons(cnt) == -1 : grotate 1, 21 * inf_tiles, inf_tiles, 0, 32, 32
+				if gxIcons(cnt) == -3 : grotate 1, 0, 2 * inf_tiles, 0, 26, 26
+			}
 		loop
 		gsel 0
 		gxBarHover = -2
@@ -112,43 +144,36 @@
 	if gxHot == gxBarHover : return
 	if ( (gxHot >= 16 & gxHot < 28) | (gxBarHover >= 16 & gxBarHover < 28) | gxBarHover == -2 ) : gosub *gxDrawQuick
 	gsel 997
-	if (gxSL & (gxHot >= 28 | gxBarHover >= 28 | gxBarHover == -2)) {
+	gmode 0
+	pos 0, 0
+	gcopy 996, 0, 192, GX_BAR_W * 2, GX_BAR_H
+	gmode 2
+	if gxSL {
+		font cfg_font1, 14, 1
 		repeat 2
-			gxBX = cnt * GX_BAR_W + 10
-			gxLit = (gxHot == 28 + cnt)
-			color 158 + gxLit * 97, 120 + gxLit * 87, 80 + gxLit * 40
-			boxf gxBX, 5, gxBX + 111, 32
-			color 60 + gxLit * 70, 42 + gxLit * 40, 29
-			boxf gxBX + 1, 6, gxBX + 110, 31
-			color 255, 226, 172
-			pos gxBX + 26, 10
+			gxBX = cnt * GX_BAR_W
+			color 55, 33, 18
+			if gxHot == 28 + cnt : color 151, 39, 17
+			pos gxBX + 42, 7
 			if cnt == 0 : mes "快存 F1"
 			if cnt == 1 {
-				pos gxBX + 24, 10
+				pos gxBX + 38, 7
 				mes "最近存档"
 			}
 		loop
+		font cfg_font1, 16, 1
 	}
 	repeat 16
-		if ( gxBarHover != -2 & cnt != gxHot & cnt != gxBarHover ) : continue
-		gxBX = cnt / 8 * GX_BAR_W + 10
+		gxBX = cnt / 8 * GX_BAR_W
 		gxBY = 39 + (cnt \ 8) * 64 + (cnt \ 8 / 4) * 20
-		gxLit = (cnt == gxHot)
-		color 22, 14, 10
-		boxf gxBX, gxBY, gxBX + 111, gxBY + 54
-		color 158 + gxLit * 97, 120 + gxLit * 87, 80 + gxLit * 40
-		boxf gxBX + 1, gxBY + 1, gxBX + 110, gxBY + 53
-		color 60 + gxLit * 70, 42 + gxLit * 40, 29
-		boxf gxBX + 2, gxBY + 2, gxBX + 109, gxBY + 52
-		gmode 3, 0, 0, 88
-		pos gxBX + 3, gxBY + 3
-		gcopy 3, 498, 532, 106, 49
-		gmode 2
-		pos gxBX + 11, gxBY + 11
-		gcopy 996, cnt * 32, 0, 32, 32
-		color 28, 16, 10
-		pos gxBX + 61, gxBY + 19
-		bmes gxBarText(cnt), 255, 232, 192
+		color 54, 34, 20
+		if cnt == gxHot {
+			pos gxBX + 101, gxBY + 21
+			gcopy 3, 49, 362, 13, 12
+			color 151, 39, 17
+		}
+		pos gxBX + 66, gxBY + 19
+		mes gxBarText(cnt)
 	loop
 	gsel 0
 	gxBarHover = gxHot

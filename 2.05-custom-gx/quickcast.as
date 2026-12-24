@@ -57,38 +57,52 @@
 	gmode 0
 	repeat 6
 		pos cnt * 192, 0
-		gcopy 3, 496, 530, 192, GX_QUICK_H
+		gcopy 996, 40, 58, 192, GX_QUICK_H
 	loop
-	color 166, 127, 79
-	boxf 0, 0, GX_QUICK_W - 1, 1
+	gmode 2
+	window2 0, 0, GX_QUICK_W, GX_QUICK_H, 0, -1
 	repeat 12
 		gxQX = 82 + (cnt - 1) * 90
-		gxQW = 90
-		if cnt == 0 : gxQX = 0
-		if (cnt == 0 | cnt == 11) : gxQW = 82
 		gxLit = (gxHot == 16 + cnt)
-		color 138 + gxLit * 117, 105 + gxLit * 106, 70 + gxLit * 56
-		boxf gxQX + 3, 5, gxQX + gxQW - 4, 51
-		color 57 + gxLit * 48, 41 + gxLit * 26, 30
-		boxf gxQX + 4, 6, gxQX + gxQW - 5, 50
 		if (cnt == 0 | cnt == 11) {
+			if cnt == 0 : gxQX = 0
 			gxCaption = "切组 " + (gxBank + 1)
 			if cnt == 11 : gxCaption = "绑定"
-			color 255, 221, 159
+			window2 gxQX + 6, 12, 70, 32, 1, 1
+			color 30, 15, 5
 			pos gxQX + 41 - textWidth(gxCaption) * 4, 20
-			mes gxCaption
+			bmes gxCaption, 255, 245 - gxLit * 35, 218 - gxLit * 110
 			continue
+		}
+		if cnt > 1 {
+			color 194, 170, 146
+			line gxQX, 10, gxQX, 45
+			color 255, 249, 229
+			line gxQX + 1, 10, gxQX + 1, 45
 		}
 		gxDigit = cnt \ 10
 		gxEntry = gxShown(gxDigit)
 		gxCaption = gxSlotKey(gxBank * 10 + gxDigit)
-		color 249, 198, 108
-		pos gxQX + 45 - textWidth(gxCaption) * 4, 9
-		mes gxCaption
+		if gxBank {
+			repeat 3
+				pos gxQX + 18 + cnt * 10, 7
+				gcopy 3, 0, 30, 10, 18
+			loop
+		}
+		pos gxQX + 33 + gxBank * 15, 7
+		gcopy 3, 0, 30, 24, 18
+		color 50, 60, 80
+		pos gxQX + 44 - textWidth(gxCaption) * 4, 8
+		bmes gxCaption, 255, 248, 232
 		gxCaption = gxSlotName(gxEntry)
 		if textWidth(gxCaption) > 10 : gxCaption = textLeft(gxCaption, 8) + "…"
-		color 255, 242, 211
-		if gxEntry == 0 : color 156, 133, 105
+		color 54, 34, 20
+		if gxEntry == 0 : color 168, 140, 112
+		if gxLit {
+			pos gxQX + 14 - gxBank * 10, 10
+			gcopy 3, 49, 362, 13, 12
+			color 151, 39, 17
+		}
 		pos gxQX + 45 - textWidth(gxCaption) * 4, 29
 		mes gxCaption
 	loop
